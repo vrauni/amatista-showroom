@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amatista Premium Hair · By Alexa | Showroom de Pelucas y Extensiones 100% Cabello Humano</title>
+  <meta name="description" content="Showroom exclusivo de Amatista Premium Hair by Alexa. Pelucas HD Lace y extensiones 100% cabello humano virgen. Explora texturas, compra en línea o reserva con el 30% de abono.">
+  <link rel="icon" type="image/jpeg" href="assets/logo-medallion.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Barra superior Obsidiana -->
+  <div class="announcement-bar" role="region" aria-label="Información destacada de compra">
+    <div class="container announcement-bar__inner">
+      <span class="announcement-bar__gold">Cabello 100% Humano</span>
+      <span class="announcement-bar__sep" aria-hidden="true">·</span>
+      <span>Compra o reserva con 30%</span>
+      <span class="announcement-bar__sep announcement-bar__sep--extra" aria-hidden="true">·</span>
+      <a class="announcement-bar__gold announcement-bar__extra" href="https://instagram.com/amatista.premiumhair" target="_blank" rel="noopener noreferrer">@amatista.premiumhair</a>
+    </div>
+  </div>
+
+  <!-- Encabezado principal fijo -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand-lockup" aria-label="Inicio Amatista Premium Hair">
+        <span class="brand-medallion">
+          <img src="assets/logo-medallion.jpg" alt="Medallón Amatista Premium Hair By Alexa" width="1024" height="1024">
+        </span>
+        <span class="brand-lockup__text">
+          <span class="brand-lockup__name">Amatista</span>
+          <span class="brand-lockup__sub">Premium Hair · By Alexa</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Navegación principal">
+        <a href="#showroom">Showroom</a>
+        <a href="#como-comprar">Cómo Comprar</a>
+        <a href="#reservar">Cita Showroom</a>
+        <a href="#empaque">Empaque</a>
+        <a href="#cuidados">Cuidados</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="open-orders-btn" type="button" class="btn btn--secondary btn--sm" aria-label="Mis pedidos, reservas y citas" aria-haspopup="dialog" aria-controls="orders-dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+            <path d="M8 7h8M8 11h8M8 15h5"></path>
+          </svg>
+          <span class="orders-nav-label">Mis Pedidos</span>
+          <span id="orders-count" class="count-pill" hidden>0</span>
+        </button>
+
+        <button id="open-bag-btn" type="button" class="btn btn--primary btn--sm" aria-haspopup="dialog" aria-controls="bag-dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7Z"></path>
+            <path d="M9 7a3 3 0 0 1 6 0"></path>
+          </svg>
+          <span>Mi Bolsa</span>
+          <span id="bag-count" class="count-pill">0</span>
+          <span id="bag-subtotal" class="bag-btn-subtotal">US$0</span>
+        </button>
+
+        <button id="open-mobile-nav-btn" type="button" class="icon-btn mobile-menu-btn" aria-label="Abrir menú de navegación" aria-haspopup="dialog" aria-controls="mobile-nav-dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero editorial -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <span class="eyebrow">Cabello 100% Humano · By Alexa</span>
+          <h1>Tu corona de lujo, pensada para lucir natural</h1>
+          <p class="hero__lead">
+            Bienvenido al showroom digital de <strong>Amatista Premium Hair</strong>. Explora nuestras pelucas HD Lace y extensiones 100% cabello humano virgen, elige tu largo y tono exacto, y <strong>compra al instante o reserva tu pieza favorita con solo el 30%</strong>.
+          </p>
+
+          <div class="hero__cta">
+            <a href="#showroom" class="btn btn--primary">Explorar Showroom</a>
+            <a href="#reservar" class="btn btn--secondary">Reservar mi Peluca / Cita</a>
+          </div>
+
+          <ul class="hero__trust">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m12 3 2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9L9.5 8 12 3Z"></path>
+              </svg>
+              <span>100% Cabello Humano</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <span>HD Lace Invisible</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 7h12l1 13H5L6 7Z"></path>
+                <path d="M9 7a3 3 0 0 1 6 0"></path>
+              </svg>
+              <span>Compra o Reserva 30%</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero__media">
+          <div class="hero-frame">
+            <img
+              src="assets/hero-editorial.jpg"
+              alt="Modelo luciendo peluca Amatista 100% cabello humano Body Wave HD Lace con acabado natural"
+              fetchpriority="high"
+              width="896"
+              height="1200"
+            >
+            <div class="hero-seal" aria-hidden="true">
+              <span class="brand-medallion brand-medallion--lg">
+                <img src="assets/logo-medallion.jpg" alt="" width="1024" height="1024">
+              </span>
+            </div>
+
+            <button id="hero-featured-btn" type="button" class="hero-featured-card" aria-label="Ver detalles de Peluca Imperial Body Wave 13x6 HD">
+              <span class="hero-featured-card__meta">
+                <span class="hero-featured-card__tag">Pieza Destacada del Showroom</span>
+                <span class="hero-featured-card__title">Peluca Imperial Body Wave 13×6 HD</span>
+                <span class="hero-featured-card__price">Desde US$265 · Reserva hoy con US$80</span>
+              </span>
+              <span class="hero-featured-card__cta">Ver y Elegir</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo Interactivo del Showroom -->
+    <section id="showroom" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Colección Curada</span>
+          <h2>Showroom de Pelucas y Extensiones</h2>
+          <p class="section-lead">
+            Filtra por categoría o textura, personaliza el largo y tono que deseas y decide en un clic si compras completo o apartas tu pieza con el 30%.
+          </p>
+        </div>
+
+        <div class="catalog-controls" role="region" aria-label="Filtros del catálogo">
+          <div id="category-tabs" class="category-tabs" role="group" aria-label="Categorías de productos">
+            <button type="button" class="filter-chip" data-category="all" aria-pressed="true">
+              Todos <span class="filter-chip__count" data-count-for="all">7</span>
+            </button>
+            <button type="button" class="filter-chip" data-category="pelucas-hd" aria-pressed="false">
+              Pelucas HD Lace <span class="filter-chip__count" data-count-for="pelucas-hd">4</span>
+            </button>
+            <button type="button" class="filter-chip" data-category="bob" aria-pressed="false">
+              Bob &amp; Cortas <span class="filter-chip__count" data-count-for="bob">1</span>
+            </button>
+            <button type="button" class="filter-chip" data-category="extensiones" aria-pressed="false">
+              Extensiones <span class="filter-chip__count" data-count-for="extensiones">2</span>
+            </button>
+            <button type="button" class="filter-chip" data-category="inmediata" aria-pressed="false">
+              Entrega Inmediata <span class="filter-chip__count" data-count-for="inmediata">5</span>
+            </button>
+          </div>
+
+          <div class="catalog-subbar">
+            <div id="texture-pills" class="texture-pills" role="group" aria-label="Textura del cabello">
+              <button type="button" class="texture-pill" data-texture="all" aria-pressed="true">Todas las texturas</button>
+              <button type="button" class="texture-pill" data-texture="Body Wave" aria-pressed="false">Body Wave</button>
+              <button type="button" class="texture-pill" data-texture="Lacio" aria-pressed="false">Lacio</button>
+              <button type="button" class="texture-pill" data-texture="Deep Wave" aria-pressed="false">Deep Wave</button>
+              <button type="button" class="texture-pill" data-texture="Balayage" aria-pressed="false">Balayage</button>
+            </div>
+
+            <div class="catalog-tools">
+              <label class="search-box" aria-label="Buscar peluca o extensión">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m20 20-3.5-3.5"></path>
+                </svg>
+                <input id="catalog-search" type="search" placeholder="Buscar estilo, largo o tono...">
+              </label>
+
+              <label class="visually-hidden" for="catalog-sort">Ordenar catálogo</label>
+              <select id="catalog-sort" class="sort-select">
+                <option value="featured">Orden: Destacadas</option>
+                <option value="price-asc">Precio: menor a mayor</option>
+                <option value="price-desc">Precio: mayor a menor</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <p id="catalog-status" class="catalog-status" aria-live="polite">Mostrando 7 piezas de colección</p>
+
+        <div id="product-grid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- Flujo simple en 3 pasos -->
+    <section id="como-comprar" class="section section--mist">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">Experiencia Sin Complicaciones</span>
+          <h2>Ver, elegir y comprar nunca fue tan fácil</h2>
+          <p class="section-lead">
+            Diseñado para que encuentres tu textura ideal en segundos y completes tu compra o reserva desde la misma página.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-card__num">01</span>
+            <h3>Elige tu Estilo</h3>
+            <p>Abre la vista rápida de cualquier peluca o extensión y ajusta el largo (14" a 28"), densidad y tono natural con precio en vivo.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-card__num">02</span>
+            <h3>Compra o Reserva con 30%</h3>
+            <p>¿Lo quieres hoy? Selecciona Compra Completa. ¿Prefieres asegurarlo? Elige Reserva (30%) y paga el 70% restante al recibir o probar en showroom.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-card__num">03</span>
+            <h3>Entrega de Lujo o Prueba Privada</h3>
+            <p>Recibe tu pieza en la bolsa oficial Amatista con etiqueta de cuidados y banda elástica, o agenda tu prueba privada personalizada con Alexa.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cita Showroom / Prueba Privada -->
+    <section id="reservar" class="section">
+      <div class="container showroom-booking-grid">
+        <div>
+          <span class="eyebrow">Atención Personalizada</span>
+          <h2>Agenda tu cita o aparta una peluca para verla en showroom</h2>
+          <p class="section-lead">
+            ¿Deseas probar el encaje HD, comparar largos o asesorarte sobre tu tono ideal con Alexa? Reserva tu espacio privado en minutos.
+          </p>
+
+          <ul class="booking-perks">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg>
+              <div>
+                <strong>Asesoría privada de 45 minutos</strong>
+                <span>Medición de gorro, ajuste glueless y prueba de tono bajo luz natural.</span>
+              </div>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="m12 3 2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9L9.5 8 12 3Z"></path>
+              </svg>
+              <div>
+                <strong>Apartado prioritario de tu pieza</strong>
+                <span>Separamos la peluca o extensión elegida antes de tu llegada para que esté lista para ti.</span>
+              </div>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <div>
+                <strong>Confirmación inmediata por WhatsApp</strong>
+                <span>Recibe tu código de cita y coordina detalles directamente con nuestro equipo.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="booking-panel">
+          <form id="appointment-form" class="form-grid form-grid--2" novalidate>
+            <div class="field field--full">
+              <label for="appt-product">Peluca o extensión que te gustaría ver</label>
+              <span id="appt-product-hint" class="hint">Puedes elegir una pieza específica o asesoría abierta.</span>
+              <select id="appt-product" name="product" required aria-describedby="appt-product-hint" data-error="appt-product-error">
+                <option value="">Selecciona una opción...</option>
+              </select>
+              <div id="appt-product-error" class="error-msg">
+                <span role="img" aria-label="Error">⚠</span> Selecciona la peluca o extensión de tu interés.
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="appt-date">Fecha preferida</label>
+              <span id="appt-date-hint" class="hint">Atendemos de lunes a sábado.</span>
+              <input id="appt-date" name="date" type="date" required aria-describedby="appt-date-hint" data-error="appt-date-error">
+              <div id="appt-date-error" class="error-msg">
+                <span role="img" aria-label="Error">⚠</span> Elige una fecha válida para tu visita.
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="appt-time">Horario</label>
+              <span id="appt-time-hint" class="hint">Horario disponible del showroom.</span>
+              <select id="appt-time" name="time" required aria-describedby="appt-time-hint" data-error="appt-time-error">
+                <option value="">Elige un horario...</option>
+                <option value="10:00 AM">10:00 AM — Mañana</option>
+                <option value="12:00 PM">12:00 PM — Mediodía</option>
+                <option value="02:30 PM">02:30 PM — Tarde</option>
+                <option value="04:30 PM">04:30 PM — Tarde</option>
+                <option value="06:00 PM">06:00 PM — Cita VIP</option>
+              </select>
+              <div id="appt-time-error" class="error-msg">
+                <span role="img" aria-label="Error">⚠</span> Selecciona un horario disponible.
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="appt-name">Nombre completo</label>
+              <span id="appt-name-hint" class="hint">Como deseas que te llamemos en tu cita.</span>
+              <input id="appt-name" name="name" type="text" required minlength="2" autocomplete="name" placeholder="Ej. Camila Ramírez" aria-describedby="appt-name-hint" data-error="appt-name-error">
+              <div id="appt-name-error" class="error-msg">
+                <span role="img" aria-label="Error">⚠</span> Escribe tu nombre completo (mínimo 2 letras).
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="appt-phone">WhatsApp de contacto</label>
+              <span id="appt-phone-hint" class="hint">Incluye código de área (ej. +1 809 555 0199).</span>
+              <input id="appt-phone" name="phone" type="tel" required minlength="7" autocomplete="tel" placeholder="+1 809 555 0199" aria-describedby="appt-phone-hint" data-error="appt-phone-error">
+              <div id="appt-phone-error" class="error-msg">
+                <span role="img" aria-label="Error">⚠</span> Ingresa un número de WhatsApp válido (mínimo 7 dígitos).
+              </div>
+            </div>
+
+            <div class="field field--full">
+              <label for="appt-notes">Largo o detalles deseados (opcional)</label>
+              <textarea id="appt-notes" name="notes" placeholder="Ej. Quisiera comparar 20 y 22 pulgadas en tono negro natural..."></textarea>
+            </div>
+
+            <div class="field field--full">
+              <button type="submit" class="btn btn--primary btn--full">Confirmar Cita en Showroom</button>
+            </div>
+          </form>
+
+          <div id="appointment-confirmation" class="confirmation-box" hidden>
+            <h3>Cita agendada en Amatista Showroom</h3>
+            <p class="section-lead">Hemos guardado tu cita en el historial de este navegador y preparamos tu mensaje directo con Alexa.</p>
+            <div id="appt-code-display" class="confirmation-box__code">CITA-AMT-0000</div>
+            <p id="appt-summary-text" style="margin:0; font-size:0.9rem;"></p>
+            <div class="confirmation-box__actions">
+              <a id="appt-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Enviar confirmación por WhatsApp</a>
+              <button id="appt-new-btn" type="button" class="btn btn--secondary btn--sm">Agendar otra cita</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empaque Oficial de Lujo Amatista -->
+    <section id="empaque" class="section section--mist">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">Identidad y Autenticidad</span>
+          <h2>Empaque Oficial Amatista</h2>
+          <p class="section-lead">
+            Cada compra o reserva incluye la presentación signature de la casa: bolsa negra y lila, etiqueta de cuidados, lazo y banda elástica satinada.
+          </p>
+        </div>
+
+        <div class="packaging-grid">
+          <article class="packaging-card">
+            <div class="packaging-card__media">
+              <img src="assets/brand-bag.jpg" alt="Bolsa boutique oficial Amatista negra con borde dorado y fuelle lila pastel" loading="lazy" width="478" height="424">
+            </div>
+            <div class="packaging-card__body">
+              <h3>Bolsa Boutique Negra, Oro &amp; Lila</h3>
+              <p>Presentación de boutique con sello dorado Amatista, cordón trenzado y laterales en tono orquídea pastel.</p>
+            </div>
+          </article>
+
+          <article class="packaging-card">
+            <div class="packaging-card__media packaging-card__media--tall">
+              <img src="assets/brand-hangtag.jpg" alt="Etiqueta oficial de autenticidad y guía de cuidados de Amatista Premium Hair By Alexa" loading="lazy" width="682" height="1024">
+            </div>
+            <div class="packaging-card__body">
+              <h3>Etiqueta Oficial de Autenticidad</h3>
+              <p>Certifica cabello 100% humano premium e incluye las 6 instrucciones esenciales de cuidado para extender la vida de tu peluca.</p>
+            </div>
+          </article>
+
+          <article class="packaging-card">
+            <div class="packaging-card__media packaging-card__media--wide">
+              <img src="assets/brand-ribbon.jpg" alt="Tarjeta y lazo decorativo Amatista con cristales amatista y detalles dorados" loading="lazy" width="885" height="219">
+            </div>
+            <div class="packaging-card__body">
+              <h3>Lazo y Tarjeta Amatista</h3>
+              <p>Detalles en lavanda nacarado, cristales amatista y filete dorado que protegen y envuelven tus extensiones.</p>
+            </div>
+          </article>
+
+          <article class="packaging-card">
+            <div class="packaging-card__media packaging-card__media--obsidian packaging-card__media--wide">
+              <img src="assets/brand-meltband.jpg" alt="Banda elástica satinada Amatista en negro obsidiana para fijar el encaje HD" loading="lazy" width="982" height="62">
+            </div>
+            <div class="packaging-card__body">
+              <h3>Banda Elástica Satinada (Melt Band)</h3>
+              <p>Incluida con cada peluca HD Lace para derretir y fijar la línea frontal con comodidad durante tu instalación glueless.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cuidados Oficiales de tu Peluca -->
+    <section id="cuidados" class="section">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow">Cuidados de tu Peluca</span>
+          <h2>Mantén su brillo natural por mucho más tiempo</h2>
+          <p class="section-lead">
+            Recomendaciones oficiales de nuestra etiqueta para conservar intacta la suavidad y caída del cabello 100% humano.
+          </p>
+        </div>
+
+        <div class="care-grid">
+          <article class="care-item">
+            <div class="care-item__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M9 3h6v3l2 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l2-3V3Z"></path>
+                <path d="M9 13h6"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>Sin sulfatos</h3>
+              <p>Usa shampoo y acondicionador sin sulfatos para mantener la hidratación natural.</p>
+            </div>
+          </article>
+
+          <article class="care-item">
+            <div class="care-item__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M4 19 19 4"></path>
+                <path d="m11 6 7 7"></path>
+                <path d="m8 9 7 7"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>De puntas a raíces</h3>
+              <p>Desenreda con suavidad comenzando siempre de puntas a raíces con peine de dientes anchos.</p>
+            </div>
+          </article>
+
+          <article class="care-item">
+            <div class="care-item__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 3s6 7 6 11a6 6 0 1 1-12 0c0-4 6-11 6-11Z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>Agua fría o tibia</h3>
+              <p>Lava con agua fría o tibia para sellar la cutícula y proteger el encaje HD.</p>
+            </div>
+          </article>
+
+          <article class="care-item">
+            <div class="care-item__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <rect x="5" y="4" width="14" height="16" rx="2"></rect>
+                <path d="M8 9h8M8 13h6"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>Secado al aire libre</h3>
+              <p>Seca suavemente con toalla presionando sin frotar y deja secar al aire libre.</p>
+            </div>
+          </article>
+
+          <article class="care-item">
+            <div class="care-item__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="m9 9 6 6M15 9l-6 6"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>Calor moderado</h3>
+              <p>Evita el calor excesivo y utiliza siempre protector térmico antes de planchar u ondear.</p>
+            </div>
+          </article>
+
+          <article class="care-item">
+            <div class="care-item__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M10 3h4v3l1.5 2.5V19a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2V8.5L10 6V3Z"></path>
+                <path d="M12 12v4M10 14h4"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>Productos especializados</h3>
+              <p>Aplica sérums ligeros y productos especiales para cabello humano virgen.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="care-signature">
+          <p class="care-signature__quote">Gracias por elegir calidad, confianza y elegancia.</p>
+          <p class="care-signature__sub">Amatista Premium Hair · By Alexa</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página Obsidiana (solo marfil perlado y oro champán) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="brand-medallion brand-medallion--lg">
+              <img src="assets/logo-medallion.jpg" alt="Logo oficial Amatista Premium Hair" loading="lazy" width="1024" height="1024">
+            </span>
+            <div>
+              <p class="footer-brand__title">Amatista</p>
+              <p class="footer-brand__sub">Premium Hair · By Alexa</p>
+            </div>
+          </div>
+          <p class="footer-copy">
+            Showroom boutique especializado en pelucas HD Lace y extensiones 100% cabello humano. Compra en línea o reserva tu pieza con solo un 30%.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navegación</h3>
+          <ul class="footer-links">
+            <li><a href="#showroom">Showroom de Pelucas</a></li>
+            <li><a href="#como-comprar">Cómo Comprar o Reservar</a></li>
+            <li><a href="#reservar">Agendar Cita Showroom</a></li>
+            <li><a href="#empaque">Empaque Oficial</a></li>
+            <li><a href="#cuidados">Cuidados de tu Peluca</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contacto Directo</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="https://instagram.com/amatista.premiumhair" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" r="1"></circle>
+                </svg>
+                <span>@amatista.premiumhair</span>
+              </a>
+            </li>
+            <li>
+              <a id="footer-whatsapp-link" href="https://wa.me/?text=Hola%20Alexa%2C%20quiero%20asesor%C3%ADa%20sobre%20las%20pelucas%20de%20Amatista." target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5Z"></path>
+                </svg>
+                <span>DM / WhatsApp para Pedidos</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Amatista Premium Hair · By Alexa. Todos los derechos reservados.</span>
+        <span>Cabello 100% Humano · Calidad, Confianza y Elegancia</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Vista Rápida y Configurador de Compra / Reserva (#product-dialog) -->
+  <dialog id="product-dialog" class="modal-dialog" aria-labelledby="qv-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <span id="qv-category" class="product-card__cat">Pelucas HD Lace</span>
+          <h2 id="qv-title">Peluca</h2>
+        </div>
+        <button id="qv-close-btn" type="button" class="icon-btn" aria-label="Cerrar vista rápida">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-body">
+        <div class="quickview-grid">
+          <div class="quickview-photo">
+            <img id="qv-image" src="assets/prod-bodywave.jpg" alt="" fetchpriority="low" width="896" height="1200">
+          </div>
+
+          <div>
+            <p id="qv-desc" style="margin-top:0; color: var(--ink-secondary); font-size:0.94rem;"></p>
+
+            <div class="mode-switch" role="group" aria-label="Modalidad de compra o reserva">
+              <button id="qv-mode-buy" type="button" class="mode-switch__btn" data-mode="compra" aria-pressed="true">
+                <strong>Compra Completa</strong>
+                <span>Paga 100% y recibe prioridad de envío</span>
+              </button>
+              <button id="qv-mode-reserve" type="button" class="mode-switch__btn" data-mode="reserva" aria-pressed="false">
+                <strong>Reservar con 30%</strong>
+                <span>Aparta hoy y paga 70% al recibir</span>
+              </button>
+            </div>
+
+            <div class="option-group">
+              <div class="option-group__label">
+                Largo (Pulgadas) <span id="qv-length-note"></span>
+              </div>
+              <div id="qv-lengths" class="option-pills" role="group" aria-label="Seleccionar largo"></div>
+            </div>
+
+            <div class="option-group">
+              <div class="option-group__label">
+                Densidad / Volumen <span id="qv-density-note"></span>
+              </div>
+              <div id="qv-densities" class="option-pills" role="group" aria-label="Seleccionar densidad"></div>
+            </div>
+
+            <div class="option-group">
+              <div class="option-group__label">
+                Tono <span id="qv-shade-note"></span>
+              </div>
+              <div id="qv-shades" class="option-pills" role="group" aria-label="Seleccionar tono"></div>
+            </div>
+
+            <div class="price-summary-box">
+              <div class="price-summary-row">
+                <span>Valor total de la pieza</span>
+                <strong id="qv-total-price">US$265</strong>
+              </div>
+              <div id="qv-balance-row" class="price-summary-row" hidden>
+                <span>Saldo restante al entregar / probar</span>
+                <span id="qv-balance-due">US$185</span>
+              </div>
+              <div class="price-summary-row price-summary-row--main">
+                <span id="qv-due-label">Total a pagar hoy</span>
+                <span id="qv-due-today">US$265</span>
+              </div>
+            </div>
+
+            <div class="quickview-cta-row">
+              <button id="qv-add-bag-btn" type="button" class="btn btn--secondary">Agregar a mi Bolsa</button>
+              <button id="qv-buy-now-btn" type="button" class="btn btn--primary">Comprar Ahora</button>
+            </div>
+
+            <div id="qv-specs-list" class="quickview-specs-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Drawer Lateral Derecho: Mi Bolsa (#bag-dialog) -->
+  <dialog id="bag-dialog" class="drawer-dialog" aria-labelledby="bag-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <h2 id="bag-dialog-title">Mi Bolsa Amatista</h2>
+          <span id="bag-subtitle" style="font-size:0.8rem; color:var(--ink-muted);">0 piezas seleccionadas</span>
+        </div>
+        <button id="bag-close-btn" type="button" class="icon-btn" aria-label="Cerrar bolsa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div id="bag-body" class="dialog-body"></div>
+
+      <div id="bag-footer" class="dialog-footer" hidden>
+        <div class="bag-totals">
+          <div class="bag-totals__row">
+            <span>Valor total del pedido</span>
+            <strong id="bag-total-value">US$0</strong>
+          </div>
+          <div id="bag-balance-row" class="bag-totals__row" hidden>
+            <span>Saldo restante contra entrega</span>
+            <span id="bag-balance-value">US$0</span>
+          </div>
+          <div class="bag-totals__row bag-totals__row--due">
+            <span>Total a pagar hoy</span>
+            <span id="bag-due-value">US$0</span>
+          </div>
+        </div>
+        <button id="bag-checkout-btn" type="button" class="btn btn--primary btn--full">Finalizar Pedido o Reserva</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal Checkout & Comprobante Oficial (#checkout-dialog) -->
+  <dialog id="checkout-dialog" class="modal-dialog modal-dialog--narrow" aria-labelledby="checkout-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <span class="product-card__cat">Proceso Rápido</span>
+          <h2 id="checkout-dialog-title">Finalizar Compra o Reserva</h2>
+        </div>
+        <button id="checkout-close-btn" type="button" class="icon-btn" aria-label="Cerrar checkout">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-body">
+        <form id="checkout-form" novalidate>
+          <div id="checkout-summary-strip" class="checkout-summary-strip"></div>
+
+          <div class="option-group">
+            <div class="option-group__label">1. ¿Cómo prefieres recibir o retirar?</div>
+            <div class="radio-card-grid radio-card-grid--2">
+              <label class="radio-card">
+                <input type="radio" name="deliveryType" value="envio" checked>
+                <strong>Envío a domicilio</strong>
+                <span>Empaque oficial Amatista hasta tu puerta</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="deliveryType" value="showroom">
+                <strong>Retiro / Prueba en Showroom</strong>
+                <span>Pruébatela con Alexa antes de cerrar</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-grid form-grid--2" style="margin-bottom:1.1rem;">
+            <div class="field">
+              <label for="chk-name">Nombre completo</label>
+              <span id="chk-name-hint" class="hint">Persona que recibe o retira.</span>
+              <input id="chk-name" name="name" type="text" required minlength="2" autocomplete="name" placeholder="Ej. Sofía Mendoza" aria-describedby="chk-name-hint" data-error="chk-name-error">
+              <div id="chk-name-error" class="error-msg">
+                <span role="img" aria-label="Error">⚠</span> Escribe tu nombre completo.
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="chk-phone">WhatsApp</label>
+              <span id="chk-phone-hint" class="hint">Para enviarte seguimiento y fotos reales.</span>
+              <input id="chk-phone" name="phone" type="tel" required minlength="7" autocomplete="tel" placeholder="+1 809 555 0199" aria-describedby="chk-phone-hint" data-error="chk-phone-error">
+              <div id="chk-phone-error" class="error-msg">
+                <span role="img" aria-label="Error">⚠</span> Ingresa un WhatsApp válido (mínimo 7 dígitos).
+              </div>
+            </div>
+
+            <div class="field field--full">
+              <label for="chk-email">Correo electrónico</label>
+              <span id="chk-email-hint" class="hint">Formato: tu@correo.com para tu comprobante.</span>
+              <input id="chk-email" name="email" type="email" required autocomplete="email" placeholder="tu@correo.com" aria-describedby="chk-email-hint" data-error="chk-email-error">
+              <div id="chk-email-error" class="error-msg">
+                <span role="img" aria-label="Error">⚠</span> Ingresa un correo electrónico válido (ej. nombre@correo.com).
+              </div>
+            </div>
+
+            <div id="chk-address-wrap" class="field field--full">
+              <label for="chk-address">Dirección y ciudad de entrega</label>
+              <span id="chk-address-hint" class="hint">Calle, número, sector y ciudad.</span>
+              <input id="chk-address" name="address" type="text" required minlength="6" autocomplete="street-address" placeholder="Ej. Av. Winston Churchill #42, Santo Domingo" aria-describedby="chk-address-hint" data-error="chk-address-error">
+              <div id="chk-address-error" class="error-msg">
+                <span role="img" aria-label="Error">⚠</span> Indica dirección y ciudad para coordinar el envío.
+              </div>
+            </div>
+
+            <div id="chk-pickup-wrap" class="field field--full" hidden>
+              <label for="chk-pickup-date">Fecha estimada de visita al Showroom</label>
+              <span id="chk-pickup-hint" class="hint">Apartaremos tu pieza hasta ese día.</span>
+              <input id="chk-pickup-date" name="pickupDate" type="date" aria-describedby="chk-pickup-hint" data-error="chk-pickup-error">
+              <div id="chk-pickup-error" class="error-msg">
+                <span role="img" aria-label="Error">⚠</span> Elige la fecha de tu visita al showroom.
+              </div>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <div class="option-group__label">2. Método de pago</div>
+            <div class="radio-card-grid radio-card-grid--3">
+              <label class="radio-card">
+                <input type="radio" name="paymentMethod" value="Transferencia Bancaria" checked>
+                <strong>Transferencia</strong>
+                <span>Envío de datos bancarios al instante</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="paymentMethod" value="Tarjeta de Crédito / Débito">
+                <strong>Tarjeta</strong>
+                <span>Link de pago seguro con recibo</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="paymentMethod" value="Coordinar por WhatsApp">
+                <strong>WhatsApp</strong>
+                <span>Cierra directo con Alexa</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full" style="margin-top:0.5rem;">Confirmar Pedido / Reserva</button>
+        </form>
+
+        <div id="checkout-receipt" class="receipt-card" hidden>
+          <span class="eyebrow">Comprobante Oficial</span>
+          <h3 style="font-size:1.75rem; margin-bottom:0.25rem;">¡Gracias por elegir Amatista!</h3>
+          <p style="margin:0; color:var(--ink-secondary); font-size:0.92rem;">Tu solicitud fue registrada y guardada en <strong>Mis Pedidos</strong>.</p>
+          <div id="receipt-code" class="confirmation-box__code">AMT-2026-0000</div>
+          <div id="receipt-details"></div>
+          <div class="confirmation-box__actions">
+            <a id="receipt-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Enviar resumen por WhatsApp</a>
+            <button id="receipt-copy-btn" type="button" class="btn btn--secondary btn--sm">Copiar código</button>
+            <button id="receipt-done-btn" type="button" class="btn btn--ghost btn--sm">Volver al Showroom</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal Historial de Pedidos, Reservas y Citas (#orders-dialog) -->
+  <dialog id="orders-dialog" class="modal-dialog modal-dialog--narrow" aria-labelledby="orders-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <span class="product-card__cat">Tu Historial Local</span>
+          <h2 id="orders-dialog-title">Mis Pedidos, Reservas y Citas</h2>
+        </div>
+        <button id="orders-close-btn" type="button" class="icon-btn" aria-label="Cerrar historial">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="orders-body" class="dialog-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Drawer Lateral Izquierdo: Navegación Móvil (#mobile-nav-dialog) -->
+  <dialog id="mobile-nav-dialog" class="drawer-dialog drawer-dialog--left" aria-labelledby="mobile-nav-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div class="brand-lockup">
+          <span class="brand-medallion brand-medallion--sm">
+            <img src="assets/logo-medallion.jpg" alt="" width="1024" height="1024">
+          </span>
+          <span class="brand-lockup__text">
+            <span id="mobile-nav-title" class="brand-lockup__name">Amatista</span>
+            <span class="brand-lockup__sub">By Alexa</span>
+          </span>
+        </div>
+        <button id="mobile-nav-close-btn" type="button" class="icon-btn" aria-label="Cerrar menú">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-body">
+        <nav aria-label="Menú móvil">
+          <ul id="mobile-nav-links" class="mobile-nav-list">
+            <li><a href="#showroom">Showroom de Pelucas</a></li>
+            <li><a href="#como-comprar">Cómo Comprar o Reservar</a></li>
+            <li><a href="#reservar">Agendar Cita Showroom</a></li>
+            <li><a href="#empaque">Empaque Oficial</a></li>
+            <li><a href="#cuidados">Cuidados de tu Peluca</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Notificación Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
