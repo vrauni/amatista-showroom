@@ -603,6 +603,7 @@ const state = {
   texture: 'all',
   search: '',
   sort: 'featured',
+  journalCategory: 'all',
   bag: loadJson(STORAGE_KEYS.bag, []),
   orders: loadJson(STORAGE_KEYS.orders, []),
   quickView: {
@@ -1493,6 +1494,340 @@ function renderOrdersHistory() {
 }
 
 /* ==========================================================================
+   Capítulo IV — El Diario de Alexa (Editorial Blog & Lector de Lujo)
+   ========================================================================== */
+function getJournalArticles() {
+  return typeof JOURNAL_ARTICLES !== 'undefined' && Array.isArray(JOURNAL_ARTICLES) ? JOURNAL_ARTICLES : [];
+}
+
+function updateJournalCounts() {
+  const articles = getJournalArticles();
+  const counts = {
+    all: articles.length,
+    guias: articles.filter((a) => a.category === 'guias').length,
+    encaje: articles.filter((a) => a.category === 'encaje').length,
+    personalizacion: articles.filter((a) => a.category === 'personalizacion').length,
+    cuidados: articles.filter((a) => a.category === 'cuidados').length,
+  };
+  Object.entries(counts).forEach(([key, count]) => {
+    const el = document.querySelector(`[data-jcount-for="${key}"]`);
+    if (el) el.textContent = String(count);
+  });
+}
+
+function syncJournalFilterButtons() {
+  document.querySelectorAll('#journal-tabs .silk-tab').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.journalCat === state.journalCategory));
+  });
+}
+
+function renderJournal() {
+  const featuredEl = document.getElementById('journal-featured');
+  const gridEl = document.getElementById('journal-grid');
+  if (!featuredEl || !gridEl) return;
+
+  const articles = getJournalArticles();
+  if (articles.length === 0) {
+    featuredEl.innerHTML = '';
+    gridEl.innerHTML = '';
+    return;
+  }
+
+  let gridArticles = articles;
+
+  if (state.journalCategory === 'all') {
+    const cover = articles.find((a) => a.featured) || articles[0];
+    gridArticles = articles.filter((a) => a.id !== cover.id);
+    featuredEl.innerHTML = `
+      <article class="journal-feature">
+        <div class="journal-feature__media" data-open-article="${escapeHtml(cover.id)}" role="button" tabindex="0" aria-label="Leer ${escapeHtml(cover.title)}">
+          <img src="${escapeHtml(cover.image)}" alt="${escapeHtml(cover.imageAlt)}" loading="lazy" decoding="async" width="800" height="600">
+        </div>
+        <div class="journal-feature__body">
+          <div class="journal-feature__meta">
+            <span>Artículo de Portada</span>
+            <span aria-hidden="true">·</span>
+            <span>${escapeHtml(cover.categoryLabel)}</span>
+            <span aria-hidden="true">·</span>
+            <span>${escapeHtml(cover.readTime)}</span>
+          </div>
+          <h3 class="journal-feature__title">${escapeHtml(cover.title)}</h3>
+          <p class="journal-feature__excerpt">${escapeHtml(cover.subtitle)}</p>
+          <div class="journal-author-line">
+            <span class="journal-author-script">Por Alexa</span>
+            <span style="font-size:0.78rem; color:var(--ink-muted);">${escapeHtml(cover.dateLabel)}</span>
+          </div>
+          <div>
+            <button type="button" class="royal-plaque royal-plaque--gold" data-open-article="${escapeHtml(cover.id)}">
+              <span>Leer artículo completo</span>
+              <span class="royal-plaque__gem" aria-hidden="true">◆</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  } else {
+    featuredEl.innerHTML = '';
+    gridArticles = articles.filter((a) => a.category === state.journalCategory);
+  }
+
+  gridEl.innerHTML = gridArticles
+    .map(
+      (art) => `
+      <article class="journal-card">
+        <div class="journal-card__media" data-open-article="${escapeHtml(art.id)}" role="button" tabindex="0" aria-label="Leer ${escapeHtml(art.title)}">
+          <img src="${escapeHtml(art.image)}" alt="${escapeHtml(art.imageAlt)}" loading="lazy" decoding="async" width="800" height="600">
+        </div>
+        <div class="journal-card__body">
+          <div class="journal-card__meta">${escapeHtml(art.categoryLabel)} · ${escapeHtml(art.readTime)}</div>
+          <h3 class="journal-card__title">${escapeHtml(art.title)}</h3>
+          <p class="journal-card__excerpt">${escapeHtml(art.subtitle)}</p>
+          <div class="journal-card__footer">
+            <span class="journal-card__by">Por Alexa</span>
+            <button type="button" class="editorial-action" data-open-article="${escapeHtml(art.id)}">
+              <span>Leer guía</span>
+              <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    `
+    )
+    .join('');
+}
+
+function renderArticleBlocks(blocks = []) {
+  return blocks
+    .map((block) => {
+      switch (block.type) {
+        case 'paragraph':
+          return `<p>${escapeHtml(block.text)}</p>`;
+
+        case 'heading':
+          return `<h3>${escapeHtml(block.text)}</h3>`;
+
+        case 'quote':
+          return `
+            <blockquote class="reader-quote">
+              <p>“${escapeHtml(block.text)}”</p>
+              <footer>— ${escapeHtml(block.author || 'Alexa · Maison Amatista')}</footer>
+            </blockquote>
+          `;
+
+        case 'checklist':
+          return `
+            <div class="reader-checklist">
+              ${block.title ? `<h4>${escapeHtml(block.title)}</h4>` : ''}
+              <ul>
+                ${(block.items || [])
+                  .map(
+                    (it) => `
+                    <li>
+                      <strong>◇ ${escapeHtml(it.label)}</strong>
+                      <span>${escapeHtml(it.text)}</span>
+                    </li>
+                  `
+                  )
+                  .join('')}
+              </ul>
+            </div>
+          `;
+
+        case 'steps':
+          return `
+            <div class="reader-steps">
+              ${block.title ? `<h4 class="reader-steps__heading">${escapeHtml(block.title)}</h4>` : ''}
+              ${(block.items || [])
+                .map(
+                  (it) => `
+                  <div class="reader-step-card">
+                    <span class="reader-step-num">${escapeHtml(it.step)}</span>
+                    <div>
+                      <h5>${escapeHtml(it.title)}</h5>
+                      <p>${escapeHtml(it.text)}</p>
+                    </div>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          `;
+
+        case 'dosDonts':
+          return `
+            <div class="reader-dos-donts">
+              <div class="dos-box">
+                <h4>${escapeHtml(block.dosTitle || 'Sí recomendado')}</h4>
+                <ul>
+                  ${(block.dos || [])
+                    .map(
+                      (d) => `
+                      <li>
+                        <strong>✦ ${escapeHtml(d.title)}</strong>
+                        <span>${escapeHtml(d.text)}</span>
+                      </li>
+                    `
+                    )
+                    .join('')}
+                </ul>
+              </div>
+              <div class="donts-box">
+                <h4>${escapeHtml(block.dontsTitle || 'Lo que debes evitar')}</h4>
+                <ul>
+                  ${(block.donts || [])
+                    .map(
+                      (d) => `
+                      <li>
+                        <strong>✕ ${escapeHtml(d.title)}</strong>
+                        <span>${escapeHtml(d.text)}</span>
+                      </li>
+                    `
+                    )
+                    .join('')}
+                </ul>
+              </div>
+            </div>
+          `;
+
+        case 'table': {
+          const headers = Array.isArray(block.headers) ? block.headers : [];
+          const rows = Array.isArray(block.rows) ? block.rows : [];
+          const captionId = `${block.id || 'journal-tbl'}-caption`;
+          const colVars = headers
+            .slice(1, 6)
+            .map((hdr, idx) => `--col-${idx + 2}:${escapeHtml(JSON.stringify(hdr))}`)
+            .join(';');
+
+          return `
+            <div class="journal-table-wrapper" tabindex="0" role="region" aria-labelledby="${escapeHtml(captionId)}">
+              <table class="journal-table" style="${colVars}">
+                <caption id="${escapeHtml(captionId)}">${escapeHtml(block.caption)}</caption>
+                <thead>
+                  <tr>
+                    ${headers.map((h) => `<th scope="col">${escapeHtml(h)}</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rows
+                    .map(
+                      (row) => `
+                      <tr>
+                        <th scope="row">${escapeHtml(row[0] ?? '')}</th>
+                        ${row
+                          .slice(1)
+                          .map((cell) => `<td>${escapeHtml(cell ?? '')}</td>`)
+                          .join('')}
+                      </tr>
+                    `
+                    )
+                    .join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        default:
+          return '';
+      }
+    })
+    .join('');
+}
+
+function updateReaderProgress() {
+  const body = document.getElementById('reader-body');
+  const fill = document.getElementById('reader-progress-fill');
+  if (!body || !fill) return;
+  const maxScroll = body.scrollHeight - body.clientHeight;
+  const pct = maxScroll > 2 ? Math.min(100, Math.max(0, (body.scrollTop / maxScroll) * 100)) : 100;
+  fill.style.width = `${pct.toFixed(1)}%`;
+}
+
+function openArticle(articleId) {
+  const articles = getJournalArticles();
+  const idx = articles.findIndex((a) => a.id === articleId);
+  if (idx === -1) return;
+
+  const art = articles[idx];
+  const nextArt = articles[(idx + 1) % articles.length];
+  const recProduct = art.recommendedProductId ? PRODUCTS.find((p) => p.id === art.recommendedProductId) : null;
+
+  const catEl = document.getElementById('reader-category');
+  const headerTitleEl = document.getElementById('reader-header-title');
+  const bodyEl = document.getElementById('reader-body');
+  const dialog = document.getElementById('article-dialog');
+  if (!bodyEl || !dialog) return;
+
+  if (catEl) catEl.textContent = `El Diario de Alexa · ${art.categoryLabel}`;
+  if (headerTitleEl) headerTitleEl.textContent = art.dateLabel || 'Lectura Editorial';
+
+  bodyEl.innerHTML = `
+    <article class="reader-article">
+      <header>
+        <h2 id="reader-title" class="reader-title">${escapeHtml(art.title)}</h2>
+        <p class="reader-subtitle">${escapeHtml(art.subtitle)}</p>
+        <div class="reader-byline">
+          <div class="reader-byline__author">
+            <span class="journal-author-script">Por Alexa</span>
+            <span>· Directora Creativa de Maison Amatista</span>
+          </div>
+          <span>${escapeHtml(art.readTime)}</span>
+        </div>
+        <img class="reader-hero-img" src="${escapeHtml(art.image)}" alt="${escapeHtml(art.imageAlt)}" decoding="async">
+      </header>
+
+      <div class="reader-prose">
+        ${renderArticleBlocks(art.blocks)}
+      </div>
+
+      ${
+        recProduct
+          ? `
+        <aside class="reader-bridge" aria-label="Pieza recomendada por Alexa">
+          <div class="reader-bridge__info">
+            <img class="reader-bridge__img" src="${escapeHtml(recProduct.image)}" alt="${escapeHtml(recProduct.alt)}" loading="lazy" width="72" height="96">
+            <div>
+              <span class="lookbook-plate__cat" style="margin-bottom:0.2rem;">Pieza Recomendada por Alexa</span>
+              <h3 style="font-size:1.25rem; margin:0 0 0.25rem; color:var(--amethyst-imperial);">${escapeHtml(recProduct.name)}</h3>
+              <p style="margin:0; font-size:0.86rem; color:var(--ink-secondary);">
+                ${escapeHtml(recProduct.laceSpec)} · Desde <strong>${formatPrice(recProduct.basePrice)}</strong> (Reserva 30%: ${formatPrice(calcDeposit(recProduct.basePrice))})
+              </p>
+            </div>
+          </div>
+          <button type="button" class="royal-plaque royal-plaque--amethyst" data-reader-product="${escapeHtml(recProduct.id)}">
+            <span>Probar en el Showroom</span>
+            <span class="royal-plaque__gem" aria-hidden="true">◆</span>
+          </button>
+        </aside>
+      `
+          : ''
+      }
+
+      <nav class="reader-footer-nav" aria-label="Navegación entre artículos">
+        <button type="button" class="editorial-action" data-reader-close-bottom>
+          <span>Volver al Diario</span>
+        </button>
+        ${
+          nextArt && nextArt.id !== art.id
+            ? `
+          <button type="button" class="editorial-action" data-open-article="${escapeHtml(nextArt.id)}">
+            <span>Siguiente: ${escapeHtml(nextArt.categoryLabel)}</span>
+            <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+          </button>
+        `
+            : ''
+        }
+      </nav>
+    </article>
+  `;
+
+  openTopLayer(dialog);
+  bodyEl.scrollTop = 0;
+  updateReaderProgress();
+  requestAnimationFrame(updateReaderProgress);
+}
+
+/* ==========================================================================
    Encabezado flotante y Hilo de Capítulos
    ========================================================================== */
 function initScrollNavigation() {
@@ -1505,7 +1840,7 @@ function initScrollNavigation() {
   window.addEventListener('scroll', updateHeaderScroll, { passive: true });
 
   const railLinks = [...document.querySelectorAll('.chapter-rail__link')];
-  const sections = ['top', 'coleccion', 'experiencia', 'empaque', 'cuidados']
+  const sections = ['top', 'coleccion', 'experiencia', 'diario', 'empaque', 'cuidados']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -1534,6 +1869,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollNavigation();
   updateCategoryCounts();
   renderCatalog();
+  updateJournalCounts();
+  renderJournal();
   renderBag();
   updateOrdersBadge();
   renderConciergePieces();
@@ -1551,8 +1888,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const bagDialog = document.getElementById('bag-dialog');
   const checkoutDialog = document.getElementById('checkout-dialog');
   const ordersDialog = document.getElementById('orders-dialog');
+  const articleDialog = document.getElementById('article-dialog');
 
-  [salonMenuDialog, productDialog, bagDialog, checkoutDialog, ordersDialog].forEach(wireDialogBehavior);
+  [salonMenuDialog, productDialog, bagDialog, checkoutDialog, ordersDialog, articleDialog].forEach(wireDialogBehavior);
 
   // Velo Real del Salón (#salon-menu-dialog)
   document.getElementById('open-salon-menu-btn')?.addEventListener('click', () => openTopLayer(salonMenuDialog));
@@ -1571,6 +1909,58 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('bag-close-btn')?.addEventListener('click', () => closeTopLayer(bagDialog));
   document.getElementById('checkout-close-btn')?.addEventListener('click', () => closeTopLayer(checkoutDialog));
   document.getElementById('orders-close-btn')?.addEventListener('click', () => closeTopLayer(ordersDialog));
+  document.getElementById('reader-close-btn')?.addEventListener('click', () => closeTopLayer(articleDialog));
+
+  // El Diario de Alexa (Filtros, tarjetas y lector editorial)
+  document.getElementById('journal-tabs')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-journal-cat]');
+    if (!btn) return;
+    state.journalCategory = btn.dataset.journalCat;
+    syncJournalFilterButtons();
+    renderJournal();
+  });
+
+  const handleJournalTrigger = (e) => {
+    const trigger = e.target.closest('[data-open-article]');
+    if (!trigger) return;
+    openArticle(trigger.dataset.openArticle);
+  };
+  const handleJournalKeydown = (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const trigger = e.target.closest('[data-open-article]');
+    if (!trigger) return;
+    e.preventDefault();
+    openArticle(trigger.dataset.openArticle);
+  };
+
+  ['journal-featured', 'journal-grid'].forEach((id) => {
+    const container = document.getElementById(id);
+    container?.addEventListener('click', handleJournalTrigger);
+    container?.addEventListener('keydown', handleJournalKeydown);
+  });
+
+  const readerBody = document.getElementById('reader-body');
+  readerBody?.addEventListener('scroll', updateReaderProgress, { passive: true });
+  readerBody?.addEventListener('click', async (e) => {
+    const prodBtn = e.target.closest('[data-reader-product]');
+    if (prodBtn) {
+      const pid = prodBtn.dataset.readerProduct;
+      await closeTopLayer(articleDialog);
+      openQuickView(pid, 'compra');
+      return;
+    }
+
+    const nextBtn = e.target.closest('[data-open-article]');
+    if (nextBtn) {
+      openArticle(nextBtn.dataset.openArticle);
+      return;
+    }
+
+    const closeBtn = e.target.closest('[data-reader-close-bottom]');
+    if (closeBtn) {
+      closeTopLayer(articleDialog);
+    }
+  });
 
   document.getElementById('open-bag-btn')?.addEventListener('click', () => {
     renderBag();

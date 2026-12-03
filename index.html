@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+  <script src="journal.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -54,8 +55,9 @@
     <a href="#top" class="chapter-rail__link" data-chapter="top" aria-current="true" title="I. Maison Amatista">I</a>
     <a href="#coleccion" class="chapter-rail__link" data-chapter="coleccion" title="II. La Colección">II</a>
     <a href="#experiencia" class="chapter-rail__link" data-chapter="experiencia" title="III. Tu Experiencia">III</a>
-    <a href="#empaque" class="chapter-rail__link" data-chapter="empaque" title="IV. El Empaque">IV</a>
-    <a href="#cuidados" class="chapter-rail__link" data-chapter="cuidados" title="V. Cuidados Reales">V</a>
+    <a href="#diario" class="chapter-rail__link" data-chapter="diario" title="IV. El Diario de Alexa">IV</a>
+    <a href="#empaque" class="chapter-rail__link" data-chapter="empaque" title="V. El Empaque">V</a>
+    <a href="#cuidados" class="chapter-rail__link" data-chapter="cuidados" title="VI. Cuidados Reales">VI</a>
   </nav>
 
   <main>
@@ -402,13 +404,52 @@
       </div>
     </section>
 
-    <!-- Capítulo IV: El Ritual del Empaque Oficial -->
-    <section id="empaque" class="section">
+    <!-- Capítulo IV: El Diario de Alexa (Blog Editorial de Belleza y Pelucas) -->
+    <section id="diario" class="section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="royal-eyebrow">
+            <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+            Capítulo IV · El Diario de Alexa
+          </span>
+          <h2>Secretos de Belleza, Encaje y Cabello Real</h2>
+          <p class="section-lead">
+            Guías honestas escritas por Alexa para ayudarte a elegir con criterio, medir tu talla exacta, personalizar tu línea frontal y proteger tu inversión como una pieza de alta costura.
+          </p>
+        </div>
+
+        <div class="journal-controls" role="region" aria-label="Temas del Diario de Alexa">
+          <div id="journal-tabs" class="silk-tabs" role="group" aria-label="Categorías del blog">
+            <button type="button" class="silk-tab" data-journal-cat="all" aria-pressed="true">
+              Todo el Diario <span class="silk-tab__count" data-jcount-for="all">6</span>
+            </button>
+            <button type="button" class="silk-tab" data-journal-cat="guias" aria-pressed="false">
+              Guías de Compra <span class="silk-tab__count" data-jcount-for="guias">1</span>
+            </button>
+            <button type="button" class="silk-tab" data-journal-cat="encaje" aria-pressed="false">
+              Encaje &amp; Talla <span class="silk-tab__count" data-jcount-for="encaje">2</span>
+            </button>
+            <button type="button" class="silk-tab" data-journal-cat="personalizacion" aria-pressed="false">
+              Personalización <span class="silk-tab__count" data-jcount-for="personalizacion">1</span>
+            </button>
+            <button type="button" class="silk-tab" data-journal-cat="cuidados" aria-pressed="false">
+              Cuidados &amp; Bienestar <span class="silk-tab__count" data-jcount-for="cuidados">2</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="journal-featured"></div>
+        <div id="journal-grid" class="journal-grid"></div>
+      </div>
+    </section>
+
+    <!-- Capítulo V: El Ritual del Empaque Oficial -->
+    <section id="empaque" class="section section--orchid">
       <div class="container">
         <div class="section-header section-header--center reveal-on-scroll">
           <span class="royal-eyebrow">
             <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
-            Capítulo IV · Identidad y Autenticidad
+            Capítulo V · Identidad y Autenticidad
           </span>
           <h2>Empaque Oficial Amatista</h2>
           <p class="section-lead">
@@ -460,13 +501,13 @@
       </div>
     </section>
 
-    <!-- Capítulo V: Cuidados Reales de tu Peluca -->
-    <section id="cuidados" class="section section--orchid">
+    <!-- Capítulo VI: Cuidados Reales de tu Peluca -->
+    <section id="cuidados" class="section">
       <div class="container">
         <div class="section-header section-header--center reveal-on-scroll">
           <span class="royal-eyebrow">
             <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
-            Capítulo V · Cuidados de tu Peluca
+            Capítulo VI · Cuidados de tu Peluca
           </span>
           <h2>Mantén su brillo natural por mucho más tiempo</h2>
           <p class="section-lead">
@@ -586,9 +627,10 @@
           <ul class="footer-links">
             <li><a href="#coleccion">I · La Colección</a></li>
             <li><a href="#experiencia">II · Experiencia Privada</a></li>
-            <li><a href="#empaque">III · Empaque Oficial</a></li>
-            <li><a href="#cuidados">IV · Cuidados Reales</a></li>
-            <li><button id="footer-orders-btn" type="button">V · Mi Historial</button></li>
+            <li><a href="#diario">III · El Diario de Alexa</a></li>
+            <li><a href="#empaque">IV · Empaque Oficial</a></li>
+            <li><a href="#cuidados">V · Cuidados Reales</a></li>
+            <li><button id="footer-orders-btn" type="button">VI · Mi Historial</button></li>
           </ul>
         </div>
 
@@ -646,11 +688,12 @@
         <ul id="salon-veil-links" class="salon-veil__nav">
           <li><a href="#coleccion" class="salon-veil__link"><span class="salon-veil__roman">I.</span> La Colección</a></li>
           <li><a href="#experiencia" class="salon-veil__link"><span class="salon-veil__roman">II.</span> Experiencia Privada</a></li>
-          <li><a href="#empaque" class="salon-veil__link"><span class="salon-veil__roman">III.</span> Ritual del Empaque</a></li>
-          <li><a href="#cuidados" class="salon-veil__link"><span class="salon-veil__roman">IV.</span> Cuidados Reales</a></li>
+          <li><a href="#diario" class="salon-veil__link"><span class="salon-veil__roman">III.</span> El Diario de Alexa</a></li>
+          <li><a href="#empaque" class="salon-veil__link"><span class="salon-veil__roman">IV.</span> Ritual del Empaque</a></li>
+          <li><a href="#cuidados" class="salon-veil__link"><span class="salon-veil__roman">V.</span> Cuidados Reales</a></li>
           <li>
             <button id="salon-open-orders-btn" type="button" class="salon-veil__link">
-              <span class="salon-veil__roman">V.</span>
+              <span class="salon-veil__roman">VI.</span>
               <span>Mi Historial <span id="salon-orders-note" style="font-size:1rem; color:var(--gold-shimmer);">(0)</span></span>
             </button>
           </li>
@@ -1012,6 +1055,27 @@
         </button>
       </div>
       <div id="orders-body" class="dialog-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Modal Lector Editorial: El Diario de Alexa (#article-dialog) -->
+  <dialog id="article-dialog" class="modal-dialog reader-dialog" aria-labelledby="reader-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <span id="reader-category" class="lookbook-plate__cat">El Diario de Alexa</span>
+          <h2 id="reader-header-title">Artículo Editorial</h2>
+        </div>
+        <button id="reader-close-btn" type="button" class="jewel-close" aria-label="Cerrar artículo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="reader-progress" aria-hidden="true">
+        <div id="reader-progress-fill" class="reader-progress__fill"></div>
+      </div>
+      <div id="reader-body" class="dialog-body"></div>
     </div>
   </dialog>
 
