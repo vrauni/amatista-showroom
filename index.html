@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amatista Premium Hair · By Alexa | Showroom de Pelucas y Extensiones 100% Cabello Humano</title>
-  <meta name="description" content="Showroom exclusivo de Amatista Premium Hair by Alexa. Pelucas HD Lace y extensiones 100% cabello humano virgen. Explora texturas, compra en línea o reserva con el 30% de abono.">
+  <title>Maison Amatista · By Alexa | Pelucas y Extensiones 100% Cabello Humano</title>
+  <meta name="description" content="Maison Amatista Premium Hair by Alexa. Showroom de lujo para descubrir, reservar con el 30% y adquirir pelucas HD Lace y extensiones 100% cabello humano virgen.">
   <link rel="icon" type="image/jpeg" href="assets/logo-medallion.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,371 +15,415 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <!-- Barra superior Obsidiana -->
-  <div class="announcement-bar" role="region" aria-label="Información destacada de compra">
-    <div class="container announcement-bar__inner">
-      <span class="announcement-bar__gold">Cabello 100% Humano</span>
-      <span class="announcement-bar__sep" aria-hidden="true">·</span>
-      <span>Compra o reserva con 30%</span>
-      <span class="announcement-bar__sep announcement-bar__sep--extra" aria-hidden="true">·</span>
-      <a class="announcement-bar__gold announcement-bar__extra" href="https://instagram.com/amatista.premiumhair" target="_blank" rel="noopener noreferrer">@amatista.premiumhair</a>
-    </div>
-  </div>
+  <!-- Encabezado Flotante de la Maison -->
+  <header id="maison-header" class="maison-header">
+    <div class="container maison-header__inner">
+      <div class="maison-header__left">
+        <button id="open-salon-menu-btn" type="button" class="maison-trigger" aria-haspopup="dialog" aria-controls="salon-menu-dialog">
+          <span class="maison-trigger__glyph" aria-hidden="true">◇</span>
+          <span>Salón</span>
+        </button>
+      </div>
 
-  <!-- Encabezado principal fijo -->
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a href="#top" class="brand-lockup" aria-label="Inicio Amatista Premium Hair">
+      <a href="#top" class="maison-crest" aria-label="Inicio Maison Amatista">
         <span class="brand-medallion">
-          <img src="assets/logo-medallion.jpg" alt="Medallón Amatista Premium Hair By Alexa" width="1024" height="1024">
+          <img src="assets/logo-medallion.jpg" alt="Sello Real Amatista Premium Hair By Alexa" width="1024" height="1024">
         </span>
-        <span class="brand-lockup__text">
-          <span class="brand-lockup__name">Amatista</span>
-          <span class="brand-lockup__sub">Premium Hair · By Alexa</span>
+        <span class="maison-crest__text">
+          <span class="maison-crest__name">Amatista</span>
+          <span class="maison-crest__sub">Maison · By Alexa</span>
         </span>
       </a>
 
-      <nav class="primary-nav" aria-label="Navegación principal">
-        <a href="#showroom">Showroom</a>
-        <a href="#como-comprar">Cómo Comprar</a>
-        <a href="#reservar">Cita Showroom</a>
-        <a href="#empaque">Empaque</a>
-        <a href="#cuidados">Cuidados</a>
-      </nav>
-
-      <div class="header-actions">
-        <button id="open-orders-btn" type="button" class="btn btn--secondary btn--sm" aria-label="Mis pedidos, reservas y citas" aria-haspopup="dialog" aria-controls="orders-dialog">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <rect x="4" y="3" width="16" height="18" rx="2"></rect>
-            <path d="M8 7h8M8 11h8M8 15h5"></path>
-          </svg>
-          <span class="orders-nav-label">Mis Pedidos</span>
-          <span id="orders-count" class="count-pill" hidden>0</span>
+      <div class="maison-header__right">
+        <button id="open-orders-btn" type="button" class="maison-trigger maison-orders-trigger" aria-label="Mi historial de pedidos y citas" aria-haspopup="dialog" aria-controls="orders-dialog">
+          <span>Historial</span>
+          <span id="orders-count" class="diamond-badge" hidden>0</span>
         </button>
 
-        <button id="open-bag-btn" type="button" class="btn btn--primary btn--sm" aria-haspopup="dialog" aria-controls="bag-dialog">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M6 7h12l1 13H5L6 7Z"></path>
-            <path d="M9 7a3 3 0 0 1 6 0"></path>
-          </svg>
-          <span>Mi Bolsa</span>
-          <span id="bag-count" class="count-pill">0</span>
-          <span id="bag-subtotal" class="bag-btn-subtotal">US$0</span>
-        </button>
-
-        <button id="open-mobile-nav-btn" type="button" class="icon-btn mobile-menu-btn" aria-label="Abrir menú de navegación" aria-haspopup="dialog" aria-controls="mobile-nav-dialog">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"></path>
-          </svg>
+        <button id="open-bag-btn" type="button" class="maison-trigger" aria-label="Abrir Mi Cofre Amatista" aria-haspopup="dialog" aria-controls="bag-dialog">
+          <span>Cofre</span>
+          <span id="bag-count" class="diamond-badge">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero editorial -->
-    <section class="hero">
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <span class="eyebrow">Cabello 100% Humano · By Alexa</span>
-          <h1>Tu corona de lujo, pensada para lucir natural</h1>
-          <p class="hero__lead">
-            Bienvenido al showroom digital de <strong>Amatista Premium Hair</strong>. Explora nuestras pelucas HD Lace y extensiones 100% cabello humano virgen, elige tu largo y tono exacto, y <strong>compra al instante o reserva tu pieza favorita con solo el 30%</strong>.
+  <!-- Hilo de Capítulos Vertical (Escritorio) -->
+  <nav class="chapter-rail" aria-label="Capítulos de la Maison">
+    <a href="#top" class="chapter-rail__link" data-chapter="top" aria-current="true" title="I. Maison Amatista">I</a>
+    <a href="#coleccion" class="chapter-rail__link" data-chapter="coleccion" title="II. La Colección">II</a>
+    <a href="#experiencia" class="chapter-rail__link" data-chapter="experiencia" title="III. Tu Experiencia">III</a>
+    <a href="#empaque" class="chapter-rail__link" data-chapter="empaque" title="IV. El Empaque">IV</a>
+    <a href="#cuidados" class="chapter-rail__link" data-chapter="cuidados" title="V. Cuidados Reales">V</a>
+  </nav>
+
+  <main>
+    <!-- Capítulo I: Apertura Editorial Real -->
+    <section id="top" class="royal-hero">
+      <div class="container royal-hero__grid">
+        <div class="royal-hero__copy">
+          <span class="royal-eyebrow">
+            <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+            Maison Amatista · By Alexa
+          </span>
+          <h1>Tu corona de lujo, <em>pensada para lucir natural</em></h1>
+          <p class="royal-hero__lead">
+            Adéntrate en el universo de <strong>Amatista Premium Hair</strong>. Piezas de encaje HD invisible y cabello 100% humano virgen curadas para acompañarte sin prisa: explora cada textura, personaliza tu caída ideal y <strong>adquiere o aparta tu corona con solo un 30%</strong>.
           </p>
 
-          <div class="hero__cta">
-            <a href="#showroom" class="btn btn--primary">Explorar Showroom</a>
-            <a href="#reservar" class="btn btn--secondary">Reservar mi Peluca / Cita</a>
+          <div class="royal-hero__actions">
+            <a href="#coleccion" class="royal-plaque">
+              <span>Entrar a la Colección</span>
+              <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
+            </a>
+            <a href="#experiencia" class="editorial-action">
+              <span>Iniciar experiencia privada</span>
+              <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+            </a>
           </div>
 
-          <ul class="hero__trust">
-            <li>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="m12 3 2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9L9.5 8 12 3Z"></path>
-              </svg>
-              <span>100% Cabello Humano</span>
-            </li>
-            <li>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="12" cy="12" r="9"></circle>
-                <path d="m9 12 2 2 4-4"></path>
-              </svg>
-              <span>HD Lace Invisible</span>
-            </li>
-            <li>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M6 7h12l1 13H5L6 7Z"></path>
-                <path d="M9 7a3 3 0 0 1 6 0"></path>
-              </svg>
-              <span>Compra o Reserva 30%</span>
-            </li>
+          <ul class="royal-hero__whisper">
+            <li><span class="ornament" aria-hidden="true">◇</span> 100% Cabello Humano Virgen</li>
+            <li><span class="ornament" aria-hidden="true">◇</span> Encaje HD Invisible</li>
+            <li><span class="ornament" aria-hidden="true">◇</span> Compra o Reserva 30%</li>
           </ul>
         </div>
 
-        <div class="hero__media">
-          <div class="hero-frame">
-            <img
-              src="assets/hero-editorial.jpg"
-              alt="Modelo luciendo peluca Amatista 100% cabello humano Body Wave HD Lace con acabado natural"
-              fetchpriority="high"
-              width="896"
-              height="1200"
-            >
-            <div class="hero-seal" aria-hidden="true">
-              <span class="brand-medallion brand-medallion--lg">
-                <img src="assets/logo-medallion.jpg" alt="" width="1024" height="1024">
-              </span>
-            </div>
+        <div class="royal-hero__media">
+          <div class="royal-frame">
+            <div class="royal-frame__inner">
+              <img
+                src="assets/hero-editorial.jpg"
+                alt="Retrato editorial luciendo peluca Amatista 100% cabello humano Body Wave HD Lace"
+                fetchpriority="high"
+                width="896"
+                height="1200"
+              >
+              <div class="hero-seal" aria-hidden="true">
+                <span class="brand-medallion brand-medallion--lg">
+                  <img src="assets/logo-medallion.jpg" alt="" width="1024" height="1024">
+                </span>
+              </div>
 
-            <button id="hero-featured-btn" type="button" class="hero-featured-card" aria-label="Ver detalles de Peluca Imperial Body Wave 13x6 HD">
-              <span class="hero-featured-card__meta">
-                <span class="hero-featured-card__tag">Pieza Destacada del Showroom</span>
-                <span class="hero-featured-card__title">Peluca Imperial Body Wave 13×6 HD</span>
-                <span class="hero-featured-card__price">Desde US$265 · Reserva hoy con US$80</span>
-              </span>
-              <span class="hero-featured-card__cta">Ver y Elegir</span>
-            </button>
+              <button id="hero-featured-btn" type="button" class="hero-placard" aria-label="Descubrir Peluca Imperial Body Wave 13x6 HD en el probador">
+                <span class="hero-placard__meta">
+                  <span class="hero-placard__tag">Pieza Insignia de la Casa</span>
+                  <span class="hero-placard__title">Peluca Imperial Body Wave 13×6 HD</span>
+                  <span class="hero-placard__price">Desde US$265 · Aparta hoy con US$80</span>
+                </span>
+                <span class="hero-placard__arrow">Probar ◇</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Catálogo Interactivo del Showroom -->
-    <section id="showroom" class="section">
+    <!-- Capítulo II: La Colección -->
+    <section id="coleccion" class="section">
       <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Colección Curada</span>
+        <div class="section-header reveal-on-scroll">
+          <span class="royal-eyebrow">
+            <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+            Capítulo II · La Colección
+          </span>
           <h2>Showroom de Pelucas y Extensiones</h2>
           <p class="section-lead">
-            Filtra por categoría o textura, personaliza el largo y tono que deseas y decide en un clic si compras completo o apartas tu pieza con el 30%.
+            Cada pieza ha sido seleccionada por su brillo natural, suavidad de cutícula y caída impecable. Elige en silencio tu textura, largo y modalidad de adquisición.
           </p>
         </div>
 
-        <div class="catalog-controls" role="region" aria-label="Filtros del catálogo">
-          <div id="category-tabs" class="category-tabs" role="group" aria-label="Categorías de productos">
-            <button type="button" class="filter-chip" data-category="all" aria-pressed="true">
-              Todos <span class="filter-chip__count" data-count-for="all">7</span>
+        <div class="exhibition-controls" role="region" aria-label="Curaduría del catálogo">
+          <div id="category-tabs" class="silk-tabs" role="group" aria-label="Categorías de la colección">
+            <button type="button" class="silk-tab" data-category="all" aria-pressed="true">
+              Toda la Colección <span class="silk-tab__count" data-count-for="all">7</span>
             </button>
-            <button type="button" class="filter-chip" data-category="pelucas-hd" aria-pressed="false">
-              Pelucas HD Lace <span class="filter-chip__count" data-count-for="pelucas-hd">4</span>
+            <button type="button" class="silk-tab" data-category="pelucas-hd" aria-pressed="false">
+              Pelucas HD Lace <span class="silk-tab__count" data-count-for="pelucas-hd">4</span>
             </button>
-            <button type="button" class="filter-chip" data-category="bob" aria-pressed="false">
-              Bob &amp; Cortas <span class="filter-chip__count" data-count-for="bob">1</span>
+            <button type="button" class="silk-tab" data-category="bob" aria-pressed="false">
+              Bob &amp; Cortas <span class="silk-tab__count" data-count-for="bob">1</span>
             </button>
-            <button type="button" class="filter-chip" data-category="extensiones" aria-pressed="false">
-              Extensiones <span class="filter-chip__count" data-count-for="extensiones">2</span>
+            <button type="button" class="silk-tab" data-category="extensiones" aria-pressed="false">
+              Extensiones <span class="silk-tab__count" data-count-for="extensiones">2</span>
             </button>
-            <button type="button" class="filter-chip" data-category="inmediata" aria-pressed="false">
-              Entrega Inmediata <span class="filter-chip__count" data-count-for="inmediata">5</span>
+            <button type="button" class="silk-tab" data-category="inmediata" aria-pressed="false">
+              Disponibles Hoy <span class="silk-tab__count" data-count-for="inmediata">5</span>
             </button>
           </div>
 
-          <div class="catalog-subbar">
-            <div id="texture-pills" class="texture-pills" role="group" aria-label="Textura del cabello">
-              <button type="button" class="texture-pill" data-texture="all" aria-pressed="true">Todas las texturas</button>
-              <button type="button" class="texture-pill" data-texture="Body Wave" aria-pressed="false">Body Wave</button>
-              <button type="button" class="texture-pill" data-texture="Lacio" aria-pressed="false">Lacio</button>
-              <button type="button" class="texture-pill" data-texture="Deep Wave" aria-pressed="false">Deep Wave</button>
-              <button type="button" class="texture-pill" data-texture="Balayage" aria-pressed="false">Balayage</button>
+          <div class="exhibition-subbar">
+            <div id="texture-pills" class="texture-links" role="group" aria-label="Filtrar por textura">
+              <button type="button" class="texture-link" data-texture="all" aria-pressed="true">Todas las texturas</button>
+              <button type="button" class="texture-link" data-texture="Body Wave" aria-pressed="false">Body Wave</button>
+              <button type="button" class="texture-link" data-texture="Lacio" aria-pressed="false">Lacio</button>
+              <button type="button" class="texture-link" data-texture="Deep Wave" aria-pressed="false">Deep Wave</button>
+              <button type="button" class="texture-link" data-texture="Balayage" aria-pressed="false">Balayage</button>
             </div>
 
-            <div class="catalog-tools">
-              <label class="search-box" aria-label="Buscar peluca o extensión">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <div class="exhibition-tools">
+              <label class="hairline-search" aria-label="Buscar en la colección">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                   <circle cx="11" cy="11" r="7"></circle>
                   <path d="m20 20-3.5-3.5"></path>
                 </svg>
-                <input id="catalog-search" type="search" placeholder="Buscar estilo, largo o tono...">
+                <input id="catalog-search" type="search" placeholder="Buscar estilo o tono...">
               </label>
 
-              <label class="visually-hidden" for="catalog-sort">Ordenar catálogo</label>
-              <select id="catalog-sort" class="sort-select">
-                <option value="featured">Orden: Destacadas</option>
-                <option value="price-asc">Precio: menor a mayor</option>
-                <option value="price-desc">Precio: mayor a menor</option>
+              <label class="visually-hidden" for="catalog-sort">Ordenar colección</label>
+              <select id="catalog-sort" class="hairline-select">
+                <option value="featured">Curaduría destacada</option>
+                <option value="price-asc">Valor: menor a mayor</option>
+                <option value="price-desc">Valor: mayor a menor</option>
               </select>
             </div>
           </div>
         </div>
 
-        <p id="catalog-status" class="catalog-status" aria-live="polite">Mostrando 7 piezas de colección</p>
+        <p id="catalog-status" class="catalog-status" aria-live="polite">Mostrando 7 piezas de la Maison</p>
 
-        <div id="product-grid" class="product-grid"></div>
+        <div id="product-grid" class="lookbook-grid"></div>
       </div>
     </section>
 
-    <!-- Flujo simple en 3 pasos -->
-    <section id="como-comprar" class="section section--mist">
+    <!-- Interludio Editorial en Terciopelo Amatista -->
+    <section class="royal-manifesto" aria-label="El universo Amatista">
       <div class="container">
-        <div class="section-header section-header--center">
-          <span class="eyebrow">Experiencia Sin Complicaciones</span>
-          <h2>Ver, elegir y comprar nunca fue tan fácil</h2>
-          <p class="section-lead">
-            Diseñado para que encuentres tu textura ideal en segundos y completes tu compra o reserva desde la misma página.
-          </p>
-        </div>
+        <div class="manifesto-frame reveal-on-scroll">
+          <div class="manifesto-header">
+            <span class="manifesto-eyebrow">El Universo Amatista</span>
+            <h2>Una experiencia diseñada para fluir contigo</h2>
+            <p>Sin trámites rígidos ni prisas: nuestro showroom digital acompaña cada paso desde tu primera mirada hasta tu entrega en empaque oficial.</p>
+          </div>
 
-        <div class="steps-grid">
-          <article class="step-card">
-            <span class="step-card__num">01</span>
-            <h3>Elige tu Estilo</h3>
-            <p>Abre la vista rápida de cualquier peluca o extensión y ajusta el largo (14" a 28"), densidad y tono natural con precio en vivo.</p>
-          </article>
-          <article class="step-card">
-            <span class="step-card__num">02</span>
-            <h3>Compra o Reserva con 30%</h3>
-            <p>¿Lo quieres hoy? Selecciona Compra Completa. ¿Prefieres asegurarlo? Elige Reserva (30%) y paga el 70% restante al recibir o probar en showroom.</p>
-          </article>
-          <article class="step-card">
-            <span class="step-card__num">03</span>
-            <h3>Entrega de Lujo o Prueba Privada</h3>
-            <p>Recibe tu pieza en la bolsa oficial Amatista con etiqueta de cuidados y banda elástica, o agenda tu prueba privada personalizada con Alexa.</p>
-          </article>
+          <div class="manifesto-pillars">
+            <article class="manifesto-pillar">
+              <span class="manifesto-pillar__roman">I.</span>
+              <h3>Descubre en el Probador</h3>
+              <p>Configura largo, densidad y tono en tiempo real y visualiza al instante tanto tu compra completa como tu apartado con el 30%.</p>
+            </article>
+            <article class="manifesto-pillar">
+              <span class="manifesto-pillar__roman">II.</span>
+              <h3>Paso a Paso, Sin Fricción</h3>
+              <p>Tanto tu reserva de cita como tu compra avanzan por pasos guiados con autocompletado inteligente para tu comodidad.</p>
+            </article>
+            <article class="manifesto-pillar">
+              <span class="manifesto-pillar__roman">III.</span>
+              <h3>Ritual de Realeza</h3>
+              <p>Cada corona llega en su bolsa boutique negra, oro y lila, acompañada de su banda satinada y certificado de cuidados.</p>
+            </article>
+          </div>
+
+          <div class="manifesto-cta">
+            <a href="#experiencia" class="royal-plaque royal-plaque--gold">
+              <span>Diseñar mi Experiencia</span>
+              <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Cita Showroom / Prueba Privada -->
-    <section id="reservar" class="section">
-      <div class="container showroom-booking-grid">
-        <div>
-          <span class="eyebrow">Atención Personalizada</span>
-          <h2>Agenda tu cita o aparta una peluca para verla en showroom</h2>
+    <!-- Capítulo III: Experiencia Privada Guiada Paso a Paso -->
+    <section id="experiencia" class="section section--orchid">
+      <div class="container">
+        <div class="section-header section-header--center reveal-on-scroll">
+          <span class="royal-eyebrow">
+            <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+            Capítulo III · Tu Experiencia Privada
+          </span>
+          <h2>Reserva tu cita o pieza en 4 pasos guiados</h2>
           <p class="section-lead">
-            ¿Deseas probar el encaje HD, comparar largos o asesorarte sobre tu tono ideal con Alexa? Reserva tu espacio privado en minutos.
+            Selecciona cómo quieres vivir el showroom y avanza con un toque. Sin formularios pesados ni fricción.
           </p>
-
-          <ul class="booking-perks">
-            <li>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <circle cx="12" cy="12" r="9"></circle>
-                <path d="M12 7v5l3 2"></path>
-              </svg>
-              <div>
-                <strong>Asesoría privada de 45 minutos</strong>
-                <span>Medición de gorro, ajuste glueless y prueba de tono bajo luz natural.</span>
-              </div>
-            </li>
-            <li>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="m12 3 2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9L9.5 8 12 3Z"></path>
-              </svg>
-              <div>
-                <strong>Apartado prioritario de tu pieza</strong>
-                <span>Separamos la peluca o extensión elegida antes de tu llegada para que esté lista para ti.</span>
-              </div>
-            </li>
-            <li>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-              </svg>
-              <div>
-                <strong>Confirmación inmediata por WhatsApp</strong>
-                <span>Recibe tu código de cita y coordina detalles directamente con nuestro equipo.</span>
-              </div>
-            </li>
-          </ul>
         </div>
 
-        <div class="booking-panel">
-          <form id="appointment-form" class="form-grid form-grid--2" novalidate>
-            <div class="field field--full">
-              <label for="appt-product">Peluca o extensión que te gustaría ver</label>
-              <span id="appt-product-hint" class="hint">Puedes elegir una pieza específica o asesoría abierta.</span>
-              <select id="appt-product" name="product" required aria-describedby="appt-product-hint" data-error="appt-product-error">
-                <option value="">Selecciona una opción...</option>
-              </select>
-              <div id="appt-product-error" class="error-msg">
-                <span role="img" aria-label="Error">⚠</span> Selecciona la peluca o extensión de tu interés.
+        <div id="concierge-wizard" class="concierge-shell">
+          <div class="wizard-progress-head">
+            <span id="concierge-step-label" class="wizard-step-label">Paso 01 de 04</span>
+            <div id="concierge-breadcrumbs" class="wizard-breadcrumbs" aria-label="Progreso de tu experiencia">
+              <button type="button" class="wizard-crumb is-current" data-concierge-jump="1">1. Experiencia</button>
+              <button type="button" class="wizard-crumb" data-concierge-jump="2">2. Pieza</button>
+              <button type="button" class="wizard-crumb" data-concierge-jump="3">3. Fecha y hora</button>
+              <button type="button" class="wizard-crumb" data-concierge-jump="4">4. Tus datos</button>
+            </div>
+          </div>
+
+          <div class="wizard-track" aria-hidden="true">
+            <div id="concierge-progress-fill" class="wizard-track__fill" style="width: 25%;"></div>
+          </div>
+
+          <!-- Paso 1 -->
+          <div id="concierge-step-1" class="wizard-pane">
+            <h3 class="wizard-pane__title">¿Qué te gustaría vivir hoy en Amatista?</h3>
+            <p class="wizard-pane__sub">Elige una opción para avanzar al instante al siguiente paso.</p>
+
+            <div class="atelier-tile-grid atelier-tile-grid--3">
+              <button type="button" class="atelier-tile" data-intent="Prueba Privada en Showroom" aria-pressed="false">
+                <span class="atelier-tile__eyebrow">Showroom Privado</span>
+                <strong>Probar en Persona</strong>
+                <span class="desc">Cita de 45 min con Alexa para probar encaje HD, largo y caída frente al espejo.</span>
+              </button>
+
+              <button type="button" class="atelier-tile" data-intent="Apartar Pieza para Ver / Comprar (30%)" aria-pressed="false">
+                <span class="atelier-tile__eyebrow">Apartado Exclusivo</span>
+                <strong>Separar una Pieza</strong>
+                <span class="desc">Asegura tu peluca favorita para verla en showroom o retirarla con 30% de abono.</span>
+              </button>
+
+              <button type="button" class="atelier-tile" data-intent="Asesoría Personalizada de Tono y Largo" aria-pressed="false">
+                <span class="atelier-tile__eyebrow">Curaduría Personal</span>
+                <strong>Asesoría de Estilo</strong>
+                <span class="desc">Compara texturas 100% cabello humano y encuentra tu tono ideal sin compromiso.</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Paso 2 -->
+          <div id="concierge-step-2" class="wizard-pane" hidden>
+            <h3 class="wizard-pane__title">¿Cuál pieza llama tu atención?</h3>
+            <p class="wizard-pane__sub">Toca una creación para reservarla en tu visita, o déjate guiar por Alexa.</p>
+
+            <div id="concierge-piece-grid" class="piece-picker-grid"></div>
+
+            <div class="wizard-nav-row">
+              <button type="button" class="editorial-action" data-concierge-back="1">
+                <span>← Cambiar tipo de experiencia</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Paso 3 -->
+          <div id="concierge-step-3" class="wizard-pane" hidden>
+            <h3 class="wizard-pane__title">¿Cuándo preparamos tu recibimiento?</h3>
+            <p class="wizard-pane__sub">Toca un día y una hora disponible, o elige una fecha personalizada abajo.</p>
+
+            <p class="field" style="margin-bottom:0.5rem;"><label>Días próximos disponibles</label></p>
+            <div id="concierge-date-slots" class="date-slot-row" role="group" aria-label="Elegir día próximo"></div>
+
+            <div class="field" style="max-width:260px; margin-bottom:1.35rem;">
+              <label for="concierge-custom-date">O elige otra fecha</label>
+              <input id="concierge-custom-date" type="date" class="atelier-input">
+            </div>
+
+            <p class="field" style="margin-bottom:0.5rem;"><label>Horario preferido</label></p>
+            <div id="concierge-time-slots" class="date-slot-row" role="group" aria-label="Elegir horario">
+              <button type="button" class="slot-tile" data-time-slot="10:00 AM" aria-pressed="false">10:00 AM · Mañana</button>
+              <button type="button" class="slot-tile" data-time-slot="12:00 PM" aria-pressed="false">12:00 PM · Mediodía</button>
+              <button type="button" class="slot-tile" data-time-slot="02:30 PM" aria-pressed="false">02:30 PM · Tarde</button>
+              <button type="button" class="slot-tile" data-time-slot="04:30 PM" aria-pressed="false">04:30 PM · Tarde</button>
+              <button type="button" class="slot-tile" data-time-slot="06:00 PM" aria-pressed="false">06:00 PM · Cita VIP</button>
+            </div>
+
+            <div class="wizard-nav-row">
+              <button type="button" class="editorial-action" data-concierge-back="2">
+                <span>← Cambiar pieza</span>
+              </button>
+              <button id="concierge-to-step4-btn" type="button" class="editorial-action">
+                <span>Continuar a tus datos</span>
+                <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Paso 4 -->
+          <div id="concierge-step-4" class="wizard-pane" hidden>
+            <h3 class="wizard-pane__title">¿A nombre de quién preparamos tu bienvenida?</h3>
+            <p class="wizard-pane__sub">Tu navegador recordará estos datos para autocompletar futuras reservas con un toque.</p>
+
+            <div id="concierge-summary-ribbon" class="summary-ribbon"></div>
+
+            <div id="concierge-autofill-bar" class="autofill-banner" hidden>
+              <span id="concierge-autofill-label">Bienvenida de nuevo. ¿Usamos tus datos guardados?</span>
+              <button id="concierge-autofill-btn" type="button" class="editorial-action">
+                <span>Autocompletar mis datos</span>
+                <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+              </button>
+            </div>
+
+            <form id="concierge-form" class="form-grid form-grid--2" novalidate>
+              <div class="field">
+                <label for="concierge-name">Nombre completo</label>
+                <span id="concierge-name-hint" class="hint">Como deseas que te recibamos.</span>
+                <input id="concierge-name" name="name" type="text" class="atelier-input" required minlength="2" autocomplete="name" placeholder="Ej. Camila Ramírez" aria-describedby="concierge-name-hint" data-error="concierge-name-error">
+                <div id="concierge-name-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Escribe tu nombre completo (mínimo 2 letras).
+                </div>
               </div>
-            </div>
 
-            <div class="field">
-              <label for="appt-date">Fecha preferida</label>
-              <span id="appt-date-hint" class="hint">Atendemos de lunes a sábado.</span>
-              <input id="appt-date" name="date" type="date" required aria-describedby="appt-date-hint" data-error="appt-date-error">
-              <div id="appt-date-error" class="error-msg">
-                <span role="img" aria-label="Error">⚠</span> Elige una fecha válida para tu visita.
+              <div class="field">
+                <label for="concierge-phone">WhatsApp de contacto</label>
+                <span id="concierge-phone-hint" class="hint">Para coordinar detalles y enviarte ubicación.</span>
+                <input id="concierge-phone" name="phone" type="tel" inputmode="tel" class="atelier-input" required minlength="7" autocomplete="tel" placeholder="+1 809 555 0199" aria-describedby="concierge-phone-hint" data-error="concierge-phone-error">
+                <div id="concierge-phone-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Ingresa un número de WhatsApp válido (mínimo 7 dígitos).
+                </div>
               </div>
-            </div>
 
-            <div class="field">
-              <label for="appt-time">Horario</label>
-              <span id="appt-time-hint" class="hint">Horario disponible del showroom.</span>
-              <select id="appt-time" name="time" required aria-describedby="appt-time-hint" data-error="appt-time-error">
-                <option value="">Elige un horario...</option>
-                <option value="10:00 AM">10:00 AM — Mañana</option>
-                <option value="12:00 PM">12:00 PM — Mediodía</option>
-                <option value="02:30 PM">02:30 PM — Tarde</option>
-                <option value="04:30 PM">04:30 PM — Tarde</option>
-                <option value="06:00 PM">06:00 PM — Cita VIP</option>
-              </select>
-              <div id="appt-time-error" class="error-msg">
-                <span role="img" aria-label="Error">⚠</span> Selecciona un horario disponible.
+              <div class="field field--full">
+                <label for="concierge-notes">Preferencia de largo o detalle opcional</label>
+                <input id="concierge-notes" name="notes" type="text" class="atelier-input" placeholder="Ej. Me gustaría comparar 20 y 22 pulgadas en tono negro natural...">
               </div>
-            </div>
 
-            <div class="field">
-              <label for="appt-name">Nombre completo</label>
-              <span id="appt-name-hint" class="hint">Como deseas que te llamemos en tu cita.</span>
-              <input id="appt-name" name="name" type="text" required minlength="2" autocomplete="name" placeholder="Ej. Camila Ramírez" aria-describedby="appt-name-hint" data-error="appt-name-error">
-              <div id="appt-name-error" class="error-msg">
-                <span role="img" aria-label="Error">⚠</span> Escribe tu nombre completo (mínimo 2 letras).
+              <div class="field field--full">
+                <div class="wizard-nav-row" style="margin-top:0.5rem;">
+                  <button type="button" class="editorial-action" data-concierge-back="3">
+                    <span>← Cambiar fecha u hora</span>
+                  </button>
+                  <button type="submit" class="royal-plaque">
+                    <span>Confirmar mi Experiencia</span>
+                    <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
+                  </button>
+                </div>
               </div>
-            </div>
+            </form>
+          </div>
 
-            <div class="field">
-              <label for="appt-phone">WhatsApp de contacto</label>
-              <span id="appt-phone-hint" class="hint">Incluye código de área (ej. +1 809 555 0199).</span>
-              <input id="appt-phone" name="phone" type="tel" required minlength="7" autocomplete="tel" placeholder="+1 809 555 0199" aria-describedby="appt-phone-hint" data-error="appt-phone-error">
-              <div id="appt-phone-error" class="error-msg">
-                <span role="img" aria-label="Error">⚠</span> Ingresa un número de WhatsApp válido (mínimo 7 dígitos).
-              </div>
-            </div>
-
-            <div class="field field--full">
-              <label for="appt-notes">Largo o detalles deseados (opcional)</label>
-              <textarea id="appt-notes" name="notes" placeholder="Ej. Quisiera comparar 20 y 22 pulgadas en tono negro natural..."></textarea>
-            </div>
-
-            <div class="field field--full">
-              <button type="submit" class="btn btn--primary btn--full">Confirmar Cita en Showroom</button>
-            </div>
-          </form>
-
-          <div id="appointment-confirmation" class="confirmation-box" hidden>
-            <h3>Cita agendada en Amatista Showroom</h3>
-            <p class="section-lead">Hemos guardado tu cita en el historial de este navegador y preparamos tu mensaje directo con Alexa.</p>
-            <div id="appt-code-display" class="confirmation-box__code">CITA-AMT-0000</div>
-            <p id="appt-summary-text" style="margin:0; font-size:0.9rem;"></p>
-            <div class="confirmation-box__actions">
-              <a id="appt-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Enviar confirmación por WhatsApp</a>
-              <button id="appt-new-btn" type="button" class="btn btn--secondary btn--sm">Agendar otra cita</button>
+          <!-- Confirmación Invitación Real -->
+          <div id="concierge-confirmation" class="invitation-card" hidden>
+            <span class="royal-eyebrow" style="justify-content:center;">Invitación Oficial · Maison Amatista</span>
+            <h3 style="font-size:2rem;">Tu espacio privado ha sido reservado</h3>
+            <p class="section-lead">Hemos guardado tu invitación en <strong>Mi Historial</strong> y preparamos tu pase directo con Alexa.</p>
+            <div id="appt-code-display" class="invitation-code">CITA-AMT-0000</div>
+            <p id="appt-summary-text" style="margin:0; font-size:0.95rem;"></p>
+            <div class="invitation-actions">
+              <a id="appt-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="royal-plaque royal-plaque--sm">
+                <span>Enviar pase por WhatsApp</span>
+                <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
+              </a>
+              <button id="appt-new-btn" type="button" class="editorial-action">
+                <span>Vivir otra experiencia</span>
+                <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+              </button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Empaque Oficial de Lujo Amatista -->
-    <section id="empaque" class="section section--mist">
+    <!-- Capítulo IV: El Ritual del Empaque Oficial -->
+    <section id="empaque" class="section">
       <div class="container">
-        <div class="section-header section-header--center">
-          <span class="eyebrow">Identidad y Autenticidad</span>
+        <div class="section-header section-header--center reveal-on-scroll">
+          <span class="royal-eyebrow">
+            <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+            Capítulo IV · Identidad y Autenticidad
+          </span>
           <h2>Empaque Oficial Amatista</h2>
           <p class="section-lead">
-            Cada compra o reserva incluye la presentación signature de la casa: bolsa negra y lila, etiqueta de cuidados, lazo y banda elástica satinada.
+            Cada corona o extensión se entrega vestida con la firma visual de la casa: bolsa negra y lila, etiqueta de autenticidad, lazo cristal amatista y banda elástica satinada.
           </p>
         </div>
 
-        <div class="packaging-grid">
+        <div class="packaging-grid reveal-on-scroll">
           <article class="packaging-card">
             <div class="packaging-card__media">
               <img src="assets/brand-bag.jpg" alt="Bolsa boutique oficial Amatista negra con borde dorado y fuelle lila pastel" loading="lazy" width="478" height="424">
             </div>
             <div class="packaging-card__body">
               <h3>Bolsa Boutique Negra, Oro &amp; Lila</h3>
-              <p>Presentación de boutique con sello dorado Amatista, cordón trenzado y laterales en tono orquídea pastel.</p>
+              <p>Presentación signature con escudo dorado Amatista, cordón trenzado y laterales en tono orquídea pastel.</p>
             </div>
           </article>
 
@@ -389,7 +433,7 @@
             </div>
             <div class="packaging-card__body">
               <h3>Etiqueta Oficial de Autenticidad</h3>
-              <p>Certifica cabello 100% humano premium e incluye las 6 instrucciones esenciales de cuidado para extender la vida de tu peluca.</p>
+              <p>Certifica cabello 100% humano premium e incluye las 6 instrucciones reales de cuidado para prolongar su brillo.</p>
             </div>
           </article>
 
@@ -399,7 +443,7 @@
             </div>
             <div class="packaging-card__body">
               <h3>Lazo y Tarjeta Amatista</h3>
-              <p>Detalles en lavanda nacarado, cristales amatista y filete dorado que protegen y envuelven tus extensiones.</p>
+              <p>Acabado en lavanda nacarado, cristales amatista y filete dorado que abrazan tus extensiones vírgenes.</p>
             </div>
           </article>
 
@@ -409,28 +453,31 @@
             </div>
             <div class="packaging-card__body">
               <h3>Banda Elástica Satinada (Melt Band)</h3>
-              <p>Incluida con cada peluca HD Lace para derretir y fijar la línea frontal con comodidad durante tu instalación glueless.</p>
+              <p>Incluida en cada peluca HD Lace para derretir y asegurar la línea frontal con comodidad glueless.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Cuidados Oficiales de tu Peluca -->
-    <section id="cuidados" class="section">
+    <!-- Capítulo V: Cuidados Reales de tu Peluca -->
+    <section id="cuidados" class="section section--orchid">
       <div class="container">
-        <div class="section-header section-header--center">
-          <span class="eyebrow">Cuidados de tu Peluca</span>
+        <div class="section-header section-header--center reveal-on-scroll">
+          <span class="royal-eyebrow">
+            <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+            Capítulo V · Cuidados de tu Peluca
+          </span>
           <h2>Mantén su brillo natural por mucho más tiempo</h2>
           <p class="section-lead">
-            Recomendaciones oficiales de nuestra etiqueta para conservar intacta la suavidad y caída del cabello 100% humano.
+            Los 6 rituales de nuestra etiqueta oficial para preservar la sedosidad, el movimiento y el encaje invisible de tu corona.
           </p>
         </div>
 
-        <div class="care-grid">
+        <div class="care-grid reveal-on-scroll">
           <article class="care-item">
             <div class="care-item__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
                 <path d="M9 3h6v3l2 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l2-3V3Z"></path>
                 <path d="M9 13h6"></path>
               </svg>
@@ -443,7 +490,7 @@
 
           <article class="care-item">
             <div class="care-item__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
                 <path d="M4 19 19 4"></path>
                 <path d="m11 6 7 7"></path>
                 <path d="m8 9 7 7"></path>
@@ -457,7 +504,7 @@
 
           <article class="care-item">
             <div class="care-item__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
                 <path d="M12 3s6 7 6 11a6 6 0 1 1-12 0c0-4 6-11 6-11Z"></path>
               </svg>
             </div>
@@ -469,7 +516,7 @@
 
           <article class="care-item">
             <div class="care-item__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
                 <rect x="5" y="4" width="14" height="16" rx="2"></rect>
                 <path d="M8 9h8M8 13h6"></path>
               </svg>
@@ -482,7 +529,7 @@
 
           <article class="care-item">
             <div class="care-item__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
                 <circle cx="12" cy="12" r="9"></circle>
                 <path d="m9 9 6 6M15 9l-6 6"></path>
               </svg>
@@ -495,7 +542,7 @@
 
           <article class="care-item">
             <div class="care-item__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
                 <path d="M10 3h4v3l1.5 2.5V19a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2V8.5L10 6V3Z"></path>
                 <path d="M12 12v4M10 14h4"></path>
               </svg>
@@ -509,20 +556,20 @@
 
         <div class="care-signature">
           <p class="care-signature__quote">Gracias por elegir calidad, confianza y elegancia.</p>
-          <p class="care-signature__sub">Amatista Premium Hair · By Alexa</p>
+          <p class="care-signature__sub">Maison Amatista · By Alexa</p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Pie de página Obsidiana (solo marfil perlado y oro champán) -->
-  <footer class="site-footer">
+  <!-- Pie Ceremonial Obsidiana (solo marfil nacarado y oro champán) -->
+  <footer class="maison-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
             <span class="brand-medallion brand-medallion--lg">
-              <img src="assets/logo-medallion.jpg" alt="Logo oficial Amatista Premium Hair" loading="lazy" width="1024" height="1024">
+              <img src="assets/logo-medallion.jpg" alt="Escudo oficial Amatista Premium Hair" loading="lazy" width="1024" height="1024">
             </span>
             <div>
               <p class="footer-brand__title">Amatista</p>
@@ -530,23 +577,23 @@
             </div>
           </div>
           <p class="footer-copy">
-            Showroom boutique especializado en pelucas HD Lace y extensiones 100% cabello humano. Compra en línea o reserva tu pieza con solo un 30%.
+            Maison especializada en pelucas HD Lace y extensiones 100% cabello humano. Compra en línea o aparta tu pieza con el 30%.
           </p>
         </div>
 
         <div class="footer-col">
-          <h3>Navegación</h3>
+          <h3>Capítulos</h3>
           <ul class="footer-links">
-            <li><a href="#showroom">Showroom de Pelucas</a></li>
-            <li><a href="#como-comprar">Cómo Comprar o Reservar</a></li>
-            <li><a href="#reservar">Agendar Cita Showroom</a></li>
-            <li><a href="#empaque">Empaque Oficial</a></li>
-            <li><a href="#cuidados">Cuidados de tu Peluca</a></li>
+            <li><a href="#coleccion">I · La Colección</a></li>
+            <li><a href="#experiencia">II · Experiencia Privada</a></li>
+            <li><a href="#empaque">III · Empaque Oficial</a></li>
+            <li><a href="#cuidados">IV · Cuidados Reales</a></li>
+            <li><button id="footer-orders-btn" type="button">V · Mi Historial</button></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h3>Contacto Directo</h3>
+          <h3>Concierge Directo</h3>
           <ul class="footer-links">
             <li>
               <a href="https://instagram.com/amatista.premiumhair" target="_blank" rel="noopener noreferrer">
@@ -563,7 +610,7 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                   <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20l1.2-5A8.5 8.5 0 1 1 21 11.5Z"></path>
                 </svg>
-                <span>DM / WhatsApp para Pedidos</span>
+                <span>Concierge por WhatsApp</span>
               </a>
             </li>
           </ul>
@@ -571,22 +618,62 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Amatista Premium Hair · By Alexa. Todos los derechos reservados.</span>
+        <span>© 2026 Maison Amatista · By Alexa. Todos los derechos reservados.</span>
         <span>Cabello 100% Humano · Calidad, Confianza y Elegancia</span>
       </div>
     </div>
   </footer>
 
-  <!-- Modal Vista Rápida y Configurador de Compra / Reserva (#product-dialog) -->
+  <!-- Velo Real del Salón (Menú de pantalla completa obsidiana + oro) -->
+  <dialog id="salon-menu-dialog" class="salon-veil" aria-labelledby="salon-veil-title">
+    <div class="salon-veil__frame">
+      <div class="salon-veil__top">
+        <div class="salon-veil__brand">
+          <span class="brand-medallion">
+            <img src="assets/logo-medallion.jpg" alt="" width="1024" height="1024">
+          </span>
+          <span id="salon-veil-title" class="salon-veil__brand-title">Maison Amatista</span>
+        </div>
+
+        <button id="salon-menu-close-btn" type="button" class="jewel-close jewel-close--light" aria-label="Cerrar menú del salón">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <nav aria-label="Capítulos del Salón">
+        <ul id="salon-veil-links" class="salon-veil__nav">
+          <li><a href="#coleccion" class="salon-veil__link"><span class="salon-veil__roman">I.</span> La Colección</a></li>
+          <li><a href="#experiencia" class="salon-veil__link"><span class="salon-veil__roman">II.</span> Experiencia Privada</a></li>
+          <li><a href="#empaque" class="salon-veil__link"><span class="salon-veil__roman">III.</span> Ritual del Empaque</a></li>
+          <li><a href="#cuidados" class="salon-veil__link"><span class="salon-veil__roman">IV.</span> Cuidados Reales</a></li>
+          <li>
+            <button id="salon-open-orders-btn" type="button" class="salon-veil__link">
+              <span class="salon-veil__roman">V.</span>
+              <span>Mi Historial <span id="salon-orders-note" style="font-size:1rem; color:var(--gold-shimmer);">(0)</span></span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="salon-veil__bottom">
+        <span>@amatista.premiumhair · By Alexa</span>
+        <span>Cabello 100% Humano · Compra o Reserva 30%</span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal El Probador Privado (#product-dialog) -->
   <dialog id="product-dialog" class="modal-dialog" aria-labelledby="qv-title">
     <div class="dialog-shell">
       <div class="dialog-header">
         <div>
-          <span id="qv-category" class="product-card__cat">Pelucas HD Lace</span>
+          <span id="qv-category" class="lookbook-plate__cat">Pelucas HD Lace</span>
           <h2 id="qv-title">Peluca</h2>
         </div>
-        <button id="qv-close-btn" type="button" class="icon-btn" aria-label="Cerrar vista rápida">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <button id="qv-close-btn" type="button" class="jewel-close" aria-label="Cerrar probador">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>
@@ -599,16 +686,16 @@
           </div>
 
           <div>
-            <p id="qv-desc" style="margin-top:0; color: var(--ink-secondary); font-size:0.94rem;"></p>
+            <p id="qv-desc" style="margin-top:0; color: var(--ink-secondary); font-size:0.92rem;"></p>
 
-            <div class="mode-switch" role="group" aria-label="Modalidad de compra o reserva">
-              <button id="qv-mode-buy" type="button" class="mode-switch__btn" data-mode="compra" aria-pressed="true">
-                <strong>Compra Completa</strong>
-                <span>Paga 100% y recibe prioridad de envío</span>
+            <div class="mode-switch" role="group" aria-label="Modalidad de adquisición">
+              <button id="qv-mode-buy" type="button" class="atelier-tile" style="padding:0.75rem 0.9rem;" data-mode="compra" aria-pressed="true">
+                <strong style="font-size:1.1rem;">Compra Completa</strong>
+                <span class="desc">Paga 100% con envío prioritario</span>
               </button>
-              <button id="qv-mode-reserve" type="button" class="mode-switch__btn" data-mode="reserva" aria-pressed="false">
-                <strong>Reservar con 30%</strong>
-                <span>Aparta hoy y paga 70% al recibir</span>
+              <button id="qv-mode-reserve" type="button" class="atelier-tile" style="padding:0.75rem 0.9rem;" data-mode="reserva" aria-pressed="false">
+                <strong style="font-size:1.1rem;">Reservar con 30%</strong>
+                <span class="desc">Aparta hoy y liquida 70% al recibir</span>
               </button>
             </div>
 
@@ -616,21 +703,21 @@
               <div class="option-group__label">
                 Largo (Pulgadas) <span id="qv-length-note"></span>
               </div>
-              <div id="qv-lengths" class="option-pills" role="group" aria-label="Seleccionar largo"></div>
+              <div id="qv-lengths" class="option-tiles" role="group" aria-label="Seleccionar largo"></div>
             </div>
 
             <div class="option-group">
               <div class="option-group__label">
                 Densidad / Volumen <span id="qv-density-note"></span>
               </div>
-              <div id="qv-densities" class="option-pills" role="group" aria-label="Seleccionar densidad"></div>
+              <div id="qv-densities" class="option-tiles" role="group" aria-label="Seleccionar densidad"></div>
             </div>
 
             <div class="option-group">
               <div class="option-group__label">
                 Tono <span id="qv-shade-note"></span>
               </div>
-              <div id="qv-shades" class="option-pills" role="group" aria-label="Seleccionar tono"></div>
+              <div id="qv-shades" class="option-tiles" role="group" aria-label="Seleccionar tono"></div>
             </div>
 
             <div class="price-summary-box">
@@ -649,8 +736,14 @@
             </div>
 
             <div class="quickview-cta-row">
-              <button id="qv-add-bag-btn" type="button" class="btn btn--secondary">Agregar a mi Bolsa</button>
-              <button id="qv-buy-now-btn" type="button" class="btn btn--primary">Comprar Ahora</button>
+              <button id="qv-add-bag-btn" type="button" class="editorial-action">
+                <span>Guardar en mi Cofre</span>
+                <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+              </button>
+              <button id="qv-buy-now-btn" type="button" class="royal-plaque royal-plaque--sm">
+                <span id="qv-buy-now-label">Adquirir Ahora</span>
+                <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
+              </button>
             </div>
 
             <div id="qv-specs-list" class="quickview-specs-list"></div>
@@ -660,16 +753,16 @@
     </div>
   </dialog>
 
-  <!-- Drawer Lateral Derecho: Mi Bolsa (#bag-dialog) -->
+  <!-- Drawer Lateral Derecho: Mi Cofre Amatista (#bag-dialog) -->
   <dialog id="bag-dialog" class="drawer-dialog" aria-labelledby="bag-dialog-title">
     <div class="dialog-shell">
       <div class="dialog-header">
         <div>
-          <h2 id="bag-dialog-title">Mi Bolsa Amatista</h2>
-          <span id="bag-subtitle" style="font-size:0.8rem; color:var(--ink-muted);">0 piezas seleccionadas</span>
+          <h2 id="bag-dialog-title">Mi Cofre Amatista</h2>
+          <span id="bag-subtitle" style="font-size:0.8rem; color:var(--ink-muted);">0 piezas guardadas</span>
         </div>
-        <button id="bag-close-btn" type="button" class="icon-btn" aria-label="Cerrar bolsa">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <button id="bag-close-btn" type="button" class="jewel-close" aria-label="Cerrar Mi Cofre">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>
@@ -680,7 +773,7 @@
       <div id="bag-footer" class="dialog-footer" hidden>
         <div class="bag-totals">
           <div class="bag-totals__row">
-            <span>Valor total del pedido</span>
+            <span>Valor total de tu selección</span>
             <strong id="bag-total-value">US$0</strong>
           </div>
           <div id="bag-balance-row" class="bag-totals__row" hidden>
@@ -688,186 +781,237 @@
             <span id="bag-balance-value">US$0</span>
           </div>
           <div class="bag-totals__row bag-totals__row--due">
-            <span>Total a pagar hoy</span>
+            <span>Total a pagar / abonar hoy</span>
             <span id="bag-due-value">US$0</span>
           </div>
         </div>
-        <button id="bag-checkout-btn" type="button" class="btn btn--primary btn--full">Finalizar Pedido o Reserva</button>
+        <button id="bag-checkout-btn" type="button" class="royal-plaque royal-plaque--full">
+          <span>Iniciar Cierre Guiado</span>
+          <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
+        </button>
       </div>
     </div>
   </dialog>
 
-  <!-- Modal Checkout & Comprobante Oficial (#checkout-dialog) -->
+  <!-- Modal Cierre Guiado en 3 Pasos & Certificado Oficial (#checkout-dialog) -->
   <dialog id="checkout-dialog" class="modal-dialog modal-dialog--narrow" aria-labelledby="checkout-dialog-title">
     <div class="dialog-shell">
       <div class="dialog-header">
         <div>
-          <span class="product-card__cat">Proceso Rápido</span>
+          <span class="lookbook-plate__cat">Cierre Real · Cero Fricción</span>
           <h2 id="checkout-dialog-title">Finalizar Compra o Reserva</h2>
         </div>
-        <button id="checkout-close-btn" type="button" class="icon-btn" aria-label="Cerrar checkout">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <button id="checkout-close-btn" type="button" class="jewel-close" aria-label="Cerrar cierre guiado">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>
       </div>
 
       <div class="dialog-body">
-        <form id="checkout-form" novalidate>
-          <div id="checkout-summary-strip" class="checkout-summary-strip"></div>
-
-          <div class="option-group">
-            <div class="option-group__label">1. ¿Cómo prefieres recibir o retirar?</div>
-            <div class="radio-card-grid radio-card-grid--2">
-              <label class="radio-card">
-                <input type="radio" name="deliveryType" value="envio" checked>
-                <strong>Envío a domicilio</strong>
-                <span>Empaque oficial Amatista hasta tu puerta</span>
-              </label>
-              <label class="radio-card">
-                <input type="radio" name="deliveryType" value="showroom">
-                <strong>Retiro / Prueba en Showroom</strong>
-                <span>Pruébatela con Alexa antes de cerrar</span>
-              </label>
+        <div id="checkout-wizard">
+          <div class="wizard-progress-head">
+            <span id="chk-step-label" class="wizard-step-label">Paso 01 de 03</span>
+            <div id="chk-breadcrumbs" class="wizard-breadcrumbs">
+              <button type="button" class="wizard-crumb is-current" data-chk-jump="1">1. Entrega</button>
+              <button type="button" class="wizard-crumb" data-chk-jump="2">2. Tus datos</button>
+              <button type="button" class="wizard-crumb" data-chk-jump="3">3. Cierre</button>
             </div>
           </div>
 
-          <div class="form-grid form-grid--2" style="margin-bottom:1.1rem;">
-            <div class="field">
-              <label for="chk-name">Nombre completo</label>
-              <span id="chk-name-hint" class="hint">Persona que recibe o retira.</span>
-              <input id="chk-name" name="name" type="text" required minlength="2" autocomplete="name" placeholder="Ej. Sofía Mendoza" aria-describedby="chk-name-hint" data-error="chk-name-error">
-              <div id="chk-name-error" class="error-msg">
-                <span role="img" aria-label="Error">⚠</span> Escribe tu nombre completo.
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="chk-phone">WhatsApp</label>
-              <span id="chk-phone-hint" class="hint">Para enviarte seguimiento y fotos reales.</span>
-              <input id="chk-phone" name="phone" type="tel" required minlength="7" autocomplete="tel" placeholder="+1 809 555 0199" aria-describedby="chk-phone-hint" data-error="chk-phone-error">
-              <div id="chk-phone-error" class="error-msg">
-                <span role="img" aria-label="Error">⚠</span> Ingresa un WhatsApp válido (mínimo 7 dígitos).
-              </div>
-            </div>
-
-            <div class="field field--full">
-              <label for="chk-email">Correo electrónico</label>
-              <span id="chk-email-hint" class="hint">Formato: tu@correo.com para tu comprobante.</span>
-              <input id="chk-email" name="email" type="email" required autocomplete="email" placeholder="tu@correo.com" aria-describedby="chk-email-hint" data-error="chk-email-error">
-              <div id="chk-email-error" class="error-msg">
-                <span role="img" aria-label="Error">⚠</span> Ingresa un correo electrónico válido (ej. nombre@correo.com).
-              </div>
-            </div>
-
-            <div id="chk-address-wrap" class="field field--full">
-              <label for="chk-address">Dirección y ciudad de entrega</label>
-              <span id="chk-address-hint" class="hint">Calle, número, sector y ciudad.</span>
-              <input id="chk-address" name="address" type="text" required minlength="6" autocomplete="street-address" placeholder="Ej. Av. Winston Churchill #42, Santo Domingo" aria-describedby="chk-address-hint" data-error="chk-address-error">
-              <div id="chk-address-error" class="error-msg">
-                <span role="img" aria-label="Error">⚠</span> Indica dirección y ciudad para coordinar el envío.
-              </div>
-            </div>
-
-            <div id="chk-pickup-wrap" class="field field--full" hidden>
-              <label for="chk-pickup-date">Fecha estimada de visita al Showroom</label>
-              <span id="chk-pickup-hint" class="hint">Apartaremos tu pieza hasta ese día.</span>
-              <input id="chk-pickup-date" name="pickupDate" type="date" aria-describedby="chk-pickup-hint" data-error="chk-pickup-error">
-              <div id="chk-pickup-error" class="error-msg">
-                <span role="img" aria-label="Error">⚠</span> Elige la fecha de tu visita al showroom.
-              </div>
-            </div>
+          <div class="wizard-track" aria-hidden="true">
+            <div id="chk-progress-fill" class="wizard-track__fill" style="width: 33.33%;"></div>
           </div>
 
-          <div class="option-group">
-            <div class="option-group__label">2. Método de pago</div>
-            <div class="radio-card-grid radio-card-grid--3">
-              <label class="radio-card">
-                <input type="radio" name="paymentMethod" value="Transferencia Bancaria" checked>
-                <strong>Transferencia</strong>
-                <span>Envío de datos bancarios al instante</span>
-              </label>
-              <label class="radio-card">
-                <input type="radio" name="paymentMethod" value="Tarjeta de Crédito / Débito">
-                <strong>Tarjeta</strong>
-                <span>Link de pago seguro con recibo</span>
-              </label>
-              <label class="radio-card">
-                <input type="radio" name="paymentMethod" value="Coordinar por WhatsApp">
-                <strong>WhatsApp</strong>
-                <span>Cierra directo con Alexa</span>
-              </label>
-            </div>
-          </div>
+          <div id="checkout-summary-strip" class="summary-ribbon"></div>
 
-          <button type="submit" class="btn btn--primary btn--full" style="margin-top:0.5rem;">Confirmar Pedido / Reserva</button>
-        </form>
+          <form id="checkout-form" novalidate>
+            <!-- Paso 1: Entrega o Prueba -->
+            <div id="chk-step-1" class="wizard-pane">
+              <h3 class="wizard-pane__title" style="font-size:1.45rem;">¿Cómo prefieres recibir tu corona?</h3>
+              <p class="wizard-pane__sub" style="margin-bottom:1rem;">Elige envío en empaque oficial o prueba privada antes de liquidar.</p>
+
+              <div class="atelier-tile-grid atelier-tile-grid--2" style="margin-bottom:1.25rem;">
+                <label class="atelier-tile" style="padding:0.9rem 1rem;">
+                  <input type="radio" name="deliveryType" value="envio" checked>
+                  <span class="atelier-tile__eyebrow">A tu Puerta</span>
+                  <strong style="font-size:1.15rem;">Envío en Empaque Oficial</strong>
+                  <span class="desc">Bolsa negra &amp; lila, etiqueta y banda satinada.</span>
+                </label>
+                <label class="atelier-tile" style="padding:0.9rem 1rem;">
+                  <input type="radio" name="deliveryType" value="showroom">
+                  <span class="atelier-tile__eyebrow">Con Alexa</span>
+                  <strong style="font-size:1.15rem;">Retiro &amp; Prueba en Showroom</strong>
+                  <span class="desc">Pruébatela en persona antes de completar.</span>
+                </label>
+              </div>
+
+              <div id="chk-address-wrap" class="field">
+                <label for="chk-address">Dirección y ciudad de entrega</label>
+                <span id="chk-address-hint" class="hint">Puedes escribir tu calle o tocar tu ciudad abajo para autocompletar rápido.</span>
+                <textarea id="chk-address" name="address" class="atelier-input" required minlength="6" autocomplete="street-address" placeholder="Ej. Av. Winston Churchill #42, Santo Domingo" aria-describedby="chk-address-hint" data-error="chk-address-error"></textarea>
+                <div id="chk-address-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Indica dirección y ciudad para coordinar el envío.
+                </div>
+                <div id="chk-city-chips" class="city-chips" aria-label="Ciudades frecuentes">
+                  <button type="button" class="city-chip" data-city="Santo Domingo">Santo Domingo</button>
+                  <button type="button" class="city-chip" data-city="Punta Cana / Bávaro">Punta Cana / Bávaro</button>
+                  <button type="button" class="city-chip" data-city="Santiago">Santiago</button>
+                </div>
+              </div>
+
+              <div id="chk-pickup-wrap" class="field" hidden>
+                <label for="chk-pickup-date">Fecha estimada de tu visita al Showroom</label>
+                <span id="chk-pickup-hint" class="hint">Toca un día o selecciona fecha en el calendario.</span>
+                <div id="chk-pickup-quick-dates" class="date-slot-row" style="margin-bottom:0.75rem;"></div>
+                <input id="chk-pickup-date" name="pickupDate" type="date" class="atelier-input" aria-describedby="chk-pickup-hint" data-error="chk-pickup-error">
+                <div id="chk-pickup-error" class="error-msg">
+                  <span role="img" aria-label="Error">⚠</span> Elige la fecha de tu visita al showroom.
+                </div>
+              </div>
+
+              <div class="wizard-nav-row">
+                <span></span>
+                <button id="chk-next-1" type="button" class="royal-plaque royal-plaque--sm">
+                  <span>Continuar a Tus Datos</span>
+                  <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Paso 2: Tus Datos con Autocompletado -->
+            <div id="chk-step-2" class="wizard-pane" hidden>
+              <h3 class="wizard-pane__title" style="font-size:1.45rem;">¿A nombre de quién emitimos tu certificado?</h3>
+              <p class="wizard-pane__sub" style="margin-bottom:1rem;">Compatible con el autocompletado automático de tu dispositivo.</p>
+
+              <div id="chk-autofill-bar" class="autofill-banner" hidden>
+                <span id="chk-autofill-label">Bienvenida de nuevo. ¿Autocompletar tus datos guardados?</span>
+                <button id="chk-autofill-btn" type="button" class="editorial-action">
+                  <span>Autocompletar ahora</span>
+                  <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+                </button>
+              </div>
+
+              <div class="form-grid form-grid--2">
+                <div class="field">
+                  <label for="chk-name">Nombre completo</label>
+                  <span id="chk-name-hint" class="hint">Persona que recibe o retira.</span>
+                  <input id="chk-name" name="name" type="text" class="atelier-input" required minlength="2" autocomplete="name" placeholder="Ej. Sofía Mendoza" aria-describedby="chk-name-hint" data-error="chk-name-error">
+                  <div id="chk-name-error" class="error-msg">
+                    <span role="img" aria-label="Error">⚠</span> Escribe tu nombre completo.
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="chk-phone">WhatsApp</label>
+                  <span id="chk-phone-hint" class="hint">Para enviarte fotos reales antes de despachar.</span>
+                  <input id="chk-phone" name="phone" type="tel" inputmode="tel" class="atelier-input" required minlength="7" autocomplete="tel" placeholder="+1 809 555 0199" aria-describedby="chk-phone-hint" data-error="chk-phone-error">
+                  <div id="chk-phone-error" class="error-msg">
+                    <span role="img" aria-label="Error">⚠</span> Ingresa un WhatsApp válido (mínimo 7 dígitos).
+                  </div>
+                </div>
+
+                <div class="field field--full">
+                  <label for="chk-email">Correo electrónico</label>
+                  <span id="chk-email-hint" class="hint">Formato: tu@correo.com para enviarte respaldo.</span>
+                  <input id="chk-email" name="email" type="email" class="atelier-input" required autocomplete="email" placeholder="tu@correo.com" aria-describedby="chk-email-hint" data-error="chk-email-error">
+                  <div id="chk-email-error" class="error-msg">
+                    <span role="img" aria-label="Error">⚠</span> Ingresa un correo electrónico válido (ej. nombre@correo.com).
+                  </div>
+                </div>
+              </div>
+
+              <div class="wizard-nav-row">
+                <button type="button" class="editorial-action" data-chk-back="1">
+                  <span>← Volver a entrega</span>
+                </button>
+                <button id="chk-next-2" type="button" class="royal-plaque royal-plaque--sm">
+                  <span>Continuar al Cierre</span>
+                  <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Paso 3: Método de Pago y Sello Final -->
+            <div id="chk-step-3" class="wizard-pane" hidden>
+              <h3 class="wizard-pane__title" style="font-size:1.45rem;">Elige cómo prefieres sellar tu pedido</h3>
+              <p class="wizard-pane__sub" style="margin-bottom:1rem;">Recibirás tu código oficial AMT-2026 al confirmar.</p>
+
+              <div id="chk-recap-box" class="summary-ribbon" style="margin-bottom:1.15rem;"></div>
+
+              <div class="atelier-tile-grid atelier-tile-grid--3">
+                <label class="atelier-tile" style="padding:0.85rem 0.95rem;">
+                  <input type="radio" name="paymentMethod" value="Transferencia Bancaria" checked>
+                  <span class="atelier-tile__eyebrow">Directo</span>
+                  <strong style="font-size:1.1rem;">Transferencia</strong>
+                  <span class="desc">Datos bancarios al instante</span>
+                </label>
+                <label class="atelier-tile" style="padding:0.85rem 0.95rem;">
+                  <input type="radio" name="paymentMethod" value="Tarjeta de Crédito / Débito">
+                  <span class="atelier-tile__eyebrow">En Línea</span>
+                  <strong style="font-size:1.1rem;">Tarjeta</strong>
+                  <span class="desc">Enlace seguro con recibo</span>
+                </label>
+                <label class="atelier-tile" style="padding:0.85rem 0.95rem;">
+                  <input type="radio" name="paymentMethod" value="Cerrar directo con Alexa por WhatsApp">
+                  <span class="atelier-tile__eyebrow">Concierge</span>
+                  <strong style="font-size:1.1rem;">WhatsApp</strong>
+                  <span class="desc">Cierra directo con Alexa</span>
+                </label>
+              </div>
+
+              <div class="wizard-nav-row">
+                <button type="button" class="editorial-action" data-chk-back="2">
+                  <span>← Corregir mis datos</span>
+                </button>
+                <button type="submit" class="royal-plaque">
+                  <span>Sellar mi Pedido</span>
+                  <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
 
         <div id="checkout-receipt" class="receipt-card" hidden>
-          <span class="eyebrow">Comprobante Oficial</span>
-          <h3 style="font-size:1.75rem; margin-bottom:0.25rem;">¡Gracias por elegir Amatista!</h3>
-          <p style="margin:0; color:var(--ink-secondary); font-size:0.92rem;">Tu solicitud fue registrada y guardada en <strong>Mis Pedidos</strong>.</p>
-          <div id="receipt-code" class="confirmation-box__code">AMT-2026-0000</div>
+          <span class="royal-eyebrow">Certificado Oficial · Maison Amatista</span>
+          <h3 style="font-size:1.85rem; margin-bottom:0.25rem;">¡Gracias por elegir Amatista!</h3>
+          <p style="margin:0; color:var(--ink-secondary); font-size:0.92rem;">Tu solicitud ha sido sellada y guardada en <strong>Mi Historial</strong>.</p>
+          <div id="receipt-code" class="invitation-code">AMT-2026-0000</div>
           <div id="receipt-details"></div>
-          <div class="confirmation-box__actions">
-            <a id="receipt-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Enviar resumen por WhatsApp</a>
-            <button id="receipt-copy-btn" type="button" class="btn btn--secondary btn--sm">Copiar código</button>
-            <button id="receipt-done-btn" type="button" class="btn btn--ghost btn--sm">Volver al Showroom</button>
+          <div class="invitation-actions" style="justify-content:flex-start;">
+            <a id="receipt-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="royal-plaque royal-plaque--sm">
+              <span>Enviar resumen por WhatsApp</span>
+              <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
+            </a>
+            <button id="receipt-copy-btn" type="button" class="editorial-action">
+              <span>Copiar código</span>
+              <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+            </button>
+            <button id="receipt-done-btn" type="button" class="editorial-action">
+              <span>Volver a la Colección</span>
+            </button>
           </div>
         </div>
       </div>
     </div>
   </dialog>
 
-  <!-- Modal Historial de Pedidos, Reservas y Citas (#orders-dialog) -->
+  <!-- Modal Mi Historial (#orders-dialog) -->
   <dialog id="orders-dialog" class="modal-dialog modal-dialog--narrow" aria-labelledby="orders-dialog-title">
     <div class="dialog-shell">
       <div class="dialog-header">
         <div>
-          <span class="product-card__cat">Tu Historial Local</span>
-          <h2 id="orders-dialog-title">Mis Pedidos, Reservas y Citas</h2>
+          <span class="lookbook-plate__cat">Registro Personal</span>
+          <h2 id="orders-dialog-title">Mi Historial en la Maison</h2>
         </div>
-        <button id="orders-close-btn" type="button" class="icon-btn" aria-label="Cerrar historial">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <button id="orders-close-btn" type="button" class="jewel-close" aria-label="Cerrar historial">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>
       </div>
       <div id="orders-body" class="dialog-body"></div>
-    </div>
-  </dialog>
-
-  <!-- Drawer Lateral Izquierdo: Navegación Móvil (#mobile-nav-dialog) -->
-  <dialog id="mobile-nav-dialog" class="drawer-dialog drawer-dialog--left" aria-labelledby="mobile-nav-title">
-    <div class="dialog-shell">
-      <div class="dialog-header">
-        <div class="brand-lockup">
-          <span class="brand-medallion brand-medallion--sm">
-            <img src="assets/logo-medallion.jpg" alt="" width="1024" height="1024">
-          </span>
-          <span class="brand-lockup__text">
-            <span id="mobile-nav-title" class="brand-lockup__name">Amatista</span>
-            <span class="brand-lockup__sub">By Alexa</span>
-          </span>
-        </div>
-        <button id="mobile-nav-close-btn" type="button" class="icon-btn" aria-label="Cerrar menú">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M18 6 6 18M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-
-      <div class="dialog-body">
-        <nav aria-label="Menú móvil">
-          <ul id="mobile-nav-links" class="mobile-nav-list">
-            <li><a href="#showroom">Showroom de Pelucas</a></li>
-            <li><a href="#como-comprar">Cómo Comprar o Reservar</a></li>
-            <li><a href="#reservar">Agendar Cita Showroom</a></li>
-            <li><a href="#empaque">Empaque Oficial</a></li>
-            <li><a href="#cuidados">Cuidados de tu Peluca</a></li>
-          </ul>
-        </nav>
-      </div>
     </div>
   </dialog>
 

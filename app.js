@@ -1,16 +1,15 @@
 /* ==========================================================================
-   Amatista Premium Hair · By Alexa — Lógica del Showroom, Bolsa y Reservas
+   Maison Amatista · By Alexa — Lógica del Showroom, Experiencias Guiadas y Cofre
    ========================================================================== */
 
 /**
- * Configuración rápida de la marca (fácil de editar):
- * - whatsappPhone: coloca aquí el número de WhatsApp con código de país, sin "+" ni espacios (ej. "18095550199").
- *   Mientras esté vacío, los enlaces abren WhatsApp con el mensaje prellenado listo para enviar.
- * - currencyPrefix: prefijo de moneda mostrado en todo el showroom.
+ * Configuración rápida de la Maison (fácil de editar):
+ * - whatsappPhone: número de WhatsApp con código de país, sin "+" ni espacios (ej. "18095550199").
+ * - currencyPrefix: moneda mostrada en toda la colección.
  * - depositRate: porcentaje de abono para reservar (0.30 = 30%).
  */
 const AMATISTA_CONFIG = {
-  brandName: 'Amatista Premium Hair · By Alexa',
+  brandName: 'Maison Amatista · By Alexa',
   whatsappPhone: '',
   instagramHandle: '@amatista.premiumhair',
   currencyPrefix: 'US$',
@@ -33,7 +32,7 @@ const PRODUCTS = [
     alt: 'Peluca Imperial Body Wave 13x6 HD de cabello humano negro natural con ondas suaves',
     basePrice: 265,
     description:
-      'Nuestra firma estrella en ondas suaves con movimiento natural. Encaje HD ultra fino 13×6 que se funde con cualquier tono de piel sin dejar bordes visibles.',
+      'Nuestra firma insignia en ondas suaves con movimiento natural. Encaje HD ultra fino 13×6 que se funde con cualquier tono de piel sin dejar bordes visibles.',
     laceSpec: 'Encaje HD 13×6 Transparente',
     capSpec: 'Gorro Glueless Ajustable (S-M-L)',
     hairGrade: '100% Cabello Humano Virgen',
@@ -251,11 +250,12 @@ const PRODUCTS = [
 ];
 
 /* ==========================================================================
-   Utilidades de moneda, WhatsApp y almacenamiento local
+   Utilidades de moneda, fechas, WhatsApp y almacenamiento local
    ========================================================================== */
 const STORAGE_KEYS = {
   bag: 'amatista_bag_v1',
   orders: 'amatista_orders_v1',
+  guest: 'amatista_guest_v1',
 };
 
 function formatPrice(amount) {
@@ -287,8 +287,24 @@ function saveJson(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // Si localStorage está bloqueado, el estado sigue funcionando en memoria
+    // Continúa en memoria si el almacenamiento está restringido
   }
+}
+
+function saveGuestProfile(partial) {
+  const current = loadJson(STORAGE_KEYS.guest, {});
+  const updated = {
+    name: partial.name || current.name || '',
+    phone: partial.phone || current.phone || '',
+    email: partial.email || current.email || '',
+    address: partial.address || current.address || '',
+  };
+  saveJson(STORAGE_KEYS.guest, updated);
+  return updated;
+}
+
+function getGuestProfile() {
+  return loadJson(STORAGE_KEYS.guest, {});
 }
 
 function escapeHtml(text) {
@@ -298,6 +314,26 @@ function escapeHtml(text) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+function getUpcomingOpenDates(count = 5) {
+  const results = [];
+  const cursor = new Date();
+  const daysEs = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+  const monthsEs = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
+  while (results.length < count) {
+    cursor.setDate(cursor.getDate() + 1);
+    if (cursor.getDay() === 0) continue; // Domingos cerrado
+    const yyyy = cursor.getFullYear();
+    const mm = String(cursor.getMonth() + 1).padStart(2, '0');
+    const dd = String(cursor.getDate()).padStart(2, '0');
+    results.push({
+      iso: `${yyyy}-${mm}-${dd}`,
+      label: `${daysEs[cursor.getDay()]} ${dd} ${monthsEs[cursor.getMonth()]}`,
+    });
+  }
+  return results;
 }
 
 /* ==========================================================================
@@ -453,10 +489,10 @@ function initAccessibleValidation() {
       const el = e.target;
       if (!el?.matches?.('input, select, textarea')) return;
       if (!supportsNativeUserInvalid) {
-        const state = dirtyFallback.get(el) || { hasInteracted: false, hasBlurred: false };
-        state.hasBlurred = true;
-        dirtyFallback.set(el, state);
-        if (state.hasInteracted) {
+        const stateObj = dirtyFallback.get(el) || { hasInteracted: false, hasBlurred: false };
+        stateObj.hasBlurred = true;
+        dirtyFallback.set(el, stateObj);
+        if (stateObj.hasInteracted) {
           el.classList.toggle('user-invalid-fallback', !el.validity.valid);
         }
       }
@@ -471,10 +507,10 @@ function initAccessibleValidation() {
     if (el.classList.contains('user-invalid-fallback') && el.validity.valid) {
       el.classList.remove('user-invalid-fallback');
     } else if (!supportsNativeUserInvalid) {
-      const state = dirtyFallback.get(el) || { hasInteracted: false, hasBlurred: false };
-      state.hasInteracted = true;
-      dirtyFallback.set(el, state);
-      if (state.hasBlurred) {
+      const stateObj = dirtyFallback.get(el) || { hasInteracted: false, hasBlurred: false };
+      stateObj.hasInteracted = true;
+      dirtyFallback.set(el, stateObj);
+      if (stateObj.hasBlurred) {
         el.classList.toggle('user-invalid-fallback', !el.validity.valid);
       }
     }
@@ -489,10 +525,10 @@ function initAccessibleValidation() {
       if (el.classList.contains('user-invalid-fallback') && el.validity.valid) {
         el.classList.remove('user-invalid-fallback');
       } else if (!supportsNativeUserInvalid) {
-        const state = dirtyFallback.get(el) || { hasInteracted: false, hasBlurred: false };
-        state.hasInteracted = true;
-        dirtyFallback.set(el, state);
-        if (state.hasBlurred) {
+        const stateObj = dirtyFallback.get(el) || { hasInteracted: false, hasBlurred: false };
+        stateObj.hasInteracted = true;
+        dirtyFallback.set(el, stateObj);
+        if (stateObj.hasBlurred) {
           el.classList.toggle('user-invalid-fallback', !el.validity.valid);
         }
       }
@@ -531,12 +567,12 @@ function initAccessibleValidation() {
 }
 
 /**
- * Valida un formulario novalidate al hacer submit, disparando estados de error
- * y enfocando el primer campo inválido para lectores de pantalla y teclado.
+ * Valida únicamente los controles visibles y activos dentro de un paso o contenedor.
  */
-function validateFormOnSubmit(form) {
-  const controls = [...form.elements].filter(
-    (el) => el.matches?.('input, select, textarea') && !el.disabled && el.type !== 'radio' && el.type !== 'checkbox'
+function validateStepControls(containerEl) {
+  if (!containerEl) return true;
+  const controls = [...containerEl.querySelectorAll('input, select, textarea')].filter(
+    (el) => !el.disabled && el.type !== 'radio' && el.type !== 'checkbox' && el.offsetParent !== null
   );
   let firstInvalid = null;
 
@@ -560,7 +596,7 @@ function validateFormOnSubmit(form) {
 }
 
 /* ==========================================================================
-   Estado Global de la Aplicación
+   Estado Global de la Maison
    ========================================================================== */
 const state = {
   category: 'all',
@@ -576,11 +612,18 @@ const state = {
     densityIndex: 0,
     shadeIndex: 0,
   },
+  concierge: {
+    step: 1,
+    maxReached: 1,
+    intent: '',
+    product: '',
+    date: '',
+    dateLabel: '',
+    time: '',
+  },
+  checkoutStep: 1,
 };
 
-/* ==========================================================================
-   Toast
-   ========================================================================== */
 let toastTimer;
 function showToast(message) {
   const toast = document.getElementById('toast');
@@ -594,7 +637,7 @@ function showToast(message) {
 }
 
 /* ==========================================================================
-   Renderizado del Catálogo y Filtros
+   Capítulo II — Catálogo Editorial (.lookbook-grid)
    ========================================================================== */
 function getFilteredProducts() {
   const q = state.search.trim().toLowerCase();
@@ -638,6 +681,15 @@ function updateCategoryCounts() {
   });
 }
 
+function syncFilterButtons() {
+  document.querySelectorAll('#category-tabs .silk-tab').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.category === state.category));
+  });
+  document.querySelectorAll('#texture-pills .texture-link').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.texture === state.texture));
+  });
+}
+
 function renderCatalog() {
   const grid = document.getElementById('product-grid');
   const statusEl = document.getElementById('catalog-status');
@@ -646,15 +698,18 @@ function renderCatalog() {
   const items = getFilteredProducts();
   statusEl.textContent =
     items.length === 1
-      ? 'Mostrando 1 pieza de colección'
-      : `Mostrando ${items.length} piezas de colección`;
+      ? 'Mostrando 1 pieza de la Maison'
+      : `Mostrando ${items.length} piezas de la Maison`;
 
   if (items.length === 0) {
     grid.innerHTML = `
       <div class="empty-catalog">
-        <h3 style="margin-bottom:0.4rem;">No encontramos piezas con ese filtro</h3>
-        <p style="margin:0 0 1rem; color:var(--ink-secondary);">Prueba limpiar la búsqueda o ver toda la colección de Amatista.</p>
-        <button id="reset-filters-btn" type="button" class="btn btn--secondary btn--sm">Ver todo el showroom</button>
+        <h3 style="margin-bottom:0.45rem;">No encontramos piezas con esa selección</h3>
+        <p style="margin:0 0 1.25rem; color:var(--ink-secondary);">Explora nuevamente toda la curaduría disponible en el salón.</p>
+        <button id="reset-filters-btn" type="button" class="editorial-action">
+          <span>Ver toda la colección</span>
+          <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+        </button>
       </div>
     `;
     document.getElementById('reset-filters-btn')?.addEventListener('click', () => {
@@ -673,36 +728,39 @@ function renderCatalog() {
   grid.innerHTML = items
     .map((p) => {
       const deposit = calcDeposit(p.basePrice);
-      const badgeClass = p.availability === 'reserva' ? 'product-card__badge product-card__badge--reserve' : 'product-card__badge';
-      const shadeDots = p.shades
-        .map((s) => `<span class="shade-dot" style="background-color:${escapeHtml(s.hex)}" title="${escapeHtml(s.name)}"></span>`)
+      const tagClass = p.availability === 'reserva' ? 'lookbook-plate__tag lookbook-plate__tag--reserve' : 'lookbook-plate__tag';
+      const shadeJewels = p.shades
+        .map((s) => `<span class="shade-jewel" style="background-color:${escapeHtml(s.hex)}" title="${escapeHtml(s.name)}"></span>`)
         .join('');
       const shadeText = p.shades.length === 1 ? '1 tono' : `${p.shades.length} tonos`;
 
       return `
-        <article class="product-card" data-product-id="${escapeHtml(p.id)}">
-          <div class="product-card__media" data-open-qv="${escapeHtml(p.id)}" data-mode="compra" role="button" tabindex="0" aria-label="Ver detalles de ${escapeHtml(p.name)}">
+        <article class="lookbook-plate" data-product-id="${escapeHtml(p.id)}">
+          <div class="lookbook-plate__media" data-open-qv="${escapeHtml(p.id)}" data-mode="compra" role="button" tabindex="0" aria-label="Descubrir ${escapeHtml(p.name)} en el probador">
             <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.alt)}" loading="lazy" width="896" height="1200">
-            <span class="${badgeClass}">${escapeHtml(p.badge)}</span>
-            <span class="product-card__quickview-pill">Vista rápida</span>
+            <span class="${tagClass}">${escapeHtml(p.badge)}</span>
+            <span class="lookbook-plate__veil">Descubrir en el probador ◇</span>
           </div>
-          <div class="product-card__body">
-            <span class="product-card__cat">${escapeHtml(p.categoryLabel)} · ${escapeHtml(p.texture)}</span>
-            <h3 class="product-card__title">${escapeHtml(p.name)}</h3>
-            <p class="product-card__specs">${escapeHtml(p.laceSpec)} · ${escapeHtml(p.lengths[0].label)} a ${escapeHtml(p.lengths[p.lengths.length - 1].label)}</p>
-            <div class="product-card__shades">
-              ${shadeDots}
-              <span class="product-card__shades-label">${escapeHtml(shadeText)}</span>
+          <span class="lookbook-plate__cat">${escapeHtml(p.categoryLabel)} · ${escapeHtml(p.texture)}</span>
+          <h3 class="lookbook-plate__title">${escapeHtml(p.name)}</h3>
+          <p class="lookbook-plate__specs">${escapeHtml(p.laceSpec)} · ${escapeHtml(p.lengths[0].label)} a ${escapeHtml(p.lengths[p.lengths.length - 1].label)}</p>
+          <div class="lookbook-plate__shades">
+            ${shadeJewels}
+            <span class="lookbook-plate__shades-label">${escapeHtml(shadeText)}</span>
+          </div>
+          <div class="lookbook-plate__footer">
+            <div class="lookbook-plate__price-row">
+              <span class="lookbook-plate__price">Desde ${formatPrice(p.basePrice)}</span>
+              <span class="lookbook-plate__deposit">Aparta 30%: ${formatPrice(deposit)}</span>
             </div>
-            <div class="product-card__pricing">
-              <div class="product-card__price-row">
-                <span class="product-card__price">Desde ${formatPrice(p.basePrice)}</span>
-                <span class="product-card__deposit">Reserva 30%: ${formatPrice(deposit)}</span>
-              </div>
-            </div>
-            <div class="product-card__actions">
-              <button type="button" class="btn btn--primary btn--sm" data-open-qv="${escapeHtml(p.id)}" data-mode="compra">Elegir y Comprar</button>
-              <button type="button" class="btn btn--secondary btn--sm" data-open-qv="${escapeHtml(p.id)}" data-mode="reserva">Reservar 30%</button>
+            <div class="lookbook-plate__actions">
+              <button type="button" class="editorial-action" data-open-qv="${escapeHtml(p.id)}" data-mode="compra">
+                <span>Personalizar</span>
+                <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+              </button>
+              <button type="button" class="editorial-action" data-open-qv="${escapeHtml(p.id)}" data-mode="reserva">
+                <span>Apartar 30% →</span>
+              </button>
             </div>
           </div>
         </article>
@@ -711,17 +769,8 @@ function renderCatalog() {
     .join('');
 }
 
-function syncFilterButtons() {
-  document.querySelectorAll('#category-tabs .filter-chip').forEach((btn) => {
-    btn.setAttribute('aria-pressed', String(btn.dataset.category === state.category));
-  });
-  document.querySelectorAll('#texture-pills .texture-pill').forEach((btn) => {
-    btn.setAttribute('aria-pressed', String(btn.dataset.texture === state.texture));
-  });
-}
-
 /* ==========================================================================
-   Configurador Vista Rápida (#product-dialog)
+   El Probador Privado (#product-dialog)
    ========================================================================== */
 function getQuickViewComputed() {
   const product = PRODUCTS.find((p) => p.id === state.quickView.productId);
@@ -755,7 +804,7 @@ function renderQuickView() {
   document.getElementById('qv-lengths').innerHTML = product.lengths
     .map(
       (len, idx) => `
-      <button type="button" class="opt-pill" data-qv-length="${idx}" aria-pressed="${idx === state.quickView.lengthIndex}">
+      <button type="button" class="opt-tile" data-qv-length="${idx}" aria-pressed="${idx === state.quickView.lengthIndex}">
         ${escapeHtml(len.label)}${len.delta > 0 ? ` (+${formatPrice(len.delta)})` : ''}
       </button>
     `
@@ -766,7 +815,7 @@ function renderQuickView() {
   document.getElementById('qv-densities').innerHTML = product.densities
     .map(
       (den, idx) => `
-      <button type="button" class="opt-pill" data-qv-density="${idx}" aria-pressed="${idx === state.quickView.densityIndex}">
+      <button type="button" class="opt-tile" data-qv-density="${idx}" aria-pressed="${idx === state.quickView.densityIndex}">
         ${escapeHtml(den.label)}${den.delta > 0 ? ` (+${formatPrice(den.delta)})` : ''}
       </button>
     `
@@ -777,8 +826,8 @@ function renderQuickView() {
   document.getElementById('qv-shades').innerHTML = product.shades
     .map(
       (sh, idx) => `
-      <button type="button" class="opt-pill" data-qv-shade="${idx}" aria-pressed="${idx === state.quickView.shadeIndex}">
-        <span class="opt-pill__swatch" style="background-color:${escapeHtml(sh.hex)}"></span>
+      <button type="button" class="opt-tile" data-qv-shade="${idx}" aria-pressed="${idx === state.quickView.shadeIndex}">
+        <span class="shade-jewel" style="background-color:${escapeHtml(sh.hex)}"></span>
         ${escapeHtml(sh.name)}
       </button>
     `
@@ -787,15 +836,16 @@ function renderQuickView() {
 
   document.getElementById('qv-total-price').textContent = formatPrice(unitPrice);
   const balanceRow = document.getElementById('qv-balance-row');
+  const buyNowLabel = document.getElementById('qv-buy-now-label');
   if (state.quickView.mode === 'reserva') {
     balanceRow.hidden = false;
     document.getElementById('qv-balance-due').textContent = formatPrice(balance);
     document.getElementById('qv-due-label').textContent = 'Abono para reservar hoy (30%)';
-    document.getElementById('qv-buy-now-btn').textContent = 'Reservar Ahora';
+    if (buyNowLabel) buyNowLabel.textContent = 'Reservar Ahora';
   } else {
     balanceRow.hidden = true;
     document.getElementById('qv-due-label').textContent = 'Total a pagar hoy';
-    document.getElementById('qv-buy-now-btn').textContent = 'Comprar Ahora';
+    if (buyNowLabel) buyNowLabel.textContent = 'Adquirir Ahora';
   }
   document.getElementById('qv-due-today').textContent = formatPrice(dueToday);
 
@@ -849,13 +899,13 @@ function addCurrentQuickViewToBag() {
   renderBag();
   showToast(
     mode === 'reserva'
-      ? `Reserva (30%) añadida a tu bolsa: ${product.name}`
-      : `Añadido a tu bolsa: ${product.name}`
+      ? `Apartado (30%) guardado en tu Cofre: ${product.name}`
+      : `Guardado en tu Cofre Amatista: ${product.name}`
   );
 }
 
 /* ==========================================================================
-   Bolsa de Compra y Reserva (#bag-dialog)
+   Mi Cofre Amatista (#bag-dialog)
    ========================================================================== */
 function getBagTotals() {
   let itemCount = 0;
@@ -886,9 +936,8 @@ function persistBag() {
 function renderBag() {
   const totals = getBagTotals();
   document.getElementById('bag-count').textContent = String(totals.itemCount);
-  document.getElementById('bag-subtotal').textContent = formatPrice(totals.dueToday);
   document.getElementById('bag-subtitle').textContent =
-    totals.itemCount === 1 ? '1 pieza seleccionada' : `${totals.itemCount} piezas seleccionadas`;
+    totals.itemCount === 1 ? '1 pieza en tu cofre' : `${totals.itemCount} piezas en tu cofre`;
 
   const bagBody = document.getElementById('bag-body');
   const bagFooter = document.getElementById('bag-footer');
@@ -900,14 +949,17 @@ function renderBag() {
         <span class="brand-medallion brand-medallion--lg" style="margin:0 auto 1rem;">
           <img src="assets/logo-medallion.jpg" alt="" width="1024" height="1024">
         </span>
-        <h3>Tu bolsa Amatista está vacía</h3>
-        <p style="color:var(--ink-secondary); margin:0 0 1.25rem;">Explora nuestras pelucas HD Lace y extensiones para comprar al instante o apartar con el 30%.</p>
-        <button id="bag-browse-btn" type="button" class="btn btn--primary btn--sm">Explorar Showroom</button>
+        <h3>Tu Cofre Amatista aguarda</h3>
+        <p style="color:var(--ink-secondary); margin:0 0 1.4rem;">Explora la colección para adquirir al instante o apartar tu corona con el 30%.</p>
+        <button id="bag-browse-btn" type="button" class="royal-plaque royal-plaque--sm">
+          <span>Descubrir la Colección</span>
+          <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
+        </button>
       </div>
     `;
     document.getElementById('bag-browse-btn')?.addEventListener('click', () => {
       closeTopLayer(document.getElementById('bag-dialog'));
-      document.getElementById('showroom')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('coleccion')?.scrollIntoView({ behavior: 'smooth' });
     });
     return;
   }
@@ -945,7 +997,7 @@ function renderBag() {
                   </div>
                 </div>
                 <div style="margin-top:0.45rem;">
-                  <button type="button" class="remove-link" data-bag-remove="${idx}">Eliminar</button>
+                  <button type="button" class="remove-link" data-bag-remove="${idx}">Retirar del cofre</button>
                 </div>
               </div>
             </article>
@@ -967,8 +1019,180 @@ function renderBag() {
 }
 
 /* ==========================================================================
-   Checkout y Comprobante Oficial (#checkout-dialog)
+   Capítulo III — Experiencia Privada Guiada en 4 Pasos (#concierge-wizard)
    ========================================================================== */
+function renderConciergePieces() {
+  const grid = document.getElementById('concierge-piece-grid');
+  if (!grid) return;
+  const piecesHtml = PRODUCTS.map(
+    (p) => `
+      <button type="button" class="piece-tile" data-concierge-piece="${escapeHtml(p.name)}" aria-pressed="${state.concierge.product === p.name}">
+        <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.alt)}" loading="lazy" width="896" height="1200">
+        <div class="piece-tile__info">
+          <strong>${escapeHtml(p.name)}</strong>
+          <span>Desde ${formatPrice(p.basePrice)}</span>
+        </div>
+      </button>
+    `
+  ).join('');
+
+  grid.innerHTML = `
+    ${piecesHtml}
+    <button type="button" class="piece-tile piece-tile--open" data-concierge-piece="Asesoría abierta — Quiero descubrir varias opciones" aria-pressed="${state.concierge.product === 'Asesoría abierta — Quiero descubrir varias opciones'}">
+      <div class="piece-tile__info">
+        <span style="display:block; margin-bottom:0.4rem;">◇</span>
+        <strong>Déjame descubrirlo junto a Alexa</strong>
+        <span>Asesoría abierta comparando texturas y largos</span>
+      </div>
+    </button>
+  `;
+}
+
+function renderConciergeDateSlots() {
+  const container = document.getElementById('concierge-date-slots');
+  const customInput = document.getElementById('concierge-custom-date');
+  if (!container) return;
+
+  const dates = getUpcomingOpenDates(5);
+  if (customInput) {
+    customInput.min = new Date().toISOString().split('T')[0];
+  }
+
+  container.innerHTML = dates
+    .map(
+      (d) => `
+      <button type="button" class="slot-tile" data-date-slot="${escapeHtml(d.iso)}" data-date-label="${escapeHtml(d.label)}" aria-pressed="${state.concierge.date === d.iso}">
+        ${escapeHtml(d.label)}
+      </button>
+    `
+    )
+    .join('');
+}
+
+function refreshConciergeAutofillBanner() {
+  const bar = document.getElementById('concierge-autofill-bar');
+  const label = document.getElementById('concierge-autofill-label');
+  if (!bar || !label) return;
+  const guest = getGuestProfile();
+  if (guest.name || guest.phone) {
+    bar.hidden = false;
+    label.textContent = guest.name
+      ? `Bienvenida de nuevo, ${guest.name}. ¿Autocompletamos tu nombre y WhatsApp?`
+      : '¿Deseas autocompletar tus datos guardados?';
+  } else {
+    bar.hidden = true;
+  }
+}
+
+function goToConciergeStep(stepNum) {
+  state.concierge.step = stepNum;
+  if (stepNum > state.concierge.maxReached) {
+    state.concierge.maxReached = stepNum;
+  }
+
+  const label = document.getElementById('concierge-step-label');
+  const fill = document.getElementById('concierge-progress-fill');
+  if (label) label.textContent = `Paso 0${stepNum} de 04`;
+  if (fill) fill.style.width = `${stepNum * 25}%`;
+
+  for (let i = 1; i <= 4; i++) {
+    const pane = document.getElementById(`concierge-step-${i}`);
+    if (pane) pane.hidden = i !== stepNum;
+  }
+  document.getElementById('concierge-confirmation').hidden = true;
+
+  document.querySelectorAll('#concierge-breadcrumbs .wizard-crumb').forEach((btn) => {
+    const target = Number(btn.dataset.conciergeJump);
+    btn.classList.toggle('is-current', target === stepNum);
+    btn.classList.toggle('is-completed', target < stepNum || (target <= state.concierge.maxReached && target !== stepNum));
+  });
+
+  if (stepNum === 4) {
+    const ribbon = document.getElementById('concierge-summary-ribbon');
+    if (ribbon) {
+      ribbon.innerHTML = `
+        <strong>Experiencia:</strong> ${escapeHtml(state.concierge.intent)} ·
+        <strong>Pieza:</strong> ${escapeHtml(state.concierge.product)} ·
+        <strong>Cita:</strong> ${escapeHtml(state.concierge.dateLabel || state.concierge.date)} (${escapeHtml(state.concierge.time)})
+      `;
+    }
+    refreshConciergeAutofillBanner();
+  }
+}
+
+function handleConciergeSubmit(event) {
+  event.preventDefault();
+  const step4El = document.getElementById('concierge-step-4');
+  if (!validateStepControls(step4El)) return;
+
+  const name = document.getElementById('concierge-name').value.trim();
+  const phone = document.getElementById('concierge-phone').value.trim();
+  const notes = document.getElementById('concierge-notes').value.trim();
+
+  saveGuestProfile({ name, phone });
+
+  const code = `CITA-AMT-${Math.floor(1000 + Math.random() * 9000)}`;
+  const dateDisplay = state.concierge.dateLabel || state.concierge.date;
+  const record = {
+    id: code,
+    kind: 'appointment',
+    typeLabel: state.concierge.intent || 'Experiencia Showroom',
+    createdAt: new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }),
+    product: state.concierge.product,
+    date: dateDisplay,
+    time: state.concierge.time,
+    customerName: name,
+    customerPhone: phone,
+    notes,
+  };
+
+  state.orders.unshift(record);
+  saveJson(STORAGE_KEYS.orders, state.orders);
+  updateOrdersBadge();
+
+  const waMessage = [
+    `Hola Alexa! Acabo de reservar mi experiencia privada en Maison Amatista:`,
+    `Código de invitación: ${code}`,
+    `Experiencia: ${state.concierge.intent}`,
+    `Pieza elegida: ${state.concierge.product}`,
+    `Fecha y hora: ${dateDisplay} · ${state.concierge.time}`,
+    `Nombre: ${name} (${phone})`,
+    notes ? `Detalles: ${notes}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  document.getElementById('appt-code-display').textContent = code;
+  document.getElementById('appt-summary-text').textContent = `${name}, te esperamos el ${dateDisplay} (${state.concierge.time}) · ${state.concierge.product}.`;
+  document.getElementById('appt-whatsapp-link').href = buildWhatsAppUrl(waMessage);
+
+  document.getElementById('concierge-step-4').hidden = true;
+  document.getElementById('concierge-confirmation').hidden = false;
+  showToast(`Invitación ${code} confirmada`);
+}
+
+/* ==========================================================================
+   Cierre Guiado en 3 Pasos & Certificado Oficial (#checkout-dialog)
+   ========================================================================== */
+function renderCheckoutPickupQuickDates() {
+  const container = document.getElementById('chk-pickup-quick-dates');
+  const input = document.getElementById('chk-pickup-date');
+  if (!container) return;
+
+  const dates = getUpcomingOpenDates(4);
+  if (input) input.min = new Date().toISOString().split('T')[0];
+
+  container.innerHTML = dates
+    .map(
+      (d) => `
+      <button type="button" class="slot-tile" data-chk-date="${escapeHtml(d.iso)}" aria-pressed="false">
+        ${escapeHtml(d.label)}
+      </button>
+    `
+    )
+    .join('');
+}
+
 function syncDeliveryFields() {
   const selected = document.querySelector('input[name="deliveryType"]:checked')?.value || 'envio';
   const addressWrap = document.getElementById('chk-address-wrap');
@@ -999,9 +1223,61 @@ function syncDeliveryFields() {
   syncAria(pickupInput);
 }
 
+function refreshCheckoutAutofillBanner() {
+  const bar = document.getElementById('chk-autofill-bar');
+  const label = document.getElementById('chk-autofill-label');
+  if (!bar || !label) return;
+  const guest = getGuestProfile();
+  if (guest.name || guest.phone || guest.email) {
+    bar.hidden = false;
+    label.textContent = guest.name
+      ? `Bienvenida de nuevo, ${guest.name}. ¿Autocompletar tus datos guardados?`
+      : '¿Deseas autocompletar tus datos guardados?';
+  } else {
+    bar.hidden = true;
+  }
+}
+
+function goToCheckoutStep(stepNum) {
+  state.checkoutStep = stepNum;
+  const label = document.getElementById('chk-step-label');
+  const fill = document.getElementById('chk-progress-fill');
+  if (label) label.textContent = `Paso 0${stepNum} de 03`;
+  if (fill) fill.style.width = `${(stepNum / 3) * 100}%`;
+
+  for (let i = 1; i <= 3; i++) {
+    const pane = document.getElementById(`chk-step-${i}`);
+    if (pane) pane.hidden = i !== stepNum;
+  }
+
+  document.querySelectorAll('#chk-breadcrumbs .wizard-crumb').forEach((btn) => {
+    const target = Number(btn.dataset.chkJump);
+    btn.classList.toggle('is-current', target === stepNum);
+    btn.classList.toggle('is-completed', target < stepNum);
+  });
+
+  if (stepNum === 2) {
+    refreshCheckoutAutofillBanner();
+  }
+
+  if (stepNum === 3) {
+    const deliveryType = document.querySelector('input[name="deliveryType"]:checked')?.value || 'envio';
+    const deliveryText =
+      deliveryType === 'envio'
+        ? `Envío a ${document.getElementById('chk-address').value.trim()}`
+        : `Prueba / Retiro en Showroom (${document.getElementById('chk-pickup-date').value})`;
+    const name = document.getElementById('chk-name').value.trim();
+    const phone = document.getElementById('chk-phone').value.trim();
+    document.getElementById('chk-recap-box').innerHTML = `
+      <strong>Titular:</strong> ${escapeHtml(name)} (${escapeHtml(phone)})<br>
+      <strong>Entrega:</strong> ${escapeHtml(deliveryText)}
+    `;
+  }
+}
+
 function openCheckoutDialog() {
   if (state.bag.length === 0) {
-    showToast('Agrega primero una peluca o extensión a tu bolsa.');
+    showToast('Guarda primero una pieza en tu Cofre Amatista.');
     return;
   }
   const totals = getBagTotals();
@@ -1011,7 +1287,7 @@ function openCheckoutDialog() {
   strip.innerHTML = `
     <div class="price-summary-row">
       <span>${totals.itemCount} ${totals.itemCount === 1 ? 'pieza seleccionada' : 'piezas seleccionadas'}</span>
-      <strong>Total: ${formatPrice(totals.totalValue)}</strong>
+      <strong>Valor total: ${formatPrice(totals.totalValue)}</strong>
     </div>
     ${
       totals.balanceDue > 0
@@ -1024,28 +1300,46 @@ function openCheckoutDialog() {
     </div>
   `;
 
-  document.getElementById('checkout-form').hidden = false;
+  document.getElementById('checkout-wizard').hidden = false;
   document.getElementById('checkout-receipt').hidden = true;
+
+  // Pre-rellena dirección si ya se usó anteriormente y está vacía
+  const guest = getGuestProfile();
+  const addrEl = document.getElementById('chk-address');
+  if (guest.address && addrEl && !addrEl.value.trim()) {
+    addrEl.value = guest.address;
+  }
+
+  renderCheckoutPickupQuickDates();
   syncDeliveryFields();
+  goToCheckoutStep(1);
   openTopLayer(document.getElementById('checkout-dialog'));
 }
 
 function handleCheckoutSubmit(event) {
   event.preventDefault();
-  const form = event.currentTarget;
-  if (!validateFormOnSubmit(form)) return;
+  if (!validateStepControls(document.getElementById('chk-step-3'))) return;
   if (state.bag.length === 0) return;
 
+  const form = event.currentTarget;
   const formData = new FormData(form);
   const deliveryType = formData.get('deliveryType') || 'envio';
   const paymentMethod = formData.get('paymentMethod') || 'Transferencia Bancaria';
   const customerName = String(formData.get('name') || '').trim();
   const customerPhone = String(formData.get('phone') || '').trim();
   const customerEmail = String(formData.get('email') || '').trim();
+  const rawAddress = String(formData.get('address') || '').trim();
   const deliveryInfo =
     deliveryType === 'envio'
-      ? `Envío a: ${String(formData.get('address') || '').trim()}`
+      ? `Envío a: ${rawAddress}`
       : `Retiro / Prueba en Showroom el ${String(formData.get('pickupDate') || '').trim()}`;
+
+  saveGuestProfile({
+    name: customerName,
+    phone: customerPhone,
+    email: customerEmail,
+    address: rawAddress,
+  });
 
   const totals = getBagTotals();
   const code = `AMT-2026-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -1080,8 +1374,8 @@ function handleCheckoutSubmit(event) {
     .join('\n');
 
   const waMessage = [
-    `Hola Alexa! Acabo de generar mi solicitud en el Showroom Amatista:`,
-    `Código: ${code}`,
+    `Hola Alexa! Acabo de sellar mi pedido en Maison Amatista:`,
+    `Certificado: ${code}`,
     `Cliente: ${customerName} (${customerPhone})`,
     `${deliveryInfo}`,
     `Método: ${paymentMethod}`,
@@ -1104,8 +1398,8 @@ function handleCheckoutSubmit(event) {
         .join('')}
     </ul>
     <p style="margin:0 0 0.35rem; font-size:0.88rem;"><strong>Modalidad:</strong> ${escapeHtml(deliveryInfo)}</p>
-    <p style="margin:0 0 0.35rem; font-size:0.88rem;"><strong>Pago:</strong> ${escapeHtml(paymentMethod)}</p>
-    <p style="margin:0; font-size:0.95rem; color:var(--amethyst-deep);"><strong>A pagar hoy: ${formatPrice(totals.dueToday)}</strong>${
+    <p style="margin:0 0 0.35rem; font-size:0.88rem;"><strong>Cierre:</strong> ${escapeHtml(paymentMethod)}</p>
+    <p style="margin:0; font-size:0.95rem; color:var(--amethyst-imperial);"><strong>A pagar hoy: ${formatPrice(totals.dueToday)}</strong>${
       totals.balanceDue > 0 ? ` · Saldo restante: ${formatPrice(totals.balanceDue)}` : ''
     }</p>
   `;
@@ -1118,92 +1412,24 @@ function handleCheckoutSubmit(event) {
   updateOrdersBadge();
 
   form.reset();
-  form.hidden = true;
+  document.getElementById('checkout-wizard').hidden = true;
   document.getElementById('checkout-receipt').hidden = false;
-  showToast(`Pedido ${code} confirmado con éxito`);
+  showToast(`Certificado ${code} emitido con éxito`);
 }
 
 /* ==========================================================================
-   Cita Privada en Showroom (#reservar)
-   ========================================================================== */
-function populateAppointmentOptions() {
-  const select = document.getElementById('appt-product');
-  if (!select) return;
-  const optionsHtml = PRODUCTS.map(
-    (p) => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)} (Desde ${formatPrice(p.basePrice)})</option>`
-  ).join('');
-  select.innerHTML = `
-    <option value="">Selecciona una opción...</option>
-    ${optionsHtml}
-    <option value="Asesoría abierta de pelucas y extensiones">Asesoría abierta — Quiero ver varias opciones</option>
-  `;
-
-  const todayStr = new Date().toISOString().split('T')[0];
-  const apptDate = document.getElementById('appt-date');
-  const chkPickupDate = document.getElementById('chk-pickup-date');
-  if (apptDate) apptDate.min = todayStr;
-  if (chkPickupDate) chkPickupDate.min = todayStr;
-}
-
-function handleAppointmentSubmit(event) {
-  event.preventDefault();
-  const form = event.currentTarget;
-  if (!validateFormOnSubmit(form)) return;
-
-  const data = new FormData(form);
-  const product = String(data.get('product') || '').trim();
-  const date = String(data.get('date') || '').trim();
-  const time = String(data.get('time') || '').trim();
-  const name = String(data.get('name') || '').trim();
-  const phone = String(data.get('phone') || '').trim();
-  const notes = String(data.get('notes') || '').trim();
-
-  const code = `CITA-AMT-${Math.floor(1000 + Math.random() * 9000)}`;
-  const record = {
-    id: code,
-    kind: 'appointment',
-    typeLabel: 'Cita Showroom',
-    createdAt: new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }),
-    product,
-    date,
-    time,
-    customerName: name,
-    customerPhone: phone,
-    notes,
-  };
-
-  state.orders.unshift(record);
-  saveJson(STORAGE_KEYS.orders, state.orders);
-  updateOrdersBadge();
-
-  const waMessage = [
-    `Hola Alexa! Agendé una cita privada en el Showroom Amatista:`,
-    `Código de cita: ${code}`,
-    `Pieza de interés: ${product}`,
-    `Fecha y hora: ${date} a las ${time}`,
-    `Nombre: ${name} (${phone})`,
-    notes ? `Detalles: ${notes}` : '',
-  ]
-    .filter(Boolean)
-    .join('\n');
-
-  document.getElementById('appt-code-display').textContent = code;
-  document.getElementById('appt-summary-text').textContent = `${name}, te esperamos el ${date} (${time}) para ver: ${product}.`;
-  document.getElementById('appt-whatsapp-link').href = buildWhatsAppUrl(waMessage);
-
-  form.hidden = true;
-  document.getElementById('appointment-confirmation').hidden = false;
-  showToast(`Cita ${code} reservada en showroom`);
-}
-
-/* ==========================================================================
-   Historial de Pedidos, Reservas y Citas (#orders-dialog)
+   Mi Historial (#orders-dialog)
    ========================================================================== */
 function updateOrdersBadge() {
   const pill = document.getElementById('orders-count');
-  if (!pill) return;
-  pill.textContent = String(state.orders.length);
-  pill.hidden = state.orders.length === 0;
+  const salonNote = document.getElementById('salon-orders-note');
+  if (pill) {
+    pill.textContent = String(state.orders.length);
+    pill.hidden = state.orders.length === 0;
+  }
+  if (salonNote) {
+    salonNote.textContent = `(${state.orders.length})`;
+  }
 }
 
 function renderOrdersHistory() {
@@ -1213,8 +1439,8 @@ function renderOrdersHistory() {
   if (state.orders.length === 0) {
     container.innerHTML = `
       <div class="bag-empty">
-        <h3>Aún no tienes pedidos ni citas</h3>
-        <p style="color:var(--ink-secondary); margin:0;">Cuando compres, reserves una peluca con el 30% o agendes cita en showroom, aparecerá aquí con su código oficial.</p>
+        <h3>Tu historial está vacío</h3>
+        <p style="color:var(--ink-secondary); margin:0;">Cuando adquieras, apartes con el 30% o reserves una experiencia privada, aparecerá aquí con su código oficial.</p>
       </div>
     `;
     return;
@@ -1267,60 +1493,102 @@ function renderOrdersHistory() {
 }
 
 /* ==========================================================================
+   Encabezado flotante y Hilo de Capítulos
+   ========================================================================== */
+function initScrollNavigation() {
+  const header = document.getElementById('maison-header');
+  const updateHeaderScroll = () => {
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 24);
+  };
+  updateHeaderScroll();
+  window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+
+  const railLinks = [...document.querySelectorAll('.chapter-rail__link')];
+  const sections = ['top', 'coleccion', 'experiencia', 'empaque', 'cuidados']
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && sections.length && railLinks.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            railLinks.forEach((link) => {
+              link.setAttribute('aria-current', String(link.dataset.chapter === entry.target.id));
+            });
+          }
+        }
+      },
+      { rootMargin: '-40% 0px -45% 0px', threshold: 0 }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+  }
+}
+
+/* ==========================================================================
    Inicialización y Eventos
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
   initAccessibleValidation();
+  initScrollNavigation();
   updateCategoryCounts();
   renderCatalog();
   renderBag();
   updateOrdersBadge();
-  populateAppointmentOptions();
+  renderConciergePieces();
+  renderConciergeDateSlots();
+  goToConciergeStep(1);
 
   const footerWa = document.getElementById('footer-whatsapp-link');
   if (footerWa) {
-    footerWa.href = buildWhatsAppUrl('Hola Alexa, me gustaría asesoría sobre las pelucas y extensiones de Amatista.');
+    footerWa.href = buildWhatsAppUrl('Hola Alexa, me gustaría asesoría privada sobre las piezas de Maison Amatista.');
   }
 
-  // Registrar diálogos y drawers con comportamiento Modern Web Guidance
+  // Registrar diálogos en Top Layer
+  const salonMenuDialog = document.getElementById('salon-menu-dialog');
   const productDialog = document.getElementById('product-dialog');
   const bagDialog = document.getElementById('bag-dialog');
   const checkoutDialog = document.getElementById('checkout-dialog');
   const ordersDialog = document.getElementById('orders-dialog');
-  const mobileNavDialog = document.getElementById('mobile-nav-dialog');
 
-  [productDialog, bagDialog, checkoutDialog, ordersDialog, mobileNavDialog].forEach(wireDialogBehavior);
+  [salonMenuDialog, productDialog, bagDialog, checkoutDialog, ordersDialog].forEach(wireDialogBehavior);
 
-  // Botones de apertura / cierre
+  // Velo Real del Salón (#salon-menu-dialog)
+  document.getElementById('open-salon-menu-btn')?.addEventListener('click', () => openTopLayer(salonMenuDialog));
+  document.getElementById('salon-menu-close-btn')?.addEventListener('click', () => closeTopLayer(salonMenuDialog));
+  document.querySelectorAll('#salon-veil-links a').forEach((link) => {
+    link.addEventListener('click', () => closeTopLayer(salonMenuDialog));
+  });
+  document.getElementById('salon-open-orders-btn')?.addEventListener('click', async () => {
+    await closeTopLayer(salonMenuDialog);
+    renderOrdersHistory();
+    openTopLayer(ordersDialog);
+  });
+
+  // Botones generales de encabezado y pie
   document.getElementById('qv-close-btn')?.addEventListener('click', () => closeTopLayer(productDialog));
   document.getElementById('bag-close-btn')?.addEventListener('click', () => closeTopLayer(bagDialog));
   document.getElementById('checkout-close-btn')?.addEventListener('click', () => closeTopLayer(checkoutDialog));
   document.getElementById('orders-close-btn')?.addEventListener('click', () => closeTopLayer(ordersDialog));
-  document.getElementById('mobile-nav-close-btn')?.addEventListener('click', () => closeTopLayer(mobileNavDialog));
 
   document.getElementById('open-bag-btn')?.addEventListener('click', () => {
     renderBag();
     openTopLayer(bagDialog);
   });
 
-  document.getElementById('open-orders-btn')?.addEventListener('click', () => {
+  const openOrdersModal = () => {
     renderOrdersHistory();
     openTopLayer(ordersDialog);
-  });
-
-  document.getElementById('open-mobile-nav-btn')?.addEventListener('click', () => {
-    openTopLayer(mobileNavDialog);
-  });
-
-  document.querySelectorAll('#mobile-nav-links a').forEach((link) => {
-    link.addEventListener('click', () => closeTopLayer(mobileNavDialog));
-  });
+  };
+  document.getElementById('open-orders-btn')?.addEventListener('click', openOrdersModal);
+  document.getElementById('footer-orders-btn')?.addEventListener('click', openOrdersModal);
 
   document.getElementById('hero-featured-btn')?.addEventListener('click', () => {
     openQuickView('imperial-bodywave', 'compra');
   });
 
-  // Filtros de categoría, textura, búsqueda y orden
+  // Filtros de Colección
   document.getElementById('category-tabs')?.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-category]');
     if (!btn) return;
@@ -1347,7 +1615,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderCatalog();
   });
 
-  // Apertura de Vista Rápida desde las tarjetas
+  // Apertura del Probador Privado
   const grid = document.getElementById('product-grid');
   grid?.addEventListener('click', (e) => {
     const trigger = e.target.closest('[data-open-qv]');
@@ -1362,7 +1630,7 @@ document.addEventListener('DOMContentLoaded', () => {
     openQuickView(trigger.dataset.openQv, trigger.dataset.mode || 'compra');
   });
 
-  // Interacciones dentro del Configurador Vista Rápida
+  // El Probador Privado
   document.getElementById('qv-mode-buy')?.addEventListener('click', () => {
     state.quickView.mode = 'compra';
     renderQuickView();
@@ -1404,7 +1672,7 @@ document.addEventListener('DOMContentLoaded', () => {
     openCheckoutDialog();
   });
 
-  // Interacciones dentro de Mi Bolsa
+  // Mi Cofre Amatista
   document.getElementById('bag-body')?.addEventListener('click', (e) => {
     const modeBtn = e.target.closest('[data-bag-mode]');
     if (modeBtn) {
@@ -1447,9 +1715,197 @@ document.addEventListener('DOMContentLoaded', () => {
     openCheckoutDialog();
   });
 
-  // Checkout
+  // 4-Step Concierge Wizard
+  const wizard = document.getElementById('concierge-wizard');
+  wizard?.addEventListener('click', (e) => {
+    const intentBtn = e.target.closest('[data-intent]');
+    if (intentBtn) {
+      state.concierge.intent = intentBtn.dataset.intent;
+      document.querySelectorAll('#concierge-step-1 [data-intent]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === intentBtn));
+      });
+      goToConciergeStep(2);
+      return;
+    }
+
+    const pieceBtn = e.target.closest('[data-concierge-piece]');
+    if (pieceBtn) {
+      state.concierge.product = pieceBtn.dataset.conciergePiece;
+      document.querySelectorAll('[data-concierge-piece]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === pieceBtn));
+      });
+      goToConciergeStep(3);
+      return;
+    }
+
+    const dateBtn = e.target.closest('[data-date-slot]');
+    if (dateBtn) {
+      state.concierge.date = dateBtn.dataset.dateSlot;
+      state.concierge.dateLabel = dateBtn.dataset.dateLabel;
+      document.getElementById('concierge-custom-date').value = state.concierge.date;
+      document.querySelectorAll('[data-date-slot]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === dateBtn));
+      });
+      if (state.concierge.date && state.concierge.time) {
+        goToConciergeStep(4);
+      }
+      return;
+    }
+
+    const timeBtn = e.target.closest('[data-time-slot]');
+    if (timeBtn) {
+      state.concierge.time = timeBtn.dataset.timeSlot;
+      document.querySelectorAll('[data-time-slot]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === timeBtn));
+      });
+      if (state.concierge.date && state.concierge.time) {
+        goToConciergeStep(4);
+      } else {
+        showToast('Selecciona también un día disponible');
+      }
+      return;
+    }
+
+    const backBtn = e.target.closest('[data-concierge-back]');
+    if (backBtn) {
+      goToConciergeStep(Number(backBtn.dataset.conciergeBack));
+      return;
+    }
+
+    const jumpBtn = e.target.closest('[data-concierge-jump]');
+    if (jumpBtn) {
+      const target = Number(jumpBtn.dataset.conciergeJump);
+      if (target <= state.concierge.maxReached) {
+        goToConciergeStep(target);
+      }
+    }
+  });
+
+  document.getElementById('concierge-custom-date')?.addEventListener('change', (e) => {
+    const val = e.target.value;
+    if (!val) return;
+    state.concierge.date = val;
+    state.concierge.dateLabel = val;
+    document.querySelectorAll('[data-date-slot]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.dateSlot === val));
+    });
+    if (state.concierge.time) {
+      goToConciergeStep(4);
+    }
+  });
+
+  document.getElementById('concierge-to-step4-btn')?.addEventListener('click', () => {
+    if (!state.concierge.date) {
+      showToast('Elige un día para tu visita');
+      return;
+    }
+    if (!state.concierge.time) {
+      showToast('Elige tu horario preferido');
+      return;
+    }
+    goToConciergeStep(4);
+  });
+
+  document.getElementById('concierge-autofill-btn')?.addEventListener('click', () => {
+    const guest = getGuestProfile();
+    const nameEl = document.getElementById('concierge-name');
+    const phoneEl = document.getElementById('concierge-phone');
+    if (guest.name && nameEl) {
+      nameEl.value = guest.name;
+      nameEl.classList.remove('user-invalid-fallback');
+      syncAria(nameEl);
+    }
+    if (guest.phone && phoneEl) {
+      phoneEl.value = guest.phone;
+      phoneEl.classList.remove('user-invalid-fallback');
+      syncAria(phoneEl);
+    }
+    showToast('Datos autocompletados');
+  });
+
+  document.getElementById('concierge-form')?.addEventListener('submit', handleConciergeSubmit);
+
+  document.getElementById('appt-new-btn')?.addEventListener('click', () => {
+    document.getElementById('concierge-form').reset();
+    state.concierge = { step: 1, maxReached: 1, intent: '', product: '', date: '', dateLabel: '', time: '' };
+    document.querySelectorAll('#concierge-step-1 [data-intent]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    renderConciergePieces();
+    renderConciergeDateSlots();
+    document.querySelectorAll('[data-time-slot]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    goToConciergeStep(1);
+  });
+
+  // 3-Step Guided Checkout
   document.querySelectorAll('input[name="deliveryType"]').forEach((radio) => {
     radio.addEventListener('change', syncDeliveryFields);
+  });
+
+  document.getElementById('chk-city-chips')?.addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-city]');
+    if (!chip) return;
+    const addrEl = document.getElementById('chk-address');
+    const city = chip.dataset.city;
+    const current = addrEl.value.trim();
+    if (!current) {
+      addrEl.value = `${city}, `;
+    } else if (!current.toLowerCase().includes(city.toLowerCase())) {
+      addrEl.value = `${current.replace(/,\s*$/, '')}, ${city}`;
+    }
+    addrEl.focus();
+    syncAria(addrEl);
+  });
+
+  document.getElementById('chk-pickup-quick-dates')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-chk-date]');
+    if (!btn) return;
+    const input = document.getElementById('chk-pickup-date');
+    input.value = btn.dataset.chkDate;
+    document.querySelectorAll('[data-chk-date]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
+    input.classList.remove('user-invalid-fallback');
+    syncAria(input);
+  });
+
+  document.getElementById('chk-next-1')?.addEventListener('click', () => {
+    if (!validateStepControls(document.getElementById('chk-step-1'))) return;
+    goToCheckoutStep(2);
+  });
+
+  document.getElementById('chk-next-2')?.addEventListener('click', () => {
+    if (!validateStepControls(document.getElementById('chk-step-2'))) return;
+    goToCheckoutStep(3);
+  });
+
+  document.querySelectorAll('[data-chk-back]').forEach((btn) => {
+    btn.addEventListener('click', () => goToCheckoutStep(Number(btn.dataset.chkBack)));
+  });
+
+  document.querySelectorAll('#chk-breadcrumbs .wizard-crumb').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = Number(btn.dataset.chkJump);
+      if (target < state.checkoutStep) {
+        goToCheckoutStep(target);
+      }
+    });
+  });
+
+  document.getElementById('chk-autofill-btn')?.addEventListener('click', () => {
+    const guest = getGuestProfile();
+    const fields = [
+      ['chk-name', guest.name],
+      ['chk-phone', guest.phone],
+      ['chk-email', guest.email],
+    ];
+    fields.forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el && val) {
+        el.value = val;
+        el.classList.remove('user-invalid-fallback');
+        syncAria(el);
+      }
+    });
+    showToast('Tus datos han sido completados');
   });
 
   document.getElementById('checkout-form')?.addEventListener('submit', handleCheckoutSubmit);
@@ -1466,14 +1922,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('receipt-done-btn')?.addEventListener('click', () => {
     closeTopLayer(checkoutDialog);
-  });
-
-  // Formulario de Cita Showroom
-  document.getElementById('appointment-form')?.addEventListener('submit', handleAppointmentSubmit);
-  document.getElementById('appt-new-btn')?.addEventListener('click', () => {
-    const form = document.getElementById('appointment-form');
-    form.reset();
-    form.hidden = false;
-    document.getElementById('appointment-confirmation').hidden = true;
   });
 });
