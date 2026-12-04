@@ -49,6 +49,15 @@
   --header-h: 78px;
   --whisper-h: 38px;
   --chrome-h: calc(var(--header-h) + var(--whisper-h));
+
+  /* Radios orgánicos Atelier (curvas concéntricas + squircle progresivo) */
+  --radius-xs: 10px;
+  --radius-sm: 12px;
+  --radius-md: 14px;
+  --radius-card: 18px;
+  --radius-lg: 22px;
+  --radius-frame: 24px;
+  --radius-pill: 999px;
 }
 
 *,
@@ -293,7 +302,8 @@ p,
   gap: 0.7rem;
   min-height: 48px;
   padding: 0.85rem 1.85rem;
-  border: none;
+  border: 1px solid rgba(230, 204, 166, 0.56);
+  border-radius: var(--radius-sm);
   background: linear-gradient(135deg, #4B235A 0%, #2F133B 100%);
   color: var(--bg-pearl);
   font-size: 0.78rem;
@@ -302,17 +312,7 @@ p,
   text-transform: uppercase;
   cursor: pointer;
   white-space: nowrap;
-  clip-path: polygon(
-    10px 0,
-    calc(100% - 10px) 0,
-    100% 10px,
-    100% calc(100% - 10px),
-    calc(100% - 10px) 100%,
-    10px 100%,
-    0 calc(100% - 10px),
-    0 10px
-  );
-  box-shadow: inset 0 0 0 1px rgba(230, 204, 166, 0.5);
+  box-shadow: 0 14px 28px -16px rgba(43, 19, 54, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   overflow: hidden;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
 }
@@ -355,7 +355,8 @@ p,
 .royal-plaque--gold {
   background: linear-gradient(135deg, #ECD5B3 0%, #C59B5E 100%);
   color: var(--bg-obsidian);
-  box-shadow: inset 0 0 0 1px rgba(12, 9, 15, 0.22);
+  border-color: rgba(12, 9, 15, 0.22);
+  box-shadow: 0 12px 24px -16px rgba(12, 9, 15, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .royal-plaque--gold .royal-plaque__ornament,
@@ -454,7 +455,7 @@ p,
   width: 44px;
   height: 44px;
   flex-shrink: 0;
-  border-radius: 2px;
+  border-radius: 50%;
   border: 1px solid var(--border-gold);
   background: transparent;
   color: var(--amethyst-imperial);
@@ -637,10 +638,10 @@ p,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 22px;
+  min-width: 24px;
   height: 22px;
-  padding-inline: 0.32rem;
-  border-radius: 2px;
+  padding-inline: 0.4rem;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--border-gold);
   background-color: var(--bg-blush-lilac);
   color: var(--amethyst-imperial);
@@ -922,7 +923,7 @@ p,
   background-color: var(--bg-pearl);
   color: var(--ink-primary);
   border: 1px solid var(--border-gold);
-  border-radius: 2px;
+  border-radius: var(--radius-lg);
   box-shadow: 0 18px 42px -12px rgba(24, 12, 30, 0.28), inset 0 0 0 1px rgba(230, 204, 166, 0.35);
   opacity: 0;
   translate: 0 8px;
@@ -1042,7 +1043,7 @@ body:has(dialog[open]) .atelier-dock {
     bottom: max(0.85rem, env(safe-area-inset-bottom, 0px));
     padding: 0.25rem 0.65rem;
     border: 1px solid var(--border-gold);
-    border-radius: 2px;
+    border-radius: var(--radius-md);
     box-shadow: 0 14px 36px -10px rgba(24, 12, 30, 0.24), inset 0 0 0 1px rgba(230, 204, 166, 0.28);
   }
 
@@ -1283,7 +1284,7 @@ body:has(dialog[open]) .chapter-whisper {
 .chapter-jump-popover {
   width: min(300px, calc(100dvw - 24px));
   padding: 0.45rem;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border-gold);
   background: linear-gradient(165deg, var(--surface-card) 0%, var(--bg-pearl) 100%);
   box-shadow: 0 24px 56px -18px rgba(43, 19, 54, 0.3);
@@ -1335,7 +1336,7 @@ body:has(dialog[open]) .chapter-whisper {
   gap: 0.65rem;
   min-height: 44px;
   padding: 0.45rem 0.85rem;
-  border-radius: 10px;
+  border-radius: var(--radius-xs);
   text-decoration: none;
   font-family: var(--font-display);
   font-size: 1.08rem;
@@ -1566,6 +1567,7 @@ body:has(dialog[open]) .chapter-whisper {
   position: relative;
   padding: 0.65rem;
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-frame);
   background-color: var(--bg-pearl);
   box-shadow: var(--shadow-atelier);
 }
@@ -1574,6 +1576,7 @@ body:has(dialog[open]) .chapter-whisper {
   position: relative;
   overflow: hidden;
   aspect-ratio: 3 / 4;
+  border-radius: calc(var(--radius-frame) - 8px);
   background-color: var(--bg-orchid-silk);
 }
 
@@ -1611,6 +1614,7 @@ body:has(dialog[open]) .chapter-whisper {
   background-color: rgba(251, 247, 253, 0.94);
   backdrop-filter: blur(10px);
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
   text-align: left;
   cursor: pointer;
   transition: transform 0.25s ease, border-color 0.25s ease;
@@ -2120,6 +2124,7 @@ body:has(dialog[open]) .chapter-whisper {
   aspect-ratio: 3 / 4;
   background-color: var(--bg-blush-lilac);
   border: 1px solid var(--border-soft);
+  border-radius: var(--radius-card);
   overflow: hidden;
   cursor: pointer;
   margin-bottom: 1rem;
@@ -2154,7 +2159,8 @@ body:has(dialog[open]) .chapter-whisper {
   position: absolute;
   top: 0.75rem;
   left: 0.75rem;
-  padding: 0.28rem 0.65rem;
+  padding: 0.3rem 0.78rem;
+  border-radius: var(--radius-pill);
   background-color: rgba(251, 247, 253, 0.93);
   border: 1px solid var(--border-gold);
   font-size: 0.66rem;
@@ -2307,6 +2313,7 @@ body:has(dialog[open]) .chapter-whisper {
   position: absolute;
   inset: 12px;
   border: 1px solid rgba(230, 204, 166, 0.38);
+  border-radius: var(--radius-xs);
   pointer-events: none;
 }
 
@@ -2373,6 +2380,7 @@ body:has(dialog[open]) .chapter-whisper {
   text-align: center;
   padding: 3.5rem 1.5rem;
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-card);
   background-color: var(--surface-card);
 }
 
@@ -2388,6 +2396,7 @@ body:has(dialog[open]) .chapter-whisper {
 
 .manifesto-frame {
   border: 1px solid rgba(230, 204, 166, 0.35);
+  border-radius: var(--radius-lg);
   padding: clamp(1.35rem, 5vw, 3.75rem);
   min-width: 0;
 }
@@ -2484,6 +2493,7 @@ body:has(dialog[open]) .chapter-whisper {
   margin-inline: auto;
   background-color: var(--surface-card);
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-atelier);
   padding: clamp(1.2rem, 4vw, 3rem);
   min-width: 0;
@@ -2634,7 +2644,7 @@ body:has(dialog[open]) .chapter-whisper {
   text-align: left;
   gap: 0.35rem;
   padding: 1.15rem 1.2rem;
-  border-radius: 2px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border-gold);
   background-color: var(--bg-pearl);
   cursor: pointer;
@@ -2716,7 +2726,7 @@ body:has(dialog[open]) .chapter-whisper {
   flex-direction: column;
   text-align: left;
   padding: 0;
-  border-radius: 2px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border-gold);
   background-color: var(--bg-pearl);
   overflow: hidden;
@@ -2798,7 +2808,7 @@ body:has(dialog[open]) .chapter-whisper {
 .slot-tile {
   min-height: 44px;
   padding: 0.55rem 1rem;
-  border-radius: 2px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border-gold);
   background-color: var(--bg-pearl);
   font-size: 0.84rem;
@@ -2833,6 +2843,7 @@ body:has(dialog[open]) .chapter-whisper {
 .summary-ribbon {
   background-color: var(--bg-blush-lilac);
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
   padding: 0.9rem 1.1rem;
   margin-bottom: 1.35rem;
   font-size: 0.88rem;
@@ -2852,6 +2863,7 @@ body:has(dialog[open]) .chapter-whisper {
   padding: 0.75rem 1rem;
   background-color: rgba(230, 204, 166, 0.22);
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
   margin-bottom: 1.25rem;
   font-size: 0.85rem;
 }
@@ -2927,6 +2939,7 @@ textarea.atelier-input {
 :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
   border-bottom-color: var(--danger);
   background-color: var(--danger-bg);
+  border-radius: 8px 8px 0 0;
   padding-inline: 0.5rem;
 }
 
@@ -2948,6 +2961,7 @@ textarea.atelier-input {
 
 .invitation-card {
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
   background: linear-gradient(180deg, var(--bg-pearl) 0%, var(--bg-blush-lilac) 100%);
   padding: clamp(1.5rem, 3.5vw, 2.5rem);
   text-align: center;
@@ -2962,6 +2976,7 @@ textarea.atelier-input {
   padding: 0.45rem 1rem;
   background-color: var(--surface-card);
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-xs);
   color: var(--amethyst-imperial);
   margin-block: 0.75rem 1rem;
 }
@@ -2993,6 +3008,8 @@ textarea.atelier-input {
 .packaging-card {
   background-color: var(--surface-card);
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-card);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
@@ -3085,12 +3102,13 @@ textarea.atelier-input {
   padding: 1.35rem;
   background-color: var(--surface-card);
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-card);
 }
 
 .care-item__icon {
   width: 44px;
   height: 44px;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--gold-foil);
   background-color: var(--bg-pearl);
   color: var(--amethyst-imperial);
@@ -3385,7 +3403,8 @@ dialog.modal-dialog {
   margin: auto;
   width: min(100% - 1.5rem, 900px);
   max-height: min(94dvh, 880px);
-  border-radius: 2px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
   border: 1px solid var(--border-gold);
   box-shadow: var(--shadow-modal);
   opacity: 0;
@@ -3418,7 +3437,8 @@ dialog.drawer-dialog {
   width: min(100vw, 460px);
   height: 100dvh;
   max-height: 100dvh;
-  border-radius: 0;
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  overflow: hidden;
   border-left: 1px solid var(--border-gold);
   box-shadow: var(--shadow-modal);
   opacity: 0;
@@ -3426,6 +3446,12 @@ dialog.drawer-dialog {
   transition-duration: 0.32s;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   transition-behavior: allow-discrete;
+}
+
+@media (max-width: 460px) {
+  dialog.drawer-dialog {
+    border-radius: 0;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -3521,6 +3547,7 @@ dialog.salon-veil[open]:where(:not([data-closing])) {
   margin: clamp(0.65rem, 2vw, 1.5rem);
   height: calc(100% - clamp(1.3rem, 4vw, 3rem));
   border: 1px solid rgba(230, 204, 166, 0.38);
+  border-radius: var(--radius-md);
   padding: clamp(1rem, 3.6vw, 2.5rem);
   display: flex;
   flex-direction: column;
@@ -3838,6 +3865,7 @@ dialog.salon-veil[open]:where(:not([data-closing])) {
 .quickview-photo {
   grid-column: 1;
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
   background-color: var(--bg-blush-lilac);
   aspect-ratio: 3 / 4;
   overflow: hidden;
@@ -3963,7 +3991,7 @@ dialog.salon-veil[open]:where(:not([data-closing])) {
 .opt-tile {
   min-height: 40px;
   padding: 0.35rem 0.8rem;
-  border-radius: 2px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border-gold);
   background-color: var(--surface-card);
   color: var(--ink-primary);
@@ -3990,6 +4018,7 @@ dialog.salon-veil[open]:where(:not([data-closing])) {
 .price-summary-box {
   background-color: var(--bg-blush-lilac);
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
   padding: 0.7rem 0.95rem;
   margin-bottom: 0.75rem;
 }
@@ -4155,6 +4184,7 @@ dialog.salon-veil[open]:where(:not([data-closing])) {
   padding: 0.95rem;
   background-color: var(--surface-card);
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
 }
 
 .bag-item__img {
@@ -4163,6 +4193,7 @@ dialog.salon-veil[open]:where(:not([data-closing])) {
   object-fit: cover;
   object-position: center top;
   background-color: var(--bg-blush-lilac);
+  border-radius: var(--radius-sm);
 }
 
 .bag-item__title {
@@ -4188,7 +4219,7 @@ dialog.salon-veil[open]:where(:not([data-closing])) {
 .mini-mode-btn {
   padding: 0.24rem 0.6rem;
   min-height: 36px;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--border-gold);
   background-color: var(--bg-pearl);
   font-size: 0.72rem;
@@ -4215,6 +4246,8 @@ dialog.salon-veil[open]:where(:not([data-closing])) {
   display: inline-flex;
   align-items: center;
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
   background-color: var(--bg-pearl);
 }
 
@@ -4313,8 +4346,8 @@ dialog.salon-veil[open]:where(:not([data-closing])) {
 
 .city-chip {
   min-height: 36px;
-  padding: 0.3rem 0.65rem;
-  border-radius: 2px;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--border-gold);
   background-color: var(--bg-blush-lilac);
   font-size: 0.74rem;
@@ -4330,6 +4363,7 @@ dialog.salon-veil[open]:where(:not([data-closing])) {
 .receipt-card {
   background: linear-gradient(180deg, var(--bg-pearl) 0%, var(--bg-blush-lilac) 100%);
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-card);
   padding: 1.65rem;
 }
 
@@ -4352,6 +4386,7 @@ dialog.salon-veil[open]:where(:not([data-closing])) {
 .order-history-card {
   background-color: var(--surface-card);
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-card);
   padding: 1.05rem 1.2rem;
 }
 
@@ -4365,8 +4400,8 @@ dialog.salon-veil[open]:where(:not([data-closing])) {
 
 .status-tag {
   display: inline-block;
-  padding: 0.22rem 0.65rem;
-  border-radius: 2px;
+  padding: 0.24rem 0.78rem;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--border-gold);
   font-size: 0.72rem;
   font-weight: 700;
@@ -4404,7 +4439,7 @@ dialog.salon-veil[open]:where(:not([data-closing])) {
   z-index: 60;
   max-width: min(92vw, 370px);
   padding: 0.9rem 1.25rem;
-  border-radius: 2px;
+  border-radius: var(--radius-md);
   background-color: var(--bg-obsidian);
   color: var(--bg-pearl);
   border: 1px solid var(--gold-foil);
@@ -4448,6 +4483,8 @@ dialog.salon-veil[open]:where(:not([data-closing])) {
   grid-template-columns: 1fr;
   background-color: var(--surface-card);
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
   box-shadow: var(--shadow-atelier);
   margin-bottom: 2.5rem;
 }
@@ -4636,6 +4673,8 @@ dialog.salon-veil[open]:where(:not([data-closing])) {
   flex-direction: column;
   background-color: var(--surface-card);
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-card);
+  overflow: hidden;
   transition: box-shadow 0.28s ease, transform 0.28s ease;
 }
 
@@ -4783,6 +4822,7 @@ dialog.reader-dialog {
   object-fit: cover;
   object-position: center center;
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-card);
   margin-bottom: 1.75rem;
 }
 
@@ -4808,6 +4848,7 @@ dialog.reader-dialog {
   padding: 1.35rem 1.5rem;
   background-color: var(--bg-blush-lilac);
   border-left: 3px solid var(--gold-foil);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
 }
 
 .reader-quote p {
@@ -4832,6 +4873,7 @@ dialog.reader-dialog {
   padding: 1.25rem 1.35rem;
   background-color: var(--surface-card);
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-card);
 }
 
 .reader-checklist h4 {
@@ -4881,6 +4923,7 @@ dialog.reader-dialog {
   padding: 1.15rem 1.25rem;
   background-color: var(--surface-card);
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-card);
 }
 
 .reader-step-num {
@@ -4924,6 +4967,8 @@ dialog.reader-dialog {
 .donts-box {
   padding: 1.25rem;
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-card);
+  overflow: hidden;
   background-color: var(--surface-card);
 }
 
@@ -4981,6 +5026,7 @@ dialog.reader-dialog {
   max-inline-size: 100%;
   container-type: inline-size;
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-card);
   background-color: var(--surface-card);
   margin: 1.65rem 0;
 }
@@ -5068,6 +5114,7 @@ dialog.reader-dialog {
     width: 100%;
     box-sizing: border-box;
     border: 1px solid var(--border-gold);
+    border-radius: var(--radius-md);
     margin-bottom: 0.75rem;
   }
 
@@ -5078,6 +5125,8 @@ dialog.reader-dialog {
   .journal-table tr {
     margin-block-end: 1rem;
     border: 1px solid var(--border-gold);
+    border-radius: var(--radius-md);
+    overflow: hidden;
     background-color: var(--surface-card);
   }
 
@@ -5141,6 +5190,7 @@ dialog.reader-dialog {
   padding: 1.25rem;
   background-color: var(--bg-blush-lilac);
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-card);
   margin-top: 2.25rem;
 }
 
@@ -5157,6 +5207,7 @@ dialog.reader-dialog {
   object-fit: cover;
   object-position: center top;
   border: 1px solid var(--border-gold);
+  border-radius: var(--radius-sm);
   flex-shrink: 0;
 }
 
@@ -5192,7 +5243,7 @@ dialog.reader-dialog {
 .coverage-card {
   background: linear-gradient(160deg, var(--surface-card) 0%, var(--bg-pearl) 100%);
   border: 1px solid var(--border-gold);
-  border-radius: 18px;
+  border-radius: var(--radius-card);
   padding: 1.65rem 1.45rem;
   box-shadow: var(--shadow-atelier);
   display: flex;
@@ -5236,7 +5287,7 @@ dialog.reader-dialog {
   margin: 2.6rem auto 0;
   background: var(--surface-card);
   border: 1px solid var(--border-gold);
-  border-radius: 22px;
+  border-radius: var(--radius-lg);
   padding: clamp(1.25rem, 3vw, 2.3rem);
   box-shadow: var(--shadow-atelier);
 }
@@ -5386,7 +5437,7 @@ dialog.reader-dialog {
   padding: 0.65rem 0.95rem;
   border: 1px solid var(--border-gold);
   border-bottom: 1.5px solid var(--gold-foil);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   background: linear-gradient(160deg, var(--surface-card) 0%, var(--bg-pearl) 100%);
   color: var(--ink-primary);
   font-family: var(--font-sans);
@@ -5479,7 +5530,7 @@ dialog.reader-dialog {
   overflow-y: auto;
   padding: 0.92rem 0.95rem 0.82rem;
   border: 1px solid var(--border-gold);
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   background:
     radial-gradient(circle at top right, rgba(230, 204, 166, 0.22), transparent 55%),
     linear-gradient(165deg, var(--surface-card) 0%, var(--bg-pearl) 100%);
@@ -5903,4 +5954,65 @@ dialog.reader-dialog {
   outline: 2px solid var(--amethyst-imperial);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+/* Curvas continuas tipo superelipse (con respaldo limpio a border-radius estándar) */
+@supports (corner-shape: squircle) {
+  :is(
+    .royal-plaque,
+    .royal-frame,
+    .royal-frame__inner,
+    .hero-placard,
+    .lookbook-plate__media,
+    .lookbook-plate__media--atelier::before,
+    .empty-catalog,
+    .manifesto-frame,
+    .concierge-shell,
+    .atelier-tile,
+    .piece-tile,
+    .slot-tile,
+    .summary-ribbon,
+    .autofill-banner,
+    .invitation-card,
+    .invitation-code,
+    .packaging-card,
+    .care-item,
+    .care-item__icon,
+    dialog.modal-dialog,
+    dialog.drawer-dialog,
+    .salon-veil__frame,
+    .quickview-photo,
+    .opt-tile,
+    .price-summary-box,
+    .bag-item,
+    .bag-item__img,
+    .mini-mode-btn,
+    .qty-stepper,
+    .receipt-card,
+    .order-history-card,
+    .toast,
+    .journal-feature,
+    .journal-card,
+    .reader-hero-img,
+    .reader-checklist,
+    .reader-step-card,
+    .dos-box,
+    .donts-box,
+    .journal-table-wrapper,
+    .reader-bridge,
+    .reader-bridge__img,
+    .coverage-card,
+    .faq-shell,
+    .atelier-dock,
+    .atelier-prefs-popover,
+    .chapter-jump-popover,
+    .chapter-jump__link,
+    .royal-dp-trigger,
+    .royal-dp-popover,
+    .royal-dp-day,
+    .royal-dp-year-bar,
+    .royal-dp-month-pill
+  ) {
+    corner-shape: squircle;
+  }
 }
