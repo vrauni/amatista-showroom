@@ -367,15 +367,46 @@
     </div>
   </header>
 
-  <!-- Hilo de Capítulos Vertical (Escritorio) -->
-  <nav class="chapter-rail" aria-label="Capítulos de la Maison" data-i18n-aria="nav.railLabel">
-    <a href="#top" class="chapter-rail__link" data-chapter="top" aria-current="true" title="I. Maison Amatista" data-i18n-title="nav.rail1">I</a>
-    <a href="#coleccion" class="chapter-rail__link" data-chapter="coleccion" title="II. La Colección" data-i18n-title="nav.rail2">II</a>
-    <a href="#experiencia" class="chapter-rail__link" data-chapter="experiencia" title="III. Tu Experiencia" data-i18n-title="nav.rail3">III</a>
-    <a href="#diario" class="chapter-rail__link" data-chapter="diario" title="IV. El Diario de Alexa" data-i18n-title="nav.rail4">IV</a>
-    <a href="#empaque" class="chapter-rail__link" data-chapter="empaque" title="V. El Empaque" data-i18n-title="nav.rail5">V</a>
-    <a href="#cuidados" class="chapter-rail__link" data-chapter="cuidados" title="VI. Cuidados Reales" data-i18n-title="nav.rail6">VI</a>
-  </nav>
+  <!-- Hilo Editorial Flotante de Capítulos -->
+  <div id="chapter-whisper" class="chapter-whisper" aria-hidden="true">
+    <nav class="chapter-whisper__desktop" aria-label="Capítulos de la Maison" data-i18n-aria="nav.railLabel">
+      <a href="#top" class="chapter-whisper__link" data-chapter="top" aria-current="location"><span class="chapter-whisper__num">I</span><span class="chapter-whisper__name" data-i18n="nav.ch1">La Maison</span></a>
+      <span class="chapter-whisper__sep" aria-hidden="true">◇</span>
+      <a href="#coleccion" class="chapter-whisper__link" data-chapter="coleccion"><span class="chapter-whisper__num">II</span><span class="chapter-whisper__name" data-i18n="nav.ch2">La Colección</span></a>
+      <span class="chapter-whisper__sep" aria-hidden="true">◇</span>
+      <a href="#experiencia" class="chapter-whisper__link" data-chapter="experiencia"><span class="chapter-whisper__num">III</span><span class="chapter-whisper__name" data-i18n="nav.ch3">Experiencia</span></a>
+      <span class="chapter-whisper__sep" aria-hidden="true">◇</span>
+      <a href="#diario" class="chapter-whisper__link" data-chapter="diario"><span class="chapter-whisper__num">IV</span><span class="chapter-whisper__name" data-i18n="nav.ch4">El Diario</span></a>
+      <span class="chapter-whisper__sep" aria-hidden="true">◇</span>
+      <a href="#empaque" class="chapter-whisper__link" data-chapter="empaque"><span class="chapter-whisper__num">V</span><span class="chapter-whisper__name" data-i18n="nav.ch5">Empaque</span></a>
+      <span class="chapter-whisper__sep" aria-hidden="true">◇</span>
+      <a href="#cuidados" class="chapter-whisper__link" data-chapter="cuidados"><span class="chapter-whisper__num">VI</span><span class="chapter-whisper__name" data-i18n="nav.ch6">Cuidados</span></a>
+      <span class="chapter-whisper__sep" aria-hidden="true">◇</span>
+      <a href="#cobertura" class="chapter-whisper__link" data-chapter="cobertura"><span class="chapter-whisper__num">VII</span><span class="chapter-whisper__name" data-i18n="nav.ch7">Cobertura</span></a>
+    </nav>
+
+    <button id="chapter-whisper-trigger" type="button" class="chapter-whisper__mobile-trigger" style="anchor-name: --chapter-whisper-trigger;" popovertarget="chapter-jump-popover" aria-expanded="false" aria-label="Abrir índice de capítulos de la Maison" data-i18n-aria="nav.openChaptersAria">
+      <span class="chapter-whisper__diamond" aria-hidden="true">◇</span>
+      <span id="chapter-whisper-roman" class="chapter-whisper__mobile-roman">II</span>
+      <span class="chapter-whisper__dot" aria-hidden="true">·</span>
+      <span id="chapter-whisper-title" class="chapter-whisper__mobile-title">La Colección</span>
+      <svg class="chapter-whisper__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M6 9l6 6 6-6"></path>
+      </svg>
+    </button>
+
+    <nav id="chapter-jump-popover" popover="auto" class="chapter-jump-popover" style="position-anchor: --chapter-whisper-trigger;" aria-label="Índice editorial de capítulos" data-i18n-aria="nav.chapterIndexAria">
+      <a href="#top" class="chapter-jump__link" data-chapter="top" aria-current="location"><span class="chapter-jump__roman">I</span><span class="chapter-jump__label" data-i18n="nav.ch1Full">Inicio · La Maison</span><span class="chapter-jump__mark" aria-hidden="true">◆</span></a>
+      <a href="#coleccion" class="chapter-jump__link" data-chapter="coleccion"><span class="chapter-jump__roman">II</span><span class="chapter-jump__label" data-i18n="nav.ch2Full">La Colección</span><span class="chapter-jump__mark" aria-hidden="true">◆</span></a>
+      <a href="#experiencia" class="chapter-jump__link" data-chapter="experiencia"><span class="chapter-jump__roman">III</span><span class="chapter-jump__label" data-i18n="nav.ch3Full">Experiencia Privada</span><span class="chapter-jump__mark" aria-hidden="true">◆</span></a>
+      <a href="#diario" class="chapter-jump__link" data-chapter="diario"><span class="chapter-jump__roman">IV</span><span class="chapter-jump__label" data-i18n="nav.ch4Full">El Diario de Alexa</span><span class="chapter-jump__mark" aria-hidden="true">◆</span></a>
+      <a href="#empaque" class="chapter-jump__link" data-chapter="empaque"><span class="chapter-jump__roman">V</span><span class="chapter-jump__label" data-i18n="nav.ch5Full">Empaque Oficial</span><span class="chapter-jump__mark" aria-hidden="true">◆</span></a>
+      <a href="#cuidados" class="chapter-jump__link" data-chapter="cuidados"><span class="chapter-jump__roman">VI</span><span class="chapter-jump__label" data-i18n="nav.ch6Full">Cuidados Reales</span><span class="chapter-jump__mark" aria-hidden="true">◆</span></a>
+      <a href="#cobertura" class="chapter-jump__link" data-chapter="cobertura"><span class="chapter-jump__roman">VII</span><span class="chapter-jump__label" data-i18n="nav.ch7Full">Cobertura y Preguntas</span><span class="chapter-jump__mark" aria-hidden="true">◆</span></a>
+    </nav>
+
+    <span id="chapter-whisper-progress" class="chapter-whisper__progress" aria-hidden="true"></span>
+  </div>
 
   <main>
     <!-- Capítulo I: Apertura Editorial Real -->
@@ -984,7 +1015,7 @@
         <div class="section-header section-header--center reveal-on-scroll">
           <span class="royal-eyebrow">
             <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
-            <span data-i18n="coverage.eyebrow">Cobertura y Modalidad Virtual</span>
+            <span data-i18n="coverage.eyebrow">Capítulo VII · Cobertura y Modalidad Virtual</span>
           </span>
           <h2 id="coverage-heading" data-i18n="coverage.title">Showroom 100% Virtual · Visitas Privadas en Punta Cana y Envíos a Toda RD</h2>
           <p class="section-lead" data-i18n="coverage.lead">
@@ -1086,6 +1117,7 @@
             <li><a href="#diario" data-i18n="footer.ch4">IV · El Diario de Alexa</a></li>
             <li><a href="#empaque" data-i18n="footer.ch5">V · Empaque Oficial</a></li>
             <li><a href="#cuidados" data-i18n="footer.ch6">VI · Cuidados Reales</a></li>
+            <li><a href="#cobertura" data-i18n="footer.ch7">VII · Cobertura y FAQ</a></li>
           </ul>
         </div>
 
@@ -1231,6 +1263,7 @@
           <li><a href="#diario" class="salon-veil__link"><span class="salon-veil__roman">IV.</span> <span data-i18n="veil.ch4">El Diario de Alexa</span></a></li>
           <li><a href="#empaque" class="salon-veil__link"><span class="salon-veil__roman">V.</span> <span data-i18n="veil.ch5">Empaque Oficial</span></a></li>
           <li><a href="#cuidados" class="salon-veil__link"><span class="salon-veil__roman">VI.</span> <span data-i18n="veil.ch6">Cuidados Reales</span></a></li>
+          <li><a href="#cobertura" class="salon-veil__link"><span class="salon-veil__roman">VII.</span> <span data-i18n="veil.ch7">Cobertura y Preguntas</span></a></li>
         </ul>
       </nav>
 

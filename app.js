@@ -3547,6 +3547,7 @@ function reRenderDynamicViews() {
     openArticle(state.activeArticleId, { preserveScroll: true, focusTitle: false });
   }
   syncAllRoyalDatePickers();
+  syncActiveChapterWhisperLabel(false);
 }
 
 function applyLanguage(lang, announce = false) {
@@ -3573,44 +3574,195 @@ function applyCurrencyPrimary(currency, announce = false) {
 }
 
 /* ==========================================================================
-   Encabezado flotante y Hilo de Capítulos
+   Encabezado flotante, Hilo Editorial de Capítulos y Revelado al Deslizar
    ========================================================================== */
+const MAISON_CHAPTERS = [
+  { id: 'top', roman: 'I', key: 'nav.ch1' },
+  { id: 'coleccion', roman: 'II', key: 'nav.ch2' },
+  { id: 'experiencia', roman: 'III', key: 'nav.ch3' },
+  { id: 'diario', roman: 'IV', key: 'nav.ch4' },
+  { id: 'empaque', roman: 'V', key: 'nav.ch5' },
+  { id: 'cuidados', roman: 'VI', key: 'nav.ch6' },
+  { id: 'cobertura', roman: 'VII', key: 'nav.ch7' },
+];
+
+let activeChapterId = 'top';
+
+function syncActiveChapterWhisperLabel(shouldAnimate = false) {
+  const ch = MAISON_CHAPTERS.find((c) => c.id === activeChapterId) || MAISON_CHAPTERS[0];
+  const romanEl = document.getElementById('chapter-whisper-roman');
+  const titleEl = document.getElementById('chapter-whisper-title');
+  const triggerEl = document.getElementById('chapter-whisper-trigger');
+  if (romanEl) romanEl.textContent = ch.roman;
+  if (titleEl) titleEl.textContent = t(ch.key);
+  if (shouldAnimate && triggerEl) {
+    triggerEl.classList.remove('is-chapter-swap');
+    requestAnimationFrame(() => {
+      triggerEl.classList.add('is-chapter-swap');
+    });
+  }
+}
+
 function initScrollNavigation() {
   const header = document.getElementById('maison-header');
-  const updateHeaderScroll = () => {
-    if (!header) return;
-    header.classList.toggle('is-scrolled', window.scrollY > 24);
-  };
-  updateHeaderScroll();
-  window.addEventListener('scroll', updateHeaderScroll, { passive: true });
-
-  const railLinks = [...document.querySelectorAll('.chapter-rail__link')];
+  const whisperBar = document.getElementById('chapter-whisper');
+  const whisperTrigger = document.getElementById('chapter-whisper-trigger');
+  const jumpPopover = document.getElementById('chapter-jump-popover');
+  const progressEl = document.getElementById('chapter-whisper-progress');
+  const whisperLinks = [...document.querySelectorAll('.chapter-whisper__link, .chapter-jump__link')];
   const dockLinks = [...document.querySelectorAll('.atelier-dock__link[data-dock-chapter]')];
-  const sections = ['top', 'coleccion', 'experiencia', 'diario', 'empaque', 'cuidados']
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
+  const sections = MAISON_CHAPTERS.map((c) => document.getElementById(c.id)).filter(Boolean);
 
-  if ('IntersectionObserver' in window && sections.length && (railLinks.length || dockLinks.length)) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            railLinks.forEach((link) => {
-              link.setAttribute('aria-current', String(link.dataset.chapter === entry.target.id));
-            });
-            dockLinks.forEach((link) => {
-              if (link.dataset.dockChapter === entry.target.id) {
-                link.setAttribute('aria-current', 'true');
-              } else {
-                link.removeAttribute('aria-current');
-              }
-            });
-          }
+  const supportsNativeScrollProgress = Boolean(window.CSS?.supports?.('animation-timeline', 'scroll()'));
+  let popoverFallbackOpen = false;
+
+  const closeChapterPopover = () => {
+    if (!jumpPopover) return;
+    const isOpen =
+      jumpPopover.matches?.(':popover-open') || jumpPopover.classList.contains('is-open') || popoverFallbackOpen;
+    if (!isOpen) return;
+    if (supportsPopoverNativeOrPolyfill(jumpPopover)) {
+      try {
+        jumpPopover.hidePopover();
+      } catch {
+        jumpPopover.classList.remove('is-open');
+      }
+    } else {
+      jumpPopover.classList.remove('is-open');
+    }
+    popoverFallbackOpen = false;
+    whisperTrigger?.setAttribute('aria-expanded', 'false');
+  };
+
+  if (jumpPopover && whisperTrigger) {
+    jumpPopover.addEventListener('toggle', (event) => {
+      const isOpen = event.newState === 'open';
+      popoverFallbackOpen = isOpen;
+      whisperTrigger.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    whisperTrigger.addEventListener('click', () => {
+      if (supportsPopoverNativeOrPolyfill(jumpPopover)) return;
+      const willOpen = !popoverFallbackOpen;
+      if (willOpen) {
+        popoverFallbackOpen = true;
+        jumpPopover.classList.add('is-open');
+        whisperTrigger.setAttribute('aria-expanded', 'true');
+      } else {
+        closeChapterPopover();
+      }
+    });
+
+    jumpPopover.querySelectorAll('.chapter-jump__link').forEach((link) => {
+      link.addEventListener('click', () => closeChapterPopover());
+    });
+
+    window.matchMedia?.('(min-width: 960px)')?.addEventListener?.('change', (mq) => {
+      if (mq.matches) closeChapterPopover();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (supportsPopoverNativeOrPolyfill(jumpPopover) || !popoverFallbackOpen) return;
+      if (!jumpPopover.contains(e.target) && !whisperTrigger.contains(e.target)) {
+        closeChapterPopover();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && popoverFallbackOpen) {
+        closeChapterPopover();
+        whisperTrigger.focus();
+      }
+    });
+  }
+
+  let rafPending = false;
+  const updateScrollState = () => {
+    rafPending = false;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    if (header) header.classList.toggle('is-scrolled', scrollY > 24);
+
+    const showWhisper = scrollY > 180;
+    if (whisperBar) {
+      whisperBar.classList.toggle('is-visible', showWhisper);
+      whisperBar.setAttribute('aria-hidden', String(!showWhisper));
+      if (!showWhisper) closeChapterPopover();
+    }
+
+    if (!supportsNativeScrollProgress && progressEl) {
+      const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, scrollY / scrollable));
+      progressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+
+    if (!sections.length) return;
+    let nextId = sections[0].id;
+    if (scrollY < 160) {
+      nextId = 'top';
+    } else if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 48) {
+      nextId = sections[sections.length - 1].id;
+    } else {
+      const headerBottom = header ? header.getBoundingClientRect().bottom : 78;
+      const threshold = headerBottom + window.innerHeight * 0.26;
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= threshold) {
+          nextId = sec.id;
         }
+      }
+    }
+
+    const chapterChanged = nextId !== activeChapterId;
+    activeChapterId = nextId;
+    whisperLinks.forEach((link) => {
+      if (link.dataset.chapter === activeChapterId) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+    dockLinks.forEach((link) => {
+      if (link.dataset.dockChapter === activeChapterId) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+    if (chapterChanged) {
+      syncActiveChapterWhisperLabel(showWhisper);
+    }
+  };
+
+  const scheduleScrollUpdate = () => {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(updateScrollState);
+  };
+
+  updateScrollState();
+  syncActiveChapterWhisperLabel(false);
+  window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+  window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
+
+  // Respaldo de revelado suave para navegadores sin animation-timeline: view()
+  if (
+    !CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
+    window.matchMedia?.('(prefers-reduced-motion: no-preference)')?.matches &&
+    'IntersectionObserver' in window
+  ) {
+    const revealTargets = [...document.querySelectorAll('.reveal-on-scroll')];
+    revealTargets.forEach((el) => el.classList.add('is-reveal-pending'));
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            obs.unobserve(entry.target);
+          }
+        });
       },
-      { rootMargin: '-40% 0px -45% 0px', threshold: 0 }
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
     );
-    sections.forEach((sec) => observer.observe(sec));
+    revealTargets.forEach((el) => revealObserver.observe(el));
   }
 }
 
