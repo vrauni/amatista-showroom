@@ -616,3 +616,614 @@ const JOURNAL_ARTICLES = [
     ],
   },
 ];
+
+const JOURNAL_ARTICLES_EN = [
+  {
+    id: 'guia-fibras-calidad-cabello',
+    category: 'guias',
+    categoryLabel: 'Buying Guides',
+    title: "Alexa's Candid Guide: Human Hair, Virgin vs. Remy Grades & Choosing Your Ideal Fiber",
+    subtitle: 'Learn how to calculate true cost per wear, inspect cuticle alignment, and look past marketing labels.',
+    readTime: '7 min read',
+    dateLabel: 'Special Issue · Maison Amatista',
+    image: 'assets/journal-cover.jpg',
+    imageAlt: 'Wavy human hair wig resting on a linen stand beside a golden comb and amethyst crystals inside the salon',
+    featured: true,
+    recommendedProductId: 'imperial-bodywave',
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Choosing your ideal crown is never about chasing a single "universally best" piece—it is about aligning five practical decisions with your daily life: fiber type, cap construction, exact head size, density proportional to length, and securing method. The most common first-time mistake is deciding purely from a styled photograph or price tag without considering cost per wear over the year, your local climate, and how much time you truly enjoy spending on styling.',
+      },
+      {
+        type: 'paragraph',
+        text: 'As a rule of thumb, real human hair delivers the most lifelike drape, heat versatility, and longevity, though it calls for a higher initial investment and proper washing, conditioning, and restyling after each cleanse. Synthetic fibers offer grab-and-go ease at a lower upfront cost with baked-in style memory, though they have a shorter lifespan and melt under conventional hot tools. Because the hair industry has no binding standards for many commercial labels—including density percentages or claimed geographic origin—knowing how to read real construction is your finest safeguard.',
+      },
+      {
+        type: 'heading',
+        text: '1. Fiber Types: Human, Synthetic, and Hybrid',
+      },
+      {
+        type: 'paragraph',
+        text: 'Your first choice shapes how light plays off your hair, how many seasons your piece lasts, and how freely you can switch hairstyles. Choose according to wear frequency, your 12-month budget, and everyday humidity.',
+      },
+      {
+        type: 'paragraph',
+        text: 'If you envision wearing your piece occasionally for events or travel, a standard synthetic wig can be convenient and economical. For intensive daily wear, however, constant friction quickly dulls artificial fibers and can require repeated replacements within a year—making a well-kept human hair wig far more rewarding over time.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Climate carries two sides worth noting. Standard synthetics hold their curl cleanly in rain or damp air thanks to factory shape memory, while human hair responds to humidity much like biological hair. Yet in warm, tropical sun, heat combined with collar friction triggers irreversible frizz and matting in standard synthetic plastics—whereas treated human hair can always be washed, deeply conditioned, and restored to silkiness.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-fibras',
+        caption: 'Table 1 · Practical Comparison of Hair Fibers',
+        headers: [
+          'Fiber Type',
+          'Estimated Range',
+          'Estimated Lifespan (Frequent Wear)',
+          'Heat & Color Tolerance',
+          'Visual Movement',
+          'Best Suited For',
+        ],
+        rows: [
+          [
+            'Human hair',
+            '$300–$3,500+ USD',
+            '12–24+ months; up to 2–3 years on hand-tied bases worn in rotation',
+            'Full heat styling and custom coloring (depending on prior processing)',
+            'Soft natural luster, organic drape, and indistinguishable movement',
+            'Daily wear, maximum realism, and complete styling freedom',
+          ],
+          [
+            'Standard synthetic',
+            '$30–$500 USD',
+            '4–6 months (3–9 months general range depending on fiber tier)',
+            'Zero heat (melts) and cannot be dyed',
+            'Weightless, though bright shades under strong light may show uniform shine',
+            'Beginners, occasional events, and effortless wash-and-go shapes',
+          ],
+          [
+            'Heat-resistant synthetic',
+            '$30–$600 USD (most $100–$600)',
+            '2–3 months if styled frequently with heat',
+            'Low heat only (max 275 °F / ~135 °C); cannot be colored',
+            'Reduced artificial sheen; keeps molded wave after washing',
+            'Accessible budgets with room for occasional soft restyling',
+          ],
+          [
+            'Hybrid / blend (human + synthetic)',
+            '$50–$1,300 USD (typically $300–$700)',
+            '6–18 months',
+            'Low heat (max 275 °F / ~135 °C) with protectant; blended care routine',
+            'Close-to-natural texture, airy weight, and strong curl retention',
+            'Frequent wearers seeking realism with minimal styling time',
+          ],
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'These figures reflect broad atelier and specialist estimates; true longevity always honors how often you rotate your pieces, your humidity level, and the care formulas you use at home.',
+      },
+      {
+        type: 'heading',
+        text: '2. Human Hair Grades: Real Cuticles vs. Marketing Claims',
+      },
+      {
+        type: 'paragraph',
+        text: 'Within real human hair, dramatic differences in softness and tangling resistance come down to the state of the cuticle—the outer protective scale of every strand.',
+      },
+      {
+        type: 'checklist',
+        title: 'The three true tiers of human hair quality',
+        items: [
+          {
+            label: 'Virgin Hair',
+            text: 'The highest tier: collected from hair never chemically dyed, bleached, or permed, keeping cuticles intact and aligned in a single direction. Welcomes color, gentle lifting, and repeated thermal styling for years.',
+          },
+          {
+            label: 'Remy Hair',
+            text: 'The minimum standard we recommend at any serious atelier: every cuticle remains intact and oriented root-to-tip so strands glide smoothly without snagging. Offered unprocessed or softly tone-balanced.',
+          },
+          {
+            label: 'Non-Remy Hair (the "100% Human Hair" myth)',
+            text: 'Collects mixed strands pointing in opposing directions. Factories often acid-strip the cuticle and coat the hair in heavy silicone; once that gloss washes off, it dries and mats within 3 to 6 months.',
+          },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Look gently past geographic adjectives such as "European," "Brazilian," "Indian," or "Mongolian." There is no industry certification verifying country of origin; in practice these act as texture nicknames—finer movement vs. thicker strand diameter vs. lush natural wave. Always verify whether the hair is true 100% Remy or Virgin and pass on contradictory claims like "virgin Remy synthetic blend."',
+      },
+      {
+        type: 'quote',
+        text: 'A true royal crown is never measured by an exotic adjective on a box—it is proven by how she moves with you and how silky she stays after her tenth wash.',
+        author: 'Alexa · Founder of Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'gorros-y-encajes-hd',
+    category: 'encaje',
+    categoryLabel: 'Lace & Sizing',
+    title: 'HD, Swiss & French Lace: The Quiet Science Behind an Undetectable Hairline',
+    subtitle: 'Understand internal cap architecture and which lace material balances invisibility and durability best for your lifestyle.',
+    readTime: '6 min read',
+    dateLabel: 'Special Issue · Maison Amatista',
+    image: 'assets/prod-bodywave.jpg',
+    imageAlt: 'Body Wave wig showcasing transparent HD Lace hairline and delicate baby hairs',
+    recommendedProductId: 'bob-parisina',
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Your wig’s interior architecture—the cap—determines how natural your parting and temples appear, how cool your scalp stays through the day, and whether sensitive skin feels zero friction.',
+      },
+      {
+        type: 'heading',
+        text: 'Cap Construction: From Classic Wefts to Hand-Tied Comfort',
+      },
+      {
+        type: 'table',
+        id: 'tbl-gorros',
+        caption: 'Table 2 · Internal Cap Construction Guide',
+        headers: [
+          'Cap Type',
+          'Internal Construction',
+          'Parting & Hairline',
+          'Airflow & Comfort',
+          'Tier',
+          'Ideal Match',
+        ],
+        rows: [
+          [
+            'Classic Wefted / Capless',
+            'Machine-sewn hair wefts mounted onto open elastic ribbons',
+            'Pre-set crown volume without translucent scalp illusion',
+            'Breezy and ventilated, though weft seams may brush sensitive skin',
+            '$',
+            'First-time wearers, entry budgets, and hot climates',
+          ],
+          [
+            'Monofilament (Part, Crown, or Full)',
+            'Fine transparent top mesh with each strand hand-knotted individually',
+            'Mimics real skin along the part or crown for multi-directional parting',
+            'Pillow-soft across the scalp zone; sides/back remain wefted',
+            '$$',
+            'Thinning hair, versatile parting, and sensitive scalps',
+          ],
+          [
+            'Lace Front (Ear-to-Ear or Closure)',
+            'Sheer 13×4 or 13×6 frontal lace (or 5×5 / 6×6 closure) paired with machine wefts',
+            'Imperceptible hairline crafted to sweep cleanly away from the face',
+            'Airy at the hairline with structured security through the nape',
+            '$$',
+            'Everyday elegance, flowing lengths, and refined half-up styles',
+          ],
+          [
+            '360 Lace',
+            'Hand-knotted lace ring all around the perimeter with a wefted center',
+            'Natural hairline at both forehead and nape',
+            'Feather-light along all outer edges',
+            '$$$',
+            'Polished high ponytails and effortless updos',
+          ],
+          [
+            'Full Lace / 100% Hand-Tied',
+            'Every single hair hand-knotted onto a soft full lace or silk base',
+            'Total 360-degree realism and unrestricted parting anywhere',
+            'Ultimate softness, zero rigid seams, featherweight balance',
+            '$$$$',
+            'Full medical hair loss, hypersensitive skin, and intricate updos',
+          ],
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Among these designs, Glueless "Wear & Go" constructions remain my everyday favorite: pre-cut HD lace, an internal velvet or satin elastic band, and adjustable nape straps allow you to step into your piece in seconds with zero glue. Skipping harsh adhesives preserves your natural edges and lets you lift your crown off each evening so she lasts years. Keep in mind that T-part lace fronts offer friendlier entry pricing, though they limit styling to a fixed center part.',
+      },
+      {
+        type: 'heading',
+        text: 'Lace Materials: Choosing Between Sheerness and Strength',
+      },
+      {
+        type: 'paragraph',
+        text: 'Different lace weaves strike different balances between vanishing immediately on bare skin and enduring daily tension or adhesives.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-encajes',
+        caption: 'Table 3 · Front Lace Material Comparison',
+        headers: [
+          'Lace Type',
+          'Transparency & Complexion Match',
+          'Estimated Lace Lifespan',
+          'Handling Profile',
+        ],
+        rows: [
+          [
+            'HD Lace (High Definition / Film)',
+            'Ultra-fine film practically invisible across all skin tones without tinting',
+            'Delicate: 2–4 weeks under heavy daily glue; up to ~6 months with gentle glueless wear',
+            'Melts instantaneously; always handle with gentle fingertips',
+          ],
+          [
+            'Transparent Lace',
+            'Crisp sheer lace in neutral light tone; effortless on fair to light-medium skin',
+            'Moderate: 4–6+ weeks with higher adhesive tolerance than HD',
+            'Intermediate; pairs smoothly with light lace tint on deeper complexions',
+          ],
+          [
+            'Swiss Lace',
+            'Soft, breathable grid offered in nuanced brown tones; blends beautifully when melted',
+            'Reliable: 6–12+ weeks with mindful removal',
+            'Balanced strength for active weekly rotation',
+          ],
+          [
+            'French Lace',
+            'Thicker weave with higher structural resilience',
+            'High: 8–12+ weeks under daily active wear',
+            'Best when strength outweighs sheer film delicacy',
+          ],
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'If you crave a hairline that disappears in bright daylight without glue or effort, HD Lace paired with an internal elastic melt band is pure quiet luxury.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'talla-densidad-rostro-subtono',
+    category: 'encaje',
+    categoryLabel: 'Lace & Sizing',
+    title: 'Exact Cap Sizing, Balanced Density & Shades Flattering Your Skin Undertone',
+    subtitle: 'How to take three gentle tape measurements at home, match density to length, and illuminate your complexion.',
+    readTime: '8 min read',
+    dateLabel: 'Special Issue · Maison Amatista',
+    image: 'assets/prod-balayage.jpg',
+    imageAlt: 'Honey Champagne Balayage HD wig with sunlit waves tailored to warm undertones',
+    recommendedProductId: 'miel-balayage',
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Most dissatisfaction with a first wig has nothing to do with hair grade—it comes down to an imperfect fit, overwhelming density on the wrong length, or a color that clashes with your natural skin undertone.',
+      },
+      {
+        type: 'heading',
+        text: 'Taking Your Three Measurements with Precision',
+      },
+      {
+        type: 'paragraph',
+        text: 'Too large a cap bunches and slides backward; too small feels tight at the temples and lifts at the hairline. Before measuring, braid or smooth your natural hair flat against your scalp and use a soft tailor tape snug without pulling:',
+      },
+      {
+        type: 'checklist',
+        title: 'The three essential readings',
+        items: [
+          {
+            label: 'Circumference',
+            text: 'Rest the tape at the center of your natural front hairline, trace smoothly behind each ear, curve around your nape hairline, and return to the forehead.',
+          },
+          {
+            label: 'Front to Nape',
+            text: 'Measure from your center forehead hairline directly over the crown apex down to where hair naturally ends at the nape.',
+          },
+          {
+            label: 'Ear to Ear Over Crown',
+            text: 'Measure from just above the top edge of one ear straight across the highest point of your skull to the matching point on the other ear.',
+          },
+        ],
+      },
+      {
+        type: 'table',
+        id: 'tbl-tallas',
+        caption: 'Table 4 · Standard Cap Size Reference',
+        headers: [
+          'Cap Size',
+          'Approx. Circumference',
+          'Front to Nape',
+          'Ear to Ear (Crown)',
+          'Typical Fit Profile',
+        ],
+        rows: [
+          [
+            'Petite',
+            '51–54 cm (20–21.25 in)',
+            '32–34.5 cm (12.5–13.5 in)',
+            '30.5–33 cm (12–13 in)',
+            'Slender contours or petite cranial frames',
+          ],
+          [
+            'Average',
+            '54–57 cm (21.25–22.5 in)',
+            '34.5–37.5 cm (13.5–14.75 in)',
+            '32–34.3 cm (12.5–13.5 in)',
+            'Universal standard (fits roughly 90% of guests comfortably)',
+          ],
+          [
+            'Large',
+            '57–60 cm (22.5–24 in)',
+            '37.8–39.4 cm (14.8–15.5 in)',
+            '34–35.6 cm (13.4–14 in)',
+            'Broader frames or very thick braided biological hair underneath',
+          ],
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Two quiet rules from our fitting suite: while adjustable nape straps tighten by roughly 2.5 cm (1 inch), never size down hoping a lace cap will "stretch" over time—and if any single dimension such as front-to-nape crosses into the next bracket, always opt up one size.',
+      },
+      {
+        type: 'heading',
+        text: 'Balancing Density Against Length & Texture',
+      },
+      {
+        type: 'paragraph',
+        text: 'Natural biological hair grows around 100% to 120% density. Use density percentages as visual volume guidance scaled to your length:',
+      },
+      {
+        type: 'table',
+        id: 'tbl-densidad',
+        caption: 'Table 5 · Recommended Density by Length & Occasion',
+        headers: [
+          'Density',
+          'Visual Impression',
+          'Proportioned Lengths',
+          'Ideal Occasion',
+        ],
+        rows: [
+          [
+            '60%–110% (Light)',
+            'Feather-fine and airy with gentle scalp transparency',
+            'Pixies & bobs under 30 cm (12 in)',
+            'Medical hair loss, fine hair match, or effortless lightness',
+          ],
+          [
+            '120%–130% (Natural)',
+            'Mirrors healthy biological hair on its best day',
+            'Mid cuts 30–35 cm (12–14 in)',
+            'Beginners, office polish, and understated realism',
+          ],
+          [
+            '150% (Medium-Full)',
+            'Balanced salon blowout volume without heaviness',
+            'Medium-long 40–50 cm (16–20 in)',
+            'Our most versatile, foolproof silhouette',
+          ],
+          [
+            '180% (Luxury Full)',
+            'Lush movement and rich ends from crown to tip',
+            'Flowing 50–60 cm (20–24 in)',
+            'Special celebrations, photography, and timeless glamour',
+          ],
+          [
+            '200%–250%+ (Editorial Volume)',
+            'Statement body with unmistakable couture presence',
+            'Extra-long 65–75 cm (26–30 in)',
+            'Bridal portraits, editorial shoots, and dramatic glamour',
+          ],
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Remember four golden proportions: longer lengths naturally need higher density so the ends stay opulent rather than wispy; curls amplify visual volume on their own; flat-ironing makes hair appear sleeker and slimmer; and a skilled stylist can always thin a lush piece slightly, whereas strands cannot be added to an under-filled unit.',
+      },
+      {
+        type: 'heading',
+        text: 'Undertones & Facial Harmony',
+      },
+      {
+        type: 'paragraph',
+        text: 'Textures span mirror-glass straight, textured yaki, sculptural body wave, water wave, and deep curls. Under natural daylight, check your inner wrist veins: cool undertones (blue-violet veins, silver-flattering skin) glow beside ash blondes, cool espressos, jet black, and burgundy; warm or olive undertones (greenish veins, gold-flattering skin) come alive in honey, golden caramel, warm chocolate, and auburn; neutral tones wear almost the entire spectrum effortlessly. Dimensional rooted tones soften features far more gracefully than flat single-process color.',
+      },
+      {
+        type: 'paragraph',
+        text: 'For facial framing, oval complexions shine in layered bobs; round faces elongate beautifully past the jawline; long faces welcome curtain bangs and soft lateral wave volume; square jawlines soften with layered movement starting below the chin; and heart-shaped faces blossom in collarbone waves or contoured chin bobs.',
+      },
+      {
+        type: 'quote',
+        text: 'When tone echoes the warmth of your skin and volume respects your frame, nobody sees a wig—they simply see radiance.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'personalizacion-fijacion-autenticidad',
+    category: 'personalizacion',
+    categoryLabel: 'Customization',
+    title: 'Atelier Customization: Comfort Underlays, Authenticity Checks & Lace Prep Order',
+    subtitle: 'What to wear underneath to protect fragile edges, how to verify 100% human hair gently, and the exact order to bleach, pluck, and trim lace.',
+    readTime: '6 min read',
+    dateLabel: 'Special Issue · Maison Amatista',
+    image: 'assets/prod-straight.jpg',
+    imageAlt: 'Bone Straight 13x4 wig featuring pre-plucked hairline and seamless HD lace finish',
+    recommendedProductId: 'seda-straight',
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'What rests between your scalp and your wig cap matters just as much as the hair itself when it comes to breathability, comfort, and protecting your edges.',
+      },
+      {
+        type: 'heading',
+        text: 'Underneath the Cap: Protective Caps & Grip Bands',
+      },
+      {
+        type: 'paragraph',
+        text: 'Nylon wig caps sleek down hair finely while breathable mesh caps ventilate thicker braids. For delicate or regenerating scalps, bamboo and soft cotton caps prevent friction. When wearing glueless, a velvet wig grip band cushions full hairlines gently, while a medical silicone grip anchors securely over smooth skin—just avoid stacking bulky bands underneath a snug cap so the front never bulges.',
+      },
+      {
+        type: 'heading',
+        text: 'Glueless, Wig Tape, or Liquid Adhesive',
+      },
+      {
+        type: 'paragraph',
+        text: 'A tailored glueless cap with our internal elastic band remains the healthiest daily habit for your natural edges. On marathon days where you choose extra hold, wig tape keeps cleanup tidy (give skin a break between multi-day wears), and water-based liquid adhesives are gentler than harsh solvents—always run a 24-hour inner-arm patch test and wait 7–10 minutes until tacky before laying down lace.',
+      },
+      {
+        type: 'heading',
+        text: 'Gentle Non-Destructive Authenticity Checks',
+      },
+      {
+        type: 'paragraph',
+        text: 'Before trimming lace or removing atelier hangtags (which voids exchanges), inspect authenticity safely: look for soft satin reflection in daylight rather than plastic glare, glide fingers downward and upward to feel cuticle alignment, dip two stray shed hairs into a glass of water (real hair gradually absorbs water and sinks), and test low warmth on one hidden nape strand.',
+      },
+      {
+        type: 'steps',
+        title: 'Strict order when customizing a human hair frontal',
+        items: [
+          {
+            step: '01',
+            title: 'Bleach the knots first (dark shades only)',
+            text: 'Turn the lace inside out over a canvas head and clip hair back cleanly. Mix lightener powder with 20-volume developer (1:1 or 1:2) to a thick frosting paste so it never bleeds onto roots. Dab lightly without pressing, check every 10 minutes (15–30 min typical, never over 45), rinse lace-down, and wash with sulfate-free shampoo. For delicate HD film lace, entrust this step to our salon.',
+          },
+          {
+            step: '02',
+            title: 'Pluck the hairline gently',
+            text: 'Always customize hair density after bleaching and washing so strands sit naturally. On damp hair, tweeze one or two strands in small zigzag intervals along the front centimeter and temples—stopping while the hairline still looks softly full.',
+          },
+          {
+            step: '03',
+            title: 'Trim the excess lace last',
+            text: 'Comb all hair straight back with clips and use sharp micro-scissors moving outward from the center forehead toward each ear with tiny organic scallops, always leaving 3 to 5 mm of clean lace ahead of the knots so the edge never frays.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ritual-diario-mantenimiento',
+    category: 'cuidados',
+    categoryLabel: 'Care & Wellness',
+    title: 'The Daily Ritual: Do’s & Don’ts So Your Crown Looks Brand New for Years',
+    subtitle: 'Effortless washing, low-heat discipline, detangling technique, and silk storage to multiply the life of your hair.',
+    readTime: '5 min read',
+    dateLabel: 'Special Issue · Maison Amatista',
+    image: 'assets/journal-ritual.jpg',
+    imageAlt: 'Champagne satin storage bag, botanical sulfate-free elixir, wide-tooth comb, and amethyst crystals on light marble',
+    recommendedProductId: 'rizos-amatista',
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Unhurried, consistent care multiplies your crown’s lifespan and preserves that unmistakable day-one silkiness season after season.',
+      },
+      {
+        type: 'dosDonts',
+        dosTitle: 'Royal Care Do’s',
+        dos: [
+          {
+            title: 'Cleanse in cool or lukewarm water',
+            text: 'Submerge gently for ~5 minutes and smooth lather downward in one direction without rubbing or twisting the lace.',
+          },
+          {
+            title: 'Choose fiber-appropriate formulas',
+            text: 'Nourish virgin human hair with gentle sulfate-free shampoo and lightweight conditioner; keep synthetic fibers crisp with synthetic-specific mists and rinses.',
+          },
+          {
+            title: 'Honor thermal limits',
+            text: 'Always mist heat protectant before pressing human hair, and never cross 275 °F (~135 °C) on heat-friendly or hybrid fibers.',
+          },
+          {
+            title: 'Detangle always from ends to roots',
+            text: 'Finger-comb or glide a wide-tooth comb upward in gentle sections so hand-tied lace knots stay tight and secure.',
+          },
+          {
+            title: 'Rest your crown on a stand or satin pouch',
+            text: 'Remove your glueless piece before sleeping and store her in breathable satin or on a smooth block away from direct sun.',
+          },
+        ],
+        dontsTitle: 'Pitfalls to Always Avoid',
+        donts: [
+          {
+            title: 'Never submerge synthetic wigs in hot water',
+            text: 'Hot water warps elastic cap memory, frizzes strands, and permanently erases factory curl patterns.',
+          },
+          {
+            title: 'Skip household fabric softeners',
+            text: 'They coat delicate hair fibers with waxy residue that weighs down movement and attracts lint.',
+          },
+          {
+            title: 'Never pull dry tape or glue off skin or lace',
+            text: 'Always dissolve adhesive softly with an oil-based remover and a warm cloth so neither your hairline nor fine HD lace tears.',
+          },
+          {
+            title: 'Avoid sleeping loose or tossing pieces folded in drawers',
+            text: 'Pillow friction rapidly tangles the nape while crushing the cap ruins forehead lace tension.',
+          },
+          {
+            title: 'Avoid harsh sun or over-processing hair',
+            text: 'Because wig strands receive zero natural scalp oils, excessive sun exposure or repeated bleach dries the cuticle permanently.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'Caring for your crown with the patience reserved for pure silk is the true secret behind multi-year radiance.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'pelucas-medicas-protesis-craneales',
+    category: 'cuidados',
+    categoryLabel: 'Care & Wellness',
+    title: 'Beauty with Empathy: Medical Wigs & Cranial Prosthesis Guide',
+    subtitle: 'What matters most for sensitive scalps during chemotherapy or alopecia recovery—and how to navigate insurance documentation calmly.',
+    readTime: '5 min read',
+    dateLabel: 'Special Issue · Maison Amatista',
+    image: 'assets/prod-bob.jpg',
+    imageAlt: 'Sleek lightweight bob wig offering soft, breathable comfort for sensitive skin',
+    recommendedProductId: 'bob-parisina',
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'When hair loss accompanies chemotherapy, radiation, alopecia areata or totalis, lupus, or scarring conditions, engineering priorities shift completely away from everyday fashion caps.',
+      },
+      {
+        type: 'paragraph',
+        text: 'While standard fashion wigs count on biological hair underneath to cushion weft seams, a true medical cranial prosthesis is crafted specifically to rest softly against bare, tender, or hypersensitive skin.',
+      },
+      {
+        type: 'heading',
+        text: 'Compassionate Cap Engineering for Sensitive Skin',
+      },
+      {
+        type: 'checklist',
+        title: 'Comfort details to prioritize',
+        items: [
+          {
+            label: '100% Hand-Tied Bases',
+            text: 'Eliminate stiff machine-sewn weft ridges so every fiber moves weightlessly with zero abrasive friction.',
+          },
+          {
+            label: 'Breathable Monofilament Silk Crowns',
+            text: 'Creates a soft scalp illusion across the parting while allowing continuous airflow and cooling comfort.',
+          },
+          {
+            label: 'Hypoallergenic Medical Silicone / PU Panels',
+            text: 'Warm subtly against bare skin to anchor the prosthesis softly via body heat without irritating glues.',
+          },
+        ],
+      },
+      {
+        type: 'heading',
+        text: 'Medical Reimbursement & Insurance Guidance',
+      },
+      {
+        type: 'paragraph',
+        text: 'In countries with private health plans such as the United States, select policies partially or fully reimburse durable medical equipment when a physician writes a prescription specifically for a "Cranial Prosthesis"—not a cosmetic "wig"—accompanied by an ICD diagnosis code, a letter of medical necessity, and billing codes such as HCPCS A9282 (or S8095 / L8499 depending on the insurer).',
+      },
+      {
+        type: 'paragraph',
+        text: 'Because specific plans (including Original Medicare or non-medical hair thinning) often carry exclusions, always confirm prior authorization directly with your insurance provider before ordering—our salon gladly provides itemized receipts worded appropriately whenever needed.',
+      },
+      {
+        type: 'quote',
+        text: 'In every season of life, you deserve to meet your reflection with calm, dignity, and quiet grace.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+];
+

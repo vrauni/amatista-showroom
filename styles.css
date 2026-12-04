@@ -422,13 +422,94 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: flex-start;
+  gap: 0.75rem;
 }
 
 .maison-header__right {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 1.15rem;
+  gap: 1.05rem;
+}
+
+.maison-divider {
+  width: 1px;
+  height: 16px;
+  background-color: var(--border-gold);
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+
+.editorial-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+}
+
+.editorial-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 24px;
+  padding: 0.25rem 0.2rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid transparent;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.22s ease, border-color 0.22s ease;
+}
+
+.editorial-switch__btn:hover {
+  color: var(--amethyst-imperial);
+}
+
+.editorial-switch__btn[aria-pressed="true"] {
+  color: var(--amethyst-imperial);
+  border-bottom-color: var(--gold-foil);
+  font-weight: 700;
+}
+
+.editorial-switch__sep {
+  color: var(--gold-antique);
+  font-size: 0.7rem;
+  opacity: 0.65;
+  user-select: none;
+}
+
+.editorial-switch--light .editorial-switch__btn {
+  color: rgba(251, 247, 253, 0.76);
+  min-height: 36px;
+  font-size: 0.78rem;
+}
+
+.editorial-switch--light .editorial-switch__btn:hover,
+.editorial-switch--light .editorial-switch__btn[aria-pressed="true"] {
+  color: var(--gold-shimmer);
+}
+
+.editorial-switch--light .editorial-switch__btn[aria-pressed="true"] {
+  border-bottom-color: var(--gold-shimmer);
+}
+
+.editorial-switch--light .editorial-switch__sep {
+  color: rgba(230, 204, 166, 0.55);
+}
+
+.maison-desktop-pref {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .maison-desktop-pref {
+    display: inline-flex;
+  }
 }
 
 .maison-trigger {
@@ -546,13 +627,31 @@ h3 {
     height: 66px;
   }
 
+  .maison-header__inner {
+    grid-template-columns: auto 1fr auto;
+    gap: 0.25rem;
+  }
+
+  .maison-header__left {
+    gap: 0.35rem;
+  }
+
+  .maison-header__left .maison-divider {
+    height: 12px;
+  }
+
+  .maison-crest {
+    gap: 0.35rem;
+  }
+
   .maison-crest .brand-medallion {
-    width: 38px;
-    height: 38px;
+    width: 30px;
+    height: 30px;
   }
 
   .maison-crest__name {
-    font-size: 1.25rem;
+    font-size: 1.04rem;
+    letter-spacing: 0.02em;
   }
 
   .maison-crest__sub {
@@ -560,9 +659,23 @@ h3 {
   }
 
   .maison-trigger {
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    gap: 0.38rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    gap: 0.28rem;
+  }
+
+  .diamond-badge {
+    min-width: 19px;
+    height: 19px;
+    font-size: 0.66rem;
+    padding-inline: 0.25rem;
+  }
+
+  .editorial-switch__btn {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    padding-inline: 0.08rem;
+    min-width: 20px;
   }
 }
 
@@ -970,12 +1083,68 @@ h3 {
   }
 }
 
+.catalog-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1.25rem;
+  margin: 0 0 1.5rem;
+}
+
 .catalog-status {
   font-family: var(--font-display);
   font-style: italic;
   font-size: 1.05rem;
   color: var(--ink-secondary);
-  margin: 0 0 1.5rem;
+  margin: 0;
+}
+
+.currency-ribbon {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+}
+
+.currency-ribbon__rate {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.dual-price {
+  font-variant-numeric: tabular-nums;
+}
+
+.dual-price--inline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.dual-price--stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.25;
+}
+
+.dual-price__primary {
+  white-space: nowrap;
+}
+
+.dual-price__secondary {
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.dual-price__sep {
+  color: var(--gold-antique);
+  opacity: 0.7;
 }
 
 .lookbook-grid {
@@ -1112,20 +1281,24 @@ h3 {
 
 .lookbook-plate__price-row {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
   margin-bottom: 0.65rem;
 }
 
 .lookbook-plate__price {
-  font-size: 1.15rem;
+  font-size: 1.06rem;
   font-weight: 700;
   color: var(--amethyst-imperial);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
 }
 
 .lookbook-plate__deposit {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   color: var(--gold-antique);
 }
@@ -1572,7 +1745,8 @@ h3 {
   grid-column: 1 / -1;
 }
 
-.field label {
+.field label,
+.field .field-heading {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -2134,6 +2308,28 @@ dialog.salon-veil[open]:where(:not([data-closing])) {
   min-width: 28px;
 }
 
+.salon-veil__prefs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.25rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.salon-veil__pref-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.salon-veil__pref-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(251, 247, 253, 0.72);
+}
+
 .salon-veil__bottom {
   display: flex;
   flex-wrap: wrap;
@@ -2236,7 +2432,7 @@ dialog.salon-veil[open]:where(:not([data-closing])) {
   margin-bottom: 0.4rem;
 }
 
-.option-group__label span {
+.option-group__label > span:last-child {
   font-weight: 500;
   text-transform: none;
   letter-spacing: 0;
@@ -2281,7 +2477,8 @@ dialog.salon-veil[open]:where(:not([data-closing])) {
 .price-summary-row {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
+  gap: 0.75rem;
   font-size: 0.9rem;
   color: var(--ink-secondary);
 }
@@ -2459,6 +2656,8 @@ dialog.salon-veil[open]:where(:not([data-closing])) {
 .bag-totals__row {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
   font-size: 0.9rem;
   color: var(--ink-secondary);
 }
