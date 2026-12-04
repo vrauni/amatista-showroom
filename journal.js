@@ -14,6 +14,7 @@ const JOURNAL_ARTICLES = [
     dateLabel: 'Edición Especial · Maison Amatista',
     image: 'assets/journal-cover.jpg',
     imageAlt: 'Peluca ondulada de cabello humano sobre soporte de lino junto a peine dorado y cristales de amatista en el salón',
+    imagePosition: 'center center',
     featured: true,
     recommendedProductId: 'imperial-bodywave',
     blocks: [
@@ -137,8 +138,9 @@ const JOURNAL_ARTICLES = [
     subtitle: 'Comprende cómo se construye el gorro interno y cuál tipo de encaje equilibra mejor invisibilidad y durabilidad para tu ritmo de vida.',
     readTime: '6 min de lectura',
     dateLabel: 'Edición Especial · Maison Amatista',
-    image: 'assets/prod-bodywave.jpg',
-    imageAlt: 'Peluca Body Wave con línea frontal HD Lace transparente y baby hairs suaves',
+    image: 'assets/journal-lace.jpg',
+    imageAlt: 'Retrato editorial de mujer luciendo ondas espresso con línea frontal HD Lace transparente y baby hairs naturales',
+    imagePosition: 'center 22%',
     recommendedProductId: 'bob-parisina',
     blocks: [
       {
@@ -268,8 +270,9 @@ const JOURNAL_ARTICLES = [
     subtitle: 'Cómo tomar tus tres medidas en casa, elegir la densidad proporcional al largo y armonizar tonos y cortes con tus facciones.',
     readTime: '8 min de lectura',
     dateLabel: 'Edición Especial · Maison Amatista',
-    image: 'assets/prod-balayage.jpg',
-    imageAlt: 'Peluca Miel Champagne Balayage HD con ondas luminosas adaptadas al subtono de piel',
+    image: 'assets/journal-sizing.jpg',
+    imageAlt: 'Cinta métrica champán, mechones de prueba en tonos miel y espresso atados con lazo lila, tijeras doradas y cristales de amatista sobre mármol claro',
+    imagePosition: 'center center',
     recommendedProductId: 'miel-balayage',
     blocks: [
       {
@@ -427,8 +430,9 @@ const JOURNAL_ARTICLES = [
     subtitle: 'Desde qué usar debajo para proteger tus bordes hasta cómo verificar cabello humano real y personalizar nudos y encaje sin arruinar tu pieza.',
     readTime: '6 min de lectura',
     dateLabel: 'Edición Especial · Maison Amatista',
-    image: 'assets/prod-straight.jpg',
-    imageAlt: 'Peluca Bone Straight 13x4 con línea frontal depilada y encaje fundido a la perfección',
+    image: 'assets/journal-custom.jpg',
+    imageAlt: 'Retrato editorial de mujer luciendo peluca Bone Straight negro azabache con raya central pulida y encaje fundido invisible',
+    imagePosition: 'center 22%',
     recommendedProductId: 'seda-straight',
     blocks: [
       {
@@ -492,6 +496,7 @@ const JOURNAL_ARTICLES = [
     dateLabel: 'Edición Especial · Maison Amatista',
     image: 'assets/journal-ritual.jpg',
     imageAlt: 'Bolsa de satén champán, elixir botánico sin sulfatos, peine ancho y cristales amatista sobre mármol claro',
+    imagePosition: 'center center',
     recommendedProductId: 'rizos-amatista',
     blocks: [
       {
@@ -562,8 +567,9 @@ const JOURNAL_ARTICLES = [
     subtitle: 'Qué buscar en una base pensada para cuero cabelludo sensible tras quimioterapia o alopecia y cómo orientarte con las aseguradoras.',
     readTime: '5 min de lectura',
     dateLabel: 'Edición Especial · Maison Amatista',
-    image: 'assets/prod-bob.jpg',
-    imageAlt: 'Peluca bob lisa de acabado natural, ligera y suave sobre el rostro',
+    image: 'assets/journal-empathy.jpg',
+    imageAlt: 'Retrato editorial de mujer luciendo un bob chocolate liviano de cabello natural junto a la luz suave de ventana y cortinas lila',
+    imagePosition: 'center 26%',
     recommendedProductId: 'bob-parisina',
     blocks: [
       {
@@ -628,6 +634,7 @@ const JOURNAL_ARTICLES_EN = [
     dateLabel: 'Special Issue · Maison Amatista',
     image: 'assets/journal-cover.jpg',
     imageAlt: 'Wavy human hair wig resting on a linen stand beside a golden comb and amethyst crystals inside the salon',
+    imagePosition: 'center center',
     featured: true,
     recommendedProductId: 'imperial-bodywave',
     blocks: [
@@ -751,8 +758,9 @@ const JOURNAL_ARTICLES_EN = [
     subtitle: 'Understand internal cap architecture and which lace material balances invisibility and durability best for your lifestyle.',
     readTime: '6 min read',
     dateLabel: 'Special Issue · Maison Amatista',
-    image: 'assets/prod-bodywave.jpg',
-    imageAlt: 'Body Wave wig showcasing transparent HD Lace hairline and delicate baby hairs',
+    image: 'assets/journal-lace.jpg',
+    imageAlt: 'Editorial beauty portrait showcasing glossy espresso waves with an invisible HD Lace hairline and natural baby hairs',
+    imagePosition: 'center 22%',
     recommendedProductId: 'bob-parisina',
     blocks: [
       {
@@ -882,8 +890,9 @@ const JOURNAL_ARTICLES_EN = [
     subtitle: 'How to take three gentle tape measurements at home, match density to length, and illuminate your complexion.',
     readTime: '8 min read',
     dateLabel: 'Special Issue · Maison Amatista',
-    image: 'assets/prod-balayage.jpg',
-    imageAlt: 'Honey Champagne Balayage HD wig with sunlit waves tailored to warm undertones',
+    image: 'assets/journal-sizing.jpg',
+    imageAlt: 'Champagne tailor measuring tape alongside honey balayage and espresso hair swatches tied in blush-lilac ribbon, brass shears, and amethyst crystals on white marble',
+    imagePosition: 'center center',
     recommendedProductId: 'miel-balayage',
     blocks: [
       {
@@ -1037,8 +1046,9 @@ const JOURNAL_ARTICLES_EN = [
     subtitle: 'What to wear underneath to protect fragile edges, how to verify 100% human hair gently, and the exact order to bleach, pluck, and trim lace.',
     readTime: '6 min read',
     dateLabel: 'Special Issue · Maison Amatista',
-    image: 'assets/prod-straight.jpg',
-    imageAlt: 'Bone Straight 13x4 wig featuring pre-plucked hairline and seamless HD lace finish',
+    image: 'assets/journal-custom.jpg',
+    imageAlt: 'Editorial portrait featuring jet-black Bone Straight human hair wig with a sleek middle part and melted invisible HD lace',
+    imagePosition: 'center 22%',
     recommendedProductId: 'seda-straight',
     blocks: [
       {
@@ -1102,6 +1112,7 @@ const JOURNAL_ARTICLES_EN = [
     dateLabel: 'Special Issue · Maison Amatista',
     image: 'assets/journal-ritual.jpg',
     imageAlt: 'Champagne satin storage bag, botanical sulfate-free elixir, wide-tooth comb, and amethyst crystals on light marble',
+    imagePosition: 'center center',
     recommendedProductId: 'rizos-amatista',
     blocks: [
       {
@@ -1172,8 +1183,9 @@ const JOURNAL_ARTICLES_EN = [
     subtitle: 'What matters most for sensitive scalps during chemotherapy or alopecia recovery—and how to navigate insurance documentation calmly.',
     readTime: '5 min read',
     dateLabel: 'Special Issue · Maison Amatista',
-    image: 'assets/prod-bob.jpg',
-    imageAlt: 'Sleek lightweight bob wig offering soft, breathable comfort for sensitive skin',
+    image: 'assets/journal-empathy.jpg',
+    imageAlt: 'Editorial portrait featuring a soft, lightweight chocolate human-hair bob illuminated by gentle window light and sheer lilac curtains',
+    imagePosition: 'center 26%',
     recommendedProductId: 'bob-parisina',
     blocks: [
       {

@@ -850,22 +850,49 @@ function renderCatalog() {
     return;
   }
 
-  grid.innerHTML = items
-    .map((raw) => {
-      const p = getLocalizedProduct(raw);
-      const deposit = calcDeposit(p.basePrice);
-      const tagClass =
-        p.availability === 'reserva' ? 'lookbook-plate__tag lookbook-plate__tag--reserve' : 'lookbook-plate__tag';
-      const shadeJewels = p.shades
-        .map(
-          (s) =>
-            `<span class="shade-jewel" style="background-color:${escapeHtml(s.hex)}" title="${escapeHtml(s.name)}"></span>`
-        )
-        .join('');
-      const shadeText =
-        p.shades.length === 1 ? t('catalog.shadeSingular') : t('catalog.shadePlural', { count: p.shades.length });
+  const showAtelierCard =
+    state.category === 'all' && state.texture === 'all' && !state.search.trim();
 
-      return `
+  const atelierCardHtml = showAtelierCard
+    ? `
+        <article class="lookbook-plate lookbook-plate--atelier">
+          <div class="lookbook-plate__media lookbook-plate__media--atelier">
+            <span class="lookbook-plate__tag lookbook-plate__tag--atelier">${escapeHtml(t('catalog.atelierTag'))}</span>
+            <div class="atelier-crest-stage">
+              <img src="assets/logo-medallion.jpg" alt="${escapeHtml(t('catalog.atelierSealAlt'))}" loading="lazy" width="1024" height="1024">
+              <span class="atelier-crest-stage__script" aria-hidden="true">By Alexa</span>
+            </div>
+          </div>
+          <span class="lookbook-plate__cat">${escapeHtml(t('catalog.atelierEyebrow'))}</span>
+          <h3 class="lookbook-plate__title">${escapeHtml(t('catalog.atelierTitle'))}</h3>
+          <p class="lookbook-plate__specs lookbook-plate__specs--atelier">${escapeHtml(t('catalog.atelierDesc'))}</p>
+          <div class="lookbook-plate__footer lookbook-plate__footer--atelier">
+            <a href="#experiencia" class="editorial-action">
+              <span>${escapeHtml(t('catalog.atelierCta'))}</span>
+              <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+            </a>
+          </div>
+        </article>
+      `
+    : '';
+
+  grid.innerHTML =
+    items
+      .map((raw) => {
+        const p = getLocalizedProduct(raw);
+        const deposit = calcDeposit(p.basePrice);
+        const tagClass =
+          p.availability === 'reserva' ? 'lookbook-plate__tag lookbook-plate__tag--reserve' : 'lookbook-plate__tag';
+        const shadeJewels = p.shades
+          .map(
+            (s) =>
+              `<span class="shade-jewel" style="background-color:${escapeHtml(s.hex)}" title="${escapeHtml(s.name)}"></span>`
+          )
+          .join('');
+        const shadeText =
+          p.shades.length === 1 ? t('catalog.shadeSingular') : t('catalog.shadePlural', { count: p.shades.length });
+
+        return `
         <article class="lookbook-plate" data-product-id="${escapeHtml(p.id)}">
           <div class="lookbook-plate__media" data-open-qv="${escapeHtml(p.id)}" data-mode="compra" role="button" tabindex="0" aria-label="${escapeHtml(t('catalog.openAriaPrefix', { name: p.name }))}">
             <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.alt)}" loading="lazy" width="896" height="1200">
@@ -896,8 +923,8 @@ function renderCatalog() {
           </div>
         </article>
       `;
-    })
-    .join('');
+      })
+      .join('') + atelierCardHtml;
 }
 
 /* ==========================================================================
@@ -1777,13 +1804,16 @@ function renderJournal() {
 
   let gridArticles = articles;
 
+  gridEl.dataset.count = String(gridArticles.length);
+
   if (state.journalCategory === 'all') {
     const cover = articles.find((a) => a.featured) || articles[0];
     gridArticles = articles.filter((a) => a.id !== cover.id);
+    gridEl.dataset.count = String(gridArticles.length);
     featuredEl.innerHTML = `
       <article class="journal-feature">
         <div class="journal-feature__media" data-open-article="${escapeHtml(cover.id)}" role="button" tabindex="0" aria-label="${escapeHtml(t('journal.readAriaPrefix', { title: cover.title }))}">
-          <img src="${escapeHtml(cover.image)}" alt="${escapeHtml(cover.imageAlt)}" loading="lazy" decoding="async" width="800" height="600">
+          <img src="${escapeHtml(cover.image)}" alt="${escapeHtml(cover.imageAlt)}" loading="lazy" decoding="async" width="1080" height="806" style="object-position:${escapeHtml(cover.imagePosition || 'center center')}">
         </div>
         <div class="journal-feature__body">
           <div class="journal-feature__meta">
@@ -1811,6 +1841,7 @@ function renderJournal() {
   } else {
     featuredEl.innerHTML = '';
     gridArticles = articles.filter((a) => a.category === state.journalCategory);
+    gridEl.dataset.count = String(gridArticles.length);
   }
 
   gridEl.innerHTML = gridArticles
@@ -1818,7 +1849,7 @@ function renderJournal() {
       (art) => `
       <article class="journal-card">
         <div class="journal-card__media" data-open-article="${escapeHtml(art.id)}" role="button" tabindex="0" aria-label="${escapeHtml(t('journal.readAriaPrefix', { title: art.title }))}">
-          <img src="${escapeHtml(art.image)}" alt="${escapeHtml(art.imageAlt)}" loading="lazy" decoding="async" width="800" height="600">
+          <img src="${escapeHtml(art.image)}" alt="${escapeHtml(art.imageAlt)}" loading="lazy" decoding="async" width="1080" height="806" style="object-position:${escapeHtml(art.imagePosition || 'center center')}">
         </div>
         <div class="journal-card__body">
           <div class="journal-card__meta">${escapeHtml(art.categoryLabel)} · ${escapeHtml(art.readTime)}</div>
@@ -2019,7 +2050,7 @@ function openArticle(articleId, preserveScroll = false) {
           </div>
           <span>${escapeHtml(art.readTime)}</span>
         </div>
-        <img class="reader-hero-img" src="${escapeHtml(art.image)}" alt="${escapeHtml(art.imageAlt)}" decoding="async" width="1080" height="806">
+        <img class="reader-hero-img" src="${escapeHtml(art.image)}" alt="${escapeHtml(art.imageAlt)}" decoding="async" width="1080" height="806" style="object-position:${escapeHtml(art.imagePosition || 'center center')}">
       </header>
 
       <div class="reader-prose">
