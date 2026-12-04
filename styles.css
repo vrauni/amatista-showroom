@@ -4965,3 +4965,557 @@ dialog.reader-dialog {
     }
   }
 }
+
+
+/* ==========================================================================
+   Royal Calendar Picker — Selector Editorial de Fechas (.royal-dp-*)
+   Reemplaza el selector nativo del sistema con Popover API + Anchor Positioning
+   ========================================================================== */
+.royal-dp-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.royal-dp-value {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.royal-dp-trigger {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  width: 100%;
+  min-height: 50px;
+  padding: 0.65rem 0.95rem;
+  border: 1px solid var(--border-gold);
+  border-bottom: 1.5px solid var(--gold-foil);
+  border-radius: 12px;
+  background: linear-gradient(160deg, var(--surface-card) 0%, var(--bg-pearl) 100%);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 8px 22px -16px rgba(43, 19, 54, 0.22);
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.14s ease;
+}
+
+.royal-dp-trigger:hover:not(:disabled) {
+  border-color: var(--amethyst-imperial);
+  background: linear-gradient(160deg, var(--surface-card) 0%, var(--bg-blush-lilac) 100%);
+  box-shadow: 0 12px 28px -16px rgba(70, 33, 84, 0.28);
+}
+
+.royal-dp-trigger:active:not(:disabled) {
+  transform: scale(0.992);
+}
+
+.royal-dp-trigger:focus-visible {
+  outline: 2px solid var(--amethyst-imperial);
+  outline-offset: 3px;
+}
+
+.royal-dp-trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.royal-dp-trigger__icon {
+  flex: 0 0 auto;
+  color: var(--gold-antique);
+  transition: color 0.2s ease;
+}
+
+.royal-dp-trigger.is-has-value .royal-dp-trigger__icon,
+.royal-dp-trigger[aria-expanded="true"] .royal-dp-trigger__icon {
+  color: var(--amethyst-imperial);
+}
+
+.royal-dp-trigger__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+.royal-dp-trigger.is-has-value .royal-dp-trigger__text {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--amethyst-imperial);
+  letter-spacing: 0.01em;
+}
+
+.royal-dp-trigger__chevron {
+  flex: 0 0 auto;
+  color: var(--gold-antique);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.royal-dp-trigger[aria-expanded="true"] .royal-dp-trigger__chevron {
+  transform: rotate(180deg);
+  color: var(--amethyst-imperial);
+}
+
+.royal-dp-field.is-invalid .royal-dp-trigger,
+.royal-dp-field:has(.royal-dp-value:is(:user-invalid, .user-invalid-fallback)) .royal-dp-trigger {
+  border-color: var(--danger);
+  border-bottom-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.royal-dp-field.is-invalid .error-msg,
+.royal-dp-field:has(.royal-dp-value:is(:user-invalid, .user-invalid-fallback)) .error-msg {
+  display: block;
+}
+
+.royal-dp-trigger.is-has-value:not([aria-invalid="true"]) {
+  border-bottom-color: rgba(22, 101, 52, 0.65);
+}
+
+/* Popover Flotante del Calendario */
+.royal-dp-popover {
+  width: min(356px, calc(100dvw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  padding: 0.92rem 0.95rem 0.82rem;
+  border: 1px solid var(--border-gold);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at top right, rgba(230, 204, 166, 0.22), transparent 55%),
+    linear-gradient(165deg, var(--surface-card) 0%, var(--bg-pearl) 100%);
+  color: var(--ink-primary);
+  box-shadow:
+    0 28px 68px -18px rgba(43, 19, 54, 0.32),
+    inset 0 0 0 1px rgba(230, 204, 166, 0.35);
+}
+
+.royal-dp-popover::backdrop {
+  background: transparent;
+}
+
+@supports not selector(:popover-open) {
+  .royal-dp-popover:not(.\:popover-open):not(.is-open) {
+    display: none;
+  }
+
+  .royal-dp-popover.is-open {
+    display: block;
+  }
+}
+
+.royal-dp-popover:is(:popover-open, .\:popover-open, .is-open) {
+  display: block;
+  animation: royal-dp-fade 150ms ease-out both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .royal-dp-popover:is(:popover-open, .\:popover-open, .is-open) {
+    animation:
+      royal-dp-grow 260ms linear(0, 0.45 15%, 1.05 42%, 0.99 72%, 1) both,
+      royal-dp-fade 150ms ease-out both;
+  }
+}
+
+@keyframes royal-dp-grow {
+  from {
+    scale: 0.94;
+  }
+}
+
+@keyframes royal-dp-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@position-try --royal-dp-side-end {
+  position-area: inline-end center;
+  margin: 0 8px;
+}
+
+@media (min-width: 521px) {
+  @supports (position-area: block-end) and (anchor-name: --a) {
+    .royal-dp-popover {
+      inset: auto;
+      margin: 8px 0;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, --royal-dp-side-end;
+      transform-origin: top left;
+    }
+  }
+
+  @supports not ((position-area: block-end) and (anchor-name: --a)) {
+    .royal-dp-popover {
+      position: fixed;
+      margin: 0;
+      z-index: 60;
+      transform-origin: top left;
+    }
+  }
+}
+
+@media (max-width: 520px) {
+  .royal-dp-popover {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(356px, calc(100dvw - 24px));
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    z-index: 60;
+    transform-origin: center center;
+  }
+
+  .royal-dp-popover::backdrop {
+    background: rgba(12, 9, 15, 0.44);
+    backdrop-filter: blur(4px);
+  }
+}
+
+.royal-dp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.62rem;
+}
+
+.royal-dp-nav-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-gold);
+  background: var(--surface-card);
+  color: var(--amethyst-imperial);
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+
+.royal-dp-nav-btn:hover:not(:disabled) {
+  background: var(--bg-blush-lilac);
+  border-color: var(--amethyst-imperial);
+}
+
+.royal-dp-nav-btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.royal-dp-nav-btn:focus-visible {
+  outline: 2px solid var(--amethyst-imperial);
+  outline-offset: 2px;
+}
+
+.royal-dp-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.royal-dp-title-btn {
+  appearance: none;
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  min-height: 38px;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: var(--amethyst-imperial);
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.royal-dp-title-btn:hover {
+  background: var(--bg-blush-lilac);
+  border-color: var(--border-gold);
+}
+
+.royal-dp-title-btn:focus-visible {
+  outline: 2px solid var(--amethyst-imperial);
+  outline-offset: 2px;
+}
+
+.royal-dp-title-btn__caret {
+  width: 14px;
+  height: 14px;
+  color: var(--gold-antique);
+  transition: transform 0.2s ease;
+}
+
+.royal-dp-title-btn[aria-expanded="true"] .royal-dp-title-btn__caret {
+  transform: rotate(180deg);
+}
+
+.royal-dp-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 0.35rem;
+}
+
+.royal-dp-weekday {
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding-block: 0.2rem;
+}
+
+.royal-dp-weekday--sun {
+  color: rgba(180, 35, 24, 0.56);
+}
+
+.royal-dp-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.royal-dp-day {
+  appearance: none;
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.12s ease, box-shadow 0.16s ease;
+}
+
+@media (min-width: 521px) {
+  .royal-dp-day {
+    min-height: 36px;
+  }
+}
+
+.royal-dp-day:hover:not(:disabled) {
+  background: var(--bg-blush-lilac);
+  border-color: var(--border-gold);
+  color: var(--amethyst-imperial);
+}
+
+.royal-dp-day:active:not(:disabled) {
+  transform: scale(0.93);
+}
+
+.royal-dp-day:focus-visible {
+  outline: 2px solid var(--amethyst-imperial);
+  outline-offset: 2px;
+}
+
+.royal-dp-day.is-outside {
+  color: var(--ink-muted);
+  opacity: 0.48;
+}
+
+.royal-dp-day.is-today:not(.is-selected) {
+  box-shadow: inset 0 0 0 1.5px var(--gold-foil);
+  font-weight: 700;
+  color: var(--amethyst-imperial);
+}
+
+.royal-dp-day.is-today::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold-foil);
+}
+
+.royal-dp-day.is-selected.is-today::after {
+  background: var(--gold-shimmer);
+}
+
+.royal-dp-day.is-selected {
+  opacity: 1;
+  background: linear-gradient(145deg, var(--amethyst-imperial) 0%, var(--bg-amethyst-velvet) 100%);
+  border-color: var(--amethyst-imperial);
+  color: var(--bg-pearl);
+  font-weight: 700;
+  box-shadow: 0 10px 22px -10px rgba(43, 19, 54, 0.55);
+}
+
+.royal-dp-day:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.royal-dp-day.is-sunday:disabled {
+  text-decoration: line-through;
+  text-decoration-color: rgba(180, 35, 24, 0.45);
+}
+
+.royal-dp-month-view {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.royal-dp-year-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.3rem 0.25rem;
+  border-radius: 12px;
+  background: var(--bg-blush-lilac);
+  border: 1px solid var(--border-gold);
+}
+
+.royal-dp-year-label {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--amethyst-imperial);
+  font-variant-numeric: tabular-nums;
+}
+
+.royal-dp-months-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.royal-dp-month-pill {
+  appearance: none;
+  min-height: 44px;
+  padding: 0.35rem 0.4rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.royal-dp-month-pill:hover:not(:disabled) {
+  background: var(--bg-blush-lilac);
+  border-color: var(--gold-foil);
+  color: var(--amethyst-imperial);
+}
+
+.royal-dp-month-pill:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.royal-dp-month-pill:focus-visible {
+  outline: 2px solid var(--amethyst-imperial);
+  outline-offset: 2px;
+}
+
+.royal-dp-month-pill.is-active {
+  background: linear-gradient(145deg, var(--amethyst-imperial) 0%, var(--bg-amethyst-velvet) 100%);
+  border-color: var(--amethyst-imperial);
+  color: var(--bg-pearl);
+}
+
+.royal-dp-month-pill:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.royal-dp-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.68rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.royal-dp-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.royal-dp-legend__diamond {
+  color: var(--gold-antique);
+}
+
+.royal-dp-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.royal-dp-action {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0.25rem 0.2rem;
+  min-height: 34px;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--amethyst-imperial);
+  border-bottom: 1px solid var(--border-gold);
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.royal-dp-action:hover {
+  color: var(--gold-antique);
+  border-bottom-color: var(--amethyst-imperial);
+}
+
+.royal-dp-action--muted {
+  color: var(--ink-muted);
+  border-bottom-color: transparent;
+}
+
+.royal-dp-action--muted:hover {
+  color: var(--ink-primary);
+  border-bottom-color: var(--border-soft);
+}
+
+.royal-dp-action:focus-visible {
+  outline: 2px solid var(--amethyst-imperial);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

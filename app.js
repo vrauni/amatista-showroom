@@ -554,6 +554,562 @@ function getUpcomingOpenDates(count = 5) {
   return results;
 }
 
+function formatFullDisplayDateFromIso(isoStr) {
+  const dt = parseLocalIsoDate(isoStr);
+  if (!dt) return isoStr || '';
+  const days = t('dates.days');
+  const months = t('dates.months');
+  const daysArr = Array.isArray(days) ? days : ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+  const monthsArr = Array.isArray(months)
+    ? months
+    : ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  const dd = String(dt.getDate()).padStart(2, '0');
+  const dayName = daysArr[dt.getDay()];
+  const monthName = monthsArr[dt.getMonth()];
+  const year = dt.getFullYear();
+  return state.lang === 'en' ? `${dayName}, ${monthName} ${dd}, ${year}` : `${dayName}, ${dd} ${monthName} ${year}`;
+}
+
+/* ==========================================================================
+   Royal Calendar Picker — Selector Editorial de Fechas (.royal-dp-*)
+   ========================================================================== */
+const royalDatePickers = new Map();
+
+function supportsPopoverNativeOrPolyfill(popover) {
+  return Boolean(popover && (Object.hasOwn(HTMLElement.prototype, 'popover') || typeof popover.showPopover === 'function'));
+}
+
+function supportsCssAnchorPos() {
+  return Boolean(window.CSS?.supports?.('(position-area: block-end) and (anchor-name: --a)'));
+}
+
+function positionRoyalPopoverFallback(picker) {
+  const { popover, trigger } = picker;
+  if (!popover || !trigger) return;
+  if (window.innerWidth <= 520 || supportsCssAnchorPos()) {
+    popover.style.top = '';
+    popover.style.left = '';
+    return;
+  }
+  const rect = trigger.getBoundingClientRect();
+  const popW = Math.min(356, window.innerWidth - 24);
+  const popH = popover.offsetHeight || 396;
+  const left = Math.min(Math.max(12, rect.left), window.innerWidth - popW - 12);
+  let top = rect.bottom + 8;
+  if (top + popH > window.innerHeight - 12 && rect.top - popH - 8 >= 12) {
+    top = rect.top - popH - 8;
+  } else {
+    top = Math.max(12, Math.min(top, window.innerHeight - popH - 12));
+  }
+  popover.style.left = `${Math.round(left)}px`;
+  popover.style.top = `${Math.round(top)}px`;
+}
+
+function syncRoyalPickerViewFromValue(picker) {
+  const todayDt = parseLocalIsoDate(formatLocalIsoDate()) || new Date();
+  const selectedDt = parseLocalIsoDate(picker.input?.value);
+  const minYear = todayDt.getFullYear();
+  const minMonth = todayDt.getMonth();
+
+  let target = selectedDt && selectedDt >= todayDt ? selectedDt : todayDt;
+  let y = target.getFullYear();
+  let m = target.getMonth();
+  if (y < minYear || (y === minYear && m < minMonth)) {
+    y = minYear;
+    m = minMonth;
+  }
+  picker.year = y;
+  picker.month = m;
+  picker.yearViewYear = y;
+  picker.mode = 'days';
+}
+
+function closeRoyalDatePicker(inputId, { returnFocus = false } = {}) {
+  const picker = royalDatePickers.get(inputId);
+  if (!picker) return;
+  const { popover, trigger } = picker;
+  const isCurrentlyOpen =
+    popover.matches?.(':popover-open') || popover.classList.contains('is-open') || picker.isOpen;
+  if (!isCurrentlyOpen) return;
+
+  if (supportsPopoverNativeOrPolyfill(popover)) {
+    try {
+      popover.hidePopover();
+    } catch {
+      popover.classList.remove('is-open');
+    }
+  } else {
+    popover.classList.remove('is-open');
+  }
+  picker.isOpen = false;
+  trigger.setAttribute('aria-expanded', 'false');
+  if (returnFocus) {
+    trigger.focus();
+  }
+}
+
+function closeAllRoyalDatePickers() {
+  royalDatePickers.forEach((_, id) => closeRoyalDatePicker(id));
+}
+
+function commitRoyalDate(inputId, iso) {
+  const picker = royalDatePickers.get(inputId);
+  if (!picker) return;
+  const { input } = picker;
+  input.value = iso;
+  input.setCustomValidity('');
+  applyCustomFieldValidity(input);
+  input.classList.remove('user-invalid-fallback');
+  syncAria(input);
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+  input.dispatchEvent(new Event('change', { bubbles: true }));
+  syncRoyalDatePicker(inputId);
+  closeRoyalDatePicker(inputId, { returnFocus: true });
+}
+
+function clearRoyalDate(inputId) {
+  const picker = royalDatePickers.get(inputId);
+  if (!picker) return;
+  const { input } = picker;
+  input.value = '';
+  input.setCustomValidity('');
+  applyCustomFieldValidity(input);
+  input.classList.remove('user-invalid-fallback');
+  syncAria(input);
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+  input.dispatchEvent(new Event('change', { bubbles: true }));
+  syncRoyalDatePicker(inputId);
+  closeRoyalDatePicker(inputId, { returnFocus: true });
+}
+
+function syncRoyalDatePicker(inputId) {
+  const picker = royalDatePickers.get(inputId);
+  if (!picker) return;
+  const { input, trigger, labelEl } = picker;
+  const val = (input.value || '').trim();
+  if (val && parseLocalIsoDate(val)) {
+    const formatted = formatFullDisplayDateFromIso(val);
+    if (labelEl) labelEl.textContent = formatted;
+    trigger.classList.add('is-has-value');
+    trigger.setAttribute('aria-label', `${t('datepicker.openAria')} (${formatted})`);
+  } else {
+    if (labelEl) labelEl.textContent = t('datepicker.placeholder');
+    trigger.classList.remove('is-has-value');
+    trigger.setAttribute('aria-label', t('datepicker.openAria'));
+  }
+  if (picker.isOpen) {
+    renderRoyalDatePicker(inputId);
+    positionRoyalPopoverFallback(picker);
+  }
+}
+
+function syncAllRoyalDatePickers() {
+  royalDatePickers.forEach((_, id) => syncRoyalDatePicker(id));
+}
+
+function focusRoyalPickerInitial(picker) {
+  const { popover, input, mode } = picker;
+  if (mode === 'months') {
+    const activeMonth =
+      popover.querySelector('.royal-dp-month-pill.is-active:not(:disabled)') ||
+      popover.querySelector('.royal-dp-month-pill:not(:disabled)');
+    activeMonth?.focus();
+    return;
+  }
+  const selectedBtn = input.value
+    ? popover.querySelector(`.royal-dp-day[data-dp-date="${CSS.escape(input.value)}"]:not(:disabled)`)
+    : null;
+  const todayBtn = popover.querySelector('.royal-dp-day.is-today:not(:disabled)');
+  const firstEnabled = popover.querySelector('.royal-dp-day:not(:disabled)');
+  (selectedBtn || todayBtn || firstEnabled)?.focus();
+}
+
+function renderRoyalDatePicker(inputId) {
+  const picker = royalDatePickers.get(inputId);
+  if (!picker) return;
+
+  const { popover, input } = picker;
+  const todayIso = formatLocalIsoDate();
+  const todayDt = parseLocalIsoDate(todayIso) || new Date();
+  const minYear = todayDt.getFullYear();
+  const minMonth = todayDt.getMonth();
+
+  if (picker.year < minYear || (picker.year === minYear && picker.month < minMonth)) {
+    picker.year = minYear;
+    picker.month = minMonth;
+  }
+  if (picker.yearViewYear < minYear) {
+    picker.yearViewYear = minYear;
+  }
+
+  const monthsFull = t('datepicker.monthsFull');
+  const monthsArr = Array.isArray(monthsFull) ? monthsFull : t('dates.months');
+  const weekdaysShort = t('datepicker.weekdaysShort');
+  const weekdaysArr = Array.isArray(weekdaysShort)
+    ? weekdaysShort
+    : ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+
+  const monthName = monthsArr[picker.month] || '';
+  const isAtMinMonth = picker.year === minYear && picker.month === minMonth;
+  const isMonthMode = picker.mode === 'months';
+
+  const headerHtml = `
+    <div class="royal-dp-header">
+      <button type="button" class="royal-dp-nav-btn" data-dp-act="prev-month" aria-label="${escapeHtml(t('datepicker.prevMonth'))}" ${isAtMinMonth || isMonthMode ? 'disabled' : ''}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <button type="button" class="royal-dp-title-btn" data-dp-act="toggle-mode" aria-expanded="${isMonthMode}" aria-label="${escapeHtml(isMonthMode ? t('datepicker.backToDays') : t('datepicker.chooseMonthYear'))}">
+        <span>${escapeHtml(monthName)} ${picker.year}</span>
+        <svg class="royal-dp-title-btn__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <button type="button" class="royal-dp-nav-btn" data-dp-act="next-month" aria-label="${escapeHtml(t('datepicker.nextMonth'))}" ${isMonthMode ? 'disabled' : ''}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  `;
+
+  let bodyHtml = '';
+  if (isMonthMode) {
+    const isAtMinYear = picker.yearViewYear <= minYear;
+    const monthsCells = monthsArr
+      .map((label, idx) => {
+        const disabled = picker.yearViewYear === minYear && idx < minMonth;
+        const active = picker.yearViewYear === picker.year && idx === picker.month;
+        return `<button type="button" class="royal-dp-month-pill${active ? ' is-active' : ''}" data-dp-month="${idx}" aria-pressed="${active}" ${disabled ? 'disabled' : ''}>${escapeHtml(label)}</button>`;
+      })
+      .join('');
+    bodyHtml = `
+      <div class="royal-dp-month-view">
+        <div class="royal-dp-year-bar">
+          <button type="button" class="royal-dp-nav-btn" data-dp-act="prev-year" aria-label="${escapeHtml(t('datepicker.prevYear'))}" ${isAtMinYear ? 'disabled' : ''}>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <span class="royal-dp-year-label">${picker.yearViewYear}</span>
+          <button type="button" class="royal-dp-nav-btn" data-dp-act="next-year" aria-label="${escapeHtml(t('datepicker.nextYear'))}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="royal-dp-months-grid">${monthsCells}</div>
+      </div>
+    `;
+  } else {
+    const weekdaysHtml = weekdaysArr
+      .map((wd, idx) => `<div class="royal-dp-weekday${idx === 6 ? ' royal-dp-weekday--sun' : ''}">${escapeHtml(wd)}</div>`)
+      .join('');
+
+    const firstOfMonth = new Date(picker.year, picker.month, 1);
+    const startOffset = (firstOfMonth.getDay() + 6) % 7; // Lunes = 0 .. Domingo = 6
+    const daysInMonth = new Date(picker.year, picker.month + 1, 0).getDate();
+    const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+    const daysCells = [];
+
+    for (let i = 0; i < totalCells; i++) {
+      const cellDate = new Date(picker.year, picker.month, 1 - startOffset + i);
+      const iso = formatLocalIsoDate(cellDate);
+      const isOutside = cellDate.getMonth() !== picker.month;
+      const isSunday = cellDate.getDay() === 0;
+      const isPast = iso < todayIso;
+      const isDisabled = isPast || isSunday;
+      const isToday = iso === todayIso;
+      const isSelected = Boolean(input.value && iso === input.value);
+
+      const fullLabel = formatFullDisplayDateFromIso(iso);
+      const ariaParts = [fullLabel];
+      if (isToday) ariaParts.push(t('datepicker.todayLabel'));
+      if (isSunday) ariaParts.push(t('datepicker.closedDay'));
+
+      daysCells.push(
+        `<button type="button" class="royal-dp-day${isOutside ? ' is-outside' : ''}${isToday ? ' is-today' : ''}${isSelected ? ' is-selected' : ''}${isSunday ? ' is-sunday' : ''}" data-dp-date="${iso}" aria-label="${escapeHtml(ariaParts.join(' · '))}" aria-pressed="${isSelected}" ${isDisabled ? 'disabled' : ''}>${cellDate.getDate()}</button>`
+      );
+    }
+
+    bodyHtml = `
+      <div class="royal-dp-weekdays" aria-hidden="true">${weekdaysHtml}</div>
+      <div class="royal-dp-grid" role="grid" aria-label="${escapeHtml(`${monthName} ${picker.year}`)}">${daysCells.join('')}</div>
+    `;
+  }
+
+  const footerHtml = `
+    <div class="royal-dp-footer">
+      <div class="royal-dp-legend">
+        <span class="royal-dp-legend__diamond" aria-hidden="true">◇</span>
+        <span>${escapeHtml(t('datepicker.closedNote'))}</span>
+      </div>
+      <div class="royal-dp-footer-actions">
+        <button type="button" class="royal-dp-action" data-dp-act="next-open">${escapeHtml(t('datepicker.nextAvailable'))}</button>
+        <button type="button" class="royal-dp-action royal-dp-action--muted" data-dp-act="clear">${escapeHtml(t('datepicker.clear'))}</button>
+      </div>
+    </div>
+  `;
+
+  popover.innerHTML = `${headerHtml}${bodyHtml}${footerHtml}`;
+}
+
+function handleRoyalCalendarKeydown(e, picker) {
+  const activeDay = e.target.closest?.('.royal-dp-day');
+  if (!activeDay) {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      closeRoyalDatePicker(picker.input.id, { returnFocus: true });
+    }
+    return;
+  }
+
+  const stepMap = {
+    ArrowLeft: -1,
+    ArrowRight: 1,
+    ArrowUp: -7,
+    ArrowDown: 7,
+  };
+
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    e.stopPropagation();
+    closeRoyalDatePicker(picker.input.id, { returnFocus: true });
+    return;
+  }
+
+  let targetDate = parseLocalIsoDate(activeDay.dataset.dpDate);
+  if (!targetDate) return;
+
+  if (stepMap[e.key] !== undefined) {
+    e.preventDefault();
+    const delta = stepMap[e.key];
+    const unitSign = delta < 0 ? -1 : 1;
+    targetDate.setDate(targetDate.getDate() + delta);
+    if (targetDate.getDay() === 0) {
+      targetDate.setDate(targetDate.getDate() + unitSign);
+    }
+  } else if (e.key === 'PageUp') {
+    e.preventDefault();
+    targetDate.setMonth(targetDate.getMonth() - 1);
+    if (targetDate.getDay() === 0) targetDate.setDate(targetDate.getDate() + 1);
+  } else if (e.key === 'PageDown') {
+    e.preventDefault();
+    targetDate.setMonth(targetDate.getMonth() + 1);
+    if (targetDate.getDay() === 0) targetDate.setDate(targetDate.getDate() + 1);
+  } else if (e.key === 'Home') {
+    e.preventDefault();
+    const dow = (targetDate.getDay() + 6) % 7;
+    targetDate.setDate(targetDate.getDate() - dow);
+  } else if (e.key === 'End') {
+    e.preventDefault();
+    const dow = (targetDate.getDay() + 6) % 7;
+    targetDate.setDate(targetDate.getDate() + Math.max(0, 5 - dow));
+  } else {
+    return;
+  }
+
+  const todayIso = formatLocalIsoDate();
+  let nextIso = formatLocalIsoDate(targetDate);
+  if (nextIso < todayIso) {
+    const firstValid = getUpcomingOpenDates(1)[0]?.iso || todayIso;
+    nextIso = firstValid;
+    targetDate = parseLocalIsoDate(nextIso) || targetDate;
+  }
+
+  picker.year = targetDate.getFullYear();
+  picker.month = targetDate.getMonth();
+  picker.yearViewYear = picker.year;
+  renderRoyalDatePicker(picker.input.id);
+
+  const nextBtn = picker.popover.querySelector(`.royal-dp-day[data-dp-date="${nextIso}"]:not(:disabled)`);
+  nextBtn?.focus();
+}
+
+function initRoyalDatePickers() {
+  document.querySelectorAll('.royal-dp-field').forEach((field) => {
+    const input = field.querySelector('.royal-dp-value');
+    const trigger = field.querySelector('.royal-dp-trigger');
+    const labelEl = trigger?.querySelector('[data-dp-label]');
+    const popover = field.querySelector('.royal-dp-popover');
+    if (!input || !trigger || !popover || !input.id) return;
+
+    const todayDt = parseLocalIsoDate(formatLocalIsoDate()) || new Date();
+    const picker = {
+      input,
+      trigger,
+      labelEl,
+      popover,
+      year: todayDt.getFullYear(),
+      month: todayDt.getMonth(),
+      yearViewYear: todayDt.getFullYear(),
+      mode: 'days',
+      isOpen: false,
+    };
+    royalDatePickers.set(input.id, picker);
+
+    let openedViaPointer = false;
+    trigger.addEventListener('pointerdown', () => {
+      openedViaPointer = true;
+    });
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        openedViaPointer = false;
+        return;
+      }
+      if (e.key === 'ArrowDown' && !picker.isOpen && !trigger.disabled) {
+        e.preventDefault();
+        openedViaPointer = false;
+        if (supportsPopoverNativeOrPolyfill(popover)) {
+          try {
+            popover.showPopover();
+          } catch {
+            trigger.click();
+          }
+        } else {
+          trigger.click();
+        }
+      }
+    });
+
+    popover.addEventListener('toggle', (event) => {
+      const isOpen = event.newState === 'open';
+      picker.isOpen = isOpen;
+      trigger.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) {
+        const skipAutoFocus = openedViaPointer;
+        openedViaPointer = false;
+        syncRoyalPickerViewFromValue(picker);
+        renderRoyalDatePicker(input.id);
+        requestAnimationFrame(() => {
+          positionRoyalPopoverFallback(picker);
+          if (!skipAutoFocus) {
+            focusRoyalPickerInitial(picker);
+          }
+        });
+      }
+    });
+
+    // Fallback toggle only if native Popover AND polyfill are not attached
+    trigger.addEventListener('click', () => {
+      if (supportsPopoverNativeOrPolyfill(popover)) return;
+      const willOpen = !picker.isOpen;
+      closeAllRoyalDatePickers();
+      if (willOpen) {
+        const skipAutoFocus = openedViaPointer;
+        openedViaPointer = false;
+        picker.isOpen = true;
+        trigger.setAttribute('aria-expanded', 'true');
+        syncRoyalPickerViewFromValue(picker);
+        renderRoyalDatePicker(input.id);
+        popover.classList.add('is-open');
+        requestAnimationFrame(() => {
+          positionRoyalPopoverFallback(picker);
+          if (!skipAutoFocus) {
+            focusRoyalPickerInitial(picker);
+          }
+        });
+      }
+    });
+
+    popover.addEventListener('click', (e) => {
+      const dayBtn = e.target.closest('[data-dp-date]');
+      if (dayBtn && !dayBtn.disabled) {
+        commitRoyalDate(input.id, dayBtn.dataset.dpDate);
+        return;
+      }
+
+      const monthBtn = e.target.closest('[data-dp-month]');
+      if (monthBtn && !monthBtn.disabled) {
+        picker.year = picker.yearViewYear;
+        picker.month = Number(monthBtn.dataset.dpMonth);
+        picker.mode = 'days';
+        renderRoyalDatePicker(input.id);
+        requestAnimationFrame(() => focusRoyalPickerInitial(picker));
+        return;
+      }
+
+      const actBtn = e.target.closest('[data-dp-act]');
+      if (!actBtn || actBtn.disabled) return;
+      const act = actBtn.dataset.dpAct;
+      const todayNow = parseLocalIsoDate(formatLocalIsoDate()) || new Date();
+      const minY = todayNow.getFullYear();
+      const minM = todayNow.getMonth();
+
+      if (act === 'prev-month') {
+        if (picker.month === 0) {
+          picker.year -= 1;
+          picker.month = 11;
+        } else {
+          picker.month -= 1;
+        }
+        if (picker.year < minY || (picker.year === minY && picker.month < minM)) {
+          picker.year = minY;
+          picker.month = minM;
+        }
+        renderRoyalDatePicker(input.id);
+        const btn = popover.querySelector('[data-dp-act="prev-month"]');
+        (btn && !btn.disabled ? btn : popover.querySelector('[data-dp-act="toggle-mode"]'))?.focus();
+      } else if (act === 'next-month') {
+        if (picker.month === 11) {
+          picker.year += 1;
+          picker.month = 0;
+        } else {
+          picker.month += 1;
+        }
+        renderRoyalDatePicker(input.id);
+        popover.querySelector('[data-dp-act="next-month"]')?.focus();
+      } else if (act === 'toggle-mode') {
+        picker.mode = picker.mode === 'days' ? 'months' : 'days';
+        picker.yearViewYear = picker.year;
+        renderRoyalDatePicker(input.id);
+        requestAnimationFrame(() => {
+          if (picker.mode === 'months') {
+            focusRoyalPickerInitial(picker);
+          } else {
+            popover.querySelector('[data-dp-act="toggle-mode"]')?.focus();
+          }
+        });
+      } else if (act === 'prev-year') {
+        picker.yearViewYear = Math.max(minY, picker.yearViewYear - 1);
+        renderRoyalDatePicker(input.id);
+        const btn = popover.querySelector('[data-dp-act="prev-year"]');
+        (btn && !btn.disabled ? btn : popover.querySelector('[data-dp-act="next-year"]'))?.focus();
+      } else if (act === 'next-year') {
+        picker.yearViewYear += 1;
+        renderRoyalDatePicker(input.id);
+        popover.querySelector('[data-dp-act="next-year"]')?.focus();
+      } else if (act === 'next-open') {
+        const nextOpen = getUpcomingOpenDates(1)[0];
+        if (nextOpen) commitRoyalDate(input.id, nextOpen.iso);
+      } else if (act === 'clear') {
+        clearRoyalDate(input.id);
+      }
+    });
+
+    popover.addEventListener('keydown', (e) => handleRoyalCalendarKeydown(e, picker));
+    syncRoyalDatePicker(input.id);
+  });
+
+  window.addEventListener('resize', () => {
+    royalDatePickers.forEach((picker) => {
+      if (picker.isOpen) positionRoyalPopoverFallback(picker);
+    });
+  });
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      royalDatePickers.forEach((picker) => {
+        if (picker.isOpen) positionRoyalPopoverFallback(picker);
+      });
+    },
+    { passive: true }
+  );
+
+  // Outside click / Escape fallback when native popover is unsupported
+  document.addEventListener('click', (e) => {
+    royalDatePickers.forEach((picker, id) => {
+      if (supportsPopoverNativeOrPolyfill(picker.popover) || !picker.isOpen) return;
+      if (!picker.popover.contains(e.target) && !picker.trigger.contains(e.target)) {
+        closeRoyalDatePicker(id);
+      }
+    });
+  });
+}
+
 /* ==========================================================================
    Modern Web Guidance: Top-Layer Dialog & Drawer Exit Animation Helper
    ========================================================================== */
@@ -610,11 +1166,30 @@ async function closeTopLayer(dialog) {
 
 function wireDialogBehavior(dialog) {
   if (!dialog) return;
+  let hadOpenPopoverOnPointerDown = false;
+  dialog.addEventListener(
+    'pointerdown',
+    () => {
+      hadOpenPopoverOnPointerDown = Boolean(
+        dialog.querySelector('.royal-dp-popover:is(:popover-open, .\\:popover-open, .is-open)')
+      );
+    },
+    true
+  );
   dialog.addEventListener('cancel', (event) => {
+    if (dialog.querySelector('.royal-dp-popover:is(:popover-open, .\\:popover-open, .is-open)')) {
+      event.preventDefault();
+      if (typeof closeAllRoyalDatePickers === 'function') closeAllRoyalDatePickers();
+      return;
+    }
     event.preventDefault();
     closeTopLayer(dialog);
   });
   dialog.addEventListener('click', (event) => {
+    if (hadOpenPopoverOnPointerDown) {
+      hadOpenPopoverOnPointerDown = false;
+      return;
+    }
     if (event.target === dialog) {
       closeTopLayer(dialog);
     }
@@ -660,7 +1235,9 @@ const spokenText = (node) => {
 const announceError = (el) => {
   const error = document.getElementById(el.dataset.error);
   if (!error) return;
-  const label = el.labels?.[0] ? `${spokenText(el.labels[0])}: ` : '';
+  const triggerEl = el.dataset?.dpTrigger ? document.getElementById(el.dataset.dpTrigger) : null;
+  const labelNode = el.labels?.[0] || triggerEl?.labels?.[0];
+  const label = labelNode ? `${spokenText(labelNode)}: ` : '';
   const announcer = getAnnouncer();
   clearTimeout(announceTimer);
   announcer.textContent = '';
@@ -697,6 +1274,10 @@ const syncAria = (el, announce = false) => {
       getAnnouncer().textContent = '';
     }
   }
+  const triggerEl = el.dataset?.dpTrigger ? document.getElementById(el.dataset.dpTrigger) : null;
+  const dpField = el.closest?.('.royal-dp-field');
+  if (triggerEl) triggerEl.setAttribute('aria-invalid', String(isInvalid));
+  if (dpField) dpField.classList.toggle('is-invalid', isInvalid);
 };
 
 function applyCustomFieldValidity(el) {
@@ -704,7 +1285,7 @@ function applyCustomFieldValidity(el) {
 
   if (el.id === 'concierge-custom-date' || el.id === 'chk-pickup-date') {
     const todayIso = formatLocalIsoDate();
-    el.min = todayIso;
+    el.dataset.minDate = todayIso;
     const errTextEl = document.getElementById(
       el.id === 'chk-pickup-date' ? 'chk-pickup-error-text' : 'concierge-custom-date-error-text'
     );
@@ -808,7 +1389,7 @@ function initAccessibleValidation() {
       const el = e.target;
       if (!el?.matches?.('input, select, textarea')) return;
       applyCustomFieldValidity(el);
-      if (el.type === 'date' && el.value && !el.validity.valid) {
+      if ((el.type === 'date' || el.classList.contains('royal-dp-value')) && el.value && !el.validity.valid) {
         el.classList.add('user-invalid-fallback');
       } else if (el.classList.contains('user-invalid-fallback') && el.validity.valid) {
         el.classList.remove('user-invalid-fallback');
@@ -851,6 +1432,9 @@ function initAccessibleValidation() {
           dirtyFallback.delete(el);
           syncAria(el);
         });
+        if (typeof syncAllRoyalDatePickers === 'function') {
+          syncAllRoyalDatePickers();
+        }
       });
     },
     true
@@ -880,7 +1464,10 @@ function validateStepControls(containerEl) {
   }
 
   if (firstInvalid) {
-    firstInvalid.focus();
+    const focusTarget = firstInvalid.dataset?.dpTrigger
+      ? document.getElementById(firstInvalid.dataset.dpTrigger) || firstInvalid
+      : firstInvalid;
+    focusTarget.focus();
     announceError(firstInvalid);
     return false;
   }
@@ -1512,9 +2099,11 @@ function syncConciergeSelectionStates() {
     b.setAttribute('aria-pressed', String(b.dataset.dateSlot === state.concierge.date && state.concierge.date !== ''));
   });
   const customInput = document.getElementById('concierge-custom-date');
-  if (customInput && state.concierge.date && customInput.value !== state.concierge.date) {
-    customInput.value = state.concierge.date;
+  const nextConciergeDate = state.concierge.date || '';
+  if (customInput && customInput.value !== nextConciergeDate) {
+    customInput.value = nextConciergeDate;
   }
+  syncRoyalDatePicker('concierge-custom-date');
   document.querySelectorAll('[data-time-slot]').forEach((b) => {
     const match = state.concierge.timeSlotKey
       ? b.dataset.slotKey === state.concierge.timeSlotKey
@@ -1589,7 +2178,7 @@ function renderConciergeDateSlots() {
 
   const dates = getUpcomingOpenDates(5);
   if (customInput) {
-    customInput.min = formatLocalIsoDate();
+    customInput.dataset.minDate = formatLocalIsoDate();
   }
 
   container.innerHTML = dates
@@ -1653,6 +2242,7 @@ function syncConciergeBreadcrumbs(stepNum = state.concierge.step) {
 
 function validateConciergeStep3() {
   const customInput = document.getElementById('concierge-custom-date');
+  const triggerBtn = document.getElementById('concierge-date-trigger');
   if (customInput) applyCustomFieldValidity(customInput);
   if (customInput && !customInput.checkValidity()) {
     state.concierge.maxReached = Math.min(state.concierge.maxReached, 3);
@@ -1663,7 +2253,7 @@ function validateConciergeStep3() {
     }
     customInput.classList.add('user-invalid-fallback');
     syncAria(customInput, false);
-    customInput.focus();
+    (triggerBtn || customInput).focus();
     announceError(customInput);
     return false;
   }
@@ -1682,7 +2272,7 @@ function validateConciergeStep3() {
       customInput.setCustomValidity(msg);
       customInput.classList.add('user-invalid-fallback');
       syncAria(customInput, false);
-      customInput.focus();
+      (triggerBtn || customInput).focus();
       announceError(customInput);
     }
     return false;
@@ -1924,7 +2514,7 @@ function renderCheckoutPickupQuickDates() {
   if (!container) return;
 
   const dates = getUpcomingOpenDates(4);
-  if (input) input.min = formatLocalIsoDate();
+  if (input) input.dataset.minDate = formatLocalIsoDate();
 
   const selectedDate = input ? input.value : '';
   container.innerHTML = dates
@@ -1944,6 +2534,7 @@ function syncCheckoutPickupQuickDates() {
   document.querySelectorAll('#chk-pickup-quick-dates [data-chk-date]').forEach((b) => {
     b.setAttribute('aria-pressed', String(b.dataset.chkDate === selectedDate && selectedDate !== ''));
   });
+  syncRoyalDatePicker('chk-pickup-date');
 }
 
 function syncDeliveryFields() {
@@ -1953,6 +2544,7 @@ function syncDeliveryFields() {
   const pickupWrap = document.getElementById('chk-pickup-wrap');
   const visitZoneInput = document.getElementById('chk-visit-zone');
   const pickupInput = document.getElementById('chk-pickup-date');
+  const pickupTrigger = document.getElementById('chk-pickup-trigger');
 
   if (selected === 'envio') {
     addressWrap.hidden = false;
@@ -1964,6 +2556,8 @@ function syncDeliveryFields() {
     pickupInput.required = false;
     pickupInput.setCustomValidity('');
     pickupInput.classList.remove('user-invalid-fallback');
+    if (pickupTrigger) pickupTrigger.disabled = true;
+    closeRoyalDatePicker('chk-pickup-date');
   } else {
     addressWrap.hidden = true;
     addressInput.disabled = true;
@@ -1974,6 +2568,7 @@ function syncDeliveryFields() {
     pickupWrap.hidden = false;
     pickupInput.disabled = false;
     pickupInput.required = true;
+    if (pickupTrigger) pickupTrigger.disabled = false;
   }
   if (visitZoneInput) {
     visitZoneInput.disabled = selected === 'envio';
@@ -1989,6 +2584,7 @@ function syncDeliveryFields() {
   applyCustomFieldValidity(pickupInput);
   syncAria(addressInput);
   syncAria(pickupInput);
+  syncRoyalDatePicker('chk-pickup-date');
 }
 
 function refreshCheckoutAutofillBanner() {
@@ -2122,6 +2718,7 @@ function openCheckoutDialog() {
 
   renderCheckoutPickupQuickDates();
   syncDeliveryFields();
+  syncRoyalDatePicker('chk-pickup-date');
   goToCheckoutStep(1);
   openTopLayer(document.getElementById('checkout-dialog'));
 }
@@ -2949,6 +3546,7 @@ function reRenderDynamicViews() {
   if (document.getElementById('article-dialog')?.open && state.activeArticleId) {
     openArticle(state.activeArticleId, { preserveScroll: true, focusTitle: false });
   }
+  syncAllRoyalDatePickers();
 }
 
 function applyLanguage(lang, announce = false) {
@@ -3027,6 +3625,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.head.appendChild(polyfillScript);
   }
   initAccessibleValidation();
+  initRoyalDatePickers();
   initScrollNavigation();
   updateCategoryCounts();
   applyLanguage(state.lang, false);
