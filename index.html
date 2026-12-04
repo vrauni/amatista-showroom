@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Maison Amatista · By Alexa | Pelucas y Extensiones 100% Cabello Humano</title>
   <meta name="description" content="Maison Amatista Premium Hair by Alexa. Showroom de lujo para descubrir, reservar con el 30% y adquirir pelucas HD Lace y extensiones 100% cabello humano virgen.">
   <link rel="icon" type="image/jpeg" href="assets/logo-medallion.jpg">
@@ -37,7 +37,7 @@
 
       <a href="#top" class="maison-crest" aria-label="Inicio Maison Amatista" data-i18n-aria="aria.home">
         <span class="brand-medallion">
-          <img src="assets/logo-medallion.jpg" alt="Sello Real Amatista Premium Hair By Alexa" width="1024" height="1024">
+          <img src="assets/logo-medallion.jpg" alt="Sello Real Amatista Premium Hair By Alexa" data-i18n-alt="aria.headerLogoAlt" width="1024" height="1024">
         </span>
         <span class="maison-crest__text">
           <span class="maison-crest__name">Amatista</span>
@@ -132,6 +132,7 @@
                   <span class="hero-placard__tag" data-i18n="hero.placardTag">Pieza Insignia de la Casa</span>
                   <span id="hero-featured-title" class="hero-placard__title">Peluca Imperial Body Wave 13×6 HD</span>
                   <span id="hero-featured-price" class="hero-placard__price">Desde US$265 · RD$16,298</span>
+                  <span id="hero-featured-reserve" class="hero-placard__reserve">Aparta hoy con US$80 · RD$4,920 (30%)</span>
                 </span>
                 <span class="hero-placard__arrow" data-i18n="hero.placardBtn">Probar ◇</span>
               </button>
@@ -206,7 +207,7 @@
           <p id="catalog-status" class="catalog-status" aria-live="polite">Mostrando 7 piezas de la Maison</p>
 
           <div class="currency-ribbon">
-            <span id="catalog-rate-note" class="currency-ribbon__rate">Precios en US$ y RD$ · Tasa referencial: US$1 = RD$61.50</span>
+            <span id="catalog-rate-note" class="currency-ribbon__rate">US$ y RD$ · Tasa ref.: US$1 = RD$61.50 (Dic 2026) · Reserva 30% fija la pieza; 70% al entregar</span>
             <div class="editorial-switch" role="group" aria-label="Seleccionar moneda principal" data-i18n-aria="aria.currencyGroup">
               <button type="button" class="editorial-switch__btn" data-set-currency="USD" aria-pressed="true">US$</button>
               <span class="editorial-switch__sep" aria-hidden="true">·</span>
@@ -220,7 +221,7 @@
     </section>
 
     <!-- Interludio Editorial en Terciopelo Amatista -->
-    <section class="royal-manifesto" aria-label="El universo Amatista">
+    <section class="royal-manifesto" aria-label="El universo Amatista" data-i18n-aria="aria.manifestoRegion">
       <div class="container">
         <div class="manifesto-frame reveal-on-scroll">
           <div class="manifesto-header">
@@ -275,10 +276,10 @@
           <div class="wizard-progress-head">
             <span id="concierge-step-label" class="wizard-step-label">Paso 01 de 04</span>
             <div id="concierge-breadcrumbs" class="wizard-breadcrumbs" aria-label="Progreso de tu experiencia" data-i18n-aria="aria.conciergeProgress">
-              <button type="button" class="wizard-crumb is-current" data-concierge-jump="1" data-i18n="concierge.crumb1">1. Experiencia</button>
-              <button type="button" class="wizard-crumb" data-concierge-jump="2" data-i18n="concierge.crumb2">2. Pieza</button>
-              <button type="button" class="wizard-crumb" data-concierge-jump="3" data-i18n="concierge.crumb3">3. Fecha y hora</button>
-              <button type="button" class="wizard-crumb" data-concierge-jump="4" data-i18n="concierge.crumb4">4. Tus datos</button>
+              <button type="button" class="wizard-crumb is-current" data-concierge-jump="1" aria-current="step" data-i18n="concierge.crumb1">1. Experiencia</button>
+              <button type="button" class="wizard-crumb" data-concierge-jump="2" disabled aria-disabled="true" data-i18n="concierge.crumb2">2. Pieza</button>
+              <button type="button" class="wizard-crumb" data-concierge-jump="3" disabled aria-disabled="true" data-i18n="concierge.crumb3">3. Fecha y hora</button>
+              <button type="button" class="wizard-crumb" data-concierge-jump="4" disabled aria-disabled="true" data-i18n="concierge.crumb4">4. Tus datos</button>
             </div>
           </div>
 
@@ -286,9 +287,11 @@
             <div id="concierge-progress-fill" class="wizard-track__fill" style="width: 25%;"></div>
           </div>
 
+          <div id="concierge-summary-ribbon" class="summary-ribbon" hidden></div>
+
           <!-- Paso 1 -->
           <div id="concierge-step-1" class="wizard-pane">
-            <h3 class="wizard-pane__title" data-i18n="concierge.step1Title">¿Qué te gustaría vivir hoy en Amatista?</h3>
+            <h3 class="wizard-pane__title" tabindex="-1" data-i18n="concierge.step1Title">¿Qué te gustaría vivir hoy en Amatista?</h3>
             <p class="wizard-pane__sub" data-i18n="concierge.step1Sub">Elige una opción para avanzar al instante al siguiente paso.</p>
 
             <div class="atelier-tile-grid atelier-tile-grid--3">
@@ -314,7 +317,7 @@
 
           <!-- Paso 2 -->
           <div id="concierge-step-2" class="wizard-pane" hidden>
-            <h3 class="wizard-pane__title" data-i18n="concierge.step2Title">¿Cuál pieza llama tu atención?</h3>
+            <h3 class="wizard-pane__title" tabindex="-1" data-i18n="concierge.step2Title">¿Cuál pieza llama tu atención?</h3>
             <p class="wizard-pane__sub" data-i18n="concierge.step2Sub">Toca una creación para reservarla en tu visita, o déjate guiar por Alexa.</p>
 
             <div id="concierge-piece-grid" class="piece-picker-grid"></div>
@@ -328,15 +331,20 @@
 
           <!-- Paso 3 -->
           <div id="concierge-step-3" class="wizard-pane" hidden>
-            <h3 class="wizard-pane__title" data-i18n="concierge.step3Title">¿Cuándo preparamos tu recibimiento?</h3>
+            <h3 class="wizard-pane__title" tabindex="-1" data-i18n="concierge.step3Title">¿Cuándo preparamos tu recibimiento?</h3>
             <p class="wizard-pane__sub" data-i18n="concierge.step3Sub">Toca un día y una hora disponible, o elige una fecha personalizada abajo.</p>
+            <p id="concierge-date-hint" class="hint" style="margin:-0.75rem 0 1.15rem;" data-i18n="concierge.showroomInfo">Santo Domingo · Showroom Privado (ubicación exacta confirmada al agendar) · Lun–Sáb 10:00 AM – 6:00 PM · Domingos cerrado.</p>
 
             <p class="field" style="margin-bottom:0.5rem;"><span class="field-heading" data-i18n="concierge.upcomingDays">Días próximos disponibles</span></p>
             <div id="concierge-date-slots" class="date-slot-row" role="group" aria-label="Elegir día próximo" data-i18n-aria="aria.chooseDay"></div>
 
             <div class="field" style="max-width:260px; margin-bottom:1.35rem;">
               <label for="concierge-custom-date" data-i18n="concierge.customDateLabel">O elige otra fecha</label>
-              <input id="concierge-custom-date" type="date" class="atelier-input">
+              <input id="concierge-custom-date" type="date" class="atelier-input" aria-describedby="concierge-date-hint" data-error="concierge-custom-date-error">
+              <div id="concierge-custom-date-error" class="error-msg">
+                <span role="img" aria-label="Error" data-i18n-aria="aria.errorIcon">⚠</span>
+                <span id="concierge-custom-date-error-text" data-i18n="concierge.dateRequiredError">Elige un día disponible o selecciona una fecha válida.</span>
+              </div>
             </div>
 
             <p class="field" style="margin-bottom:0.5rem;"><span class="field-heading" data-i18n="concierge.preferredTime">Horario preferido</span></p>
@@ -361,10 +369,8 @@
 
           <!-- Paso 4 -->
           <div id="concierge-step-4" class="wizard-pane" hidden>
-            <h3 class="wizard-pane__title" data-i18n="concierge.step4Title">¿A nombre de quién preparamos tu bienvenida?</h3>
+            <h3 class="wizard-pane__title" tabindex="-1" data-i18n="concierge.step4Title">¿A nombre de quién preparamos tu bienvenida?</h3>
             <p class="wizard-pane__sub" data-i18n="concierge.step4Sub">Tu navegador recordará estos datos para autocompletar futuras reservas con un toque.</p>
-
-            <div id="concierge-summary-ribbon" class="summary-ribbon"></div>
 
             <div id="concierge-autofill-bar" class="autofill-banner" hidden>
               <span id="concierge-autofill-label">Bienvenida de nuevo. ¿Usamos tus datos guardados?</span>
@@ -415,7 +421,7 @@
           <!-- Confirmación Invitación Real -->
           <div id="concierge-confirmation" class="invitation-card" hidden>
             <span class="royal-eyebrow" style="justify-content:center;" data-i18n="concierge.confEyebrow">Invitación Oficial · Maison Amatista</span>
-            <h3 style="font-size:2rem;" data-i18n="concierge.confTitle">Tu espacio privado ha sido reservado</h3>
+            <h3 tabindex="-1" style="font-size:2rem;" data-i18n="concierge.confTitle">Tu espacio privado ha sido reservado</h3>
             <p class="section-lead" data-i18n-html="concierge.confLead">Hemos guardado tu invitación en <strong>Mi Historial</strong> y preparamos tu pase directo con Alexa.</p>
             <div id="appt-code-display" class="invitation-code">CITA-AMT-0000</div>
             <p id="appt-summary-text" style="margin:0; font-size:0.95rem;"></p>
@@ -423,6 +429,14 @@
               <a id="appt-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="royal-plaque royal-plaque--sm">
                 <span data-i18n="concierge.confWhatsapp">Enviar pase por WhatsApp</span>
                 <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
+              </a>
+              <button id="appt-copy-btn" type="button" class="editorial-action">
+                <span data-i18n="concierge.confCopy">Copiar resumen</span>
+                <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+              </button>
+              <a id="appt-ig-link" href="https://instagram.com/amatista.premiumhair" target="_blank" rel="noopener noreferrer" class="editorial-action" style="white-space:normal; flex-wrap:wrap; max-width:100%; text-align:left;" aria-label="Enviar mensaje directo por Instagram a @amatista.premiumhair" data-i18n-aria="aria.igDmLink">
+                <span data-i18n="concierge.confIg">DM · Instagram</span>
+                <span class="editorial-action__diamond" aria-hidden="true">◇</span>
               </a>
               <button id="appt-new-btn" type="button" class="editorial-action">
                 <span data-i18n="concierge.confNew">Vivir otra experiencia</span>
@@ -650,17 +664,21 @@
           <p class="footer-copy" data-i18n="footer.desc">
             Maison especializada en pelucas HD Lace y extensiones 100% cabello humano. Compra en línea o aparta tu pieza con el 30%.
           </p>
+          <p class="footer-copy" style="margin-top:0.85rem; font-size:0.86rem; color:rgba(251,247,253,0.88);">
+            <strong style="color:var(--gold-shimmer); font-weight:600;" data-i18n="footer.showroomPlace">Santo Domingo · Showroom Privado (ubicación exacta confirmada al agendar)</strong><br>
+            <span data-i18n="footer.showroomHours">Lun–Sáb 10:00 AM – 6:00 PM · Domingos cerrado</span>
+          </p>
         </div>
 
         <div class="footer-col">
           <h3 data-i18n="footer.chaptersTitle">Capítulos</h3>
           <ul class="footer-links">
-            <li><a href="#coleccion" data-i18n="footer.ch1">I · La Colección</a></li>
-            <li><a href="#experiencia" data-i18n="footer.ch2">II · Experiencia Privada</a></li>
-            <li><a href="#diario" data-i18n="footer.ch3">III · El Diario de Alexa</a></li>
-            <li><a href="#empaque" data-i18n="footer.ch4">IV · Empaque Oficial</a></li>
-            <li><a href="#cuidados" data-i18n="footer.ch5">V · Cuidados Reales</a></li>
-            <li><button id="footer-orders-btn" type="button" data-i18n="footer.ch6">VI · Mi Historial</button></li>
+            <li><a href="#top" data-i18n="footer.ch1">I · Inicio · La Maison</a></li>
+            <li><a href="#coleccion" data-i18n="footer.ch2">II · La Colección</a></li>
+            <li><a href="#experiencia" data-i18n="footer.ch3">III · Experiencia Privada</a></li>
+            <li><a href="#diario" data-i18n="footer.ch4">IV · El Diario de Alexa</a></li>
+            <li><a href="#empaque" data-i18n="footer.ch5">V · Empaque Oficial</a></li>
+            <li><a href="#cuidados" data-i18n="footer.ch6">VI · Cuidados Reales</a></li>
           </ul>
         </div>
 
@@ -668,13 +686,13 @@
           <h3 data-i18n="footer.conciergeTitle">Concierge Directo</h3>
           <ul class="footer-links">
             <li>
-              <a href="https://instagram.com/amatista.premiumhair" target="_blank" rel="noopener noreferrer">
+              <a id="footer-ig-link" href="https://instagram.com/amatista.premiumhair" target="_blank" rel="noopener noreferrer" aria-label="Enviar mensaje directo por Instagram a @amatista.premiumhair" data-i18n-aria="aria.igDmLink">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                   <rect x="3" y="3" width="18" height="18" rx="5"></rect>
                   <circle cx="12" cy="12" r="4"></circle>
                   <circle cx="17.5" cy="6.5" r="1"></circle>
                 </svg>
-                <span>@amatista.premiumhair</span>
+                <span data-i18n="footer.igLink">IG DM · @amatista.premiumhair</span>
               </a>
             </li>
             <li>
@@ -685,20 +703,66 @@
                 <span data-i18n="footer.waLink">Concierge por WhatsApp</span>
               </a>
             </li>
+            <li>
+              <button id="footer-copy-btn" type="button" style="text-align:left;">
+                <span aria-hidden="true" style="color:var(--gold-shimmer);">◇</span>
+                <span data-i18n="footer.copyInfo">Copiar contacto y horario</span>
+              </button>
+            </li>
+            <li>
+              <button id="footer-orders-btn" type="button" style="text-align:left;">
+                <span aria-hidden="true" style="color:var(--gold-shimmer);">◇</span>
+                <span data-i18n="footer.historyLink">Mi Historial</span>
+              </button>
+            </li>
           </ul>
+        </div>
+      </div>
+
+      <div class="footer-policies">
+        <div>
+          <strong class="footer-policies__title" data-i18n="footer.polShipTitle">Envíos y Confección</strong>
+          <span data-i18n="footer.polShipDesc">Santo Domingo 24–48 h y resto de RD 2–4 días laborables (envíos internacionales vía concierge). Piezas bajo reserva o a medida: 7–14 días laborables.</span>
+        </div>
+        <div>
+          <strong class="footer-policies__title" data-i18n="footer.polHoldTitle">Reserva 30% y Saldo 70%</strong>
+          <span data-i18n="footer.polHoldDesc">El abono del 30% congela piezas disponibles hasta 7 días calendario (o inicia confección a medida). El 70% restante se liquida al entregar o probar.</span>
+        </div>
+        <div>
+          <strong class="footer-policies__title" data-i18n="footer.polWarrantyTitle">Garantía y Cambios</strong>
+          <span data-i18n="footer.polWarrantyDesc">100% cabello humano auténtico. Cambios aplican solo dentro de 48 h con el encaje sin cortar, nudos intactos y etiquetas oficiales sin retirar.</span>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span data-i18n="footer.copyright">© 2026 Maison Amatista · By Alexa. Todos los derechos reservados.</span>
-        <span id="footer-rate-note" style="color:var(--gold-shimmer);">Precios en US$ y RD$ · Tasa referencial: US$1 = RD$61.50</span>
+        <span id="footer-rate-note" style="color:var(--gold-shimmer);">US$ y RD$ · Tasa ref.: US$1 = RD$61.50 (Dic 2026) · Reserva 30% fija la pieza; 70% al entregar</span>
         <span data-i18n="footer.tagline">Cabello 100% Humano · Calidad, Confianza y Elegancia</span>
       </div>
     </div>
   </footer>
 
+  <!-- Acceso Rápido Móvil del Atelier (Solo < 960px, sin botones pastilla) -->
+  <nav id="mobile-atelier-dock" class="atelier-dock" aria-label="Accesos rápidos de la Maison" data-i18n-aria="aria.mobileDock">
+    <a href="#coleccion" class="atelier-dock__link" data-dock-chapter="coleccion">
+      <span class="atelier-dock__glyph" aria-hidden="true">◇</span>
+      <span data-i18n="dock.collection">Colección</span>
+    </a>
+    <span class="atelier-dock__sep" aria-hidden="true"></span>
+    <a href="#experiencia" class="atelier-dock__link atelier-dock__link--accent" data-dock-chapter="experiencia">
+      <span class="atelier-dock__glyph" aria-hidden="true">◆</span>
+      <span data-i18n="dock.book">Cita · 30%</span>
+    </a>
+    <span class="atelier-dock__sep" aria-hidden="true"></span>
+    <div class="atelier-dock__currency editorial-switch" role="group" aria-label="Seleccionar moneda principal" data-i18n-aria="aria.currencyGroup">
+      <button type="button" class="editorial-switch__btn" data-set-currency="USD" aria-pressed="true">US$</button>
+      <span class="editorial-switch__sep" aria-hidden="true">·</span>
+      <button type="button" class="editorial-switch__btn" data-set-currency="DOP" aria-pressed="false">RD$</button>
+    </div>
+  </nav>
+
   <!-- Velo Real del Salón (Menú de pantalla completa obsidiana + oro) -->
-  <dialog id="salon-menu-dialog" class="salon-veil" aria-labelledby="salon-veil-title">
+  <dialog id="salon-menu-dialog" class="salon-veil" aria-modal="true" aria-labelledby="salon-veil-title">
     <div class="salon-veil__frame">
       <div class="salon-veil__top">
         <div class="salon-veil__brand">
@@ -717,19 +781,33 @@
 
       <nav aria-label="Capítulos del Salón" data-i18n-aria="nav.railLabel">
         <ul id="salon-veil-links" class="salon-veil__nav">
-          <li><a href="#coleccion" class="salon-veil__link"><span class="salon-veil__roman">I.</span> <span data-i18n="veil.ch1">La Colección</span></a></li>
-          <li><a href="#experiencia" class="salon-veil__link"><span class="salon-veil__roman">II.</span> <span data-i18n="veil.ch2">Experiencia Privada</span></a></li>
-          <li><a href="#diario" class="salon-veil__link"><span class="salon-veil__roman">III.</span> <span data-i18n="veil.ch3">El Diario de Alexa</span></a></li>
-          <li><a href="#empaque" class="salon-veil__link"><span class="salon-veil__roman">IV.</span> <span data-i18n="veil.ch4">Ritual del Empaque</span></a></li>
-          <li><a href="#cuidados" class="salon-veil__link"><span class="salon-veil__roman">V.</span> <span data-i18n="veil.ch5">Cuidados Reales</span></a></li>
-          <li>
-            <button id="salon-open-orders-btn" type="button" class="salon-veil__link">
-              <span class="salon-veil__roman">VI.</span>
-              <span><span data-i18n="veil.ch6">Mi Historial</span> <span id="salon-orders-note" style="font-size:1rem; color:var(--gold-shimmer);">(0)</span></span>
-            </button>
-          </li>
+          <li><a href="#top" class="salon-veil__link"><span class="salon-veil__roman">I.</span> <span data-i18n="veil.ch1">Inicio · La Maison</span></a></li>
+          <li><a href="#coleccion" class="salon-veil__link"><span class="salon-veil__roman">II.</span> <span data-i18n="veil.ch2">La Colección</span></a></li>
+          <li><a href="#experiencia" class="salon-veil__link"><span class="salon-veil__roman">III.</span> <span data-i18n="veil.ch3">Experiencia Privada</span></a></li>
+          <li><a href="#diario" class="salon-veil__link"><span class="salon-veil__roman">IV.</span> <span data-i18n="veil.ch4">El Diario de Alexa</span></a></li>
+          <li><a href="#empaque" class="salon-veil__link"><span class="salon-veil__roman">V.</span> <span data-i18n="veil.ch5">Empaque Oficial</span></a></li>
+          <li><a href="#cuidados" class="salon-veil__link"><span class="salon-veil__roman">VI.</span> <span data-i18n="veil.ch6">Cuidados Reales</span></a></li>
         </ul>
       </nav>
+
+      <div class="salon-veil__utility">
+        <button id="salon-open-orders-btn" type="button" class="editorial-action editorial-action--light">
+          <span><span data-i18n="veil.history">Mi Historial</span> <span id="salon-orders-note" style="color:var(--gold-shimmer);">(0)</span></span>
+          <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+        </button>
+        <a id="salon-ig-link" href="https://instagram.com/amatista.premiumhair" target="_blank" rel="noopener noreferrer" class="editorial-action editorial-action--light" aria-label="Enviar mensaje directo por Instagram a @amatista.premiumhair" data-i18n-aria="aria.igDmLink">
+          <span>@amatista.premiumhair</span>
+          <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+        </a>
+        <a id="salon-wa-link" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="editorial-action editorial-action--light">
+          <span data-i18n="footer.waLink">Concierge por WhatsApp</span>
+          <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+        </a>
+        <button id="salon-copy-btn" type="button" class="editorial-action editorial-action--light">
+          <span data-i18n="veil.copyInfo">Copiar contacto</span>
+          <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+        </button>
+      </div>
 
       <div>
         <div class="salon-veil__prefs">
@@ -753,7 +831,7 @@
         </div>
 
         <div class="salon-veil__bottom">
-          <span>@amatista.premiumhair · By Alexa</span>
+          <span data-i18n="veil.bottomLeft">Santo Domingo · Lun–Sáb 10:00 AM – 6:00 PM</span>
           <span data-i18n="veil.bottomRight">Cabello 100% Humano · Compra o Reserva 30%</span>
         </div>
       </div>
@@ -761,7 +839,7 @@
   </dialog>
 
   <!-- Modal El Probador Privado (#product-dialog) -->
-  <dialog id="product-dialog" class="modal-dialog" aria-labelledby="qv-title">
+  <dialog id="product-dialog" class="modal-dialog" aria-modal="true" aria-labelledby="qv-title">
     <div class="dialog-shell">
       <div class="dialog-header">
         <div>
@@ -781,17 +859,20 @@
             <img id="qv-image" src="assets/prod-bodywave.jpg" alt="" fetchpriority="low" width="896" height="1200">
           </div>
 
-          <div>
-            <p id="qv-desc" style="margin-top:0; color: var(--ink-secondary); font-size:0.92rem;"></p>
+          <div class="quickview-lead-copy">
+            <p id="qv-desc" class="quickview-desc"></p>
+            <p id="qv-policy-note" class="hint quickview-policy" data-i18n="qv.policyNote">Garantía 100% cabello humano · Cambios en 48 h con encaje sin cortar y etiquetas intactas.</p>
+          </div>
 
+          <div class="quickview-controls">
             <div class="mode-switch" role="group" aria-label="Modalidad de adquisición" data-i18n-aria="aria.modeGroup">
-              <button id="qv-mode-buy" type="button" class="atelier-tile" style="padding:0.75rem 0.9rem;" data-mode="compra" aria-pressed="true">
-                <strong style="font-size:1.1rem;" data-i18n="qv.modeBuyTitle">Compra Completa</strong>
-                <span class="desc" data-i18n="qv.modeBuyDesc">Paga 100% con envío prioritario</span>
+              <button id="qv-mode-buy" type="button" class="atelier-tile" data-mode="compra" aria-pressed="true">
+                <strong data-i18n="qv.modeBuyTitle">Compra Completa</strong>
+                <span class="desc" data-i18n="qv.modeBuyDesc">100% hoy · Envío RD 24h–4 días (a medida 7–14 días)</span>
               </button>
-              <button id="qv-mode-reserve" type="button" class="atelier-tile" style="padding:0.75rem 0.9rem;" data-mode="reserva" aria-pressed="false">
-                <strong style="font-size:1.1rem;" data-i18n="qv.modeReserveTitle">Reservar con 30%</strong>
-                <span class="desc" data-i18n="qv.modeReserveDesc">Aparta hoy y liquida 70% al recibir</span>
+              <button id="qv-mode-reserve" type="button" class="atelier-tile" data-mode="reserva" aria-pressed="false">
+                <strong data-i18n="qv.modeReserveTitle">Reservar con 30%</strong>
+                <span class="desc" data-i18n="qv.modeReserveDesc">Fija tu pieza 7 días con 30% · 70% al entregar o probar</span>
               </button>
             </div>
 
@@ -816,33 +897,41 @@
               <div id="qv-shades" class="option-tiles" role="group" aria-label="Seleccionar tono" data-i18n-aria="aria.shadeGroup"></div>
             </div>
 
-            <div class="price-summary-box">
-              <div class="price-summary-row">
-                <span data-i18n="qv.totalPriceLabel">Valor total de la pieza</span>
-                <strong id="qv-total-price">US$265 · RD$16,298</strong>
-              </div>
-              <div id="qv-balance-row" class="price-summary-row" hidden>
-                <span data-i18n="qv.balanceLabel">Saldo restante al entregar / probar</span>
-                <span id="qv-balance-due">US$185 · RD$11,378</span>
-              </div>
-              <div class="price-summary-row price-summary-row--main">
-                <span id="qv-due-label">Total a pagar hoy</span>
-                <span id="qv-due-today">US$265 · RD$16,298</span>
-              </div>
-            </div>
-
-            <div class="quickview-cta-row">
-              <button id="qv-add-bag-btn" type="button" class="editorial-action">
-                <span data-i18n="qv.addBagBtn">Guardar en mi Cofre</span>
-                <span class="editorial-action__diamond" aria-hidden="true">◇</span>
-              </button>
-              <button id="qv-buy-now-btn" type="button" class="royal-plaque royal-plaque--sm">
-                <span id="qv-buy-now-label">Adquirir Ahora</span>
-                <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
-              </button>
-            </div>
-
             <div id="qv-specs-list" class="quickview-specs-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-footer dialog-footer--quickview">
+        <div class="price-summary-box">
+          <div class="price-summary-row">
+            <span data-i18n="qv.totalPriceLabel">Valor total de la pieza</span>
+            <strong id="qv-total-price">US$265 · RD$16,298</strong>
+          </div>
+          <div id="qv-balance-row" class="price-summary-row" hidden>
+            <span data-i18n="qv.balanceLabel">Saldo restante al entregar / probar</span>
+            <span id="qv-balance-due">US$185 · RD$11,378</span>
+          </div>
+          <div class="price-summary-row price-summary-row--main">
+            <span id="qv-due-label">Total a pagar hoy</span>
+            <span id="qv-due-today">US$265 · RD$16,298</span>
+          </div>
+        </div>
+
+        <div class="quickview-cta-row">
+          <button id="qv-buy-now-btn" type="button" class="royal-plaque royal-plaque--sm">
+            <span id="qv-buy-now-label">Adquirir Ahora</span>
+            <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
+          </button>
+          <div class="quickview-secondary-actions">
+            <button id="qv-add-bag-btn" type="button" class="editorial-action">
+              <span data-i18n="qv.addBagBtn">Guardar en mi Cofre</span>
+              <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+            </button>
+            <button id="qv-book-fitting-btn" type="button" class="editorial-action">
+              <span data-i18n="qv.bookFittingBtn">Reservar cita con esta pieza</span>
+              <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+            </button>
           </div>
         </div>
       </div>
@@ -850,7 +939,7 @@
   </dialog>
 
   <!-- Drawer Lateral Derecho: Mi Cofre Amatista (#bag-dialog) -->
-  <dialog id="bag-dialog" class="drawer-dialog" aria-labelledby="bag-dialog-title">
+  <dialog id="bag-dialog" class="drawer-dialog" aria-modal="true" aria-labelledby="bag-dialog-title">
     <div class="dialog-shell">
       <div class="dialog-header">
         <div>
@@ -890,7 +979,7 @@
   </dialog>
 
   <!-- Modal Cierre Guiado en 3 Pasos & Certificado Oficial (#checkout-dialog) -->
-  <dialog id="checkout-dialog" class="modal-dialog modal-dialog--narrow" aria-labelledby="checkout-dialog-title">
+  <dialog id="checkout-dialog" class="modal-dialog modal-dialog--narrow" aria-modal="true" aria-labelledby="checkout-dialog-title">
     <div class="dialog-shell">
       <div class="dialog-header">
         <div>
@@ -909,9 +998,9 @@
           <div class="wizard-progress-head">
             <span id="chk-step-label" class="wizard-step-label">Paso 01 de 03</span>
             <div id="chk-breadcrumbs" class="wizard-breadcrumbs">
-              <button type="button" class="wizard-crumb is-current" data-chk-jump="1" data-i18n="checkout.crumb1">1. Entrega</button>
-              <button type="button" class="wizard-crumb" data-chk-jump="2" data-i18n="checkout.crumb2">2. Tus datos</button>
-              <button type="button" class="wizard-crumb" data-chk-jump="3" data-i18n="checkout.crumb3">3. Cierre</button>
+              <button type="button" class="wizard-crumb is-current" data-chk-jump="1" aria-current="step" data-i18n="checkout.crumb1">1. Entrega</button>
+              <button type="button" class="wizard-crumb" data-chk-jump="2" disabled aria-disabled="true" data-i18n="checkout.crumb2">2. Tus datos</button>
+              <button type="button" class="wizard-crumb" data-chk-jump="3" disabled aria-disabled="true" data-i18n="checkout.crumb3">3. Cierre</button>
             </div>
           </div>
 
@@ -924,7 +1013,7 @@
           <form id="checkout-form" novalidate>
             <!-- Paso 1: Entrega o Prueba -->
             <div id="chk-step-1" class="wizard-pane">
-              <h3 class="wizard-pane__title" style="font-size:1.45rem;" data-i18n="checkout.step1Title">¿Cómo prefieres recibir tu corona?</h3>
+              <h3 class="wizard-pane__title" tabindex="-1" style="font-size:1.45rem;" data-i18n="checkout.step1Title">¿Cómo prefieres recibir tu corona?</h3>
               <p class="wizard-pane__sub" style="margin-bottom:1rem;" data-i18n="checkout.step1Sub">Elige envío en empaque oficial o prueba privada antes de liquidar.</p>
 
               <div class="atelier-tile-grid atelier-tile-grid--2" style="margin-bottom:1.25rem;">
@@ -958,11 +1047,11 @@
 
               <div id="chk-pickup-wrap" class="field" hidden>
                 <label for="chk-pickup-date" data-i18n="checkout.pickupLabel">Fecha estimada de tu visita al Showroom</label>
-                <span id="chk-pickup-hint" class="hint" data-i18n="checkout.pickupHint">Toca un día o selecciona fecha en el calendario.</span>
+                <span id="chk-pickup-hint" class="hint" data-i18n="checkout.pickupHint">Santo Domingo · Showroom Privado (ubicación exacta confirmada al agendar). Lun–Sáb 10:00 AM – 6:00 PM · Domingos cerrado.</span>
                 <div id="chk-pickup-quick-dates" class="date-slot-row" style="margin-bottom:0.75rem;"></div>
                 <input id="chk-pickup-date" name="pickupDate" type="date" class="atelier-input" aria-describedby="chk-pickup-hint" data-error="chk-pickup-error">
                 <div id="chk-pickup-error" class="error-msg">
-                  <span role="img" aria-label="Error" data-i18n-aria="aria.errorIcon">⚠</span> <span data-i18n="checkout.pickupError">Elige la fecha de tu visita al showroom.</span>
+                  <span role="img" aria-label="Error" data-i18n-aria="aria.errorIcon">⚠</span> <span id="chk-pickup-error-text" data-i18n="checkout.pickupError">Elige la fecha de tu visita al showroom.</span>
                 </div>
               </div>
 
@@ -977,7 +1066,7 @@
 
             <!-- Paso 2: Tus Datos con Autocompletado -->
             <div id="chk-step-2" class="wizard-pane" hidden>
-              <h3 class="wizard-pane__title" style="font-size:1.45rem;" data-i18n="checkout.step2Title">¿A nombre de quién emitimos tu certificado?</h3>
+              <h3 class="wizard-pane__title" tabindex="-1" style="font-size:1.45rem;" data-i18n="checkout.step2Title">¿A nombre de quién emitimos tu certificado?</h3>
               <p class="wizard-pane__sub" style="margin-bottom:1rem;" data-i18n="checkout.step2Sub">Compatible con el autocompletado automático de tu dispositivo.</p>
 
               <div id="chk-autofill-bar" class="autofill-banner" hidden>
@@ -1030,8 +1119,8 @@
 
             <!-- Paso 3: Método de Pago y Sello Final -->
             <div id="chk-step-3" class="wizard-pane" hidden>
-              <h3 class="wizard-pane__title" style="font-size:1.45rem;" data-i18n="checkout.step3Title">Elige cómo prefieres sellar tu pedido</h3>
-              <p class="wizard-pane__sub" style="margin-bottom:1rem;" data-i18n="checkout.step3Sub">Recibirás tu código oficial AMT-2026 al confirmar.</p>
+              <h3 class="wizard-pane__title" tabindex="-1" style="font-size:1.45rem;" data-i18n="checkout.step3Title">Elige cómo prefieres sellar tu pedido</h3>
+              <p class="wizard-pane__sub" style="margin-bottom:1rem;" data-i18n="checkout.step3Sub">Recibirás tu código oficial AMT-2026 para coordinar pago y entrega con Alexa.</p>
 
               <div id="chk-recap-box" class="summary-ribbon" style="margin-bottom:1.15rem;"></div>
 
@@ -1040,19 +1129,19 @@
                   <input type="radio" name="paymentMethod" value="Transferencia Bancaria" data-payment-key="transfer" checked>
                   <span class="atelier-tile__eyebrow" data-i18n="checkout.pay1Eyebrow">Directo</span>
                   <strong style="font-size:1.1rem;" data-i18n="checkout.pay1Title">Transferencia</strong>
-                  <span class="desc" data-i18n="checkout.pay1Desc">Datos bancarios al instante</span>
+                  <span class="desc" data-i18n="checkout.pay1Desc">Coordinación bancaria directa con Alexa</span>
                 </label>
                 <label class="atelier-tile" style="padding:0.85rem 0.95rem;">
                   <input type="radio" name="paymentMethod" value="Tarjeta de Crédito / Débito" data-payment-key="card">
                   <span class="atelier-tile__eyebrow" data-i18n="checkout.pay2Eyebrow">En Línea</span>
                   <strong style="font-size:1.1rem;" data-i18n="checkout.pay2Title">Tarjeta</strong>
-                  <span class="desc" data-i18n="checkout.pay2Desc">Enlace seguro con recibo</span>
+                  <span class="desc" data-i18n="checkout.pay2Desc">Enlace de pago personalizado vía concierge</span>
                 </label>
                 <label class="atelier-tile" style="padding:0.85rem 0.95rem;">
                   <input type="radio" name="paymentMethod" value="Cerrar directo con Alexa por WhatsApp" data-payment-key="whatsapp">
                   <span class="atelier-tile__eyebrow" data-i18n="checkout.pay3Eyebrow">Concierge</span>
                   <strong style="font-size:1.1rem;" data-i18n="checkout.pay3Title">WhatsApp</strong>
-                  <span class="desc" data-i18n="checkout.pay3Desc">Cierra directo con Alexa</span>
+                  <span class="desc" data-i18n="checkout.pay3Desc">Cierre directo por WhatsApp o IG DM</span>
                 </label>
               </div>
 
@@ -1071,9 +1160,9 @@
 
         <div id="checkout-receipt" class="receipt-card" hidden>
           <span class="royal-eyebrow" data-i18n="checkout.receiptEyebrow">Certificado Oficial · Maison Amatista</span>
-          <h3 style="font-size:1.85rem; margin-bottom:0.25rem;" data-i18n="checkout.receiptTitle">¡Gracias por elegir Amatista!</h3>
+          <h3 tabindex="-1" style="font-size:1.85rem; margin-bottom:0.25rem;" data-i18n="checkout.receiptTitle">¡Gracias por elegir Amatista!</h3>
           <p style="margin:0; color:var(--ink-secondary); font-size:0.92rem;" data-i18n-html="checkout.receiptSub">Tu solicitud ha sido sellada y guardada en <strong>Mi Historial</strong>.</p>
-          <div id="receipt-code" class="invitation-code">AMT-2026-0000</div>
+          <div id="receipt-code" class="invitation-code">AMT-0000</div>
           <div id="receipt-details"></div>
           <div class="invitation-actions" style="justify-content:flex-start;">
             <a id="receipt-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="royal-plaque royal-plaque--sm">
@@ -1081,9 +1170,13 @@
               <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
             </a>
             <button id="receipt-copy-btn" type="button" class="editorial-action">
-              <span data-i18n="checkout.receiptCopy">Copiar código</span>
+              <span data-i18n="checkout.receiptCopy">Copiar resumen</span>
               <span class="editorial-action__diamond" aria-hidden="true">◇</span>
             </button>
+            <a id="receipt-ig-link" href="https://instagram.com/amatista.premiumhair" target="_blank" rel="noopener noreferrer" class="editorial-action" style="white-space:normal; flex-wrap:wrap; max-width:100%; text-align:left;" aria-label="Enviar mensaje directo por Instagram a @amatista.premiumhair" data-i18n-aria="aria.igDmLink">
+              <span data-i18n="checkout.receiptIg">DM · Instagram</span>
+              <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+            </a>
             <button id="receipt-done-btn" type="button" class="editorial-action">
               <span data-i18n="checkout.receiptDone">Volver a la Colección</span>
             </button>
@@ -1094,7 +1187,7 @@
   </dialog>
 
   <!-- Modal Mi Historial (#orders-dialog) -->
-  <dialog id="orders-dialog" class="modal-dialog modal-dialog--narrow" aria-labelledby="orders-dialog-title">
+  <dialog id="orders-dialog" class="modal-dialog modal-dialog--narrow" aria-modal="true" aria-labelledby="orders-dialog-title">
     <div class="dialog-shell">
       <div class="dialog-header">
         <div>
@@ -1112,12 +1205,12 @@
   </dialog>
 
   <!-- Modal Lector Editorial: El Diario de Alexa (#article-dialog) -->
-  <dialog id="article-dialog" class="modal-dialog reader-dialog" aria-labelledby="reader-title">
+  <dialog id="article-dialog" class="modal-dialog reader-dialog" aria-modal="true" aria-labelledby="reader-header-title">
     <div class="dialog-shell">
       <div class="dialog-header">
         <div>
           <span id="reader-category" class="lookbook-plate__cat">El Diario de Alexa</span>
-          <h2 id="reader-header-title">Artículo Editorial</h2>
+          <p id="reader-header-title" class="font-display" style="font-size:1.55rem; font-weight:600; line-height:1.1; margin:0;" data-i18n="journal.readerFallbackTitle">Lectura Editorial</p>
         </div>
         <button id="reader-close-btn" type="button" class="jewel-close" aria-label="Cerrar artículo" data-i18n-aria="aria.closeReader">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">

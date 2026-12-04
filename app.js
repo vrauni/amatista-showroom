@@ -13,6 +13,7 @@ const AMATISTA_CONFIG = {
   brandName: 'Maison Amatista · By Alexa',
   whatsappPhone: '',
   instagramHandle: '@amatista.premiumhair',
+  instagramUrl: 'https://instagram.com/amatista.premiumhair',
   currencyPrefix: 'US$',
   dopPrefix: 'RD$',
   dopRate: 61.5,
@@ -133,7 +134,7 @@ const PRODUCTS = [
     badge: 'Entrega Inmediata',
     image: 'assets/prod-bob.jpg',
     alt: 'Peluca Bob Parisina 5x5 corte recto elegante en tono chocolate espresso',
-    basePrice: 195,
+    basePrice: 180,
     description:
       'Corte bob recto de alta costura pensado para colocarse en 30 segundos sin pegamento. Puntas densas y pulidas que enmarcan el rostro con elegancia.',
     laceSpec: 'Closure HD 5×5 Sin Pegamento',
@@ -141,9 +142,9 @@ const PRODUCTS = [
     hairGrade: '100% Cabello Humano Virgen',
     lifespan: '2 a 3 años con buen cuidado',
     lengths: [
-      { label: '10"', delta: -15 },
-      { label: '12"', delta: 0 },
-      { label: '14"', delta: 20 },
+      { label: '10"', delta: 0 },
+      { label: '12"', delta: 15 },
+      { label: '14"', delta: 35 },
     ],
     densities: [
       { label: '150% Ligera', delta: 0 },
@@ -201,6 +202,7 @@ const PRODUCTS = [
       'Paquete completo de 3 cortinas gruesas (100g c/u) + frontal HD 13×4 de cabello virgen sin procesar. Permite teñir, decolorar y estilizar con calor.',
     laceSpec: 'Incluye Frontal HD 13×4',
     capSpec: '3 Bundles × 100g Doble Costura',
+    capSpecs: ['3 Bundles × 100g Doble Costura', '4 Bundles × 100g Doble Costura'],
     hairGrade: '100% Cabello Humano Virgen',
     lifespan: 'Reutilizable hasta 3+ años',
     lengths: [
@@ -220,19 +222,20 @@ const PRODUCTS = [
   },
   {
     id: 'clipins-seda',
-    name: 'Extensiones Clip-In Sedosas Sin Costura',
+    name: 'Extensiones Clip-In Sedosas Base Encaje',
     category: 'extensiones',
     categoryLabel: 'Extensiones',
     texture: 'Balayage',
     availability: 'reserva',
     badge: 'Disponible para Reserva',
     image: 'assets/prod-clipins.jpg',
-    alt: 'Extensiones clip-in de cabello humano en tonos miel caramelo y castaño sobre seda',
+    alt: 'Extensiones clip-in de cabello humano ondulado en tonos miel caramelo y castaño con banda de encaje cosida sobre seda',
     basePrice: 155,
     description:
-      'Juego de 7 piezas con base invisible de silicona ultra plana y clips con protección antideslizante. Aporta largo y volumen en 5 minutos desde casa.',
-    laceSpec: 'Base Invisible Sin Costura',
+      'Juego de 7 cortinas con banda plana de encaje transpirable, costura fina reforzada y clips metálicos de sujeción suave. Aporta largo y volumen en 5 minutos desde casa.',
+    laceSpec: 'Banda Plana de Encaje Cosido',
     capSpec: 'Set de 7 Piezas (160g totales)',
+    capSpecs: ['Set de 7 Piezas (160g totales)', 'Set de 7 Piezas (220g totales)'],
     hairGrade: '100% Cabello Humano Remy',
     lifespan: '1.5 a 2 años con cuidado suave',
     lengths: [
@@ -242,7 +245,7 @@ const PRODUCTS = [
     ],
     densities: [
       { label: '160g Volumen Natural', delta: 0 },
-      { label: '220g Extra Largo', delta: 40 },
+      { label: '220g Extra Volumen', delta: 40 },
     ],
     shades: [
       { name: 'Miel Caramelo Balayage', hex: '#B98C5A' },
@@ -262,15 +265,30 @@ const STORAGE_KEYS = {
   prefs: 'amatista_prefs_v1',
 };
 
+function getCurrentYear() {
+  return new Date().getFullYear();
+}
+
+function generateMaisonCode(prefix = 'AMT') {
+  const year = getCurrentYear();
+  const rand = Math.floor(1000 + Math.random() * 9000);
+  return `${prefix}-${year}-${rand}`;
+}
+
 function t(path, vars = {}) {
   const dictRoot = typeof I18N_UI !== 'undefined' ? I18N_UI : {};
   const lang = typeof state !== 'undefined' && state.lang ? state.lang : 'es';
+  const mergedVars = {
+    year: getCurrentYear(),
+    rate: AMATISTA_CONFIG.dopRate.toFixed(2),
+    ...vars,
+  };
   const resolve = (obj) =>
     path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), obj);
   let value = resolve(dictRoot[lang]);
   if (value === undefined) value = resolve(dictRoot.es);
   if (typeof value === 'string') {
-    return value.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : `{${k}}`));
+    return value.replace(/\{(\w+)\}/g, (_, k) => (mergedVars[k] !== undefined ? String(mergedVars[k]) : `{${k}}`));
   }
   return value !== undefined ? value : path;
 }
@@ -291,6 +309,7 @@ function getLocalizedProduct(product) {
       description: tr.description || product.description,
       laceSpec: tr.laceSpec || product.laceSpec,
       capSpec: tr.capSpec || product.capSpec,
+      capSpecs: tr.capSpecs || product.capSpecs,
       hairGrade: tr.hairGrade || product.hairGrade,
       lifespan: tr.lifespan || product.lifespan,
       densities: product.densities.map((d, idx) => ({ ...d, label: tr.densities?.[idx] || d.label })),
@@ -320,6 +339,19 @@ function getLocalizedBagItemDisplay(item) {
   };
 }
 
+function getProductMinPrice(product) {
+  if (!product) return 0;
+  const minLen =
+    Array.isArray(product.lengths) && product.lengths.length
+      ? Math.min(...product.lengths.map((l) => Number(l.delta) || 0))
+      : 0;
+  const minDen =
+    Array.isArray(product.densities) && product.densities.length
+      ? Math.min(...product.densities.map((d) => Number(d.delta) || 0))
+      : 0;
+  return (Number(product.basePrice) || 0) + minLen + minDen;
+}
+
 function toDop(usdAmount) {
   return Math.round((Number(usdAmount) || 0) * AMATISTA_CONFIG.dopRate);
 }
@@ -329,15 +361,21 @@ function formatUsd(amount) {
   return `${AMATISTA_CONFIG.currencyPrefix}${num.toLocaleString('en-US')}`;
 }
 
-function formatDop(amount) {
-  return `${AMATISTA_CONFIG.dopPrefix}${toDop(amount).toLocaleString('en-US')}`;
+function formatDop(amount, dopOverride = null) {
+  const dopVal =
+    dopOverride !== null && dopOverride !== undefined ? Math.round(Number(dopOverride) || 0) : toDop(amount);
+  return `${AMATISTA_CONFIG.dopPrefix}${dopVal.toLocaleString('en-US')}`;
 }
 
-function formatPrice(amount) {
+function formatPrice(amount, dopOverride = null) {
   const u = formatUsd(amount);
-  const d = formatDop(amount);
+  const d = formatDop(amount, dopOverride);
   const primary = typeof state !== 'undefined' ? state.currencyPrimary : 'USD';
   return primary === 'DOP' ? `${d} · ${u}` : `${u} · ${d}`;
+}
+
+function formatDualShort(amount, dopOverride = null) {
+  return formatPrice(amount, dopOverride);
 }
 
 function formatDeltaPrice(delta) {
@@ -349,9 +387,9 @@ function formatDeltaPrice(delta) {
   return primary === 'DOP' ? `${sign}${d} / ${u}` : `${sign}${u} / ${d}`;
 }
 
-function formatDualPriceHtml(amount, variant = 'inline') {
+function formatDualPriceHtml(amount, variant = 'inline', dopOverride = null) {
   const u = formatUsd(amount);
-  const d = formatDop(amount);
+  const d = formatDop(amount, dopOverride);
   const primaryCurr = typeof state !== 'undefined' ? state.currencyPrimary : 'USD';
   const primary = primaryCurr === 'DOP' ? d : u;
   const secondary = primaryCurr === 'DOP' ? u : d;
@@ -363,14 +401,57 @@ function formatDualPriceHtml(amount, variant = 'inline') {
 }
 
 function calcDeposit(total) {
-  return Math.round(total * AMATISTA_CONFIG.depositRate);
+  return Math.round((Number(total) || 0) * AMATISTA_CONFIG.depositRate);
+}
+
+function calcBalance(total, dueToday = calcDeposit(total)) {
+  return Math.max(0, (Number(total) || 0) - (Number(dueToday) || 0));
+}
+
+function calcDopBalance(totalUsd, dueUsd) {
+  return Math.max(0, toDop(totalUsd) - toDop(dueUsd));
+}
+
+function hasDirectWhatsApp() {
+  return Boolean(String(AMATISTA_CONFIG.whatsappPhone || '').replace(/\D/g, ''));
 }
 
 function buildWhatsAppUrl(message) {
-  const base = AMATISTA_CONFIG.whatsappPhone
+  const base = hasDirectWhatsApp()
     ? `https://wa.me/${AMATISTA_CONFIG.whatsappPhone.replace(/\D/g, '')}`
     : 'https://wa.me/';
   return `${base}?text=${encodeURIComponent(message)}`;
+}
+
+function legacyCopy(text) {
+  const previousFocus = document.activeElement;
+  const host = previousFocus?.closest?.('dialog[open]') || document.querySelector('dialog[open]') || document.body;
+  const field = Object.assign(document.createElement('textarea'), { value: text });
+  field.setAttribute('readonly', '');
+  field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+  host.append(field);
+  field.select();
+  try {
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    field.remove();
+    previousFocus?.focus({ preventScroll: true });
+  }
+}
+
+async function copyTextSafe(text) {
+  if (!text) return false;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fallback below
+  }
+  return legacyCopy(text);
 }
 
 function loadJson(key, fallback) {
@@ -415,6 +496,41 @@ function escapeHtml(text) {
     .replace(/'/g, '&#39;');
 }
 
+function formatLocalIsoDate(date = new Date()) {
+  const yyyy = date.getFullYear();
+  const mm = String(date.getMonth() + 1).padStart(2, '0');
+  const dd = String(date.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+function parseLocalIsoDate(isoStr) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(isoStr || ''))) return null;
+  const [y, m, d] = isoStr.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+  return dt;
+}
+
+function formatDisplayDateFromIso(isoStr) {
+  const dt = parseLocalIsoDate(isoStr);
+  if (!dt) return isoStr || '';
+  const days = t('dates.days');
+  const months = t('dates.months');
+  const daysArr = Array.isArray(days) ? days : ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+  const monthsArr = Array.isArray(months)
+    ? months
+    : ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  const dd = String(dt.getDate()).padStart(2, '0');
+  return `${daysArr[dt.getDay()]} ${dd} ${monthsArr[dt.getMonth()]}`;
+}
+
+function formatCreatedDateFromIso(isoStr) {
+  if (!isoStr) return '';
+  const dt = new Date(isoStr);
+  if (Number.isNaN(dt.getTime())) return isoStr;
+  return dt.toLocaleDateString(t('dates.locale'), { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
 function getUpcomingOpenDates(count = 5) {
   const results = [];
   const cursor = new Date();
@@ -428,11 +544,9 @@ function getUpcomingOpenDates(count = 5) {
   while (results.length < count) {
     cursor.setDate(cursor.getDate() + 1);
     if (cursor.getDay() === 0) continue; // Domingos cerrado
-    const yyyy = cursor.getFullYear();
-    const mm = String(cursor.getMonth() + 1).padStart(2, '0');
     const dd = String(cursor.getDate()).padStart(2, '0');
     results.push({
-      iso: `${yyyy}-${mm}-${dd}`,
+      iso: formatLocalIsoDate(cursor),
       label: `${daysArr[cursor.getDay()]} ${dd} ${monthsArr[cursor.getMonth()]}`,
     });
   }
@@ -580,9 +694,70 @@ const syncAria = (el, announce = false) => {
   }
 };
 
+function applyCustomFieldValidity(el) {
+  if (!el?.matches?.('input, select, textarea')) return;
+
+  if (el.id === 'concierge-custom-date' || el.id === 'chk-pickup-date') {
+    const todayIso = formatLocalIsoDate();
+    el.min = todayIso;
+    const errTextEl = document.getElementById(
+      el.id === 'chk-pickup-date' ? 'chk-pickup-error-text' : 'concierge-custom-date-error-text'
+    );
+    const defaultMsg = t(el.id === 'chk-pickup-date' ? 'checkout.pickupError' : 'concierge.dateRequiredError');
+
+    if (el.value) {
+      const dt = parseLocalIsoDate(el.value);
+      if (!dt || el.value < todayIso) {
+        const msg = t('concierge.datePastError');
+        el.setCustomValidity(msg);
+        if (errTextEl) errTextEl.textContent = msg;
+      } else if (dt.getDay() === 0) {
+        const msg = t('concierge.dateSundayError');
+        el.setCustomValidity(msg);
+        if (errTextEl) errTextEl.textContent = msg;
+      } else {
+        el.setCustomValidity('');
+        if (errTextEl) errTextEl.textContent = defaultMsg;
+      }
+    } else {
+      el.setCustomValidity('');
+      if (errTextEl) errTextEl.textContent = defaultMsg;
+    }
+    return;
+  }
+
+  if (el.id === 'concierge-phone' || el.id === 'chk-phone') {
+    const digits = el.value.replace(/\D/g, '');
+    if (el.value.length > 0 && digits.length < 7) {
+      el.setCustomValidity(t(el.id === 'chk-phone' ? 'checkout.phoneError' : 'concierge.phoneError'));
+    } else {
+      el.setCustomValidity('');
+    }
+    return;
+  }
+
+  if (el.id === 'concierge-name' || el.id === 'chk-name' || el.id === 'chk-address') {
+    const minLen = Number(el.getAttribute('minlength') || 1);
+    if (el.value.length > 0 && el.value.trim().length < minLen) {
+      const key =
+        el.id === 'concierge-name'
+          ? 'concierge.nameError'
+          : el.id === 'chk-name'
+            ? 'checkout.nameError'
+            : 'checkout.addressError';
+      el.setCustomValidity(t(key));
+    } else {
+      el.setCustomValidity('');
+    }
+  }
+}
+
 function initAccessibleValidation() {
   getAnnouncer();
-  document.querySelectorAll('input, select, textarea').forEach((el) => syncAria(el));
+  document.querySelectorAll('input, select, textarea').forEach((el) => {
+    applyCustomFieldValidity(el);
+    syncAria(el);
+  });
 
   const dirtyFallback = new WeakMap();
 
@@ -591,6 +766,7 @@ function initAccessibleValidation() {
     (e) => {
       const el = e.target;
       if (!el?.matches?.('input, select, textarea')) return;
+      applyCustomFieldValidity(el);
       if (!supportsNativeUserInvalid) {
         const stateObj = dirtyFallback.get(el) || { hasInteracted: false, hasBlurred: false };
         stateObj.hasBlurred = true;
@@ -607,6 +783,7 @@ function initAccessibleValidation() {
   document.addEventListener('input', (e) => {
     const el = e.target;
     if (!el?.matches?.('input, select, textarea')) return;
+    applyCustomFieldValidity(el);
     if (el.classList.contains('user-invalid-fallback') && el.validity.valid) {
       el.classList.remove('user-invalid-fallback');
     } else if (!supportsNativeUserInvalid) {
@@ -625,7 +802,10 @@ function initAccessibleValidation() {
     (e) => {
       const el = e.target;
       if (!el?.matches?.('input, select, textarea')) return;
-      if (el.classList.contains('user-invalid-fallback') && el.validity.valid) {
+      applyCustomFieldValidity(el);
+      if (el.type === 'date' && el.value && !el.validity.valid) {
+        el.classList.add('user-invalid-fallback');
+      } else if (el.classList.contains('user-invalid-fallback') && el.validity.valid) {
         el.classList.remove('user-invalid-fallback');
       } else if (!supportsNativeUserInvalid) {
         const stateObj = dirtyFallback.get(el) || { hasInteracted: false, hasBlurred: false };
@@ -645,6 +825,7 @@ function initAccessibleValidation() {
     (e) => {
       const el = e.target;
       if (!el?.matches?.('input, select, textarea')) return;
+      applyCustomFieldValidity(el);
       announced.add(el);
       if (!el.matches(':user-invalid')) {
         el.classList.add('user-invalid-fallback');
@@ -659,6 +840,8 @@ function initAccessibleValidation() {
     (e) => {
       setTimeout(() => {
         [...(e.target?.elements || [])].forEach((el) => {
+          el.setCustomValidity?.('');
+          applyCustomFieldValidity(el);
           el.classList?.remove('user-invalid-fallback');
           dirtyFallback.delete(el);
           syncAria(el);
@@ -680,6 +863,7 @@ function validateStepControls(containerEl) {
   let firstInvalid = null;
 
   for (const el of controls) {
+    applyCustomFieldValidity(el);
     if (!el.checkValidity()) {
       el.classList.add('user-invalid-fallback');
       syncAria(el, false);
@@ -711,6 +895,8 @@ const state = {
   sort: 'featured',
   journalCategory: 'all',
   activeArticleId: null,
+  activeAppointmentRecord: null,
+  activeReceiptRecord: null,
   bag: loadJson(STORAGE_KEYS.bag, []),
   orders: loadJson(STORAGE_KEYS.orders, []),
   quickView: {
@@ -731,6 +917,8 @@ const state = {
     dateLabel: '',
     time: '',
     timeSlotKey: '',
+    presetNote: null,
+    notesEdited: false,
   },
   checkoutStep: 1,
 };
@@ -785,9 +973,9 @@ function getFilteredProducts() {
   });
 
   if (state.sort === 'price-asc') {
-    list.sort((a, b) => a.basePrice - b.basePrice);
+    list.sort((a, b) => getProductMinPrice(a) - getProductMinPrice(b));
   } else if (state.sort === 'price-desc') {
-    list.sort((a, b) => b.basePrice - a.basePrice);
+    list.sort((a, b) => getProductMinPrice(b) - getProductMinPrice(a));
   }
   return list;
 }
@@ -867,10 +1055,10 @@ function renderCatalog() {
           <h3 class="lookbook-plate__title">${escapeHtml(t('catalog.atelierTitle'))}</h3>
           <p class="lookbook-plate__specs lookbook-plate__specs--atelier">${escapeHtml(t('catalog.atelierDesc'))}</p>
           <div class="lookbook-plate__footer lookbook-plate__footer--atelier">
-            <a href="#experiencia" class="editorial-action">
+            <button type="button" class="editorial-action" data-concierge-preset="atelier">
               <span>${escapeHtml(t('catalog.atelierCta'))}</span>
               <span class="editorial-action__diamond" aria-hidden="true">◇</span>
-            </a>
+            </button>
           </div>
         </article>
       `
@@ -880,7 +1068,8 @@ function renderCatalog() {
     items
       .map((raw) => {
         const p = getLocalizedProduct(raw);
-        const deposit = calcDeposit(p.basePrice);
+        const minPrice = getProductMinPrice(p);
+        const deposit = calcDeposit(minPrice);
         const tagClass =
           p.availability === 'reserva' ? 'lookbook-plate__tag lookbook-plate__tag--reserve' : 'lookbook-plate__tag';
         const shadeJewels = p.shades
@@ -908,7 +1097,7 @@ function renderCatalog() {
           </div>
           <div class="lookbook-plate__footer">
             <div class="lookbook-plate__price-row">
-              <span class="lookbook-plate__price"><span>${escapeHtml(t('catalog.fromPrefix'))}</span> ${formatDualPriceHtml(p.basePrice, 'inline')}</span>
+              <span class="lookbook-plate__price"><span>${escapeHtml(t('catalog.fromPrefix'))}</span> ${formatDualPriceHtml(minPrice, 'inline')}</span>
               <span class="lookbook-plate__deposit">${escapeHtml(t('catalog.depositPrefix'))} ${escapeHtml(formatPrice(deposit))}</span>
             </div>
             <div class="lookbook-plate__actions">
@@ -939,14 +1128,28 @@ function getQuickViewComputed() {
   const shadeObj = product.shades[state.quickView.shadeIndex] || product.shades[0];
   const unitPrice = product.basePrice + lengthObj.delta + densityObj.delta;
   const dueToday = state.quickView.mode === 'reserva' ? calcDeposit(unitPrice) : unitPrice;
-  const balance = unitPrice - dueToday;
-  return { product, lengthObj, densityObj, shadeObj, unitPrice, dueToday, balance };
+  const balance = calcBalance(unitPrice, dueToday);
+  const balanceDop = state.quickView.mode === 'reserva' ? calcDopBalance(unitPrice, dueToday) : 0;
+  return { product, lengthObj, densityObj, shadeObj, unitPrice, dueToday, balance, balanceDop };
 }
 
 function renderQuickView() {
   const data = getQuickViewComputed();
   if (!data) return;
-  const { product, lengthObj, densityObj, shadeObj, unitPrice, dueToday, balance } = data;
+  const { product, lengthObj, densityObj, shadeObj, unitPrice, dueToday, balance, balanceDop } = data;
+
+  const dialog = document.getElementById('product-dialog');
+  const activeEl = document.activeElement;
+  let focusSelector = null;
+  if (dialog && activeEl && dialog.contains(activeEl)) {
+    if (activeEl.dataset.qvLength !== undefined) {
+      focusSelector = `[data-qv-length="${CSS.escape(activeEl.dataset.qvLength)}"]`;
+    } else if (activeEl.dataset.qvDensity !== undefined) {
+      focusSelector = `[data-qv-density="${CSS.escape(activeEl.dataset.qvDensity)}"]`;
+    } else if (activeEl.dataset.qvShade !== undefined) {
+      focusSelector = `[data-qv-shade="${CSS.escape(activeEl.dataset.qvShade)}"]`;
+    }
+  }
 
   document.getElementById('qv-category').textContent = `${product.categoryLabel} · ${product.textureLabel}`;
   document.getElementById('qv-title').textContent = product.name;
@@ -964,7 +1167,7 @@ function renderQuickView() {
     .map(
       (len, idx) => `
       <button type="button" class="opt-tile" data-qv-length="${idx}" aria-pressed="${idx === state.quickView.lengthIndex}">
-        ${escapeHtml(len.label)}${len.delta > 0 ? ` (${escapeHtml(formatDeltaPrice(len.delta))})` : ''}
+        ${escapeHtml(len.label)}${len.delta !== 0 ? ` (${escapeHtml(formatDeltaPrice(len.delta))})` : ''}
       </button>
     `
     )
@@ -975,7 +1178,7 @@ function renderQuickView() {
     .map(
       (den, idx) => `
       <button type="button" class="opt-tile" data-qv-density="${idx}" aria-pressed="${idx === state.quickView.densityIndex}">
-        ${escapeHtml(den.label)}${den.delta > 0 ? ` (${escapeHtml(formatDeltaPrice(den.delta))})` : ''}
+        ${escapeHtml(den.label)}${den.delta !== 0 ? ` (${escapeHtml(formatDeltaPrice(den.delta))})` : ''}
       </button>
     `
     )
@@ -998,7 +1201,7 @@ function renderQuickView() {
   const buyNowLabel = document.getElementById('qv-buy-now-label');
   if (state.quickView.mode === 'reserva') {
     balanceRow.hidden = false;
-    document.getElementById('qv-balance-due').innerHTML = formatDualPriceHtml(balance, 'stack');
+    document.getElementById('qv-balance-due').innerHTML = formatDualPriceHtml(balance, 'stack', balanceDop);
     document.getElementById('qv-due-label').textContent = t('qv.dueTodayReserve');
     if (buyNowLabel) buyNowLabel.textContent = t('qv.reserveNow');
   } else {
@@ -1008,12 +1211,21 @@ function renderQuickView() {
   }
   document.getElementById('qv-due-today').innerHTML = formatDualPriceHtml(dueToday, 'stack');
 
+  const activeCapSpec =
+    Array.isArray(product.capSpecs) && product.capSpecs[state.quickView.densityIndex]
+      ? product.capSpecs[state.quickView.densityIndex]
+      : product.capSpec;
+
   document.getElementById('qv-specs-list').innerHTML = `
     <div><strong>${escapeHtml(t('qv.specLace'))}</strong>${escapeHtml(product.laceSpec)}</div>
-    <div><strong>${escapeHtml(t('qv.specCap'))}</strong>${escapeHtml(product.capSpec)}</div>
+    <div><strong>${escapeHtml(t('qv.specCap'))}</strong>${escapeHtml(activeCapSpec)}</div>
     <div><strong>${escapeHtml(t('qv.specGrade'))}</strong>${escapeHtml(product.hairGrade)}</div>
     <div><strong>${escapeHtml(t('qv.specLifespan'))}</strong>${escapeHtml(product.lifespan)}</div>
   `;
+
+  if (focusSelector && dialog) {
+    dialog.querySelector(focusSelector)?.focus({ preventScroll: true });
+  }
 }
 
 function openQuickView(productId, initialMode = 'compra') {
@@ -1084,11 +1296,15 @@ function getBagTotals() {
     dueToday += lineDue;
   }
 
+  const balanceDue = calcBalance(totalValue, dueToday);
+  const balanceDop = dueToday < totalValue ? calcDopBalance(totalValue, dueToday) : 0;
+
   return {
     itemCount,
     totalValue,
     dueToday,
-    balanceDue: Math.max(0, totalValue - dueToday),
+    balanceDue,
+    balanceDop,
   };
 }
 
@@ -1104,8 +1320,21 @@ function renderBag() {
       ? t('bag.subSingular')
       : t('bag.subPlural', { count: totals.itemCount });
 
+  const bagDialog = document.getElementById('bag-dialog');
   const bagBody = document.getElementById('bag-body');
   const bagFooter = document.getElementById('bag-footer');
+
+  const activeEl = document.activeElement;
+  let focusCtx = null;
+  if (bagDialog?.open && bagBody && activeEl && bagBody.contains(activeEl)) {
+    if (activeEl.dataset.bagMode !== undefined) {
+      focusCtx = { type: 'mode', val: activeEl.dataset.bagMode, idx: Number(activeEl.dataset.bagIdx) };
+    } else if (activeEl.dataset.bagQty !== undefined) {
+      focusCtx = { type: 'qty', val: activeEl.dataset.bagQty, idx: Number(activeEl.dataset.bagIdx) };
+    } else if (activeEl.dataset.bagRemove !== undefined) {
+      focusCtx = { type: 'remove', idx: Number(activeEl.dataset.bagRemove) };
+    }
+  }
 
   if (state.bag.length === 0) {
     bagFooter.hidden = true;
@@ -1126,6 +1355,9 @@ function renderBag() {
       closeTopLayer(document.getElementById('bag-dialog'));
       document.getElementById('coleccion')?.scrollIntoView({ behavior: 'smooth' });
     });
+    if (focusCtx && bagDialog?.open) {
+      document.getElementById('bag-browse-btn')?.focus({ preventScroll: true });
+    }
     return;
   }
 
@@ -1177,52 +1409,141 @@ function renderBag() {
   const balanceRow = document.getElementById('bag-balance-row');
   if (totals.balanceDue > 0) {
     balanceRow.hidden = false;
-    document.getElementById('bag-balance-value').innerHTML = formatDualPriceHtml(totals.balanceDue, 'stack');
+    document.getElementById('bag-balance-value').innerHTML = formatDualPriceHtml(
+      totals.balanceDue,
+      'stack',
+      totals.balanceDop
+    );
   } else {
     balanceRow.hidden = true;
   }
   document.getElementById('bag-due-value').innerHTML = formatDualPriceHtml(totals.dueToday, 'stack');
+
+  if (focusCtx && bagDialog?.open) {
+    const safeIdx = Math.min(focusCtx.idx, state.bag.length - 1);
+    let targetEl = null;
+    if (focusCtx.type === 'mode') {
+      targetEl = bagBody.querySelector(
+        `[data-bag-mode="${CSS.escape(focusCtx.val)}"][data-bag-idx="${safeIdx}"]`
+      );
+    } else if (focusCtx.type === 'qty') {
+      targetEl = bagBody.querySelector(
+        `[data-bag-qty="${CSS.escape(focusCtx.val)}"][data-bag-idx="${safeIdx}"]`
+      );
+    }
+    if (!targetEl) {
+      targetEl =
+        bagBody.querySelector(`[data-bag-remove="${safeIdx}"]`) ||
+        bagBody.querySelector(`[data-bag-qty="-1"][data-bag-idx="${safeIdx}"]`) ||
+        bagBody.querySelector(`[data-bag-mode][data-bag-idx="${safeIdx}"]`);
+    }
+    targetEl?.focus({ preventScroll: true });
+  }
 }
 
 /* ==========================================================================
    Capítulo III — Experiencia Privada Guiada en 4 Pasos (#concierge-wizard)
    ========================================================================== */
-function getConciergeIntentLabel() {
-  if (state.concierge.intentKey === 'fitting') return t('concierge.intent1Canonical');
-  if (state.concierge.intentKey === 'reserve') return t('concierge.intent2Canonical');
-  if (state.concierge.intentKey === 'styling') return t('concierge.intent3Canonical');
-  return state.concierge.intent || t('concierge.intent1Canonical');
+function getConciergeIntentLabel(intentKey = state.concierge.intentKey, fallback = state.concierge.intent) {
+  if (intentKey === 'fitting') return t('concierge.intent1Canonical');
+  if (intentKey === 'reserve') return t('concierge.intent2Canonical');
+  if (intentKey === 'styling') return t('concierge.intent3Canonical');
+  return fallback || t('concierge.intent1Canonical');
 }
 
-function getConciergeProductLabel() {
-  if (state.concierge.productId === '__open__') {
+function getConciergeProductLabel(productId = state.concierge.productId, fallback = state.concierge.product) {
+  if (productId === '__open__') {
     return t('concierge.openConsultValue');
   }
-  if (state.concierge.productId) {
-    const p = PRODUCTS.find((pr) => pr.id === state.concierge.productId);
+  if (productId) {
+    const p = PRODUCTS.find((pr) => pr.id === productId);
     if (p) return getLocalizedProduct(p).name;
   }
-  return state.concierge.product || t('concierge.openConsultValue');
+  return fallback || t('concierge.openConsultValue');
 }
 
-function getConciergeDateDisplay() {
-  if (!state.concierge.date) return '';
+function getConciergeDateDisplay(isoDate = state.concierge.date, fallbackLabel = state.concierge.dateLabel) {
+  if (!isoDate) return fallbackLabel || '';
   const upcoming = getUpcomingOpenDates(10);
-  const match = upcoming.find((d) => d.iso === state.concierge.date);
+  const match = upcoming.find((d) => d.iso === isoDate);
   if (match) return match.label;
-  try {
-    const [y, m, d] = state.concierge.date.split('-').map(Number);
-    if (y && m && d) {
-      return new Date(y, m - 1, d).toLocaleDateString(t('dates.locale'), {
-        weekday: 'short',
-        day: '2-digit',
-        month: 'short',
-      });
-    }
-  } catch {
-    // fallback below
+  return formatDisplayDateFromIso(isoDate) || fallbackLabel || isoDate;
+}
+
+function getConciergeTimeDisplay(slotKey = state.concierge.timeSlotKey, fallbackTime = state.concierge.time) {
+  if (slotKey && /^slot[1-5]$/.test(slotKey)) {
+    return t(`concierge.${slotKey}`);
   }
-  return state.concierge.dateLabel || state.concierge.date;
+  return fallbackTime || '';
+}
+
+function resolveConciergePresetNote(preset) {
+  if (!preset?.key) return '';
+  if (preset.key === 'concierge.qvPresetNote' && preset.vars?.productId) {
+    const raw = PRODUCTS.find((p) => p.id === preset.vars.productId);
+    const loc = getLocalizedProduct(raw);
+    if (!loc) return '';
+    const length = loc.lengths[preset.vars.lengthIndex]?.label || loc.lengths[0]?.label || '';
+    const density = loc.densities[preset.vars.densityIndex]?.label || loc.densities[0]?.label || '';
+    const shade = loc.shades[preset.vars.shadeIndex]?.name || loc.shades[0]?.name || '';
+    return t('concierge.qvPresetNote', {
+      name: loc.name,
+      length,
+      density,
+      shade,
+    });
+  }
+  return t(preset.key, preset.vars || {});
+}
+
+function syncConciergeSelectionStates() {
+  document.querySelectorAll('#concierge-step-1 [data-intent]').forEach((b) => {
+    b.setAttribute('aria-pressed', String((b.dataset.intentKey || '') === state.concierge.intentKey && state.concierge.intentKey !== ''));
+  });
+  document.querySelectorAll('[data-concierge-piece]').forEach((b) => {
+    b.setAttribute('aria-pressed', String((b.dataset.conciergePid || '') === state.concierge.productId && state.concierge.productId !== ''));
+  });
+  document.querySelectorAll('[data-date-slot]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.dateSlot === state.concierge.date && state.concierge.date !== ''));
+  });
+  const customInput = document.getElementById('concierge-custom-date');
+  if (customInput && state.concierge.date && customInput.value !== state.concierge.date) {
+    customInput.value = state.concierge.date;
+  }
+  document.querySelectorAll('[data-time-slot]').forEach((b) => {
+    const match = state.concierge.timeSlotKey
+      ? b.dataset.slotKey === state.concierge.timeSlotKey
+      : b.dataset.timeSlot === state.concierge.time && state.concierge.time !== '';
+    b.setAttribute('aria-pressed', String(Boolean(match)));
+  });
+}
+
+function renderConciergeSummaryRibbon() {
+  const ribbon = document.getElementById('concierge-summary-ribbon');
+  const confEl = document.getElementById('concierge-confirmation');
+  if (!ribbon) return;
+
+  if (state.concierge.step < 2 || (confEl && !confEl.hidden)) {
+    ribbon.hidden = true;
+    ribbon.innerHTML = '';
+    return;
+  }
+
+  const parts = [
+    `<strong>${escapeHtml(t('concierge.ribbonExp'))}</strong> ${escapeHtml(getConciergeIntentLabel())}`,
+  ];
+  if (state.concierge.step >= 3 || state.concierge.productId) {
+    parts.push(`<strong>${escapeHtml(t('concierge.ribbonPiece'))}</strong> ${escapeHtml(getConciergeProductLabel())}`);
+  }
+  const dateDisplay = getConciergeDateDisplay();
+  const timeDisplay = getConciergeTimeDisplay();
+  if (dateDisplay || timeDisplay) {
+    const dateTimeStr = dateDisplay && timeDisplay ? `${dateDisplay} (${timeDisplay})` : dateDisplay || timeDisplay;
+    parts.push(`<strong>${escapeHtml(t('concierge.ribbonDate'))}</strong> ${escapeHtml(dateTimeStr)}`);
+  }
+
+  ribbon.hidden = false;
+  ribbon.innerHTML = parts.join(' · ');
 }
 
 function renderConciergePieces() {
@@ -1230,13 +1551,14 @@ function renderConciergePieces() {
   if (!grid) return;
   const piecesHtml = PRODUCTS.map((raw) => {
     const p = getLocalizedProduct(raw);
+    const minPrice = getProductMinPrice(p);
     const isSelected = state.concierge.productId === p.id;
     return `
       <button type="button" class="piece-tile" data-concierge-piece="${escapeHtml(p.name)}" data-concierge-pid="${escapeHtml(p.id)}" aria-pressed="${isSelected}">
         <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.alt)}" loading="lazy" width="896" height="1200">
         <div class="piece-tile__info">
           <strong>${escapeHtml(p.name)}</strong>
-          <span>${escapeHtml(t('concierge.fromPrefix'))} ${escapeHtml(formatPrice(p.basePrice))}</span>
+          <span>${escapeHtml(t('concierge.fromPrefix'))} ${escapeHtml(formatPrice(minPrice))}</span>
         </div>
       </button>
     `;
@@ -1262,7 +1584,7 @@ function renderConciergeDateSlots() {
 
   const dates = getUpcomingOpenDates(5);
   if (customInput) {
-    customInput.min = new Date().toISOString().split('T')[0];
+    customInput.min = formatLocalIsoDate();
   }
 
   container.innerHTML = dates
@@ -1294,7 +1616,87 @@ function refreshConciergeAutofillBanner() {
   }
 }
 
-function goToConciergeStep(stepNum) {
+function syncConciergeBreadcrumbs(stepNum = state.concierge.step) {
+  const customInput = document.getElementById('concierge-custom-date');
+  if (customInput && customInput.value) {
+    applyCustomFieldValidity(customInput);
+  }
+  const inputValid = !customInput || !customInput.value || customInput.checkValidity();
+  if (!state.concierge.date || !state.concierge.time || !inputValid) {
+    state.concierge.maxReached = Math.min(state.concierge.maxReached, 3);
+  }
+
+  document.querySelectorAll('#concierge-breadcrumbs .wizard-crumb').forEach((btn) => {
+    const target = Number(btn.dataset.conciergeJump);
+    const isCurrent = target === stepNum;
+    const isUnreached = target > state.concierge.maxReached;
+    btn.classList.toggle('is-current', isCurrent);
+    btn.classList.toggle('is-completed', target < stepNum || (target <= state.concierge.maxReached && !isCurrent));
+    btn.disabled = isUnreached;
+    if (isUnreached) {
+      btn.setAttribute('aria-disabled', 'true');
+    } else {
+      btn.removeAttribute('aria-disabled');
+    }
+    if (isCurrent) {
+      btn.setAttribute('aria-current', 'step');
+    } else {
+      btn.removeAttribute('aria-current');
+    }
+  });
+}
+
+function validateConciergeStep3() {
+  const customInput = document.getElementById('concierge-custom-date');
+  if (customInput) applyCustomFieldValidity(customInput);
+  if (customInput && !customInput.checkValidity()) {
+    state.concierge.maxReached = Math.min(state.concierge.maxReached, 3);
+    if (state.concierge.step !== 3) {
+      goToConciergeStep(3, { scroll: true, focus: false });
+    } else {
+      syncConciergeBreadcrumbs(3);
+    }
+    customInput.classList.add('user-invalid-fallback');
+    syncAria(customInput, false);
+    customInput.focus();
+    announceError(customInput);
+    return false;
+  }
+  if (!state.concierge.date) {
+    state.concierge.maxReached = Math.min(state.concierge.maxReached, 3);
+    if (state.concierge.step !== 3) {
+      goToConciergeStep(3, { scroll: true, focus: false });
+    } else {
+      syncConciergeBreadcrumbs(3);
+    }
+    showToast(t('toast.selectDay'));
+    if (customInput) {
+      const msg = t('concierge.dateRequiredError');
+      const errTextEl = document.getElementById('concierge-custom-date-error-text');
+      if (errTextEl) errTextEl.textContent = msg;
+      customInput.setCustomValidity(msg);
+      customInput.classList.add('user-invalid-fallback');
+      syncAria(customInput, false);
+      customInput.focus();
+      announceError(customInput);
+    }
+    return false;
+  }
+  if (!state.concierge.time) {
+    state.concierge.maxReached = Math.min(state.concierge.maxReached, 3);
+    if (state.concierge.step !== 3) {
+      goToConciergeStep(3, { scroll: true, focus: false });
+    } else {
+      syncConciergeBreadcrumbs(3);
+    }
+    showToast(t('toast.selectTime'));
+    document.querySelector('#concierge-time-slots [data-time-slot]')?.focus();
+    return false;
+  }
+  return true;
+}
+
+function goToConciergeStep(stepNum, { scroll = false, focus = false } = {}) {
   state.concierge.step = stepNum;
   if (stepNum > state.concierge.maxReached) {
     state.concierge.maxReached = stepNum;
@@ -1309,29 +1711,138 @@ function goToConciergeStep(stepNum) {
     const pane = document.getElementById(`concierge-step-${i}`);
     if (pane) pane.hidden = i !== stepNum;
   }
-  document.getElementById('concierge-confirmation').hidden = true;
+  const confEl = document.getElementById('concierge-confirmation');
+  if (confEl) confEl.hidden = true;
 
-  document.querySelectorAll('#concierge-breadcrumbs .wizard-crumb').forEach((btn) => {
-    const target = Number(btn.dataset.conciergeJump);
-    btn.classList.toggle('is-current', target === stepNum);
-    btn.classList.toggle('is-completed', target < stepNum || (target <= state.concierge.maxReached && target !== stepNum));
-  });
+  syncConciergeBreadcrumbs(stepNum);
 
+  renderConciergeSummaryRibbon();
   if (stepNum === 4) {
-    const ribbon = document.getElementById('concierge-summary-ribbon');
-    if (ribbon) {
-      ribbon.innerHTML = `
-        <strong>${escapeHtml(t('concierge.ribbonExp'))}</strong> ${escapeHtml(getConciergeIntentLabel())} ·
-        <strong>${escapeHtml(t('concierge.ribbonPiece'))}</strong> ${escapeHtml(getConciergeProductLabel())} ·
-        <strong>${escapeHtml(t('concierge.ribbonDate'))}</strong> ${escapeHtml(getConciergeDateDisplay())} (${escapeHtml(state.concierge.time)})
-      `;
-    }
     refreshConciergeAutofillBanner();
   }
+
+  if (scroll) {
+    const wizard = document.getElementById('concierge-wizard');
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+    wizard?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }
+  if (focus) {
+    const h3 = document.querySelector(`#concierge-step-${stepNum} h3`);
+    if (h3) {
+      h3.setAttribute('tabindex', '-1');
+      h3.focus({ preventScroll: true });
+    }
+  }
+}
+
+async function preselectConcierge({
+  intentKey = 'fitting',
+  productId = '__open__',
+  noteKey = '',
+  noteVars = null,
+  step = 3,
+} = {}) {
+  const confEl = document.getElementById('concierge-confirmation');
+  const customInput = document.getElementById('concierge-custom-date');
+  if (confEl && !confEl.hidden) {
+    state.concierge.date = '';
+    state.concierge.dateLabel = '';
+    state.concierge.time = '';
+    state.concierge.timeSlotKey = '';
+    state.concierge.maxReached = 1;
+    state.activeAppointmentRecord = null;
+    if (customInput) {
+      customInput.value = '';
+      customInput.setCustomValidity('');
+      applyCustomFieldValidity(customInput);
+      customInput.classList.remove('user-invalid-fallback');
+      syncAria(customInput);
+    }
+  }
+
+  state.concierge.intentKey = intentKey;
+  state.concierge.intent = getConciergeIntentLabel(intentKey);
+  state.concierge.productId = productId;
+  state.concierge.product = getConciergeProductLabel(productId);
+  state.concierge.maxReached = Math.max(state.concierge.maxReached, step);
+
+  renderConciergePieces();
+  syncConciergeSelectionStates();
+
+  if (noteKey) {
+    state.concierge.presetNote = { key: noteKey, vars: noteVars };
+    state.concierge.notesEdited = false;
+    const notesEl = document.getElementById('concierge-notes');
+    if (notesEl) {
+      notesEl.value = resolveConciergePresetNote(state.concierge.presetNote);
+    }
+  }
+
+  const productDialog = document.getElementById('product-dialog');
+  if (productDialog?.open) {
+    await closeTopLayer(productDialog);
+  }
+
+  goToConciergeStep(step, { scroll: true, focus: true });
+}
+
+function resolveAppointmentFields(record) {
+  const intentLabel = getConciergeIntentLabel(record.intentKey, record.typeLabel);
+  const productLabel = getConciergeProductLabel(record.productId, record.product);
+  const dateDisplay = record.isoDate ? getConciergeDateDisplay(record.isoDate, record.date) : record.date || '';
+  const timeDisplay = getConciergeTimeDisplay(record.slotKey, record.time);
+  const createdDisplay = record.createdAtIso ? formatCreatedDateFromIso(record.createdAtIso) : record.createdAt || '';
+  return { intentLabel, productLabel, dateDisplay, timeDisplay, createdDisplay };
+}
+
+function buildAppointmentSummaryText(record) {
+  if (!record) return '';
+  const { intentLabel, productLabel, dateDisplay, timeDisplay } = resolveAppointmentFields(record);
+  return [
+    t('concierge.waHeader'),
+    `${t('concierge.waCode')} ${record.id}`,
+    `${t('concierge.waExp')} ${intentLabel}`,
+    `${t('concierge.waPiece')} ${productLabel}`,
+    `${t('concierge.waDateTime')} ${dateDisplay} · ${timeDisplay}`,
+    `${t('concierge.waGuest')} ${record.customerName} (${record.customerPhone})`,
+    record.notes ? `${t('concierge.waNotes')} ${record.notes}` : '',
+    `Instagram DM: ${AMATISTA_CONFIG.instagramHandle}`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
+function renderConciergeConfirmation(record = state.activeAppointmentRecord) {
+  if (!record) return '';
+  const { productLabel, dateDisplay, timeDisplay } = resolveAppointmentFields(record);
+  const summary = buildAppointmentSummaryText(record);
+
+  const codeEl = document.getElementById('appt-code-display');
+  const summaryEl = document.getElementById('appt-summary-text');
+  const waLinkEl = document.getElementById('appt-whatsapp-link');
+  const copyBtn = document.getElementById('appt-copy-btn');
+
+  if (codeEl) codeEl.textContent = record.id;
+  if (summaryEl) {
+    summaryEl.textContent = t('concierge.confSummary', {
+      name: record.customerName,
+      date: dateDisplay,
+      time: timeDisplay,
+      product: productLabel,
+    });
+  }
+  if (waLinkEl) waLinkEl.href = buildWhatsAppUrl(summary);
+  if (copyBtn) {
+    copyBtn.dataset.copySummary = summary;
+    copyBtn.dataset.copyCode = record.id;
+  }
+
+  return summary;
 }
 
 function handleConciergeSubmit(event) {
   event.preventDefault();
+  if (!validateConciergeStep3()) return;
   const step4El = document.getElementById('concierge-step-4');
   if (!validateStepControls(step4El)) return;
 
@@ -1342,7 +1853,9 @@ function handleConciergeSubmit(event) {
   saveGuestProfile({ name, phone });
 
   const code = `CITA-AMT-${Math.floor(1000 + Math.random() * 9000)}`;
+  const nowIso = new Date().toISOString();
   const dateDisplay = getConciergeDateDisplay();
+  const timeDisplay = getConciergeTimeDisplay();
   const intentLabel = getConciergeIntentLabel();
   const productLabel = getConciergeProductLabel();
 
@@ -1352,42 +1865,37 @@ function handleConciergeSubmit(event) {
     typeLabel: intentLabel,
     intentKey: state.concierge.intentKey,
     productId: state.concierge.productId,
-    createdAt: new Date().toLocaleDateString(t('dates.locale'), { day: '2-digit', month: 'short', year: 'numeric' }),
+    createdAtIso: nowIso,
+    createdAt: formatCreatedDateFromIso(nowIso),
     product: productLabel,
+    isoDate: state.concierge.date,
     date: dateDisplay,
-    time: state.concierge.time,
+    slotKey: state.concierge.timeSlotKey,
+    time: timeDisplay,
     customerName: name,
     customerPhone: phone,
     notes,
   };
 
+  state.activeAppointmentRecord = record;
   state.orders.unshift(record);
   saveJson(STORAGE_KEYS.orders, state.orders);
   updateOrdersBadge();
 
-  const waMessage = [
-    t('concierge.waHeader'),
-    `${t('concierge.waCode')} ${code}`,
-    `${t('concierge.waExp')} ${intentLabel}`,
-    `${t('concierge.waPiece')} ${productLabel}`,
-    `${t('concierge.waDateTime')} ${dateDisplay} · ${state.concierge.time}`,
-    `${t('concierge.waGuest')} ${name} (${phone})`,
-    notes ? `${t('concierge.waNotes')} ${notes}` : '',
-  ]
-    .filter(Boolean)
-    .join('\n');
-
-  document.getElementById('appt-code-display').textContent = code;
-  document.getElementById('appt-summary-text').textContent = t('concierge.confSummary', {
-    name,
-    date: dateDisplay,
-    time: state.concierge.time,
-    product: productLabel,
-  });
-  document.getElementById('appt-whatsapp-link').href = buildWhatsAppUrl(waMessage);
+  renderConciergeConfirmation(record);
 
   document.getElementById('concierge-step-4').hidden = true;
   document.getElementById('concierge-confirmation').hidden = false;
+  renderConciergeSummaryRibbon();
+
+  const wizard = document.getElementById('concierge-wizard');
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+  wizard?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  const confH3 = document.querySelector('#concierge-confirmation h3');
+  if (confH3) {
+    confH3.setAttribute('tabindex', '-1');
+    confH3.focus({ preventScroll: true });
+  }
   showToast(t('toast.invitationConfirmed', { code }));
 }
 
@@ -1400,7 +1908,7 @@ function renderCheckoutPickupQuickDates() {
   if (!container) return;
 
   const dates = getUpcomingOpenDates(4);
-  if (input) input.min = new Date().toISOString().split('T')[0];
+  if (input) input.min = formatLocalIsoDate();
 
   const selectedDate = input ? input.value : '';
   container.innerHTML = dates
@@ -1412,6 +1920,14 @@ function renderCheckoutPickupQuickDates() {
     `
     )
     .join('');
+}
+
+function syncCheckoutPickupQuickDates() {
+  const input = document.getElementById('chk-pickup-date');
+  const selectedDate = input ? input.value : '';
+  document.querySelectorAll('#chk-pickup-quick-dates [data-chk-date]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.chkDate === selectedDate && selectedDate !== ''));
+  });
 }
 
 function syncDeliveryFields() {
@@ -1429,17 +1945,21 @@ function syncDeliveryFields() {
     pickupWrap.hidden = true;
     pickupInput.disabled = true;
     pickupInput.required = false;
+    pickupInput.setCustomValidity('');
     pickupInput.classList.remove('user-invalid-fallback');
   } else {
     addressWrap.hidden = true;
     addressInput.disabled = true;
     addressInput.required = false;
+    addressInput.setCustomValidity('');
     addressInput.classList.remove('user-invalid-fallback');
 
     pickupWrap.hidden = false;
     pickupInput.disabled = false;
     pickupInput.required = true;
   }
+  applyCustomFieldValidity(addressInput);
+  applyCustomFieldValidity(pickupInput);
   syncAria(addressInput);
   syncAria(pickupInput);
 }
@@ -1476,7 +1996,7 @@ function refreshCheckoutSummaryStrip() {
     </div>
     ${
       totals.balanceDue > 0
-        ? `<div class="price-summary-row"><span>${escapeHtml(t('checkout.stripBalance'))}</span><span>${escapeHtml(formatPrice(totals.balanceDue))}</span></div>`
+        ? `<div class="price-summary-row"><span>${escapeHtml(t('checkout.stripBalance'))}</span><span>${escapeHtml(formatPrice(totals.balanceDue, totals.balanceDop))}</span></div>`
         : ''
     }
     <div class="price-summary-row price-summary-row--main">
@@ -1486,7 +2006,7 @@ function refreshCheckoutSummaryStrip() {
   `;
 }
 
-function goToCheckoutStep(stepNum) {
+function goToCheckoutStep(stepNum, { focus = false } = {}) {
   state.checkoutStep = stepNum;
   const label = document.getElementById('chk-step-label');
   const fill = document.getElementById('chk-progress-fill');
@@ -1500,8 +2020,21 @@ function goToCheckoutStep(stepNum) {
 
   document.querySelectorAll('#chk-breadcrumbs .wizard-crumb').forEach((btn) => {
     const target = Number(btn.dataset.chkJump);
-    btn.classList.toggle('is-current', target === stepNum);
+    const isCurrent = target === stepNum;
+    const isUnreached = target > stepNum;
+    btn.classList.toggle('is-current', isCurrent);
     btn.classList.toggle('is-completed', target < stepNum);
+    btn.disabled = isUnreached;
+    if (isUnreached) {
+      btn.setAttribute('aria-disabled', 'true');
+    } else {
+      btn.removeAttribute('aria-disabled');
+    }
+    if (isCurrent) {
+      btn.setAttribute('aria-current', 'step');
+    } else {
+      btn.removeAttribute('aria-current');
+    }
   });
 
   if (stepNum === 2) {
@@ -1510,16 +2043,25 @@ function goToCheckoutStep(stepNum) {
 
   if (stepNum === 3) {
     const deliveryType = document.querySelector('input[name="deliveryType"]:checked')?.value || 'envio';
+    const pickupIso = document.getElementById('chk-pickup-date').value;
     const deliveryText =
       deliveryType === 'envio'
         ? t('checkout.recapEnvio', { addr: document.getElementById('chk-address').value.trim() })
-        : t('checkout.recapPickup', { date: document.getElementById('chk-pickup-date').value });
+        : t('checkout.recapPickup', { date: formatDisplayDateFromIso(pickupIso) });
     const name = document.getElementById('chk-name').value.trim();
     const phone = document.getElementById('chk-phone').value.trim();
     document.getElementById('chk-recap-box').innerHTML = `
       <strong>${escapeHtml(t('checkout.recapOwner'))}</strong> ${escapeHtml(name)} (${escapeHtml(phone)})<br>
       <strong>${escapeHtml(t('checkout.recapDelivery'))}</strong> ${escapeHtml(deliveryText)}
     `;
+  }
+
+  if (focus) {
+    const h3 = document.querySelector(`#chk-step-${stepNum} h3`);
+    if (h3) {
+      h3.setAttribute('tabindex', '-1');
+      h3.focus({ preventScroll: true });
+    }
   }
 }
 
@@ -1528,6 +2070,7 @@ function openCheckoutDialog() {
     showToast(t('toast.emptyBagCheckout'));
     return;
   }
+  state.activeReceiptRecord = null;
   refreshCheckoutSummaryStrip();
 
   document.getElementById('checkout-wizard').hidden = false;
@@ -1546,64 +2089,35 @@ function openCheckoutDialog() {
   openTopLayer(document.getElementById('checkout-dialog'));
 }
 
-function handleCheckoutSubmit(event) {
-  event.preventDefault();
-  if (!validateStepControls(document.getElementById('chk-step-3'))) return;
-  if (state.bag.length === 0) return;
+function getCheckoutPaymentLabel(payKey, fallback = '') {
+  if (payKey === 'card') return t('checkout.pay2Title');
+  if (payKey === 'whatsapp') return `WhatsApp (${t('checkout.pay3Desc')})`;
+  if (payKey === 'transfer') return t('checkout.pay1Title');
+  return fallback || t('checkout.pay1Title');
+}
 
-  const form = event.currentTarget;
-  const formData = new FormData(form);
-  const deliveryType = formData.get('deliveryType') || 'envio';
-  const checkedPay = form.querySelector('input[name="paymentMethod"]:checked');
-  const payKey = checkedPay?.dataset.paymentKey;
-  const paymentMethod =
-    payKey === 'card'
-      ? t('checkout.pay2Title')
-      : payKey === 'whatsapp'
-        ? `WhatsApp (${t('checkout.pay3Desc')})`
-        : t('checkout.pay1Title');
+function resolveOrderDeliveryDisplay(entry) {
+  if (entry.deliveryType === 'envio' && entry.address) {
+    return t('checkout.recapEnvio', { addr: entry.address });
+  }
+  if (entry.deliveryType === 'showroom' && entry.isoDate) {
+    return t('checkout.recapPickup', { date: formatDisplayDateFromIso(entry.isoDate) });
+  }
+  return entry.deliveryInfo || '';
+}
 
-  const customerName = String(formData.get('name') || '').trim();
-  const customerPhone = String(formData.get('phone') || '').trim();
-  const customerEmail = String(formData.get('email') || '').trim();
-  const rawAddress = String(formData.get('address') || '').trim();
-  const deliveryInfo =
-    deliveryType === 'envio'
-      ? t('checkout.recapEnvio', { addr: rawAddress })
-      : t('checkout.recapPickup', { date: String(formData.get('pickupDate') || '').trim() });
+function buildOrderSummaryText(record) {
+  if (!record) return '';
+  const localizedItems = (record.items || []).map((i) => getLocalizedBagItemDisplay(i));
+  const deliveryDisplay = resolveOrderDeliveryDisplay(record);
+  const paymentDisplay = getCheckoutPaymentLabel(record.paymentMethodKey, record.paymentMethod);
+  const totals = record.totals || { totalValue: 0, dueToday: 0, balanceDue: 0 };
+  const balanceDop =
+    totals.balanceDop !== undefined && totals.balanceDop !== null
+      ? totals.balanceDop
+      : calcDopBalance(totals.totalValue, totals.dueToday);
 
-  saveGuestProfile({
-    name: customerName,
-    phone: customerPhone,
-    email: customerEmail,
-    address: rawAddress,
-  });
-
-  const totals = getBagTotals();
-  const code = `AMT-2026-${Math.floor(1000 + Math.random() * 9000)}`;
-  const itemsSnapshot = state.bag.map((i) => ({ ...getLocalizedBagItemDisplay(i) }));
-  const hasReserve = itemsSnapshot.some((i) => i.mode === 'reserva');
-  const orderTypeLabel = hasReserve ? t('checkout.orderTypeReserve') : t('checkout.orderTypeBuy');
-
-  const record = {
-    id: code,
-    kind: 'order',
-    typeLabel: orderTypeLabel,
-    hasReserve,
-    createdAt: new Date().toLocaleDateString(t('dates.locale'), { day: '2-digit', month: 'short', year: 'numeric' }),
-    customerName,
-    customerPhone,
-    customerEmail,
-    deliveryInfo,
-    paymentMethod,
-    totals,
-    items: itemsSnapshot,
-  };
-
-  state.orders.unshift(record);
-  saveJson(STORAGE_KEYS.orders, state.orders);
-
-  const linesText = itemsSnapshot
+  const linesText = localizedItems
     .map(
       (i) =>
         `• ${i.qty}× ${i.name} (${i.length}, ${i.density}, ${i.shade}) — ${
@@ -1614,38 +2128,165 @@ function handleCheckoutSubmit(event) {
     )
     .join('\n');
 
-  const waMessage = [
+  return [
     t('checkout.waOrderIntro'),
-    `${t('checkout.waOrderCert')} ${code}`,
-    `${t('checkout.waOrderClient')} ${customerName} (${customerPhone})`,
-    `${deliveryInfo}`,
-    `${t('checkout.waOrderMethod')} ${paymentMethod}`,
+    `${t('checkout.waOrderCert')} ${record.id}`,
+    `${t('checkout.waOrderClient')} ${record.customerName} (${record.customerPhone})`,
+    deliveryDisplay,
+    `${t('checkout.waOrderMethod')} ${paymentDisplay}`,
     `${t('checkout.waOrderPieces')}\n${linesText}`,
     `${t('checkout.waOrderTotal')} ${formatPrice(totals.totalValue)} | ${t('checkout.waOrderDue')} ${formatPrice(totals.dueToday)}${
-      totals.balanceDue > 0 ? ` | ${t('checkout.waOrderBal')} ${formatPrice(totals.balanceDue)}` : ''
+      totals.balanceDue > 0 ? ` | ${t('checkout.waOrderBal')} ${formatPrice(totals.balanceDue, balanceDop)}` : ''
     }`,
+    `Instagram DM: ${AMATISTA_CONFIG.instagramHandle}`,
   ].join('\n');
+}
 
-  document.getElementById('receipt-code').textContent = code;
-  document.getElementById('receipt-details').innerHTML = `
-    <ul class="receipt-list">
-      ${itemsSnapshot
-        .map(
-          (i) =>
-            `<li><strong>${i.qty}× ${escapeHtml(i.name)}</strong> (${escapeHtml(i.length)}, ${escapeHtml(i.shade)}) — <em>${escapeHtml(
-              i.mode === 'reserva' ? t('checkout.itemModeReserve') : t('checkout.itemModeBuy')
-            )}</em></li>`
-        )
-        .join('')}
-    </ul>
-    <p style="margin:0 0 0.35rem; font-size:0.88rem;"><strong>${escapeHtml(t('checkout.receiptMode'))}</strong> ${escapeHtml(deliveryInfo)}</p>
-    <p style="margin:0 0 0.35rem; font-size:0.88rem;"><strong>${escapeHtml(t('checkout.receiptPay'))}</strong> ${escapeHtml(paymentMethod)}</p>
-    <p style="margin:0; font-size:0.95rem; color:var(--amethyst-imperial);"><strong>${escapeHtml(t('checkout.receiptDueToday'))} ${escapeHtml(formatPrice(totals.dueToday))}</strong>${
-      totals.balanceDue > 0 ? ` · ${escapeHtml(t('checkout.receiptRemaining'))} ${escapeHtml(formatPrice(totals.balanceDue))}` : ''
-    }</p>
-  `;
+function renderCheckoutReceipt(record = state.activeReceiptRecord) {
+  if (!record) return '';
+  const localizedItems = (record.items || []).map((i) => getLocalizedBagItemDisplay(i));
+  const deliveryDisplay = resolveOrderDeliveryDisplay(record);
+  const paymentDisplay = getCheckoutPaymentLabel(record.paymentMethodKey, record.paymentMethod);
+  const totals = record.totals || { totalValue: 0, dueToday: 0, balanceDue: 0 };
+  const balanceDop =
+    totals.balanceDop !== undefined && totals.balanceDop !== null
+      ? totals.balanceDop
+      : calcDopBalance(totals.totalValue, totals.dueToday);
+  const summary = buildOrderSummaryText(record);
 
-  document.getElementById('receipt-whatsapp-link').href = buildWhatsAppUrl(waMessage);
+  const codeEl = document.getElementById('receipt-code');
+  const detailsEl = document.getElementById('receipt-details');
+  const waLinkEl = document.getElementById('receipt-whatsapp-link');
+  const copyBtn = document.getElementById('receipt-copy-btn');
+
+  if (codeEl) codeEl.textContent = record.id;
+  if (detailsEl) {
+    detailsEl.innerHTML = `
+      <ul class="receipt-list">
+        ${localizedItems
+          .map(
+            (i) =>
+              `<li><strong>${i.qty}× ${escapeHtml(i.name)}</strong> (${escapeHtml(i.length)}, ${escapeHtml(i.shade)}) — <em>${escapeHtml(
+                i.mode === 'reserva' ? t('checkout.itemModeReserve') : t('checkout.itemModeBuy')
+              )}</em></li>`
+          )
+          .join('')}
+      </ul>
+      <p style="margin:0 0 0.35rem; font-size:0.88rem;"><strong>${escapeHtml(t('checkout.receiptMode'))}</strong> ${escapeHtml(deliveryDisplay)}</p>
+      <p style="margin:0 0 0.35rem; font-size:0.88rem;"><strong>${escapeHtml(t('checkout.receiptPay'))}</strong> ${escapeHtml(paymentDisplay)}</p>
+      <p style="margin:0; font-size:0.95rem; color:var(--amethyst-imperial);"><strong>${escapeHtml(t('checkout.receiptDueToday'))} ${escapeHtml(formatPrice(totals.dueToday))}</strong>${
+        totals.balanceDue > 0 ? ` · ${escapeHtml(t('checkout.receiptRemaining'))} ${escapeHtml(formatPrice(totals.balanceDue, balanceDop))}` : ''
+      }</p>
+    `;
+  }
+  if (waLinkEl) waLinkEl.href = buildWhatsAppUrl(summary);
+  if (copyBtn) {
+    copyBtn.dataset.copySummary = summary;
+    copyBtn.dataset.copyCode = record.id;
+  }
+  return summary;
+}
+
+function handleCheckoutSubmit(event) {
+  event.preventDefault();
+  if (state.checkoutStep === 1) {
+    if (validateStepControls(document.getElementById('chk-step-1'))) {
+      goToCheckoutStep(2, { focus: true });
+    }
+    return;
+  }
+  if (state.checkoutStep === 2) {
+    if (validateStepControls(document.getElementById('chk-step-2'))) {
+      goToCheckoutStep(3, { focus: true });
+    }
+    return;
+  }
+  const step1Controls = [...document.querySelectorAll('#chk-step-1 input, #chk-step-1 textarea')].filter(
+    (el) => !el.disabled && el.type !== 'radio' && el.type !== 'checkbox'
+  );
+  for (const el of step1Controls) {
+    applyCustomFieldValidity(el);
+    if (!el.checkValidity()) {
+      goToCheckoutStep(1, { focus: false });
+      validateStepControls(document.getElementById('chk-step-1'));
+      return;
+    }
+  }
+  const step2Controls = [...document.querySelectorAll('#chk-step-2 input, #chk-step-2 textarea')].filter(
+    (el) => !el.disabled && el.type !== 'radio' && el.type !== 'checkbox'
+  );
+  for (const el of step2Controls) {
+    applyCustomFieldValidity(el);
+    if (!el.checkValidity()) {
+      goToCheckoutStep(2, { focus: false });
+      validateStepControls(document.getElementById('chk-step-2'));
+      return;
+    }
+  }
+  if (!validateStepControls(document.getElementById('chk-step-3'))) return;
+  if (state.bag.length === 0) return;
+
+  const form = event.currentTarget;
+  const formData = new FormData(form);
+  const deliveryType = String(formData.get('deliveryType') || 'envio');
+  const checkedPay = form.querySelector('input[name="paymentMethod"]:checked');
+  const payKey = checkedPay?.dataset.paymentKey || 'transfer';
+  const paymentMethod = getCheckoutPaymentLabel(payKey);
+
+  const customerName = String(formData.get('name') || '').trim();
+  const customerPhone = String(formData.get('phone') || '').trim();
+  const customerEmail = String(formData.get('email') || '').trim();
+  const rawAddress = String(formData.get('address') || '').trim();
+  const pickupIso = String(formData.get('pickupDate') || '').trim();
+  const matchedCity =
+    ['Santo Domingo', 'Punta Cana / Bávaro', 'Santiago'].find((c) =>
+      rawAddress.toLowerCase().includes(c.toLowerCase())
+    ) || '';
+  const deliveryInfo =
+    deliveryType === 'envio'
+      ? t('checkout.recapEnvio', { addr: rawAddress })
+      : t('checkout.recapPickup', { date: formatDisplayDateFromIso(pickupIso) });
+
+  saveGuestProfile({
+    name: customerName,
+    phone: customerPhone,
+    email: customerEmail,
+    address: rawAddress,
+  });
+
+  const totals = getBagTotals();
+  const code = generateMaisonCode('AMT');
+  const nowIso = new Date().toISOString();
+  const itemsSnapshot = state.bag.map((i) => ({ ...getLocalizedBagItemDisplay(i) }));
+  const hasReserve = itemsSnapshot.some((i) => i.mode === 'reserva');
+  const orderTypeLabel = hasReserve ? t('checkout.orderTypeReserve') : t('checkout.orderTypeBuy');
+
+  const record = {
+    id: code,
+    kind: 'order',
+    typeLabel: orderTypeLabel,
+    hasReserve,
+    deliveryType,
+    address: deliveryType === 'envio' ? rawAddress : '',
+    city: deliveryType === 'envio' ? matchedCity : 'Santo Domingo',
+    isoDate: deliveryType === 'showroom' ? pickupIso : '',
+    paymentMethodKey: payKey,
+    createdAtIso: nowIso,
+    createdAt: formatCreatedDateFromIso(nowIso),
+    customerName,
+    customerPhone,
+    customerEmail,
+    deliveryInfo,
+    paymentMethod,
+    totals,
+    items: itemsSnapshot,
+  };
+
+  state.activeReceiptRecord = record;
+  state.orders.unshift(record);
+  saveJson(STORAGE_KEYS.orders, state.orders);
+
+  renderCheckoutReceipt(record);
 
   state.bag = [];
   persistBag();
@@ -1655,6 +2296,11 @@ function handleCheckoutSubmit(event) {
   form.reset();
   document.getElementById('checkout-wizard').hidden = true;
   document.getElementById('checkout-receipt').hidden = false;
+  const receiptH3 = document.querySelector('#checkout-receipt h3');
+  if (receiptH3) {
+    receiptH3.setAttribute('tabindex', '-1');
+    receiptH3.focus({ preventScroll: true });
+  }
   showToast(t('toast.certificateIssued', { code }));
 }
 
@@ -1692,31 +2338,17 @@ function renderOrdersHistory() {
       ${state.orders
         .map((entry) => {
           if (entry.kind === 'appointment') {
-            const pObj = entry.productId ? PRODUCTS.find((pr) => pr.id === entry.productId) : null;
-            const prodTitle =
-              entry.productId === '__open__'
-                ? t('concierge.openConsultValue')
-                : pObj
-                  ? getLocalizedProduct(pObj).name
-                  : entry.product;
-            const typeTxt =
-              entry.intentKey === 'fitting'
-                ? t('concierge.intent1Canonical')
-                : entry.intentKey === 'reserve'
-                  ? t('concierge.intent2Canonical')
-                  : entry.intentKey === 'styling'
-                    ? t('concierge.intent3Canonical')
-                    : entry.typeLabel;
+            const { intentLabel, productLabel, dateDisplay, timeDisplay, createdDisplay } = resolveAppointmentFields(entry);
 
             return `
               <article class="order-history-card">
                 <div class="order-history-card__top">
                   <strong>${escapeHtml(entry.id)}</strong>
-                  <span class="status-tag">${escapeHtml(typeTxt)}</span>
+                  <span class="status-tag">${escapeHtml(intentLabel)}</span>
                 </div>
-                <p style="margin:0 0 0.25rem; font-size:0.9rem;"><strong>${escapeHtml(t('orders.pieceLabel'))}</strong> ${escapeHtml(prodTitle)}</p>
+                <p style="margin:0 0 0.25rem; font-size:0.9rem;"><strong>${escapeHtml(t('orders.pieceLabel'))}</strong> ${escapeHtml(productLabel)}</p>
                 <p style="margin:0; font-size:0.84rem; color:var(--ink-secondary);">
-                  ${escapeHtml(entry.date)} · ${escapeHtml(entry.time)} · ${escapeHtml(entry.customerName)}
+                  ${escapeHtml(dateDisplay)} · ${escapeHtml(timeDisplay)} · ${escapeHtml(entry.customerName)}${createdDisplay ? ` · ${escapeHtml(createdDisplay)}` : ''}
                 </p>
               </article>
             `;
@@ -1728,6 +2360,15 @@ function renderOrdersHistory() {
                 ? t('checkout.orderTypeReserve')
                 : t('checkout.orderTypeBuy')
               : entry.typeLabel;
+
+          const deliveryDisp = resolveOrderDeliveryDisplay(entry);
+          const paymentDisp = getCheckoutPaymentLabel(entry.paymentMethodKey, entry.paymentMethod);
+          const createdDisp = entry.createdAtIso ? formatCreatedDateFromIso(entry.createdAtIso) : entry.createdAt || '';
+          const metaLine = [deliveryDisp, paymentDisp, createdDisp].filter(Boolean).join(' · ');
+          const balanceDop =
+            entry.totals.balanceDop !== undefined && entry.totals.balanceDop !== null
+              ? entry.totals.balanceDop
+              : calcDopBalance(entry.totals.totalValue, entry.totals.dueToday);
 
           return `
             <article class="order-history-card">
@@ -1743,11 +2384,12 @@ function renderOrdersHistory() {
                   })
                   .join(', ')}
               </p>
+              ${metaLine ? `<p style="margin:0 0 0.35rem; font-size:0.8rem; color:var(--ink-muted);">${escapeHtml(metaLine)}</p>` : ''}
               <p style="margin:0; font-size:0.88rem;">
                 <strong>${escapeHtml(t('orders.paidToday'))} ${escapeHtml(formatPrice(entry.totals.dueToday))}</strong>
                 ${
                   entry.totals.balanceDue > 0
-                    ? ` · ${escapeHtml(t('orders.remainingBalance'))} ${escapeHtml(formatPrice(entry.totals.balanceDue))}`
+                    ? ` · ${escapeHtml(t('orders.remainingBalance'))} ${escapeHtml(formatPrice(entry.totals.balanceDue, balanceDop))}`
                     : ''
                 }
               </p>
@@ -1832,7 +2474,7 @@ function renderJournal() {
           <div>
             <button type="button" class="royal-plaque royal-plaque--gold" data-open-article="${escapeHtml(cover.id)}">
               <span>${escapeHtml(t('journal.readFull'))}</span>
-              <span class="royal-plaque__gem" aria-hidden="true">◆</span>
+              <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
             </button>
           </div>
         </div>
@@ -1856,7 +2498,7 @@ function renderJournal() {
           <h3 class="journal-card__title">${escapeHtml(art.title)}</h3>
           <p class="journal-card__excerpt">${escapeHtml(art.subtitle)}</p>
           <div class="journal-card__footer">
-            <span class="journal-card__by">${escapeHtml(t('journal.byAlexa'))}</span>
+            <span class="journal-card__by">${escapeHtml(t('journal.byAlexa'))} · ${escapeHtml((art.dateLabel || '').split(' · ')[0])}</span>
             <button type="button" class="editorial-action" data-open-article="${escapeHtml(art.id)}">
               <span>${escapeHtml(t('journal.readGuide'))}</span>
               <span class="editorial-action__diamond" aria-hidden="true">◇</span>
@@ -2016,7 +2658,8 @@ function updateReaderProgress() {
   fill.style.width = `${pct.toFixed(1)}%`;
 }
 
-function openArticle(articleId, preserveScroll = false) {
+function openArticle(articleId, options = false) {
+  const opts = typeof options === 'boolean' ? { preserveScroll: options, focusTitle: false } : options || {};
   const articles = getJournalArticles();
   const idx = articles.findIndex((a) => a.id === articleId);
   if (idx === -1) return;
@@ -2026,6 +2669,7 @@ function openArticle(articleId, preserveScroll = false) {
   const nextArt = articles[(idx + 1) % articles.length];
   const recBase = art.recommendedProductId ? PRODUCTS.find((p) => p.id === art.recommendedProductId) : null;
   const recProduct = getLocalizedProduct(recBase);
+  const recMinPrice = recProduct ? getProductMinPrice(recProduct) : 0;
 
   const catEl = document.getElementById('reader-category');
   const headerTitleEl = document.getElementById('reader-header-title');
@@ -2033,7 +2677,19 @@ function openArticle(articleId, preserveScroll = false) {
   const dialog = document.getElementById('article-dialog');
   if (!bodyEl || !dialog) return;
 
-  const prevScrollTop = preserveScroll ? bodyEl.scrollTop : 0;
+  const activeEl = document.activeElement;
+  let restoreSelector = null;
+  if (opts.preserveScroll && activeEl && bodyEl.contains(activeEl)) {
+    if (activeEl.dataset.readerProduct) {
+      restoreSelector = `[data-reader-product="${CSS.escape(activeEl.dataset.readerProduct)}"]`;
+    } else if (activeEl.dataset.openArticle) {
+      restoreSelector = `[data-open-article="${CSS.escape(activeEl.dataset.openArticle)}"]`;
+    } else if (activeEl.hasAttribute('data-reader-close-bottom')) {
+      restoreSelector = '[data-reader-close-bottom]';
+    }
+  }
+
+  const prevScrollTop = opts.preserveScroll ? bodyEl.scrollTop : 0;
 
   if (catEl) catEl.textContent = t('journal.readerEyebrowPrefix', { cat: art.categoryLabel });
   if (headerTitleEl) headerTitleEl.textContent = art.dateLabel || t('journal.readerFallbackTitle');
@@ -2041,7 +2697,7 @@ function openArticle(articleId, preserveScroll = false) {
   bodyEl.innerHTML = `
     <article class="reader-article">
       <header>
-        <h2 id="reader-title" class="reader-title">${escapeHtml(art.title)}</h2>
+        <h2 id="reader-title" class="reader-title" tabindex="-1">${escapeHtml(art.title)}</h2>
         <p class="reader-subtitle">${escapeHtml(art.subtitle)}</p>
         <div class="reader-byline">
           <div class="reader-byline__author">
@@ -2067,13 +2723,13 @@ function openArticle(articleId, preserveScroll = false) {
               <span class="lookbook-plate__cat" style="margin-bottom:0.2rem;">${escapeHtml(t('journal.recommendedTag'))}</span>
               <h3 style="font-size:1.25rem; margin:0 0 0.25rem; color:var(--amethyst-imperial);">${escapeHtml(recProduct.name)}</h3>
               <p style="margin:0; font-size:0.86rem; color:var(--ink-secondary);">
-                ${escapeHtml(recProduct.laceSpec)} · ${escapeHtml(t('journal.fromLabel'))} <strong>${escapeHtml(formatPrice(recProduct.basePrice))}</strong> (${escapeHtml(t('journal.depositLabel'))} ${escapeHtml(formatPrice(calcDeposit(recProduct.basePrice)))})
+                ${escapeHtml(recProduct.laceSpec)} · ${escapeHtml(t('journal.fromLabel'))} <strong>${escapeHtml(formatPrice(recMinPrice))}</strong> (${escapeHtml(t('journal.depositLabel'))} ${escapeHtml(formatPrice(calcDeposit(recMinPrice)))})
               </p>
             </div>
           </div>
-          <button type="button" class="royal-plaque royal-plaque--amethyst" data-reader-product="${escapeHtml(recProduct.id)}">
+          <button type="button" class="royal-plaque royal-plaque--sm" data-reader-product="${escapeHtml(recProduct.id)}">
             <span>${escapeHtml(t('journal.tryInShowroom'))}</span>
-            <span class="royal-plaque__gem" aria-hidden="true">◆</span>
+            <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
           </button>
         </aside>
       `
@@ -2098,12 +2754,19 @@ function openArticle(articleId, preserveScroll = false) {
     </article>
   `;
 
+  dialog.setAttribute('aria-labelledby', 'reader-title');
   if (!dialog.open) {
     openTopLayer(dialog);
   }
   bodyEl.scrollTop = prevScrollTop;
   updateReaderProgress();
   requestAnimationFrame(updateReaderProgress);
+
+  if (opts.focusTitle) {
+    document.getElementById('reader-title')?.focus({ preventScroll: true });
+  } else if (opts.preserveScroll && restoreSelector) {
+    bodyEl.querySelector(restoreSelector)?.focus({ preventScroll: true });
+  }
 }
 
 /* ==========================================================================
@@ -2138,17 +2801,26 @@ function updateHeroPlacardPrice() {
   const heroProd = getLocalizedProduct(rawHero);
   const titleEl = document.getElementById('hero-featured-title');
   const priceEl = document.getElementById('hero-featured-price');
+  const reserveEl = document.getElementById('hero-featured-reserve');
   if (titleEl && heroProd) titleEl.textContent = heroProd.name;
-  if (priceEl && heroProd) {
-    priceEl.textContent = `${t('hero.placardFrom')} ${formatPrice(heroProd.basePrice)}`;
+  if (heroProd) {
+    const minPrice = getProductMinPrice(heroProd);
+    const deposit = calcDeposit(minPrice);
+    if (priceEl) priceEl.textContent = `${t('hero.placardFrom')} ${formatPrice(minPrice)}`;
+    if (reserveEl) reserveEl.textContent = `${t('hero.placardReserve')} ${formatPrice(deposit)} (30%)`;
   }
 }
 
-function updateFooterWhatsAppLink() {
+function updateConciergeLinks() {
+  const waHref = buildWhatsAppUrl(t('footer.waPrefill'));
   const footerWa = document.getElementById('footer-whatsapp-link');
-  if (footerWa) {
-    footerWa.href = buildWhatsAppUrl(t('footer.waPrefill'));
-  }
+  const salonWa = document.getElementById('salon-wa-link');
+  if (footerWa) footerWa.href = waHref;
+  if (salonWa) salonWa.href = waHref;
+  const footerIg = document.getElementById('footer-ig-link');
+  const salonIg = document.getElementById('salon-ig-link');
+  if (footerIg) footerIg.href = AMATISTA_CONFIG.instagramUrl;
+  if (salonIg) salonIg.href = AMATISTA_CONFIG.instagramUrl;
 }
 
 function applyStaticTranslations() {
@@ -2182,15 +2854,25 @@ function reRenderDynamicViews() {
   renderBag();
   renderConciergePieces();
   renderConciergeDateSlots();
+  syncConciergeSelectionStates();
   updateJournalCounts();
   renderJournal();
   updateHeroPlacardPrice();
   updateRateNotes();
-  updateFooterWhatsAppLink();
+  updateConciergeLinks();
   updateOrdersBadge();
 
+  if (state.concierge.presetNote && !state.concierge.notesEdited) {
+    const notesEl = document.getElementById('concierge-notes');
+    if (notesEl) notesEl.value = resolveConciergePresetNote(state.concierge.presetNote);
+  }
+  document.querySelectorAll('[aria-invalid="true"]').forEach((el) => applyCustomFieldValidity(el));
+
   const confEl = document.getElementById('concierge-confirmation');
-  if (confEl && confEl.hidden) {
+  if (confEl && !confEl.hidden && state.activeAppointmentRecord) {
+    renderConciergeConfirmation(state.activeAppointmentRecord);
+    renderConciergeSummaryRibbon();
+  } else {
     goToConciergeStep(state.concierge.step);
   }
 
@@ -2201,15 +2883,17 @@ function reRenderDynamicViews() {
     renderOrdersHistory();
   }
   if (document.getElementById('checkout-dialog')?.open) {
-    refreshCheckoutSummaryStrip();
-    renderCheckoutPickupQuickDates();
     const receiptEl = document.getElementById('checkout-receipt');
-    if (receiptEl && receiptEl.hidden) {
+    if (receiptEl && !receiptEl.hidden && state.activeReceiptRecord) {
+      renderCheckoutReceipt(state.activeReceiptRecord);
+    } else {
+      refreshCheckoutSummaryStrip();
+      renderCheckoutPickupQuickDates();
       goToCheckoutStep(state.checkoutStep);
     }
   }
   if (document.getElementById('article-dialog')?.open && state.activeArticleId) {
-    openArticle(state.activeArticleId, true);
+    openArticle(state.activeArticleId, { preserveScroll: true, focusTitle: false });
   }
 }
 
@@ -2249,17 +2933,25 @@ function initScrollNavigation() {
   window.addEventListener('scroll', updateHeaderScroll, { passive: true });
 
   const railLinks = [...document.querySelectorAll('.chapter-rail__link')];
+  const dockLinks = [...document.querySelectorAll('.atelier-dock__link[data-dock-chapter]')];
   const sections = ['top', 'coleccion', 'experiencia', 'diario', 'empaque', 'cuidados']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
-  if ('IntersectionObserver' in window && sections.length && railLinks.length) {
+  if ('IntersectionObserver' in window && sections.length && (railLinks.length || dockLinks.length)) {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             railLinks.forEach((link) => {
               link.setAttribute('aria-current', String(link.dataset.chapter === entry.target.id));
+            });
+            dockLinks.forEach((link) => {
+              if (link.dataset.dockChapter === entry.target.id) {
+                link.setAttribute('aria-current', 'true');
+              } else {
+                link.removeAttribute('aria-current');
+              }
             });
           }
         }
@@ -2305,6 +2997,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   articleDialog?.addEventListener('close', () => {
     state.activeArticleId = null;
+    articleDialog.setAttribute('aria-labelledby', 'reader-header-title');
   });
 
   // Velo Real del Salón (#salon-menu-dialog)
@@ -2367,7 +3060,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const nextBtn = e.target.closest('[data-open-article]');
     if (nextBtn) {
-      openArticle(nextBtn.dataset.openArticle);
+      openArticle(nextBtn.dataset.openArticle, { preserveScroll: false, focusTitle: true });
       return;
     }
 
@@ -2420,9 +3113,19 @@ document.addEventListener('DOMContentLoaded', () => {
     renderCatalog();
   });
 
-  // Apertura del Probador Privado
+  // Apertura del Probador Privado y Puente Atelier
   const grid = document.getElementById('product-grid');
   grid?.addEventListener('click', (e) => {
+    const atelierBtn = e.target.closest('[data-concierge-preset="atelier"]');
+    if (atelierBtn) {
+      preselectConcierge({
+        intentKey: 'styling',
+        productId: '__open__',
+        noteKey: 'concierge.atelierPresetNote',
+        step: 3,
+      });
+      return;
+    }
     const trigger = e.target.closest('[data-open-qv]');
     if (!trigger) return;
     openQuickView(trigger.dataset.openQv, trigger.dataset.mode || 'compra');
@@ -2477,6 +3180,23 @@ document.addEventListener('DOMContentLoaded', () => {
     openCheckoutDialog();
   });
 
+  document.getElementById('qv-book-fitting-btn')?.addEventListener('click', async () => {
+    const data = getQuickViewComputed();
+    if (!data) return;
+    await preselectConcierge({
+      intentKey: state.quickView.mode === 'reserva' ? 'reserve' : 'fitting',
+      productId: data.product.id,
+      noteKey: 'concierge.qvPresetNote',
+      noteVars: {
+        productId: data.product.id,
+        lengthIndex: state.quickView.lengthIndex,
+        densityIndex: state.quickView.densityIndex,
+        shadeIndex: state.quickView.shadeIndex,
+      },
+      step: 3,
+    });
+  });
+
   // Mi Cofre Amatista
   document.getElementById('bag-body')?.addEventListener('click', (e) => {
     const modeBtn = e.target.closest('[data-bag-mode]');
@@ -2527,21 +3247,23 @@ document.addEventListener('DOMContentLoaded', () => {
     if (intentBtn) {
       state.concierge.intent = intentBtn.dataset.intent;
       state.concierge.intentKey = intentBtn.dataset.intentKey || '';
-      document.querySelectorAll('#concierge-step-1 [data-intent]').forEach((b) => {
-        b.setAttribute('aria-pressed', String(b === intentBtn));
-      });
-      goToConciergeStep(2);
+      syncConciergeSelectionStates();
+      goToConciergeStep(2, { scroll: true, focus: true });
       return;
     }
 
     const pieceBtn = e.target.closest('[data-concierge-piece]');
     if (pieceBtn) {
+      const nextProductId = pieceBtn.dataset.conciergePid || '';
+      if (nextProductId !== state.concierge.productId && !state.concierge.notesEdited) {
+        state.concierge.presetNote = null;
+        const notesEl = document.getElementById('concierge-notes');
+        if (notesEl) notesEl.value = '';
+      }
       state.concierge.product = pieceBtn.dataset.conciergePiece;
-      state.concierge.productId = pieceBtn.dataset.conciergePid || '';
-      document.querySelectorAll('[data-concierge-piece]').forEach((b) => {
-        b.setAttribute('aria-pressed', String(b === pieceBtn));
-      });
-      goToConciergeStep(3);
+      state.concierge.productId = nextProductId;
+      syncConciergeSelectionStates();
+      goToConciergeStep(3, { scroll: true, focus: true });
       return;
     }
 
@@ -2549,13 +3271,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (dateBtn) {
       state.concierge.date = dateBtn.dataset.dateSlot;
       state.concierge.dateLabel = dateBtn.dataset.dateLabel;
-      document.getElementById('concierge-custom-date').value = state.concierge.date;
-      document.querySelectorAll('[data-date-slot]').forEach((b) => {
-        b.setAttribute('aria-pressed', String(b === dateBtn));
-      });
-      if (state.concierge.date && state.concierge.time) {
-        goToConciergeStep(4);
+      const customInput = document.getElementById('concierge-custom-date');
+      if (customInput) {
+        customInput.value = state.concierge.date;
+        customInput.setCustomValidity('');
+        applyCustomFieldValidity(customInput);
+        customInput.classList.remove('user-invalid-fallback');
+        syncAria(customInput);
       }
+      syncConciergeSelectionStates();
+      syncConciergeBreadcrumbs();
+      renderConciergeSummaryRibbon();
       return;
     }
 
@@ -2563,55 +3289,76 @@ document.addEventListener('DOMContentLoaded', () => {
     if (timeBtn) {
       state.concierge.time = timeBtn.dataset.timeSlot;
       state.concierge.timeSlotKey = timeBtn.dataset.slotKey || '';
-      document.querySelectorAll('[data-time-slot]').forEach((b) => {
-        b.setAttribute('aria-pressed', String(b === timeBtn));
-      });
-      if (state.concierge.date && state.concierge.time) {
-        goToConciergeStep(4);
+      syncConciergeSelectionStates();
+      renderConciergeSummaryRibbon();
+      const customInput = document.getElementById('concierge-custom-date');
+      if (customInput) applyCustomFieldValidity(customInput);
+      const isDateValid = Boolean(state.concierge.date) && (!customInput || customInput.checkValidity());
+      if (isDateValid && state.concierge.maxReached < 4) {
+        goToConciergeStep(4, { scroll: true, focus: true });
       } else {
-        showToast(t('toast.selectBothTime'));
+        syncConciergeBreadcrumbs();
+        if (!state.concierge.date) {
+          showToast(t('toast.selectBothTime'));
+        }
       }
       return;
     }
 
     const backBtn = e.target.closest('[data-concierge-back]');
     if (backBtn) {
-      goToConciergeStep(Number(backBtn.dataset.conciergeBack));
+      goToConciergeStep(Number(backBtn.dataset.conciergeBack), { scroll: true, focus: true });
       return;
     }
 
     const jumpBtn = e.target.closest('[data-concierge-jump]');
     if (jumpBtn) {
       const target = Number(jumpBtn.dataset.conciergeJump);
-      if (target <= state.concierge.maxReached) {
-        goToConciergeStep(target);
+      if (target > state.concierge.maxReached || jumpBtn.disabled) return;
+      if (target >= 2 && !state.concierge.intentKey) return;
+      if (target >= 3 && !state.concierge.productId) return;
+      if (target === 4 || (target > state.concierge.step && target >= 4)) {
+        if (!validateConciergeStep3()) return;
       }
+      goToConciergeStep(target, { scroll: true, focus: true });
     }
   });
 
-  document.getElementById('concierge-custom-date')?.addEventListener('change', (e) => {
-    const val = e.target.value;
-    if (!val) return;
-    state.concierge.date = val;
-    state.concierge.dateLabel = val;
-    document.querySelectorAll('[data-date-slot]').forEach((b) => {
-      b.setAttribute('aria-pressed', String(b.dataset.dateSlot === val));
-    });
-    if (state.concierge.time) {
-      goToConciergeStep(4);
+  const handleConciergeCustomDate = (e) => {
+    const customInput = e.target;
+    applyCustomFieldValidity(customInput);
+    const val = customInput.value;
+    if (val && customInput.checkValidity()) {
+      state.concierge.date = val;
+      state.concierge.dateLabel = val;
+      customInput.classList.remove('user-invalid-fallback');
+      syncAria(customInput);
+    } else {
+      state.concierge.date = '';
+      state.concierge.dateLabel = '';
+      state.concierge.maxReached = Math.min(state.concierge.maxReached, 3);
+      if (val && e.type === 'change') {
+        customInput.classList.add('user-invalid-fallback');
+        syncAria(customInput, true);
+      } else if (!val) {
+        customInput.classList.remove('user-invalid-fallback');
+        syncAria(customInput);
+      }
     }
+    syncConciergeSelectionStates();
+    syncConciergeBreadcrumbs();
+    renderConciergeSummaryRibbon();
+  };
+  document.getElementById('concierge-custom-date')?.addEventListener('input', handleConciergeCustomDate);
+  document.getElementById('concierge-custom-date')?.addEventListener('change', handleConciergeCustomDate);
+
+  document.getElementById('concierge-notes')?.addEventListener('input', () => {
+    state.concierge.notesEdited = true;
   });
 
   document.getElementById('concierge-to-step4-btn')?.addEventListener('click', () => {
-    if (!state.concierge.date) {
-      showToast(t('toast.selectDay'));
-      return;
-    }
-    if (!state.concierge.time) {
-      showToast(t('toast.selectTime'));
-      return;
-    }
-    goToConciergeStep(4);
+    if (!validateConciergeStep3()) return;
+    goToConciergeStep(4, { scroll: true, focus: true });
   });
 
   document.getElementById('concierge-autofill-btn')?.addEventListener('click', () => {
@@ -2620,11 +3367,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const phoneEl = document.getElementById('concierge-phone');
     if (guest.name && nameEl) {
       nameEl.value = guest.name;
+      applyCustomFieldValidity(nameEl);
       nameEl.classList.remove('user-invalid-fallback');
       syncAria(nameEl);
     }
     if (guest.phone && phoneEl) {
       phoneEl.value = guest.phone;
+      applyCustomFieldValidity(phoneEl);
       phoneEl.classList.remove('user-invalid-fallback');
       syncAria(phoneEl);
     }
@@ -2633,8 +3382,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('concierge-form')?.addEventListener('submit', handleConciergeSubmit);
 
+  document.getElementById('appt-copy-btn')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    const summary = btn.dataset.copySummary || buildAppointmentSummaryText(state.activeAppointmentRecord);
+    const code = btn.dataset.copyCode || state.activeAppointmentRecord?.id || document.getElementById('appt-code-display')?.textContent || '';
+    const ok = await copyTextSafe(summary);
+    showToast(ok ? t('toast.summaryCopied', { code }) : t('toast.summaryFallback', { code }));
+  });
+
   document.getElementById('appt-new-btn')?.addEventListener('click', () => {
     document.getElementById('concierge-form').reset();
+    state.activeAppointmentRecord = null;
     state.concierge = {
       step: 1,
       maxReached: 1,
@@ -2646,12 +3404,21 @@ document.addEventListener('DOMContentLoaded', () => {
       dateLabel: '',
       time: '',
       timeSlotKey: '',
+      presetNote: null,
+      notesEdited: false,
     };
-    document.querySelectorAll('#concierge-step-1 [data-intent]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    const customInput = document.getElementById('concierge-custom-date');
+    if (customInput) {
+      customInput.value = '';
+      customInput.setCustomValidity('');
+      applyCustomFieldValidity(customInput);
+      customInput.classList.remove('user-invalid-fallback');
+      syncAria(customInput);
+    }
     renderConciergePieces();
     renderConciergeDateSlots();
-    document.querySelectorAll('[data-time-slot]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
-    goToConciergeStep(1);
+    syncConciergeSelectionStates();
+    goToConciergeStep(1, { scroll: true, focus: true });
   });
 
   // 3-Step Guided Checkout
@@ -2670,6 +3437,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (!current.toLowerCase().includes(city.toLowerCase())) {
       addrEl.value = `${current.replace(/,\s*$/, '')}, ${city}`;
     }
+    applyCustomFieldValidity(addrEl);
     addrEl.focus();
     syncAria(addrEl);
   });
@@ -2679,33 +3447,47 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!btn) return;
     const input = document.getElementById('chk-pickup-date');
     input.value = btn.dataset.chkDate;
-    document.querySelectorAll('[data-chk-date]').forEach((b) => {
-      b.setAttribute('aria-pressed', String(b === btn));
-    });
+    input.setCustomValidity('');
+    applyCustomFieldValidity(input);
+    syncCheckoutPickupQuickDates();
     input.classList.remove('user-invalid-fallback');
     syncAria(input);
   });
 
+  const handleCheckoutPickupDate = (e) => {
+    const input = e.target;
+    applyCustomFieldValidity(input);
+    syncCheckoutPickupQuickDates();
+    if (input.value && !input.validity.valid && e.type === 'change') {
+      input.classList.add('user-invalid-fallback');
+      syncAria(input, true);
+    } else if (input.validity.valid) {
+      input.classList.remove('user-invalid-fallback');
+      syncAria(input);
+    }
+  };
+  document.getElementById('chk-pickup-date')?.addEventListener('input', handleCheckoutPickupDate);
+  document.getElementById('chk-pickup-date')?.addEventListener('change', handleCheckoutPickupDate);
+
   document.getElementById('chk-next-1')?.addEventListener('click', () => {
     if (!validateStepControls(document.getElementById('chk-step-1'))) return;
-    goToCheckoutStep(2);
+    goToCheckoutStep(2, { focus: true });
   });
 
   document.getElementById('chk-next-2')?.addEventListener('click', () => {
     if (!validateStepControls(document.getElementById('chk-step-2'))) return;
-    goToCheckoutStep(3);
+    goToCheckoutStep(3, { focus: true });
   });
 
   document.querySelectorAll('[data-chk-back]').forEach((btn) => {
-    btn.addEventListener('click', () => goToCheckoutStep(Number(btn.dataset.chkBack)));
+    btn.addEventListener('click', () => goToCheckoutStep(Number(btn.dataset.chkBack), { focus: true }));
   });
 
   document.querySelectorAll('#chk-breadcrumbs .wizard-crumb').forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = Number(btn.dataset.chkJump);
-      if (target < state.checkoutStep) {
-        goToCheckoutStep(target);
-      }
+      if (target >= state.checkoutStep || btn.disabled) return;
+      goToCheckoutStep(target, { focus: true });
     });
   });
 
@@ -2720,6 +3502,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const el = document.getElementById(id);
       if (el && val) {
         el.value = val;
+        applyCustomFieldValidity(el);
         el.classList.remove('user-invalid-fallback');
         syncAria(el);
       }
@@ -2729,15 +3512,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('checkout-form')?.addEventListener('submit', handleCheckoutSubmit);
 
-  document.getElementById('receipt-copy-btn')?.addEventListener('click', async () => {
-    const code = document.getElementById('receipt-code').textContent;
-    try {
-      await navigator.clipboard.writeText(code);
-      showToast(t('toast.codeCopied', { code }));
-    } catch {
-      showToast(t('toast.codeFallback', { code }));
-    }
+  document.getElementById('receipt-copy-btn')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    const summary = btn.dataset.copySummary || buildOrderSummaryText(state.activeReceiptRecord);
+    const code = btn.dataset.copyCode || state.activeReceiptRecord?.id || document.getElementById('receipt-code')?.textContent || '';
+    const ok = await copyTextSafe(summary);
+    showToast(ok ? t('toast.summaryCopied', { code }) : t('toast.summaryFallback', { code }));
   });
+
+  const handleCopyConciergeContact = async () => {
+    const ok = await copyTextSafe(t('footer.copyPayload'));
+    showToast(ok ? t('toast.conciergeCopied') : t('toast.conciergeFallback'));
+  };
+  document.getElementById('footer-copy-btn')?.addEventListener('click', handleCopyConciergeContact);
+  document.getElementById('salon-copy-btn')?.addEventListener('click', handleCopyConciergeContact);
 
   document.getElementById('receipt-done-btn')?.addEventListener('click', () => {
     closeTopLayer(checkoutDialog);
