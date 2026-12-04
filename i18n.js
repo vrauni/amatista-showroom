@@ -24,10 +24,12 @@ const I18N_UI = {
     dock: {
       collection: 'Colección',
       book: 'Cita · 30%',
+      openSalon: 'Explorar el Salón',
     },
     aria: {
       home: 'Inicio Maison Amatista',
       mobileDock: 'Accesos rápidos de la Maison',
+      mobilePrefs: 'Preferencias de idioma, moneda e historial',
       openMenu: 'Abrir menú del salón',
       openHistory: 'Mi historial de pedidos y citas',
       openBag: 'Abrir Mi Cofre Amatista',
@@ -511,10 +513,12 @@ const I18N_UI = {
     dock: {
       collection: 'Collection',
       book: 'Book · 30%',
+      openSalon: 'Explore the Salon',
     },
     aria: {
       home: 'Maison Amatista Home',
       mobileDock: 'Maison quick access',
+      mobilePrefs: 'Language, currency and history preferences',
       openMenu: 'Open salon menu',
       openHistory: 'My order and appointment history',
       openBag: 'Open My Amatista Coffer',

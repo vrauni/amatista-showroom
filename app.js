@@ -578,6 +578,10 @@ function supportsTopLayerExit() {
 
 function openTopLayer(dialog) {
   if (!dialog) return;
+  const prefsPopover = document.getElementById('atelier-prefs-popover');
+  if (prefsPopover?.matches?.(':popover-open')) {
+    prefsPopover.hidePopover?.();
+  }
   dialog.removeAttribute('data-closing');
   if (!dialog.open) {
     dialog.showModal();
@@ -2310,12 +2314,16 @@ function handleCheckoutSubmit(event) {
 function updateOrdersBadge() {
   const pill = document.getElementById('orders-count');
   const salonNote = document.getElementById('salon-orders-note');
+  const dockNote = document.getElementById('dock-orders-note');
   if (pill) {
     pill.textContent = String(state.orders.length);
     pill.hidden = state.orders.length === 0;
   }
   if (salonNote) {
     salonNote.textContent = `(${state.orders.length})`;
+  }
+  if (dockNote) {
+    dockNote.textContent = `(${state.orders.length})`;
   }
 }
 
@@ -2786,6 +2794,10 @@ function syncPrefButtons() {
   document.querySelectorAll('[data-set-currency]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.dataset.setCurrency === state.currencyPrimary));
   });
+  const dockPrefsLabel = document.getElementById('dock-prefs-label');
+  if (dockPrefsLabel) {
+    dockPrefsLabel.textContent = `${state.lang.toUpperCase()} · ${state.currencyPrimary === 'DOP' ? 'RD$' : 'US$'}`;
+  }
 }
 
 function updateRateNotes() {
@@ -2966,6 +2978,12 @@ function initScrollNavigation() {
    Inicialización y Eventos
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    const polyfillScript = document.createElement('script');
+    polyfillScript.type = 'module';
+    polyfillScript.src = 'https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js';
+    document.head.appendChild(polyfillScript);
+  }
   initAccessibleValidation();
   initScrollNavigation();
   updateCategoryCounts();
@@ -3011,6 +3029,29 @@ document.addEventListener('DOMContentLoaded', () => {
     renderOrdersHistory();
     openTopLayer(ordersDialog);
   });
+
+  // Desplegable de Preferencias Móviles (#atelier-prefs-popover)
+  const prefsPopover = document.getElementById('atelier-prefs-popover');
+  const prefsTrigger = document.getElementById('dock-prefs-trigger');
+  if (prefsPopover && prefsTrigger) {
+    prefsPopover.addEventListener('toggle', (event) => {
+      prefsTrigger.setAttribute('aria-expanded', String(event.newState === 'open'));
+    });
+    document.getElementById('dock-open-orders-btn')?.addEventListener('click', () => {
+      prefsPopover.hidePopover?.();
+      renderOrdersHistory();
+      openTopLayer(ordersDialog);
+    });
+    document.getElementById('dock-open-salon-btn')?.addEventListener('click', () => {
+      prefsPopover.hidePopover?.();
+      openTopLayer(salonMenuDialog);
+    });
+    window.matchMedia?.('(min-width: 960px)')?.addEventListener?.('change', (mq) => {
+      if (mq.matches && prefsPopover.matches?.(':popover-open')) {
+        prefsPopover.hidePopover?.();
+      }
+    });
+  }
 
   // Botones generales de encabezado y pie
   document.getElementById('qv-close-btn')?.addEventListener('click', () => closeTopLayer(productDialog));

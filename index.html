@@ -26,9 +26,9 @@
           <span data-i18n="nav.salon">Salón</span>
         </button>
 
-        <span class="maison-divider" aria-hidden="true"></span>
+        <span class="maison-divider maison-desktop-pref" aria-hidden="true"></span>
 
-        <div class="editorial-switch maison-header-lang" role="group" aria-label="Seleccionar idioma" data-i18n-aria="aria.langGroup">
+        <div class="editorial-switch maison-header-lang maison-desktop-pref" role="group" aria-label="Seleccionar idioma" data-i18n-aria="aria.langGroup">
           <button type="button" class="editorial-switch__btn" data-set-lang="es" lang="es" aria-pressed="true">ES</button>
           <span class="editorial-switch__sep" aria-hidden="true">/</span>
           <button type="button" class="editorial-switch__btn" data-set-lang="en" lang="en" aria-pressed="false">EN</button>
@@ -754,10 +754,47 @@
       <span data-i18n="dock.book">Cita · 30%</span>
     </a>
     <span class="atelier-dock__sep" aria-hidden="true"></span>
-    <div class="atelier-dock__currency editorial-switch" role="group" aria-label="Seleccionar moneda principal" data-i18n-aria="aria.currencyGroup">
-      <button type="button" class="editorial-switch__btn" data-set-currency="USD" aria-pressed="true">US$</button>
-      <span class="editorial-switch__sep" aria-hidden="true">·</span>
-      <button type="button" class="editorial-switch__btn" data-set-currency="DOP" aria-pressed="false">RD$</button>
+    <button
+      id="dock-prefs-trigger"
+      type="button"
+      class="atelier-dock__link atelier-dock__prefs-btn"
+      popovertarget="atelier-prefs-popover"
+      popovertargetaction="toggle"
+      aria-controls="atelier-prefs-popover"
+      aria-expanded="false"
+      aria-label="Preferencias de idioma, moneda e historial"
+      data-i18n-aria="aria.mobilePrefs"
+    >
+      <span id="dock-prefs-label">ES · US$</span>
+      <span class="atelier-dock__caret" aria-hidden="true">▴</span>
+    </button>
+    <div id="atelier-prefs-popover" class="atelier-prefs-popover" popover="auto" aria-label="Preferencias de idioma, moneda e historial" data-i18n-aria="aria.mobilePrefs">
+      <div class="atelier-prefs-popover__section">
+        <span class="atelier-prefs-popover__label" data-i18n="prefs.langLabel">Idioma</span>
+        <div class="editorial-switch" role="group" aria-label="Seleccionar idioma" data-i18n-aria="aria.langGroup">
+          <button type="button" class="editorial-switch__btn" data-set-lang="es" lang="es" aria-pressed="true">Español</button>
+          <span class="editorial-switch__sep" aria-hidden="true">/</span>
+          <button type="button" class="editorial-switch__btn" data-set-lang="en" lang="en" aria-pressed="false">English</button>
+        </div>
+      </div>
+      <div class="atelier-prefs-popover__section">
+        <span class="atelier-prefs-popover__label" data-i18n="prefs.currencyLabel">Moneda principal</span>
+        <div class="editorial-switch" role="group" aria-label="Seleccionar moneda principal" data-i18n-aria="aria.currencyGroup">
+          <button type="button" class="editorial-switch__btn" data-set-currency="USD" aria-pressed="true">US$</button>
+          <span class="editorial-switch__sep" aria-hidden="true">·</span>
+          <button type="button" class="editorial-switch__btn" data-set-currency="DOP" aria-pressed="false">RD$</button>
+        </div>
+      </div>
+      <div class="atelier-prefs-popover__actions">
+        <button id="dock-open-orders-btn" type="button" class="editorial-action">
+          <span><span data-i18n="veil.history">Mi Historial</span> <span id="dock-orders-note">(0)</span></span>
+          <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+        </button>
+        <button id="dock-open-salon-btn" type="button" class="editorial-action">
+          <span data-i18n="dock.openSalon">Explorar el Salón</span>
+          <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+        </button>
+      </div>
     </div>
   </nav>
 
@@ -823,9 +860,9 @@
           <div class="salon-veil__pref-item">
             <span class="salon-veil__pref-label" data-i18n="prefs.currencyLabel">Moneda principal</span>
             <div class="editorial-switch editorial-switch--light" role="group" aria-label="Seleccionar moneda principal" data-i18n-aria="aria.currencyGroup">
-              <button type="button" class="editorial-switch__btn" data-set-currency="USD" aria-pressed="true">US$ · RD$</button>
+              <button type="button" class="editorial-switch__btn" data-set-currency="USD" aria-pressed="true">US$</button>
               <span class="editorial-switch__sep" aria-hidden="true">/</span>
-              <button type="button" class="editorial-switch__btn" data-set-currency="DOP" aria-pressed="false">RD$ · US$</button>
+              <button type="button" class="editorial-switch__btn" data-set-currency="DOP" aria-pressed="false">RD$</button>
             </div>
           </div>
         </div>
