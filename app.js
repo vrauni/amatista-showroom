@@ -478,6 +478,7 @@ function saveGuestProfile(partial) {
     phone: partial.phone || current.phone || '',
     email: partial.email || current.email || '',
     address: partial.address || current.address || '',
+    zone: partial.zone || current.zone || '',
   };
   saveJson(STORAGE_KEYS.guest, updated);
   return updated;
@@ -1808,6 +1809,7 @@ function buildAppointmentSummaryText(record) {
     `${t('concierge.waExp')} ${intentLabel}`,
     `${t('concierge.waPiece')} ${productLabel}`,
     `${t('concierge.waDateTime')} ${dateDisplay} · ${timeDisplay}`,
+    record.zone ? `${t('concierge.waZone')} ${record.zone}` : '',
     `${t('concierge.waGuest')} ${record.customerName} (${record.customerPhone})`,
     record.notes ? `${t('concierge.waNotes')} ${record.notes}` : '',
     `Instagram DM: ${AMATISTA_CONFIG.instagramHandle}`,
@@ -1828,12 +1830,20 @@ function renderConciergeConfirmation(record = state.activeAppointmentRecord) {
 
   if (codeEl) codeEl.textContent = record.id;
   if (summaryEl) {
-    summaryEl.textContent = t('concierge.confSummary', {
-      name: record.customerName,
-      date: dateDisplay,
-      time: timeDisplay,
-      product: productLabel,
-    });
+    summaryEl.textContent = record.zone
+      ? t('concierge.confSummaryZone', {
+          name: record.customerName,
+          date: dateDisplay,
+          time: timeDisplay,
+          zone: record.zone,
+          product: productLabel,
+        })
+      : t('concierge.confSummary', {
+          name: record.customerName,
+          date: dateDisplay,
+          time: timeDisplay,
+          product: productLabel,
+        });
   }
   if (waLinkEl) waLinkEl.href = buildWhatsAppUrl(summary);
   if (copyBtn) {
@@ -1852,9 +1862,10 @@ function handleConciergeSubmit(event) {
 
   const name = document.getElementById('concierge-name').value.trim();
   const phone = document.getElementById('concierge-phone').value.trim();
+  const zone = (document.getElementById('concierge-zone')?.value || '').trim();
   const notes = document.getElementById('concierge-notes').value.trim();
 
-  saveGuestProfile({ name, phone });
+  saveGuestProfile({ name, phone, zone });
 
   const code = `CITA-AMT-${Math.floor(1000 + Math.random() * 9000)}`;
   const nowIso = new Date().toISOString();
@@ -1878,6 +1889,7 @@ function handleConciergeSubmit(event) {
     time: timeDisplay,
     customerName: name,
     customerPhone: phone,
+    zone,
     notes,
   };
 
@@ -1939,6 +1951,7 @@ function syncDeliveryFields() {
   const addressWrap = document.getElementById('chk-address-wrap');
   const addressInput = document.getElementById('chk-address');
   const pickupWrap = document.getElementById('chk-pickup-wrap');
+  const visitZoneInput = document.getElementById('chk-visit-zone');
   const pickupInput = document.getElementById('chk-pickup-date');
 
   if (selected === 'envio') {
@@ -1961,6 +1974,16 @@ function syncDeliveryFields() {
     pickupWrap.hidden = false;
     pickupInput.disabled = false;
     pickupInput.required = true;
+  }
+  if (visitZoneInput) {
+    visitZoneInput.disabled = selected === 'envio';
+    visitZoneInput.required = selected !== 'envio';
+    if (selected === 'envio') {
+      visitZoneInput.value = '';
+      visitZoneInput.classList.remove('user-invalid-fallback');
+    }
+    applyCustomFieldValidity(visitZoneInput);
+    syncAria(visitZoneInput);
   }
   applyCustomFieldValidity(addressInput);
   applyCustomFieldValidity(pickupInput);
@@ -2048,10 +2071,16 @@ function goToCheckoutStep(stepNum, { focus = false } = {}) {
   if (stepNum === 3) {
     const deliveryType = document.querySelector('input[name="deliveryType"]:checked')?.value || 'envio';
     const pickupIso = document.getElementById('chk-pickup-date').value;
+    const visitZone = (document.getElementById('chk-visit-zone')?.value || '').trim();
     const deliveryText =
       deliveryType === 'envio'
         ? t('checkout.recapEnvio', { addr: document.getElementById('chk-address').value.trim() })
-        : t('checkout.recapPickup', { date: formatDisplayDateFromIso(pickupIso) });
+        : visitZone
+          ? t('checkout.recapPickupZone', {
+              zone: visitZone,
+              date: formatDisplayDateFromIso(pickupIso),
+            })
+          : t('checkout.recapPickup', { date: formatDisplayDateFromIso(pickupIso) });
     const name = document.getElementById('chk-name').value.trim();
     const phone = document.getElementById('chk-phone').value.trim();
     document.getElementById('chk-recap-box').innerHTML = `
@@ -2086,6 +2115,10 @@ function openCheckoutDialog() {
   if (guest.address && addrEl && !addrEl.value.trim()) {
     addrEl.value = guest.address;
   }
+  const visitZoneEl = document.getElementById('chk-visit-zone');
+  if (guest.zone && visitZoneEl && !visitZoneEl.value.trim()) {
+    visitZoneEl.value = guest.zone;
+  }
 
   renderCheckoutPickupQuickDates();
   syncDeliveryFields();
@@ -2105,7 +2138,12 @@ function resolveOrderDeliveryDisplay(entry) {
     return t('checkout.recapEnvio', { addr: entry.address });
   }
   if (entry.deliveryType === 'showroom' && entry.isoDate) {
-    return t('checkout.recapPickup', { date: formatDisplayDateFromIso(entry.isoDate) });
+    return entry.visitZone
+      ? t('checkout.recapPickupZone', {
+          zone: entry.visitZone,
+          date: formatDisplayDateFromIso(entry.isoDate),
+        })
+      : t('checkout.recapPickup', { date: formatDisplayDateFromIso(entry.isoDate) });
   }
   return entry.deliveryInfo || '';
 }
@@ -2241,21 +2279,24 @@ function handleCheckoutSubmit(event) {
   const customerPhone = String(formData.get('phone') || '').trim();
   const customerEmail = String(formData.get('email') || '').trim();
   const rawAddress = String(formData.get('address') || '').trim();
+  const visitZone = String(formData.get('visitZone') || '').trim();
   const pickupIso = String(formData.get('pickupDate') || '').trim();
   const matchedCity =
-    ['Santo Domingo', 'Punta Cana / Bávaro', 'Santiago'].find((c) =>
+    ['Punta Cana', 'Bávaro', 'Friusa', 'Verón', 'Higüey', 'La Romana', 'Santo Domingo', 'Santiago'].find((c) =>
       rawAddress.toLowerCase().includes(c.toLowerCase())
     ) || '';
   const deliveryInfo =
     deliveryType === 'envio'
       ? t('checkout.recapEnvio', { addr: rawAddress })
-      : t('checkout.recapPickup', { date: formatDisplayDateFromIso(pickupIso) });
-
+      : visitZone
+        ? t('checkout.recapPickupZone', { zone: visitZone, date: formatDisplayDateFromIso(pickupIso) })
+        : t('checkout.recapPickup', { date: formatDisplayDateFromIso(pickupIso) });
   saveGuestProfile({
     name: customerName,
     phone: customerPhone,
     email: customerEmail,
     address: rawAddress,
+    zone: deliveryType === 'showroom' ? visitZone : matchedCity,
   });
 
   const totals = getBagTotals();
@@ -2272,7 +2313,8 @@ function handleCheckoutSubmit(event) {
     hasReserve,
     deliveryType,
     address: deliveryType === 'envio' ? rawAddress : '',
-    city: deliveryType === 'envio' ? matchedCity : 'Santo Domingo',
+    visitZone: deliveryType === 'showroom' ? visitZone : '',
+    city: deliveryType === 'envio' ? matchedCity : (visitZone || 'Punta Cana / Zona Este'),
     isoDate: deliveryType === 'showroom' ? pickupIso : '',
     paymentMethodKey: payKey,
     createdAtIso: nowIso,
@@ -2356,7 +2398,7 @@ function renderOrdersHistory() {
                 </div>
                 <p style="margin:0 0 0.25rem; font-size:0.9rem;"><strong>${escapeHtml(t('orders.pieceLabel'))}</strong> ${escapeHtml(productLabel)}</p>
                 <p style="margin:0; font-size:0.84rem; color:var(--ink-secondary);">
-                  ${escapeHtml(dateDisplay)} · ${escapeHtml(timeDisplay)} · ${escapeHtml(entry.customerName)}${createdDisplay ? ` · ${escapeHtml(createdDisplay)}` : ''}
+                  ${escapeHtml(dateDisplay)} · ${escapeHtml(timeDisplay)}${entry.zone ? ` · ${escapeHtml(entry.zone)}` : ''} · ${escapeHtml(entry.customerName)}${createdDisplay ? ` · ${escapeHtml(createdDisplay)}` : ''}
                 </p>
               </article>
             `;
@@ -3402,10 +3444,24 @@ document.addEventListener('DOMContentLoaded', () => {
     goToConciergeStep(4, { scroll: true, focus: true });
   });
 
+  document.getElementById('concierge-zone-chips')?.addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-concierge-zone]');
+    if (!chip) return;
+    const zoneEl = document.getElementById('concierge-zone');
+    if (!zoneEl) return;
+    const rawZone = chip.dataset.conciergeZone || '';
+    zoneEl.value = rawZone.startsWith('Otra ciudad') ? chip.textContent.trim() : rawZone;
+    applyCustomFieldValidity(zoneEl);
+    zoneEl.classList.remove('user-invalid-fallback');
+    zoneEl.focus();
+    syncAria(zoneEl);
+  });
+
   document.getElementById('concierge-autofill-btn')?.addEventListener('click', () => {
     const guest = getGuestProfile();
     const nameEl = document.getElementById('concierge-name');
     const phoneEl = document.getElementById('concierge-phone');
+    const zoneEl = document.getElementById('concierge-zone');
     if (guest.name && nameEl) {
       nameEl.value = guest.name;
       applyCustomFieldValidity(nameEl);
@@ -3417,6 +3473,12 @@ document.addEventListener('DOMContentLoaded', () => {
       applyCustomFieldValidity(phoneEl);
       phoneEl.classList.remove('user-invalid-fallback');
       syncAria(phoneEl);
+    }
+    if (guest.zone && zoneEl) {
+      zoneEl.value = guest.zone;
+      applyCustomFieldValidity(zoneEl);
+      zoneEl.classList.remove('user-invalid-fallback');
+      syncAria(zoneEl);
     }
     showToast(t('toast.autofilled'));
   });
@@ -3481,6 +3543,18 @@ document.addEventListener('DOMContentLoaded', () => {
     applyCustomFieldValidity(addrEl);
     addrEl.focus();
     syncAria(addrEl);
+  });
+
+  document.getElementById('chk-visit-zone-chips')?.addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-visit-zone]');
+    if (!chip) return;
+    const zoneEl = document.getElementById('chk-visit-zone');
+    if (!zoneEl) return;
+    zoneEl.value = chip.dataset.visitZone;
+    applyCustomFieldValidity(zoneEl);
+    zoneEl.classList.remove('user-invalid-fallback');
+    zoneEl.focus();
+    syncAria(zoneEl);
   });
 
   document.getElementById('chk-pickup-quick-dates')?.addEventListener('click', (e) => {

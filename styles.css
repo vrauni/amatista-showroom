@@ -4785,3 +4785,183 @@ dialog.reader-dialog {
   padding-top: 1.15rem;
   border-top: 1px solid var(--border-soft);
 }
+
+
+/* ==========================================================================
+   Sección Cobertura Virtual, Visitas Zona Este & Acordeón FAQ (#cobertura)
+   ========================================================================== */
+.coverage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.2rem;
+  margin-top: 2.25rem;
+}
+
+@media (min-width: 740px) {
+  .coverage-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+}
+
+.coverage-card {
+  background: linear-gradient(160deg, var(--surface-card) 0%, var(--bg-pearl) 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: 18px;
+  padding: 1.65rem 1.45rem;
+  box-shadow: var(--shadow-atelier);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+@media (hover: hover) {
+  .coverage-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold-foil);
+  }
+}
+
+.coverage-card__eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--gold-antique);
+}
+
+.coverage-card h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.52rem);
+  line-height: 1.2;
+  color: var(--amethyst-imperial);
+  margin: 0;
+}
+
+.coverage-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.66;
+  color: var(--ink-secondary);
+}
+
+.faq-shell {
+  max-width: 900px;
+  margin: 2.6rem auto 0;
+  background: var(--surface-card);
+  border: 1px solid var(--border-gold);
+  border-radius: 22px;
+  padding: clamp(1.25rem, 3vw, 2.3rem);
+  box-shadow: var(--shadow-atelier);
+}
+
+.faq-shell__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.42rem, 2.6vw, 1.88rem);
+  line-height: 1.2;
+  color: var(--amethyst-imperial);
+  margin: 0 0 1.1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border-soft);
+  text-align: center;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.faq-item:last-of-type {
+  border-bottom: none;
+}
+
+.faq-item > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.95rem 0.25rem;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1.95vw, 1.32rem);
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--ink-primary);
+  user-select: none;
+  transition: color 0.2s ease;
+}
+
+.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item > summary:hover,
+.faq-item[open] > summary {
+  color: var(--amethyst-imperial);
+}
+
+.faq-item > summary:focus-visible {
+  outline: 2px solid var(--gold-foil);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.faq-item > summary::before {
+  content: "";
+  flex: 0 0 auto;
+  inline-size: 9px;
+  block-size: 9px;
+  border-inline-end: 1.75px solid var(--gold-foil);
+  border-block-end: 1.75px solid var(--gold-foil);
+  transform: rotate(-45deg);
+  margin-inline-start: 0.2rem;
+}
+
+.faq-item[open] > summary::before {
+  transform: rotate(45deg);
+  border-color: var(--amethyst-imperial);
+}
+
+.faq-item__body {
+  padding: 0 0.25rem 1.15rem 1.6rem;
+}
+
+.faq-item__body p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item > summary::before {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+  }
+}
+
+@supports (interpolate-size: allow-keywords) {
+  .faq-item::details-content {
+    interpolate-size: allow-keywords;
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .faq-item[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-item::details-content {
+      transition:
+        block-size 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease,
+        content-visibility 0.32s;
+      transition-behavior: allow-discrete;
+    }
+  }
+}
