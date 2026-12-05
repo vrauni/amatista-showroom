@@ -3688,6 +3688,7 @@ function reRenderDynamicViews() {
   updateJournalCounts();
   renderJournal();
   updateHeroPlacardPrice();
+  syncHeroBeautyRotator();
   updateRateNotes();
   updateConciergeLinks();
   updateOrdersBadge();
@@ -3958,6 +3959,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAccessibleValidation();
   initRoyalDatePickers();
   initScrollNavigation();
+  initHeroBeautyRotator();
   updateCategoryCounts();
   applyLanguage(state.lang, false);
   applyCurrencyPrimary(state.currencyPrimary, false);
@@ -4815,5 +4817,181 @@ function initKuromiEasterEgg() {
 
   window.__triggerKuromiEasterEgg = (spot) => launchKuromi(true, spot);
 }
+
+const heroBeautyState = {
+  currentIndex: 0,
+  isPausedByUser: false,
+  isInView: true,
+  isAnimating: false,
+  cycleTimer: 0,
+  swapTimer: 0,
+  initialized: false,
+};
+
+function clearHeroBeautyTimers() {
+  window.clearTimeout(heroBeautyState.cycleTimer);
+  window.clearTimeout(heroBeautyState.swapTimer);
+  heroBeautyState.cycleTimer = 0;
+  heroBeautyState.swapTimer = 0;
+}
+
+function getHeroBeautyWords() {
+  const raw = t('hero.beautyWords');
+  return Array.isArray(raw) && raw.length ? raw : ['natural'];
+}
+
+function updateHeroBeautyToggleUi() {
+  const toggleBtn = document.getElementById('hero-beauty-toggle');
+  if (!toggleBtn) return;
+  const label = heroBeautyState.isPausedByUser ? t('hero.beautyPlayAria') : t('hero.beautyPauseAria');
+  toggleBtn.setAttribute('aria-label', label);
+  toggleBtn.setAttribute('title', label);
+  const iconEl = toggleBtn.querySelector('.hero-beauty-toggle__icon');
+  if (iconEl) iconEl.textContent = heroBeautyState.isPausedByUser ? '▸' : '‖';
+}
+
+function scheduleHeroBeautySwap(delayMs = 3600) {
+  window.clearTimeout(heroBeautyState.cycleTimer);
+  const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  if (heroBeautyState.isPausedByUser || motionQuery?.matches) return;
+  if (!heroBeautyState.isInView || document.hidden) return;
+  heroBeautyState.cycleTimer = window.setTimeout(() => runHeroBeautySwap(false), delayMs);
+}
+
+function runHeroBeautySwap(forced = false) {
+  const slot = document.getElementById('hero-beauty-word');
+  const currentEl = slot?.querySelector('.hero-beauty-word__current');
+  const nextEl = slot?.querySelector('.hero-beauty-word__next');
+  const words = getHeroBeautyWords();
+  if (!slot || !currentEl || !nextEl || words.length < 2) return false;
+
+  const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  if (!forced) {
+    if (heroBeautyState.isPausedByUser || motionQuery?.matches) return false;
+    if (document.hidden || !heroBeautyState.isInView || document.querySelector('dialog[open]')) {
+      scheduleHeroBeautySwap(1400);
+      return false;
+    }
+  }
+
+  if (heroBeautyState.isAnimating) return false;
+
+  const nextIndex = (heroBeautyState.currentIndex + 1) % words.length;
+  const nextWord = words[nextIndex];
+
+  if (motionQuery?.matches) {
+    currentEl.textContent = nextWord;
+    nextEl.textContent = '';
+    slot.classList.remove('is-brushing');
+    heroBeautyState.currentIndex = nextIndex;
+    return true;
+  }
+
+  clearHeroBeautyTimers();
+  heroBeautyState.isAnimating = true;
+  nextEl.textContent = nextWord;
+  slot.classList.remove('is-brushing');
+  void slot.offsetWidth;
+  slot.classList.add('is-brushing');
+
+  heroBeautyState.swapTimer = window.setTimeout(() => {
+    currentEl.textContent = nextWord;
+    nextEl.textContent = '';
+    slot.classList.remove('is-brushing');
+    heroBeautyState.currentIndex = nextIndex;
+    heroBeautyState.isAnimating = false;
+    scheduleHeroBeautySwap(3600);
+  }, 940);
+
+  return true;
+}
+
+function syncHeroBeautyRotator() {
+  clearHeroBeautyTimers();
+  heroBeautyState.isAnimating = false;
+  heroBeautyState.currentIndex = 0;
+
+  const slot = document.getElementById('hero-beauty-word');
+  const words = getHeroBeautyWords();
+  if (slot) {
+    slot.classList.remove('is-brushing');
+    const sizerEl = slot.querySelector('.hero-beauty-word__sizer');
+    const currentEl = slot.querySelector('.hero-beauty-word__current');
+    const nextEl = slot.querySelector('.hero-beauty-word__next');
+    const longestWord = words.reduce((a, b) => (b.length > a.length ? b : a), words[0] || '');
+    if (sizerEl) sizerEl.textContent = longestWord;
+    if (currentEl) currentEl.textContent = words[0] || '';
+    if (nextEl) nextEl.textContent = '';
+  }
+
+  updateHeroBeautyToggleUi();
+  scheduleHeroBeautySwap(2400);
+}
+
+function initHeroBeautyRotator() {
+  if (heroBeautyState.initialized) return;
+  heroBeautyState.initialized = true;
+
+  const togglePause = () => {
+    heroBeautyState.isPausedByUser = !heroBeautyState.isPausedByUser;
+    updateHeroBeautyToggleUi();
+    if (heroBeautyState.isPausedByUser) {
+      window.clearTimeout(heroBeautyState.cycleTimer);
+    } else if (!heroBeautyState.isAnimating) {
+      scheduleHeroBeautySwap(900);
+    }
+  };
+
+  document.getElementById('hero-beauty-toggle')?.addEventListener('click', togglePause);
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#hero-beauty-word')) {
+      togglePause();
+    }
+  });
+
+  const heroSection = document.getElementById('top');
+  if (heroSection && 'IntersectionObserver' in window) {
+    const heroObs = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        heroBeautyState.isInView = entry.isIntersecting;
+        if (heroBeautyState.isInView && !heroBeautyState.isPausedByUser && !heroBeautyState.isAnimating) {
+          scheduleHeroBeautySwap(2000);
+        } else if (!heroBeautyState.isInView) {
+          window.clearTimeout(heroBeautyState.cycleTimer);
+        }
+      },
+      { threshold: 0.15 }
+    );
+    heroObs.observe(heroSection);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      window.clearTimeout(heroBeautyState.cycleTimer);
+    } else if (!heroBeautyState.isPausedByUser && !heroBeautyState.isAnimating) {
+      scheduleHeroBeautySwap(1800);
+    }
+  });
+
+  const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  if (motionQuery && typeof motionQuery.addEventListener === 'function') {
+    motionQuery.addEventListener('change', (e) => {
+      if (e.matches) {
+        clearHeroBeautyTimers();
+        heroBeautyState.isAnimating = false;
+        const slot = document.getElementById('hero-beauty-word');
+        slot?.classList.remove('is-brushing');
+      } else {
+        scheduleHeroBeautySwap(2200);
+      }
+    });
+  }
+
+  window.__triggerHeroBeautySwap = () => runHeroBeautySwap(true);
+}
+
 
 
