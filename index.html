@@ -1305,7 +1305,7 @@
   </nav>
 
   <!-- Velo Real del Salón (Menú de pantalla completa obsidiana + oro) -->
-  <dialog id="salon-menu-dialog" class="salon-veil" aria-modal="true" aria-labelledby="salon-veil-title">
+  <dialog id="salon-menu-dialog" class="salon-veil" aria-labelledby="salon-veil-title">
     <div class="salon-veil__frame">
       <div class="salon-veil__top">
         <div class="salon-veil__brand">
@@ -1383,99 +1383,130 @@
   </dialog>
 
   <!-- Modal El Probador Privado (#product-dialog) -->
-  <dialog id="product-dialog" class="modal-dialog" aria-modal="true" aria-labelledby="qv-title">
+  <dialog id="product-dialog" class="modal-dialog modal-dialog--atelier" aria-labelledby="qv-title">
     <div class="dialog-shell">
-      <div class="dialog-header">
-        <div>
-          <span id="qv-category" class="lookbook-plate__cat">Pelucas HD Lace</span>
-          <h2 id="qv-title">Peluca</h2>
+      <div class="dialog-header dialog-header--atelier">
+        <div class="atelier-breadcrumb">
+          <span class="atelier-breadcrumb__house" data-i18n="qv.atelierHouse">Amatista Atelier</span>
+          <span class="atelier-breadcrumb__sep" aria-hidden="true">/</span>
+          <span id="qv-category" class="atelier-breadcrumb__cat">Pelucas HD Lace</span>
         </div>
         <button id="qv-close-btn" type="button" class="jewel-close" aria-label="Cerrar probador" data-i18n-aria="aria.closeQv">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>
       </div>
 
-      <div class="dialog-body">
-        <div class="quickview-grid">
-          <div class="quickview-photo">
-            <img id="qv-image" src="assets/prod-bodywave.jpg" alt="" fetchpriority="low" width="896" height="1200">
+      <div class="dialog-body dialog-body--atelier">
+        <div class="qv-layout">
+          <!-- Columna Izquierda: Retrato y Garantía -->
+          <div class="qv-media-col">
+            <div class="qv-portrait-frame">
+              <img id="qv-image" src="assets/prod-bodywave.jpg" alt="" fetchpriority="low" width="896" height="1200">
+            </div>
+            <div class="qv-guarantees">
+              <span data-i18n="qv.guaranteeHair">100% cabello humano virgen</span>
+              <span data-i18n="qv.guaranteeExchange">Cambios en 48 h (encaje intacto)</span>
+            </div>
           </div>
 
-          <div class="quickview-lead-copy">
-            <p id="qv-desc" class="quickview-desc"></p>
-            <p id="qv-policy-note" class="hint quickview-policy" data-i18n="qv.policyNote">Garantía 100% cabello humano · Cambios en 48 h con encaje sin cortar y etiquetas intactas.</p>
+          <!-- Columna Derecha: Título, Configuración, Resumen y Acciones -->
+          <div class="qv-config-col">
+            <div class="qv-heading-block">
+              <h2 id="qv-title" class="qv-title">Peluca</h2>
+              <p id="qv-desc" class="qv-desc"></p>
+            </div>
+
+            <div class="qv-section">
+              <div class="qv-section__head">
+                <span class="qv-label" data-i18n="qv.modeSectionLabel">Modalidad de adquisición</span>
+                <span id="qv-payment-note" class="qv-note qv-note--gold" data-i18n="qv.paymentNoteBuy">Envío RD 24h–4 días</span>
+              </div>
+              <div class="qv-mode-grid" role="group" aria-label="Modalidad de adquisición" data-i18n-aria="aria.modeGroup">
+                <button id="qv-mode-buy" type="button" class="qv-mode-card" data-mode="compra" aria-pressed="true">
+                  <span class="qv-mode-card__head">
+                    <strong data-i18n="qv.modeBuyTitle">Compra Completa</strong>
+                    <span class="qv-mode-card__dot" aria-hidden="true"></span>
+                  </span>
+                  <span class="qv-mode-card__desc" data-i18n="qv.modeBuyDesc">100% hoy · A medida 7–14 días</span>
+                </button>
+                <button id="qv-mode-reserve" type="button" class="qv-mode-card" data-mode="reserva" aria-pressed="false">
+                  <span class="qv-mode-card__head">
+                    <strong data-i18n="qv.modeReserveTitle">Reservar con 30%</strong>
+                    <span class="qv-mode-card__dot" aria-hidden="true"></span>
+                  </span>
+                  <span class="qv-mode-card__desc" data-i18n="qv.modeReserveDesc">Fija 7 días · 70% al entregar</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="qv-section">
+              <div class="qv-section__head">
+                <span class="qv-label" data-i18n="qv.lengthLabel">Largo (Pulgadas)</span>
+                <span id="qv-length-note" class="qv-note qv-note--mono">18" · Base</span>
+              </div>
+              <div id="qv-lengths" class="qv-chip-grid qv-chip-grid--lengths" role="group" aria-label="Seleccionar largo" data-i18n-aria="aria.lengthGroup"></div>
+            </div>
+
+            <div id="qv-split-options" class="qv-split-options">
+              <div class="qv-section">
+                <div class="qv-section__head">
+                  <span class="qv-label" data-i18n="qv.densityLabel">Densidad / Volumen</span>
+                  <span id="qv-density-note" class="qv-note qv-note--mono">Base</span>
+                </div>
+                <div id="qv-densities" class="qv-chip-grid" role="group" aria-label="Seleccionar densidad" data-i18n-aria="aria.densityGroup"></div>
+              </div>
+
+              <div class="qv-section">
+                <div class="qv-section__head">
+                  <span class="qv-label" data-i18n="qv.shadeLabel">Tono</span>
+                  <span id="qv-shade-note" class="qv-note">Negro Natural #1B</span>
+                </div>
+                <div id="qv-shades" class="qv-chip-grid" role="group" aria-label="Seleccionar tono" data-i18n-aria="aria.shadeGroup"></div>
+              </div>
+            </div>
+
+            <div class="atelier-summary-card qv-summary-card">
+              <div class="atelier-summary-row">
+                <span data-i18n="qv.totalPriceLabel">Valor total de la pieza</span>
+                <strong id="qv-total-price" class="qv-summary-val">US$265 · RD$16,298</strong>
+              </div>
+              <div id="qv-balance-row" class="atelier-summary-row" hidden>
+                <span data-i18n="qv.balanceLabel">Saldo restante al entregar / probar</span>
+                <span id="qv-balance-due" class="qv-summary-val">US$185 · RD$11,378</span>
+              </div>
+              <div class="atelier-summary-row atelier-summary-row--main">
+                <span id="qv-due-label">Total a pagar hoy</span>
+                <span id="qv-due-today" class="qv-summary-due">US$265 · RD$16,298</span>
+              </div>
+            </div>
+
+            <div class="qv-actions">
+              <button id="qv-buy-now-btn" type="button" class="atelier-primary-btn">
+                <span id="qv-buy-now-label">Adquirir Ahora</span>
+              </button>
+              <div class="qv-secondary-row">
+                <button id="qv-add-bag-btn" type="button" class="atelier-text-link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M6 3h12l4 6-10 13L2 9Z"></path>
+                  </svg>
+                  <span data-i18n="qv.addBagBtn">Guardar en mi Cofre</span>
+                </button>
+                <button id="qv-book-fitting-btn" type="button" class="atelier-text-link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18"></rect>
+                    <path d="M16 2v4M8 2v4M3 10h18"></path>
+                  </svg>
+                  <span data-i18n="qv.bookFittingBtn">Reservar cita con esta pieza</span>
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div class="quickview-controls">
-            <div class="mode-switch" role="group" aria-label="Modalidad de adquisición" data-i18n-aria="aria.modeGroup">
-              <button id="qv-mode-buy" type="button" class="atelier-tile" data-mode="compra" aria-pressed="true">
-                <strong data-i18n="qv.modeBuyTitle">Compra Completa</strong>
-                <span class="desc" data-i18n="qv.modeBuyDesc">100% hoy · Envío RD 24h–4 días (a medida 7–14 días)</span>
-              </button>
-              <button id="qv-mode-reserve" type="button" class="atelier-tile" data-mode="reserva" aria-pressed="false">
-                <strong data-i18n="qv.modeReserveTitle">Reservar con 30%</strong>
-                <span class="desc" data-i18n="qv.modeReserveDesc">Fija tu pieza 7 días con 30% · 70% al entregar o probar</span>
-              </button>
-            </div>
-
-            <div class="option-group">
-              <div class="option-group__label">
-                <span data-i18n="qv.lengthLabel">Largo (Pulgadas)</span> <span id="qv-length-note"></span>
-              </div>
-              <div id="qv-lengths" class="option-tiles" role="group" aria-label="Seleccionar largo" data-i18n-aria="aria.lengthGroup"></div>
-            </div>
-
-            <div class="option-group">
-              <div class="option-group__label">
-                <span data-i18n="qv.densityLabel">Densidad / Volumen</span> <span id="qv-density-note"></span>
-              </div>
-              <div id="qv-densities" class="option-tiles" role="group" aria-label="Seleccionar densidad" data-i18n-aria="aria.densityGroup"></div>
-            </div>
-
-            <div class="option-group">
-              <div class="option-group__label">
-                <span data-i18n="qv.shadeLabel">Tono</span> <span id="qv-shade-note"></span>
-              </div>
-              <div id="qv-shades" class="option-tiles" role="group" aria-label="Seleccionar tono" data-i18n-aria="aria.shadeGroup"></div>
-            </div>
-
+          <!-- Ficha Técnica Sutil bajo Retrato (o final en Móvil) -->
+          <div class="qv-specs-panel">
             <div id="qv-specs-list" class="quickview-specs-list"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="dialog-footer dialog-footer--quickview">
-        <div class="price-summary-box">
-          <div class="price-summary-row">
-            <span data-i18n="qv.totalPriceLabel">Valor total de la pieza</span>
-            <strong id="qv-total-price">US$265 · RD$16,298</strong>
-          </div>
-          <div id="qv-balance-row" class="price-summary-row" hidden>
-            <span data-i18n="qv.balanceLabel">Saldo restante al entregar / probar</span>
-            <span id="qv-balance-due">US$185 · RD$11,378</span>
-          </div>
-          <div class="price-summary-row price-summary-row--main">
-            <span id="qv-due-label">Total a pagar hoy</span>
-            <span id="qv-due-today">US$265 · RD$16,298</span>
-          </div>
-        </div>
-
-        <div class="quickview-cta-row">
-          <button id="qv-buy-now-btn" type="button" class="royal-plaque royal-plaque--sm">
-            <span id="qv-buy-now-label">Adquirir Ahora</span>
-            <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
-          </button>
-          <div class="quickview-secondary-actions">
-            <button id="qv-add-bag-btn" type="button" class="editorial-action">
-              <span data-i18n="qv.addBagBtn">Guardar en mi Cofre</span>
-              <span class="editorial-action__diamond" aria-hidden="true">◇</span>
-            </button>
-            <button id="qv-book-fitting-btn" type="button" class="editorial-action">
-              <span data-i18n="qv.bookFittingBtn">Reservar cita con esta pieza</span>
-              <span class="editorial-action__diamond" aria-hidden="true">◇</span>
-            </button>
           </div>
         </div>
       </div>
@@ -1483,15 +1514,20 @@
   </dialog>
 
   <!-- Drawer Lateral Derecho: Mi Cofre Amatista (#bag-dialog) -->
-  <dialog id="bag-dialog" class="drawer-dialog" aria-modal="true" aria-labelledby="bag-dialog-title">
+  <dialog id="bag-dialog" class="drawer-dialog" aria-labelledby="bag-dialog-title">
     <div class="dialog-shell">
       <div class="dialog-header">
         <div>
+          <div class="atelier-breadcrumb">
+            <span class="atelier-breadcrumb__house" data-i18n="qv.atelierHouse">Amatista Atelier</span>
+            <span class="atelier-breadcrumb__sep" aria-hidden="true">/</span>
+            <span class="atelier-breadcrumb__cat" data-i18n="bag.eyebrow">Mi Cofre</span>
+          </div>
           <h2 id="bag-dialog-title" data-i18n="bag.title">Mi Cofre Amatista</h2>
-          <span id="bag-subtitle" style="font-size:0.8rem; color:var(--ink-muted);">0 piezas guardadas</span>
+          <span id="bag-subtitle" class="dialog-subtitle">0 piezas guardadas</span>
         </div>
         <button id="bag-close-btn" type="button" class="jewel-close" aria-label="Cerrar Mi Cofre" data-i18n-aria="aria.closeBag">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>
@@ -1500,38 +1536,41 @@
       <div id="bag-body" class="dialog-body"></div>
 
       <div id="bag-footer" class="dialog-footer" hidden>
-        <div class="bag-totals">
-          <div class="bag-totals__row">
+        <div class="atelier-summary-card bag-totals">
+          <div class="atelier-summary-row">
             <span data-i18n="bag.totalValueLabel">Valor total de tu selección</span>
-            <strong id="bag-total-value">US$0</strong>
+            <strong id="bag-total-value" class="qv-summary-val">US$0</strong>
           </div>
-          <div id="bag-balance-row" class="bag-totals__row" hidden>
+          <div id="bag-balance-row" class="atelier-summary-row" hidden>
             <span data-i18n="bag.balanceLabel">Saldo restante contra entrega</span>
-            <span id="bag-balance-value">US$0</span>
+            <span id="bag-balance-value" class="qv-summary-val">US$0</span>
           </div>
-          <div class="bag-totals__row bag-totals__row--due">
+          <div class="atelier-summary-row atelier-summary-row--main">
             <span data-i18n="bag.dueLabel">Total a pagar / abonar hoy</span>
-            <span id="bag-due-value">US$0</span>
+            <span id="bag-due-value" class="qv-summary-due">US$0</span>
           </div>
         </div>
-        <button id="bag-checkout-btn" type="button" class="royal-plaque royal-plaque--full">
+        <button id="bag-checkout-btn" type="button" class="atelier-primary-btn">
           <span data-i18n="bag.checkoutBtn">Iniciar Cierre Guiado</span>
-          <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
         </button>
       </div>
     </div>
   </dialog>
 
   <!-- Modal Cierre Guiado en 3 Pasos & Certificado Oficial (#checkout-dialog) -->
-  <dialog id="checkout-dialog" class="modal-dialog modal-dialog--narrow" aria-modal="true" aria-labelledby="checkout-dialog-title">
+  <dialog id="checkout-dialog" class="modal-dialog modal-dialog--narrow" aria-labelledby="checkout-dialog-title">
     <div class="dialog-shell">
       <div class="dialog-header">
         <div>
-          <span class="lookbook-plate__cat" data-i18n="checkout.eyebrow">Cierre Real · Cero Fricción</span>
+          <div class="atelier-breadcrumb">
+            <span class="atelier-breadcrumb__house" data-i18n="qv.atelierHouse">Amatista Atelier</span>
+            <span class="atelier-breadcrumb__sep" aria-hidden="true">/</span>
+            <span class="atelier-breadcrumb__cat" data-i18n="checkout.eyebrow">Cierre Real · Cero Fricción</span>
+          </div>
           <h2 id="checkout-dialog-title" data-i18n="checkout.title">Finalizar Compra o Reserva</h2>
         </div>
         <button id="checkout-close-btn" type="button" class="jewel-close" aria-label="Cerrar cierre guiado" data-i18n-aria="aria.closeCheckout">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>
@@ -1767,15 +1806,19 @@
   </dialog>
 
   <!-- Modal Mi Historial (#orders-dialog) -->
-  <dialog id="orders-dialog" class="modal-dialog modal-dialog--narrow" aria-modal="true" aria-labelledby="orders-dialog-title">
+  <dialog id="orders-dialog" class="modal-dialog modal-dialog--narrow" aria-labelledby="orders-dialog-title">
     <div class="dialog-shell">
       <div class="dialog-header">
         <div>
-          <span class="lookbook-plate__cat" data-i18n="orders.eyebrow">Registro Personal</span>
+          <div class="atelier-breadcrumb">
+            <span class="atelier-breadcrumb__house" data-i18n="qv.atelierHouse">Amatista Atelier</span>
+            <span class="atelier-breadcrumb__sep" aria-hidden="true">/</span>
+            <span class="atelier-breadcrumb__cat" data-i18n="orders.eyebrow">Registro Personal</span>
+          </div>
           <h2 id="orders-dialog-title" data-i18n="orders.title">Mi Historial en la Maison</h2>
         </div>
         <button id="orders-close-btn" type="button" class="jewel-close" aria-label="Cerrar historial" data-i18n-aria="aria.closeOrders">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>
@@ -1785,15 +1828,19 @@
   </dialog>
 
   <!-- Modal Lector Editorial: El Diario de Alexa (#article-dialog) -->
-  <dialog id="article-dialog" class="modal-dialog reader-dialog" aria-modal="true" aria-labelledby="reader-header-title">
+  <dialog id="article-dialog" class="modal-dialog reader-dialog" aria-labelledby="reader-header-title">
     <div class="dialog-shell">
       <div class="dialog-header">
         <div>
-          <span id="reader-category" class="lookbook-plate__cat">El Diario de Alexa</span>
-          <p id="reader-header-title" class="font-display" style="font-size:1.55rem; font-weight:600; line-height:1.1; margin:0;" data-i18n="journal.readerFallbackTitle">Lectura Editorial</p>
+          <div class="atelier-breadcrumb">
+            <span class="atelier-breadcrumb__house" data-i18n="qv.atelierHouse">Amatista Atelier</span>
+            <span class="atelier-breadcrumb__sep" aria-hidden="true">/</span>
+            <span id="reader-category" class="atelier-breadcrumb__cat">El Diario de Alexa</span>
+          </div>
+          <h2 id="reader-header-title" class="reader-header-title" data-i18n="journal.readerFallbackTitle">Lectura Editorial</h2>
         </div>
         <button id="reader-close-btn" type="button" class="jewel-close" aria-label="Cerrar artículo" data-i18n-aria="aria.closeReader">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>

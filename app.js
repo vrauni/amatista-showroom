@@ -387,6 +387,13 @@ function formatDeltaPrice(delta) {
   return primary === 'DOP' ? `${sign}${d} / ${u}` : `${sign}${u} / ${d}`;
 }
 
+function formatDeltaPriceShort(delta) {
+  const sign = delta < 0 ? '−' : '+';
+  const absUsd = Math.abs(delta);
+  const primary = typeof state !== 'undefined' ? state.currencyPrimary : 'USD';
+  return primary === 'DOP' ? `${sign}${formatDop(absUsd)}` : `${sign}${formatUsd(absUsd)}`;
+}
+
 function formatDualPriceHtml(amount, variant = 'inline', dopOverride = null) {
   const u = formatUsd(amount);
   const d = formatDop(amount, dopOverride);
@@ -396,6 +403,9 @@ function formatDualPriceHtml(amount, variant = 'inline', dopOverride = null) {
 
   if (variant === 'stack') {
     return `<span class="dual-price dual-price--stack"><strong class="dual-price__primary">${escapeHtml(primary)}</strong><span class="dual-price__secondary">${escapeHtml(secondary)}</span></span>`;
+  }
+  if (variant === 'hero') {
+    return `<span class="dual-price dual-price--hero"><strong class="dual-price__primary">${escapeHtml(primary)}</strong><span class="dual-price__secondary">${escapeHtml(secondary)}</span></span>`;
   }
   return `<span class="dual-price dual-price--inline"><span class="dual-price__primary">${escapeHtml(primary)}</span><span class="dual-price__sep" aria-hidden="true">·</span><span class="dual-price__secondary">${escapeHtml(secondary)}</span></span>`;
 }
@@ -1892,49 +1902,77 @@ function renderQuickView() {
   img.src = product.image;
   img.alt = product.alt;
 
-  document.getElementById('qv-mode-buy').setAttribute('aria-pressed', String(state.quickView.mode === 'compra'));
-  document.getElementById('qv-mode-reserve').setAttribute('aria-pressed', String(state.quickView.mode === 'reserva'));
+  const isReserve = state.quickView.mode === 'reserva';
+  document.getElementById('qv-mode-buy').setAttribute('aria-pressed', String(!isReserve));
+  document.getElementById('qv-mode-reserve').setAttribute('aria-pressed', String(isReserve));
+  const payNoteEl = document.getElementById('qv-payment-note');
+  if (payNoteEl) {
+    payNoteEl.textContent = isReserve ? t('qv.paymentNoteReserve') : t('qv.paymentNoteBuy');
+  }
 
-  document.getElementById('qv-length-note').textContent = lengthObj.label;
-  document.getElementById('qv-lengths').innerHTML = product.lengths
+  const lengthsEl = document.getElementById('qv-lengths');
+  const lengthHasLongLabels = product.lengths.some((l) => l.label.length > 5);
+  const lengthCols = lengthHasLongLabels ? 2 : Math.min(product.lengths.length, 5);
+  lengthsEl.style.setProperty('--opt-cols', String(lengthCols));
+  lengthsEl.dataset.chipCount = String(product.lengths.length);
+  document.getElementById('qv-length-note').textContent =
+    lengthObj.delta === 0
+      ? `${lengthObj.label} · ${t('qv.baseLabel')}`
+      : `${lengthObj.label} · ${formatDeltaPriceShort(lengthObj.delta)}`;
+  lengthsEl.innerHTML = product.lengths
     .map(
       (len, idx) => `
       <button type="button" class="opt-tile" data-qv-length="${idx}" aria-pressed="${idx === state.quickView.lengthIndex}">
-        ${escapeHtml(len.label)}${len.delta !== 0 ? ` (${escapeHtml(formatDeltaPrice(len.delta))})` : ''}
+        <span>${escapeHtml(len.label)}</span>
       </button>
     `
     )
     .join('');
 
-  document.getElementById('qv-density-note').textContent = densityObj.label;
-  document.getElementById('qv-densities').innerHTML = product.densities
+  const splitEl = document.getElementById('qv-split-options');
+  if (splitEl) {
+    splitEl.classList.toggle(
+      'qv-split-options--dual',
+      product.densities.length <= 2 && product.shades.length <= 2
+    );
+  }
+
+  const densitiesEl = document.getElementById('qv-densities');
+  densitiesEl.style.setProperty('--opt-cols', String(Math.min(product.densities.length, 3)));
+  densitiesEl.dataset.chipCount = String(product.densities.length);
+  document.getElementById('qv-density-note').textContent =
+    densityObj.delta === 0 ? t('qv.baseLabel') : formatDeltaPriceShort(densityObj.delta);
+  densitiesEl.innerHTML = product.densities
     .map(
       (den, idx) => `
       <button type="button" class="opt-tile" data-qv-density="${idx}" aria-pressed="${idx === state.quickView.densityIndex}">
-        ${escapeHtml(den.label)}${den.delta !== 0 ? ` (${escapeHtml(formatDeltaPrice(den.delta))})` : ''}
+        <span>${escapeHtml(den.label)}</span>
       </button>
     `
     )
     .join('');
 
+  const shadesEl = document.getElementById('qv-shades');
+  shadesEl.style.setProperty('--opt-cols', String(Math.min(product.shades.length, 3)));
+  shadesEl.dataset.chipCount = String(product.shades.length);
   document.getElementById('qv-shade-note').textContent = shadeObj.name;
-  document.getElementById('qv-shades').innerHTML = product.shades
+  shadesEl.innerHTML = product.shades
     .map(
       (sh, idx) => `
-      <button type="button" class="opt-tile" data-qv-shade="${idx}" aria-pressed="${idx === state.quickView.shadeIndex}">
-        <span class="shade-jewel" style="background-color:${escapeHtml(sh.hex)}"></span>
-        ${escapeHtml(sh.name)}
+      <button type="button" class="opt-tile opt-tile--tone" data-qv-shade="${idx}" aria-pressed="${idx === state.quickView.shadeIndex}">
+        <span class="shade-jewel shade-jewel--sq" style="background-color:${escapeHtml(sh.hex)}" aria-hidden="true"></span>
+        <span>${escapeHtml(sh.name)}</span>
       </button>
     `
     )
     .join('');
 
-  document.getElementById('qv-total-price').innerHTML = formatDualPriceHtml(unitPrice, 'stack');
+  document.getElementById('qv-total-price').innerHTML = formatDualPriceHtml(unitPrice, 'inline');
   const balanceRow = document.getElementById('qv-balance-row');
   const buyNowLabel = document.getElementById('qv-buy-now-label');
-  if (state.quickView.mode === 'reserva') {
+  if (isReserve) {
     balanceRow.hidden = false;
-    document.getElementById('qv-balance-due').innerHTML = formatDualPriceHtml(balance, 'stack', balanceDop);
+    document.getElementById('qv-balance-due').innerHTML = formatDualPriceHtml(balance, 'inline', balanceDop);
     document.getElementById('qv-due-label').textContent = t('qv.dueTodayReserve');
     if (buyNowLabel) buyNowLabel.textContent = t('qv.reserveNow');
   } else {
@@ -1942,7 +1980,7 @@ function renderQuickView() {
     document.getElementById('qv-due-label').textContent = t('qv.dueTodayBuy');
     if (buyNowLabel) buyNowLabel.textContent = t('qv.buyNow');
   }
-  document.getElementById('qv-due-today').innerHTML = formatDualPriceHtml(dueToday, 'stack');
+  document.getElementById('qv-due-today').innerHTML = formatDualPriceHtml(dueToday, 'hero');
 
   const activeCapSpec =
     Array.isArray(product.capSpecs) && product.capSpecs[state.quickView.densityIndex]
@@ -2138,19 +2176,19 @@ function renderBag() {
     </div>
   `;
 
-  document.getElementById('bag-total-value').innerHTML = formatDualPriceHtml(totals.totalValue, 'stack');
+  document.getElementById('bag-total-value').innerHTML = formatDualPriceHtml(totals.totalValue, 'inline');
   const balanceRow = document.getElementById('bag-balance-row');
   if (totals.balanceDue > 0) {
     balanceRow.hidden = false;
     document.getElementById('bag-balance-value').innerHTML = formatDualPriceHtml(
       totals.balanceDue,
-      'stack',
+      'inline',
       totals.balanceDop
     );
   } else {
     balanceRow.hidden = true;
   }
-  document.getElementById('bag-due-value').innerHTML = formatDualPriceHtml(totals.dueToday, 'stack');
+  document.getElementById('bag-due-value').innerHTML = formatDualPriceHtml(totals.dueToday, 'hero');
 
   if (focusCtx && bagDialog?.open) {
     const safeIdx = Math.min(focusCtx.idx, state.bag.length - 1);
