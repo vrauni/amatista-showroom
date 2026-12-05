@@ -106,11 +106,7 @@ const I18N_UI = {
     },
     hero: {
       eyebrow: 'Maison Amatista · By Alexa',
-      titleHtml:
-        'Tu corona de lujo, <em>pensada para lucir <span id="hero-beauty-word" class="hero-beauty-word"><span class="hero-beauty-word__sizer" aria-hidden="true">fenomenal</span><span class="hero-beauty-word__current">natural</span><span class="hero-beauty-word__next" aria-hidden="true"></span><span class="hero-beauty-word__brush" aria-hidden="true"><span class="hero-beauty-word__powder"></span></span></span></em>',
-      beautyWords: ['natural', 'fenomenal', 'radiante', 'impecable', 'sublime', 'auténtica'],
-      beautyPauseAria: 'Pausar efecto de palabras del titular',
-      beautyPlayAria: 'Reanudar efecto de palabras del titular',
+      titleHtml: 'Tu corona de lujo, <em>pensada para lucir natural</em>',
       leadHtml:
         'Adéntrate en el universo de <strong>Amatista Premium Hair</strong>. Piezas de encaje HD invisible y cabello 100% humano virgen curadas para acompañarte sin prisa: explora cada textura, personaliza tu caída ideal y <strong>adquiere o aparta tu corona con solo un 30%</strong>.',
       mobileSub: 'Encaje HD invisible · 100% cabello humano virgen',
@@ -717,11 +713,7 @@ const I18N_UI = {
     },
     hero: {
       eyebrow: 'Maison Amatista · By Alexa',
-      titleHtml:
-        'Your luxury crown, <em>crafted to look <span id="hero-beauty-word" class="hero-beauty-word"><span class="hero-beauty-word__sizer" aria-hidden="true">phenomenal</span><span class="hero-beauty-word__current">natural</span><span class="hero-beauty-word__next" aria-hidden="true"></span><span class="hero-beauty-word__brush" aria-hidden="true"><span class="hero-beauty-word__powder"></span></span></span></em>',
-      beautyWords: ['natural', 'phenomenal', 'radiant', 'flawless', 'effortless', 'luminous'],
-      beautyPauseAria: 'Pause headline word rotation',
-      beautyPlayAria: 'Resume headline word rotation',
+      titleHtml: 'Your luxury crown, <em>crafted to look natural</em>',
       leadHtml:
         'Step into the world of <strong>Amatista Premium Hair</strong>. Invisible HD Lace pieces and 100% virgin human hair curated for an unhurried ritual: explore each texture, tailor your drape, and <strong>purchase or reserve your crown with just 30% down</strong>.',
       mobileSub: 'Invisible HD lace · 100% virgin human hair',
