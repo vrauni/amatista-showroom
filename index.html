@@ -483,31 +483,55 @@
         </div>
 
         <div class="exhibition-controls" role="region" aria-label="Curaduría del catálogo" data-i18n-aria="aria.catalogControls">
-          <div id="category-tabs" class="silk-tabs" role="group" aria-label="Categorías de la colección" data-i18n-aria="aria.categoryGroup">
-            <button type="button" class="silk-tab" data-category="all" aria-pressed="true">
-              <span data-i18n="catalog.tabAll">Toda la Colección</span> <span class="silk-tab__count" data-count-for="all">7</span>
-            </button>
-            <button type="button" class="silk-tab" data-category="pelucas-hd" aria-pressed="false">
-              <span data-i18n="catalog.tabWigs">Pelucas HD Lace</span> <span class="silk-tab__count" data-count-for="pelucas-hd">4</span>
-            </button>
-            <button type="button" class="silk-tab" data-category="bob" aria-pressed="false">
-              <span data-i18n="catalog.tabBob">Bob &amp; Cortas</span> <span class="silk-tab__count" data-count-for="bob">1</span>
-            </button>
-            <button type="button" class="silk-tab" data-category="extensiones" aria-pressed="false">
-              <span data-i18n="catalog.tabExtensions">Extensiones</span> <span class="silk-tab__count" data-count-for="extensiones">2</span>
-            </button>
-            <button type="button" class="silk-tab" data-category="inmediata" aria-pressed="false">
-              <span data-i18n="catalog.tabReady">Disponibles Hoy</span> <span class="silk-tab__count" data-count-for="inmediata">5</span>
+          <div class="exhibition-toprow">
+            <div id="category-tabs" class="silk-tabs" role="group" aria-label="Categorías de la colección" data-i18n-aria="aria.categoryGroup">
+              <button type="button" class="silk-tab" data-category="all" aria-pressed="true">
+                <span data-i18n="catalog.tabAll">Toda la Colección</span> <span class="silk-tab__count" data-count-for="all">7</span>
+              </button>
+              <button type="button" class="silk-tab" data-category="pelucas-hd" aria-pressed="false">
+                <span data-i18n="catalog.tabWigs">Pelucas HD Lace</span> <span class="silk-tab__count" data-count-for="pelucas-hd">4</span>
+              </button>
+              <button type="button" class="silk-tab" data-category="bob" aria-pressed="false">
+                <span data-i18n="catalog.tabBob">Bob &amp; Cortas</span> <span class="silk-tab__count" data-count-for="bob">1</span>
+              </button>
+              <button type="button" class="silk-tab" data-category="extensiones" aria-pressed="false">
+                <span data-i18n="catalog.tabExtensions">Extensiones</span> <span class="silk-tab__count" data-count-for="extensiones">2</span>
+              </button>
+            </div>
+
+            <button
+              id="ready-only-toggle"
+              type="button"
+              class="ready-switch"
+              role="switch"
+              aria-checked="false"
+            >
+              <span class="ready-switch__indicator" aria-hidden="true"></span>
+              <span class="ready-switch__label" data-i18n="catalog.readyToggle">Solo disponibles hoy</span>
+              <span class="silk-tab__count" data-ready-count>5</span>
             </button>
           </div>
 
           <div class="exhibition-subbar">
-            <div id="texture-pills" class="texture-links" role="group" aria-label="Filtrar por textura" data-i18n-aria="aria.textureGroup">
-              <button type="button" class="texture-link" data-texture="all" aria-pressed="true" data-i18n="catalog.texAll">Todas las texturas</button>
-              <button type="button" class="texture-link" data-texture="Body Wave" aria-pressed="false" data-i18n="catalog.texBodyWave">Body Wave</button>
-              <button type="button" class="texture-link" data-texture="Lacio" aria-pressed="false" data-i18n="catalog.texStraight">Lacio</button>
-              <button type="button" class="texture-link" data-texture="Deep Wave" aria-pressed="false" data-i18n="catalog.texDeepWave">Deep Wave</button>
-              <button type="button" class="texture-link" data-texture="Balayage" aria-pressed="false" data-i18n="catalog.texBalayage">Balayage</button>
+            <div class="texture-group">
+              <span class="filter-axis-label" data-i18n="catalog.textureAxis">Textura</span>
+              <div id="texture-pills" class="texture-links" role="group" aria-label="Filtrar por textura" data-i18n-aria="aria.textureGroup">
+                <button type="button" class="texture-link" data-texture="all" aria-pressed="true">
+                  <span data-i18n="catalog.texAll">Todas</span> <span class="texture-link__count" data-tex-count="all">7</span>
+                </button>
+                <button type="button" class="texture-link" data-texture="Body Wave" aria-pressed="false">
+                  <span data-i18n="catalog.texBodyWave">Body Wave</span> <span class="texture-link__count" data-tex-count="Body Wave">2</span>
+                </button>
+                <button type="button" class="texture-link" data-texture="Lacio" aria-pressed="false">
+                  <span data-i18n="catalog.texStraight">Lacio</span> <span class="texture-link__count" data-tex-count="Lacio">2</span>
+                </button>
+                <button type="button" class="texture-link" data-texture="Deep Wave" aria-pressed="false">
+                  <span data-i18n="catalog.texDeepWave">Deep Wave</span> <span class="texture-link__count" data-tex-count="Deep Wave">1</span>
+                </button>
+                <button type="button" class="texture-link" data-texture="Balayage" aria-pressed="false">
+                  <span data-i18n="catalog.texBalayage">Balayage</span> <span class="texture-link__count" data-tex-count="Balayage">2</span>
+                </button>
+              </div>
             </div>
 
             <div class="exhibition-tools">
@@ -517,6 +541,14 @@
                   <path d="m20 20-3.5-3.5"></path>
                 </svg>
                 <input id="catalog-search" type="search" placeholder="Buscar estilo o tono..." data-i18n-placeholder="catalog.searchPlaceholder">
+                <button
+                  id="catalog-search-clear"
+                  type="button"
+                  class="hairline-search__clear"
+                  aria-label="Limpiar búsqueda"
+                  data-i18n-aria="catalog.clearSearchAria"
+                  hidden
+                >&times;</button>
               </label>
 
               <label class="visually-hidden" for="catalog-sort" data-i18n="aria.sortLabel">Ordenar colección</label>
@@ -530,7 +562,17 @@
         </div>
 
         <div class="catalog-meta-bar">
-          <p id="catalog-status" class="catalog-status" aria-live="polite">7 piezas</p>
+          <div class="catalog-meta-bar__left">
+            <p id="catalog-status" class="catalog-status" aria-live="polite">7 piezas</p>
+            <div
+              id="active-filter-combo"
+              class="filter-combo"
+              role="region"
+              aria-label="Combinación de filtros activa"
+              data-i18n-aria="catalog.activeComboAria"
+              hidden
+            ></div>
+          </div>
 
           <div class="currency-ribbon">
             <div class="editorial-switch" role="group" aria-label="Seleccionar moneda principal" data-i18n-aria="aria.currencyGroup">
@@ -1765,5 +1807,51 @@
 
   <!-- Notificación Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Easter Egg Sutil: Paseo Kuromi Maison Amatista -->
+  <div id="kuromi-stage" class="kuromi-stage" aria-hidden="true" hidden>
+    <div id="kuromi-walker" class="kuromi-walker">
+      <svg class="kuromi-svg" viewBox="0 0 88 96" width="58" height="63" focusable="false" aria-hidden="true">
+        <g class="kuromi-body-bob">
+          <path class="kuromi-tail" d="M23 68 C11 66, 9 54, 17 48 C20 46, 21 51, 18 53 C14 55, 16 63, 24 64" fill="none" stroke="#180E20" stroke-width="2.6" stroke-linecap="round"/>
+          <polygon points="16,45 11,49 18,52" fill="#180E20"/>
+          <g class="kuromi-leg kuromi-leg--back">
+            <rect x="33" y="75" width="7" height="12" rx="3.2" fill="#FBF7FD" stroke="#180E20" stroke-width="2"/>
+            <ellipse cx="36.5" cy="88" rx="5" ry="3.2" fill="#180E20"/>
+          </g>
+          <g class="kuromi-leg kuromi-leg--front">
+            <rect x="46" y="75" width="7" height="12" rx="3.2" fill="#FBF7FD" stroke="#180E20" stroke-width="2"/>
+            <ellipse cx="49.5" cy="88" rx="5" ry="3.2" fill="#180E20"/>
+          </g>
+          <path d="M31 54 L57 54 L61 76 C53 78, 35 78, 27 76 Z" fill="#180E20" stroke="#180E20" stroke-width="2" stroke-linejoin="round"/>
+          <ellipse class="kuromi-arm kuromi-arm--back" cx="27" cy="63" rx="4.2" ry="6.5" transform="rotate(18 27 63)" fill="#FBF7FD" stroke="#180E20" stroke-width="2"/>
+          <ellipse class="kuromi-arm kuromi-arm--front" cx="59" cy="63" rx="4.2" ry="6.5" transform="rotate(-18 59 63)" fill="#FBF7FD" stroke="#180E20" stroke-width="2"/>
+          <path d="M30 53 L35 59 L40 54 L44 60 L48 54 L53 59 L58 53 Z" fill="#D8A7EC" stroke="#180E20" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="44" cy="59" r="2.6" fill="#E6CCA6" stroke="#180E20" stroke-width="1.2"/>
+          <path d="M22 39 L15 8 C19 6, 30 14, 34 22 L44 20 L54 22 C58 14, 69 6, 73 8 L66 39 C67 51, 57 56, 44 56 C31 56, 21 51, 22 39 Z" fill="#180E20" stroke="#180E20" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="15" cy="8" r="4.2" fill="#E6D0EE" stroke="#180E20" stroke-width="1.6"/>
+          <circle cx="73" cy="8" r="4.2" fill="#E6D0EE" stroke="#180E20" stroke-width="1.6"/>
+          <ellipse cx="44" cy="24" rx="5.5" ry="4.5" fill="#E6D0EE" stroke="#180E20" stroke-width="1.3"/>
+          <rect x="41.2" y="27.2" width="5.6" height="2.4" rx="0.8" fill="#E6D0EE" stroke="#180E20" stroke-width="1.1"/>
+          <circle cx="42.1" cy="23.8" r="1.1" fill="#180E20"/>
+          <circle cx="45.9" cy="23.8" r="1.1" fill="#180E20"/>
+          <path d="M26 39 C26 31, 35 28, 44 33 C53 28, 62 31, 62 39 C62 49, 54 54, 44 54 C34 54, 26 49, 26 39 Z" fill="#FBF7FD" stroke="#180E20" stroke-width="1.8"/>
+          <path d="M31 38 L37 40" stroke="#180E20" stroke-width="2.1" stroke-linecap="round"/>
+          <ellipse cx="34.5" cy="42.2" rx="2.3" ry="3.1" fill="#180E20"/>
+          <circle cx="35.1" cy="41.1" r="0.8" fill="#FBF7FD"/>
+          <path d="M57 38 L51 40" stroke="#180E20" stroke-width="2.1" stroke-linecap="round"/>
+          <ellipse cx="53.5" cy="42.2" rx="2.3" ry="3.1" fill="#180E20"/>
+          <circle cx="54.1" cy="41.1" r="0.8" fill="#FBF7FD"/>
+          <ellipse cx="29.5" cy="45.5" rx="2.5" ry="1.4" fill="#E6D0EE"/>
+          <ellipse cx="58.5" cy="45.5" rx="2.5" ry="1.4" fill="#E6D0EE"/>
+          <ellipse cx="44" cy="44" rx="2" ry="1.3" fill="#D8A7EC"/>
+          <path d="M40.5 47.4 Q44 50.2 47.5 47.4" fill="none" stroke="#180E20" stroke-width="1.5" stroke-linecap="round"/>
+        </g>
+        <g class="kuromi-sparkle" aria-hidden="true">
+          <path d="M72 22 L74 27 L79 29 L74 31 L72 36 L70 31 L65 29 L70 27 Z" fill="#E6CCA6" stroke="#180E20" stroke-width="1"/>
+        </g>
+      </svg>
+    </div>
+  </div>
 </body>
 </html>
