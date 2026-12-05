@@ -3637,7 +3637,7 @@ function updateHeroPlacardPrice() {
     const minPrice = getProductMinPrice(heroProd);
     const deposit = calcDeposit(minPrice);
     if (priceEl) priceEl.textContent = `${t('hero.placardFrom')} ${formatPrice(minPrice)}`;
-    if (reserveEl) reserveEl.textContent = `${t('hero.placardReserve')} ${formatPrice(deposit)} (30%)`;
+    if (reserveEl) reserveEl.textContent = `${t('hero.placardReserve')} ${formatPrice(deposit)}`;
   }
 }
 

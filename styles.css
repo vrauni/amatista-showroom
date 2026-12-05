@@ -725,14 +725,16 @@ p,
   }
 }
 
-@media (max-width: 539px) {
+@media (max-width: 639px) {
   :root {
-    --header-h: 60px;
+    --header-h: 66px;
   }
 
   .maison-header {
     padding-left: env(safe-area-inset-left, 0px);
     padding-right: env(safe-area-inset-right, 0px);
+    background-color: rgba(251, 247, 253, 0.94);
+    border-bottom: 1px solid var(--border-soft);
   }
 
   .maison-header__inner {
@@ -744,49 +746,67 @@ p,
     gap: 0.3rem;
   }
 
-  .maison-header__left .maison-divider {
-    height: 12px;
-  }
-
   .maison-crest {
-    gap: 0.42rem;
+    gap: 0;
   }
 
-  .maison-crest .brand-medallion {
-    width: 32px;
-    height: 32px;
+  .maison-crest .brand-medallion,
+  .maison-trigger__glyph {
+    display: none;
+  }
+
+  .maison-crest__text {
+    align-items: center;
+    text-align: center;
   }
 
   .maison-crest__name {
-    font-size: 1.08rem;
-    letter-spacing: 0.04em;
+    font-size: 1.32rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--ink-primary);
   }
 
   .maison-crest__sub {
     display: block;
-    font-size: 0.48rem;
-    letter-spacing: 0.16em;
-    margin-top: 2px;
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--gold-antique);
+    margin-top: 3px;
   }
 
   .maison-trigger {
-    font-size: 0.64rem;
-    letter-spacing: 0.08em;
-    gap: 0.26rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    gap: 0.25rem;
+    color: var(--ink-secondary);
+  }
+
+  .maison-trigger:hover {
+    color: var(--amethyst-imperial);
+    border-bottom-color: transparent;
   }
 
   .diamond-badge {
-    min-width: 19px;
-    height: 19px;
-    font-size: 0.66rem;
-    padding-inline: 0.24rem;
+    min-width: auto;
+    height: auto;
+    padding-inline: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
 
-  .editorial-switch__btn {
-    font-size: 0.62rem;
-    letter-spacing: 0.07em;
-    padding-inline: 0.08rem;
-    min-width: 20px;
+  .diamond-badge::before {
+    content: "(";
+  }
+
+  .diamond-badge::after {
+    content: ")";
   }
 }
 
@@ -795,42 +815,20 @@ p,
     gap: 0.2rem;
   }
 
-  .maison-header__left {
-    gap: 0.22rem;
-  }
-
-  .maison-crest {
-    gap: 0.28rem;
-  }
-
-  .maison-crest .brand-medallion {
-    width: 26px;
-    height: 26px;
-  }
-
   .maison-crest__name {
-    font-size: 0.96rem;
-    letter-spacing: 0.02em;
+    font-size: 1.08rem;
+    letter-spacing: 0.1em;
   }
 
   .maison-crest__sub {
-    display: none;
+    font-size: 0.48rem;
+    letter-spacing: 0.14em;
   }
 
   .maison-trigger {
-    font-size: 0.6rem;
-    letter-spacing: 0.05em;
-    gap: 0.18rem;
-  }
-
-  .maison-trigger__glyph {
-    font-size: 0.66rem;
-  }
-
-  .editorial-switch__btn {
     font-size: 0.58rem;
-    letter-spacing: 0.04em;
-    min-width: 18px;
+    letter-spacing: 0.08em;
+    gap: 0.18rem;
   }
 }
 
@@ -915,6 +913,53 @@ p,
   font-size: 0.64rem;
   display: inline-block;
   transition: transform 0.2s ease;
+}
+
+@media (max-width: 639px) {
+  .atelier-dock {
+    min-height: 52px;
+    padding: 0.2rem max(0.85rem, env(safe-area-inset-right, 0px)) max(0.3rem, env(safe-area-inset-bottom, 0px)) max(0.85rem, env(safe-area-inset-left, 0px));
+    background-color: rgba(251, 247, 253, 0.96);
+    border-top: 1px solid var(--border-soft);
+    box-shadow: none;
+  }
+
+  .atelier-dock__glyph,
+  .atelier-dock__caret {
+    display: none;
+  }
+
+  .atelier-dock__sep {
+    width: auto;
+    height: auto;
+    background: transparent;
+    opacity: 1;
+    line-height: 1;
+  }
+
+  .atelier-dock__sep::after {
+    content: "·";
+    font-size: 0.95rem;
+    color: rgba(70, 33, 84, 0.35);
+  }
+
+  .atelier-dock__link {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--ink-primary);
+    border-bottom-color: transparent;
+  }
+
+  .atelier-dock__link[aria-current="true"] {
+    color: var(--amethyst-imperial);
+    border-bottom-color: transparent;
+  }
+
+  .atelier-dock__prefs-btn {
+    color: var(--ink-secondary);
+    border-bottom-color: transparent;
+  }
 }
 
 .atelier-dock__prefs-btn[aria-expanded="true"] .atelier-dock__caret {
@@ -1431,89 +1476,31 @@ body:has(dialog[open]) .chapter-whisper {
    Capítulo I — Apertura Editorial Real
    ========================================================================== */
 .royal-hero {
-  padding-block: clamp(2.5rem, 5.5vw, 4.75rem) clamp(2rem, 4vw, 3.25rem);
-  background: linear-gradient(180deg, var(--bg-pearl) 0%, #F7EFFA 100%);
-  border-bottom: 1px solid var(--border-gold);
+  padding-block: 1.35rem 2rem;
+  background: var(--bg-pearl);
+  border-bottom: 1px solid var(--border-soft);
 }
 
 .royal-hero__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(1.35rem, 5vw, 4.5rem);
+  grid-template-areas:
+    "intro"
+    "portrait"
+    "actions"
+    "showcase";
+  gap: 1.35rem;
   align-items: center;
 }
 
-@media (min-width: 740px) {
-  .royal-hero__grid {
-    grid-template-columns: 1.04fr 0.96fr;
-    gap: clamp(1.75rem, 3.8vw, 4.25rem);
-  }
+.royal-hero__intro {
+  grid-area: intro;
+  max-width: 580px;
+  min-width: 0;
 }
 
-@media (min-width: 740px) and (max-width: 959px) {
-  .royal-hero {
-    padding-block: 2.15rem 2.35rem;
-  }
-
-  .royal-hero h1 {
-    font-size: clamp(2.1rem, 4.2vw, 2.75rem);
-    line-height: 1.07;
-    margin-bottom: 0.9rem;
-  }
-
-  .royal-hero__lead {
-    font-size: 0.95rem;
-    line-height: 1.56;
-    margin-bottom: 1.35rem;
-  }
-
-  .royal-hero__actions {
-    gap: 0.85rem 1.25rem;
-    margin-bottom: 1.45rem;
-  }
-
-  .royal-hero__whisper {
-    padding-top: 1rem;
-    gap: 0.45rem 1rem;
-    font-size: 0.7rem;
-  }
-
-  .royal-frame__inner {
-    aspect-ratio: 3 / 3.85;
-  }
-
-  .hero-placard {
-    left: 0.65rem;
-    right: 0.65rem;
-    bottom: 0.65rem;
-    padding: 0.72rem 0.9rem;
-    gap: 0.6rem;
-  }
-
-  .hero-placard__title {
-    font-size: 1.06rem;
-  }
-
-  .hero-placard__price {
-    font-size: 0.76rem;
-  }
-
-  .hero-placard__reserve {
-    font-size: 0.68rem;
-  }
-}
-
-@media (min-width: 920px) and (max-height: 820px) {
-  .royal-hero {
-    padding-block: 1.85rem 2.1rem;
-  }
-
-  .royal-frame__inner {
-    aspect-ratio: 3 / 3.72;
-  }
-}
-
-.royal-hero__copy {
+.royal-hero__actions-wrap {
+  grid-area: actions;
   max-width: 580px;
   min-width: 0;
 }
@@ -1526,6 +1513,15 @@ body:has(dialog[open]) .chapter-whisper {
 
 .royal-hero__lead strong {
   color: var(--amethyst-imperial);
+}
+
+.royal-hero__mobile-sub {
+  display: none;
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
 .royal-hero__actions {
@@ -1564,7 +1560,8 @@ body:has(dialog[open]) .chapter-whisper {
   opacity: 0.75;
 }
 
-.royal-hero__media {
+.royal-hero__portrait {
+  grid-area: portrait;
   position: relative;
   max-width: 460px;
   width: 100%;
@@ -1594,18 +1591,46 @@ body:has(dialog[open]) .chapter-whisper {
   height: 100%;
   object-fit: cover;
   object-position: center top;
+  display: block;
+}
+
+.royal-hero__showcase {
+  grid-area: showcase;
+  width: 100%;
+  min-width: 0;
+}
+
+.hero-showcase__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.hero-showcase__tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-antique);
+}
+
+.hero-showcase__badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
 }
 
 .hero-placard {
-  position: absolute;
-  left: 0.75rem;
-  right: 0.75rem;
-  bottom: 0.75rem;
+  position: relative;
   z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.85rem;
+  width: 100%;
   padding: 0.72rem 0.95rem;
   background-color: rgba(251, 247, 253, 0.94);
   backdrop-filter: blur(10px);
@@ -1650,6 +1675,7 @@ body:has(dialog[open]) .chapter-whisper {
   font-weight: 600;
   color: var(--ink-primary);
   margin-top: 2px;
+  font-variant-numeric: tabular-nums;
 }
 
 .hero-placard__reserve {
@@ -1657,6 +1683,7 @@ body:has(dialog[open]) .chapter-whisper {
   font-weight: 600;
   color: var(--gold-antique);
   margin-top: 1px;
+  font-variant-numeric: tabular-nums;
 }
 
 .hero-placard__arrow {
@@ -1671,96 +1698,242 @@ body:has(dialog[open]) .chapter-whisper {
 }
 
 @media (max-width: 739px) {
-  .royal-hero {
-    padding-block: 0.72rem 1.5rem;
+  .royal-hero__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+    margin-inline: auto;
   }
 
-  .royal-hero__grid {
-    gap: 0.85rem;
+  .royal-hero .royal-eyebrow,
+  .royal-hero__lead,
+  .royal-hero__whisper {
+    display: none;
   }
 
-  .royal-hero .royal-eyebrow {
-    margin-bottom: 0.28rem;
-    font-size: 0.62rem;
-    letter-spacing: 0.15em;
+  .royal-hero__mobile-sub {
+    display: block;
   }
 
   .royal-hero h1 {
-    font-size: clamp(1.82rem, 6.4vw, 2.45rem);
-    line-height: 1.05;
-    margin-bottom: 0.42rem;
+    font-size: clamp(1.85rem, 7.2vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin: 0;
+    text-wrap: balance;
   }
 
-  .royal-hero__lead {
-    font-size: 0.85rem;
-    line-height: 1.44;
-    margin-bottom: 0.68rem;
+  .royal-hero h1 em {
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .royal-hero__portrait,
+  .royal-hero__actions-wrap {
+    padding-inline: 0.75rem;
+    max-width: 390px;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  .royal-frame {
+    padding: 0.5rem;
+    border-color: var(--border-soft);
+    background-color: #F6EFFA;
+    box-shadow: none;
   }
 
   .royal-hero__actions {
-    gap: 0.3rem 0.9rem;
-    margin-bottom: 0.6rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+    margin: 0;
   }
 
   .royal-hero__actions .royal-plaque {
-    min-height: 44px;
-    padding: 0.58rem 1.15rem;
-    font-size: 0.68rem;
+    width: 100%;
+    min-height: 48px;
+    padding: 0.8rem 1.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    background: var(--amethyst-imperial);
+    border-color: var(--amethyst-imperial);
+    color: var(--bg-pearl);
+  }
+
+  .royal-hero__actions .royal-plaque:hover {
+    background: var(--bg-amethyst-velvet);
+    border-color: var(--bg-amethyst-velvet);
+  }
+
+  .royal-hero__actions .royal-plaque__ornament,
+  .royal-hero__actions .editorial-action__diamond,
+  .hero-placard__tag {
+    display: none;
   }
 
   .royal-hero__actions .editorial-action {
-    min-height: 38px;
-    padding-block: 0.28rem;
+    min-height: 44px;
+    padding: 0.35rem 0.15rem;
     font-size: 0.68rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
+    color: var(--ink-primary);
   }
 
-  .royal-hero__whisper {
-    padding-top: 0.5rem;
-    gap: 0.22rem 0.85rem;
-    font-size: 0.6rem;
-    letter-spacing: 0.05em;
-  }
-}
-
-@media (max-width: 539px) {
-  .royal-hero__whisper li + li::before {
-    display: none;
-  }
-}
-
-@media (max-width: 639px) {
-  .royal-frame {
-    padding: 0.38rem;
+  .royal-hero__actions .editorial-action::after {
+    background-color: var(--border-soft);
   }
 
-  .royal-frame__inner {
-    width: 100%;
-    aspect-ratio: auto;
-    height: clamp(264px, 74vw, 300px);
-    max-height: none;
+  .royal-hero__actions .editorial-action:hover::after {
+    background-color: var(--amethyst-imperial);
   }
 
-  .royal-frame__inner > img {
-    object-position: center 14%;
+  .royal-hero__showcase {
+    border-top: 1px solid var(--border-soft);
+    padding-top: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
   }
 
   .hero-placard {
-    left: 0.5rem;
-    right: 0.5rem;
-    bottom: 0.5rem;
-    padding: 0.62rem 0.8rem;
-    gap: 0.55rem;
+    background-color: #F6EFFA;
+    border-color: var(--border-soft);
+    padding: 1.4rem 1.15rem;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+    backdrop-filter: none;
   }
 
-  .hero-placard__tag {
-    font-size: 0.6rem;
-    letter-spacing: 0.14em;
+  .hero-placard:hover {
+    transform: none;
+    border-color: var(--amethyst-imperial);
+  }
+
+  .hero-placard__meta {
+    align-items: center;
+    text-align: center;
+    gap: 0.2rem;
   }
 
   .hero-placard__title {
-    font-size: 1.02rem;
-    white-space: normal;
+    font-size: 1.42rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .hero-placard__price {
+    font-size: 0.82rem;
+    font-weight: 500;
+    margin-top: 0.25rem;
+  }
+
+  .hero-placard__reserve {
+    font-size: 0.76rem;
+    font-weight: 500;
+    margin-top: 0.1rem;
+  }
+
+  .hero-placard__arrow {
+    margin-top: 0.35rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    border-bottom-color: var(--amethyst-imperial);
+    padding-bottom: 0.22rem;
+  }
+}
+
+@media (min-width: 740px) {
+  .royal-hero {
+    padding-block: clamp(2.5rem, 5.5vw, 4.75rem) clamp(2rem, 4vw, 3.25rem);
+    background: linear-gradient(180deg, var(--bg-pearl) 0%, #F7EFFA 100%);
+    border-bottom: 1px solid var(--border-gold);
+  }
+
+  .royal-hero__grid {
+    grid-template-columns: 1.04fr 0.96fr;
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-areas:
+      ". portrait"
+      "intro portrait"
+      "actions portrait"
+      ". portrait";
+    gap: 0 clamp(1.75rem, 3.8vw, 4.25rem);
+  }
+
+  .royal-hero__mobile-sub,
+  .hero-showcase__head {
+    display: none;
+  }
+
+  .royal-hero__portrait {
+    align-self: end;
+  }
+
+  .royal-hero__showcase {
+    grid-area: portrait;
+    align-self: end;
+    justify-self: center;
+    width: 100%;
+    max-width: 460px;
+    z-index: 2;
+    padding: 1.2rem;
+    pointer-events: none;
+  }
+
+  .hero-placard {
+    pointer-events: auto;
+  }
+}
+
+@media (min-width: 740px) and (max-width: 959px) {
+  .royal-hero {
+    padding-block: 2.15rem 2.35rem;
+  }
+
+  .royal-hero h1 {
+    font-size: clamp(2.1rem, 4.2vw, 2.75rem);
+    line-height: 1.07;
+    margin-bottom: 0.9rem;
+  }
+
+  .royal-hero__lead {
+    font-size: 0.95rem;
+    line-height: 1.56;
+    margin-bottom: 1.35rem;
+  }
+
+  .royal-hero__actions {
+    gap: 0.85rem 1.25rem;
+    margin-bottom: 1.45rem;
+  }
+
+  .royal-hero__whisper {
+    padding-top: 1rem;
+    gap: 0.45rem 1rem;
+    font-size: 0.7rem;
+  }
+
+  .royal-frame__inner {
+    aspect-ratio: 3 / 3.85;
+  }
+
+  .royal-hero__showcase {
+    padding: 1.1rem;
+  }
+
+  .hero-placard {
+    padding: 0.72rem 0.9rem;
+    gap: 0.6rem;
+  }
+
+  .hero-placard__title {
+    font-size: 1.06rem;
   }
 
   .hero-placard__price {
@@ -1768,12 +1941,17 @@ body:has(dialog[open]) .chapter-whisper {
   }
 
   .hero-placard__reserve {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
+  }
+}
+
+@media (min-width: 920px) and (max-height: 820px) {
+  .royal-hero {
+    padding-block: 1.85rem 2.1rem;
   }
 
-  .hero-placard__arrow {
-    font-size: 0.66rem;
-    letter-spacing: 0.1em;
+  .royal-frame__inner {
+    aspect-ratio: 3 / 3.72;
   }
 }
 

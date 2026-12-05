@@ -412,7 +412,7 @@
     <!-- Capítulo I: Apertura Editorial Real -->
     <section id="top" class="royal-hero">
       <div class="container royal-hero__grid">
-        <div class="royal-hero__copy">
+        <div class="royal-hero__intro">
           <span class="royal-eyebrow">
             <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
             <span data-i18n="hero.eyebrow">Maison Amatista · By Alexa</span>
@@ -421,7 +421,26 @@
           <p class="royal-hero__lead" data-i18n-html="hero.leadHtml">
             Adéntrate en el universo de <strong>Amatista Premium Hair</strong>. Piezas de encaje HD invisible y cabello 100% humano virgen curadas para acompañarte sin prisa: explora cada textura, personaliza tu caída ideal y <strong>adquiere o aparta tu corona con solo un 30%</strong>.
           </p>
+          <p class="royal-hero__mobile-sub" data-i18n="hero.mobileSub">Encaje HD invisible · 100% cabello humano virgen</p>
+        </div>
 
+        <div class="royal-hero__portrait">
+          <div class="royal-frame">
+            <div class="royal-frame__inner">
+              <img
+                id="hero-editorial-img"
+                src="assets/hero-editorial.jpg"
+                alt="Retrato editorial luciendo peluca Amatista 100% cabello humano Body Wave HD Lace"
+                data-i18n-alt="aria.heroImgAlt"
+                fetchpriority="high"
+                width="896"
+                height="1200"
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="royal-hero__actions-wrap">
           <div class="royal-hero__actions">
             <a href="#coleccion" class="royal-plaque">
               <span data-i18n="hero.ctaPrimary">Entrar a la Colección</span>
@@ -440,30 +459,21 @@
           </ul>
         </div>
 
-        <div class="royal-hero__media">
-          <div class="royal-frame">
-            <div class="royal-frame__inner">
-              <img
-                id="hero-editorial-img"
-                src="assets/hero-editorial.jpg"
-                alt="Retrato editorial luciendo peluca Amatista 100% cabello humano Body Wave HD Lace"
-                data-i18n-alt="aria.heroImgAlt"
-                fetchpriority="high"
-                width="896"
-                height="1200"
-              >
-
-              <button id="hero-featured-btn" type="button" class="hero-placard" aria-label="Descubrir Peluca Imperial Body Wave 13x6 HD en el probador" data-i18n-aria="aria.heroProductBtn">
-                <span class="hero-placard__meta">
-                  <span class="hero-placard__tag" data-i18n="hero.placardTag">Pieza Insignia de la Casa</span>
-                  <span id="hero-featured-title" class="hero-placard__title">Peluca Imperial Body Wave 13×6 HD</span>
-                  <span id="hero-featured-price" class="hero-placard__price">Desde US$265 · RD$16,298</span>
-                  <span id="hero-featured-reserve" class="hero-placard__reserve">Aparta hoy con US$80 · RD$4,920 (30%)</span>
-                </span>
-                <span class="hero-placard__arrow" data-i18n="hero.placardBtn">Probar</span>
-              </button>
-            </div>
+        <div class="royal-hero__showcase">
+          <div class="hero-showcase__head">
+            <span class="hero-showcase__tag" data-i18n="hero.showcaseTag">Pieza Insignia</span>
+            <span class="hero-showcase__badge" data-i18n="hero.showcaseReserve">Reserva 30%</span>
           </div>
+
+          <button id="hero-featured-btn" type="button" class="hero-placard" aria-label="Descubrir Peluca Imperial Body Wave 13x6 HD en el probador" data-i18n-aria="aria.heroProductBtn">
+            <span class="hero-placard__meta">
+              <span class="hero-placard__tag" data-i18n="hero.placardTag">Pieza Insignia de la Casa</span>
+              <span id="hero-featured-title" class="hero-placard__title">Peluca Imperial Body Wave 13×6 HD</span>
+              <span id="hero-featured-price" class="hero-placard__price">Desde US$265 · RD$16,298</span>
+              <span id="hero-featured-reserve" class="hero-placard__reserve">Aparta hoy con US$80 · RD$4,920</span>
+            </span>
+            <span class="hero-placard__arrow" data-i18n="hero.placardBtn">Probar</span>
+          </button>
         </div>
       </div>
     </section>
