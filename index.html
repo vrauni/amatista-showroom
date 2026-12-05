@@ -434,9 +434,9 @@
           </div>
 
           <ul class="royal-hero__whisper">
-            <li><span class="ornament" aria-hidden="true">◇</span> <span data-i18n="hero.whisper1">100% Cabello Humano Virgen</span></li>
-            <li><span class="ornament" aria-hidden="true">◇</span> <span data-i18n="hero.whisper2">Encaje HD Invisible</span></li>
-            <li><span class="ornament" aria-hidden="true">◇</span> <span data-i18n="hero.whisper3">Compra o Reserva 30%</span></li>
+            <li><span data-i18n="hero.whisper1">100% Cabello Humano Virgen</span></li>
+            <li><span data-i18n="hero.whisper2">Encaje HD Invisible</span></li>
+            <li><span data-i18n="hero.whisper3">Compra o Reserva 30%</span></li>
           </ul>
         </div>
 
@@ -452,11 +452,6 @@
                 width="896"
                 height="1200"
               >
-              <div class="hero-seal" aria-hidden="true">
-                <span class="brand-medallion brand-medallion--lg">
-                  <img src="assets/logo-medallion.jpg" alt="" width="1024" height="1024">
-                </span>
-              </div>
 
               <button id="hero-featured-btn" type="button" class="hero-placard" aria-label="Descubrir Peluca Imperial Body Wave 13x6 HD en el probador" data-i18n-aria="aria.heroProductBtn">
                 <span class="hero-placard__meta">
@@ -465,7 +460,7 @@
                   <span id="hero-featured-price" class="hero-placard__price">Desde US$265 · RD$16,298</span>
                   <span id="hero-featured-reserve" class="hero-placard__reserve">Aparta hoy con US$80 · RD$4,920 (30%)</span>
                 </span>
-                <span class="hero-placard__arrow" data-i18n="hero.placardBtn">Probar ◇</span>
+                <span class="hero-placard__arrow" data-i18n="hero.placardBtn">Probar</span>
               </button>
             </div>
           </div>
@@ -535,14 +530,44 @@
         </div>
 
         <div class="catalog-meta-bar">
-          <p id="catalog-status" class="catalog-status" aria-live="polite">Mostrando 7 piezas de la Maison</p>
+          <p id="catalog-status" class="catalog-status" aria-live="polite">7 piezas</p>
 
           <div class="currency-ribbon">
-            <span id="catalog-rate-note" class="currency-ribbon__rate">US$ y RD$ · Tasa ref.: US$1 = RD$61.50 (Dic 2026) · Reserva 30% fija la pieza; 70% al entregar</span>
             <div class="editorial-switch" role="group" aria-label="Seleccionar moneda principal" data-i18n-aria="aria.currencyGroup">
               <button type="button" class="editorial-switch__btn" data-set-currency="USD" aria-pressed="true">US$</button>
               <span class="editorial-switch__sep" aria-hidden="true">·</span>
               <button type="button" class="editorial-switch__btn" data-set-currency="DOP" aria-pressed="false">RD$</button>
+            </div>
+
+            <span class="currency-ribbon__divider" aria-hidden="true"></span>
+
+            <button
+              id="rate-info-trigger"
+              type="button"
+              class="rate-disclosure-btn"
+              style="anchor-name: --rate-info-trigger;"
+              popovertarget="rate-info-popover"
+              aria-expanded="false"
+              aria-label="Ver tasa de referencia y política de reserva 30%"
+              data-i18n-aria="prefs.rateTriggerAria"
+            >
+              <span data-i18n="prefs.rateTrigger">Reserva 30%</span>
+              <svg class="rate-disclosure-btn__icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5"></circle>
+                <path d="M12 10.5v5.5"></path>
+                <circle cx="12" cy="7.5" r="0.8" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </button>
+
+            <div id="rate-info-popover" popover="auto" class="rate-info-popover" style="position-anchor: --rate-info-trigger;">
+              <div class="rate-info-popover__row">
+                <span class="rate-info-popover__label" data-i18n="prefs.ratePopoverTitle">Tasa de referencia</span>
+                <p id="catalog-rate-note" class="rate-info-popover__text">Tasa ref.: US$1 = RD$61.50 (Dic 2026)</p>
+              </div>
+              <div class="rate-info-popover__row">
+                <span class="rate-info-popover__label" data-i18n="prefs.depositPopoverTitle">Apartado 30% · Saldo 70%</span>
+                <p class="rate-info-popover__text" data-i18n="prefs.depositPopoverBody">El 30% asegura tu pieza y el 70% se liquida al entregar o en tu visita privada.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -1175,7 +1200,7 @@
 
       <div class="footer-bottom">
         <span data-i18n="footer.copyright">© 2026 Maison Amatista · By Alexa. Todos los derechos reservados.</span>
-        <span id="footer-rate-note" style="color:var(--gold-shimmer);">US$ y RD$ · Tasa ref.: US$1 = RD$61.50 (Dic 2026) · Reserva 30% fija la pieza; 70% al entregar</span>
+        <span id="footer-rate-note" style="color:var(--gold-shimmer);">US$ · RD$ (Ref. 61.50)</span>
         <span data-i18n="footer.tagline">Cabello 100% Humano · Calidad, Confianza y Elegancia</span>
       </div>
     </div>

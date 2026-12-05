@@ -31,7 +31,7 @@ const PRODUCTS = [
     categoryLabel: 'Pelucas HD Lace',
     texture: 'Body Wave',
     availability: 'inmediata',
-    badge: 'Entrega Inmediata',
+    badge: 'Disponible',
     image: 'assets/prod-bodywave.jpg',
     alt: 'Peluca Imperial Body Wave 13x6 HD de cabello humano negro natural con ondas suaves',
     basePrice: 265,
@@ -66,7 +66,7 @@ const PRODUCTS = [
     categoryLabel: 'Pelucas HD Lace',
     texture: 'Lacio',
     availability: 'inmediata',
-    badge: 'Entrega Inmediata',
+    badge: 'Disponible',
     image: 'assets/prod-straight.jpg',
     alt: 'Peluca Seda Lacia Bone Straight 13x4 de cabello humano lacio con brillo espejo',
     basePrice: 245,
@@ -99,7 +99,7 @@ const PRODUCTS = [
     categoryLabel: 'Pelucas HD Lace',
     texture: 'Balayage',
     availability: 'reserva',
-    badge: 'Disponible para Reserva',
+    badge: 'Bajo reserva',
     image: 'assets/prod-balayage.jpg',
     alt: 'Peluca Miel Champagne Balayage HD con raíz oscura y ondas rubias cálidas',
     basePrice: 295,
@@ -131,7 +131,7 @@ const PRODUCTS = [
     categoryLabel: 'Bob & Cortas',
     texture: 'Lacio',
     availability: 'inmediata',
-    badge: 'Entrega Inmediata',
+    badge: 'Disponible',
     image: 'assets/prod-bob.jpg',
     alt: 'Peluca Bob Parisina 5x5 corte recto elegante en tono chocolate espresso',
     basePrice: 180,
@@ -162,7 +162,7 @@ const PRODUCTS = [
     categoryLabel: 'Pelucas HD Lace',
     texture: 'Deep Wave',
     availability: 'inmediata',
-    badge: 'Entrega Inmediata',
+    badge: 'Disponible',
     image: 'assets/prod-deepwave.jpg',
     alt: 'Peluca Rizos Amatista Deep Wave de rizos definidos e hidratados',
     basePrice: 275,
@@ -194,7 +194,7 @@ const PRODUCTS = [
     categoryLabel: 'Extensiones',
     texture: 'Body Wave',
     availability: 'inmediata',
-    badge: 'Entrega Inmediata',
+    badge: 'Disponible',
     image: 'assets/prod-bundles.jpg',
     alt: 'Tres paquetes de extensiones vírgenes Amatista atados con lazo lila y dorado',
     basePrice: 220,
@@ -227,7 +227,7 @@ const PRODUCTS = [
     categoryLabel: 'Extensiones',
     texture: 'Balayage',
     availability: 'reserva',
-    badge: 'Disponible para Reserva',
+    badge: 'Bajo reserva',
     image: 'assets/prod-clipins.jpg',
     alt: 'Extensiones clip-in de cabello humano ondulado en tonos miel caramelo y castaño con banda de encaje cosida sobre seda',
     basePrice: 155,
@@ -1135,10 +1135,12 @@ function supportsTopLayerExit() {
 
 function openTopLayer(dialog) {
   if (!dialog) return;
-  const prefsPopover = document.getElementById('atelier-prefs-popover');
-  if (prefsPopover?.matches?.(':popover-open')) {
-    prefsPopover.hidePopover?.();
-  }
+  ['atelier-prefs-popover', 'rate-info-popover'].forEach((id) => {
+    const pop = document.getElementById(id);
+    if (pop?.matches?.(':popover-open')) {
+      pop.hidePopover?.();
+    }
+  });
   dialog.removeAttribute('data-closing');
   if (!dialog.open) {
     dialog.showModal();
@@ -1680,7 +1682,6 @@ function renderCatalog() {
             <span class="${tagClass}">${escapeHtml(p.badge)}</span>
             <span class="lookbook-plate__veil">${escapeHtml(t('catalog.cardVeil'))}</span>
           </div>
-          <span class="lookbook-plate__cat">${escapeHtml(p.categoryLabel)} · ${escapeHtml(p.textureLabel)}</span>
           <h3 class="lookbook-plate__title">${escapeHtml(p.name)}</h3>
           <p class="lookbook-plate__specs">${escapeHtml(p.laceSpec)} · ${escapeHtml(p.lengths[0].label)} ${escapeHtml(t('catalog.rangePrep'))} ${escapeHtml(p.lengths[p.lengths.length - 1].label)}</p>
           <div class="lookbook-plate__shades">
@@ -1693,13 +1694,9 @@ function renderCatalog() {
               <span class="lookbook-plate__deposit">${escapeHtml(t('catalog.depositPrefix'))} ${escapeHtml(formatPrice(deposit))}</span>
             </div>
             <div class="lookbook-plate__actions">
-              <button type="button" class="editorial-action" data-open-qv="${escapeHtml(p.id)}" data-mode="compra">
-                <span>${escapeHtml(t('catalog.btnCustomize'))}</span>
-                <span class="editorial-action__diamond" aria-hidden="true">◇</span>
-              </button>
-              <button type="button" class="editorial-action" data-open-qv="${escapeHtml(p.id)}" data-mode="reserva">
-                <span>${escapeHtml(t('catalog.btnReserve'))}</span>
-              </button>
+              <button type="button" class="lookbook-plate__link" data-open-qv="${escapeHtml(p.id)}" data-mode="compra">${escapeHtml(t('catalog.btnCustomize'))}</button>
+              <span class="lookbook-plate__action-sep" aria-hidden="true">·</span>
+              <button type="button" class="lookbook-plate__link" data-open-qv="${escapeHtml(p.id)}" data-mode="reserva">${escapeHtml(t('catalog.btnReserve'))}</button>
             </div>
           </div>
         </article>
@@ -3440,11 +3437,11 @@ function syncPrefButtons() {
 }
 
 function updateRateNotes() {
-  const rateText = t('prefs.rateNote', { rate: AMATISTA_CONFIG.dopRate.toFixed(2) });
+  const rateVal = AMATISTA_CONFIG.dopRate.toFixed(2);
   const catNote = document.getElementById('catalog-rate-note');
   const footNote = document.getElementById('footer-rate-note');
-  if (catNote) catNote.textContent = rateText;
-  if (footNote) footNote.textContent = rateText;
+  if (catNote) catNote.textContent = t('prefs.rateShort', { rate: rateVal });
+  if (footNote) footNote.textContent = t('prefs.footerRateShort', { rate: rateVal });
 }
 
 function updateHeroPlacardPrice() {
@@ -3843,6 +3840,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (mq.matches && prefsPopover.matches?.(':popover-open')) {
         prefsPopover.hidePopover?.();
       }
+    });
+  }
+
+  // Disclosure de tasa de referencia y política 30% (#rate-info-popover)
+  const ratePopover = document.getElementById('rate-info-popover');
+  const rateTrigger = document.getElementById('rate-info-trigger');
+  if (ratePopover && rateTrigger) {
+    ratePopover.addEventListener('toggle', (event) => {
+      rateTrigger.setAttribute('aria-expanded', String(event.newState === 'open'));
     });
   }
 
