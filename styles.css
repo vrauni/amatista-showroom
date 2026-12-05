@@ -499,14 +499,14 @@ p,
   top: 0;
   z-index: 40;
   height: var(--header-h);
-  background-color: rgba(251, 247, 253, 0.94);
+  background-color: rgba(251, 247, 253, 0.76);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border-soft);
+  border-bottom: 1px solid rgba(197, 155, 94, 0.24);
   transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .maison-header.is-scrolled {
-  background-color: rgba(251, 247, 253, 0.98);
+  background-color: rgba(251, 247, 253, 0.96);
   border-bottom-color: var(--border-soft);
   box-shadow: 0 8px 24px -18px rgba(34, 22, 39, 0.14);
 }
@@ -618,7 +618,7 @@ p,
   right: 0.15rem;
   bottom: 10px;
   height: 1px;
-  background-color: var(--amethyst-imperial);
+  background-color: var(--gold-foil);
 }
 
 .maison-header .editorial-switch__sep {
@@ -730,10 +730,6 @@ p,
   justify-self: center;
 }
 
-.maison-crest .brand-medallion {
-  display: none;
-}
-
 .brand-medallion {
   display: inline-block;
   width: 46px;
@@ -744,6 +740,40 @@ p,
   background-color: var(--bg-pearl);
   box-shadow: 0 4px 14px rgba(70, 33, 84, 0.12);
   flex-shrink: 0;
+}
+
+.maison-crest .brand-medallion {
+  display: inline-block;
+  width: 44px;
+  height: 44px;
+  margin-inline-end: 0.65rem;
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transform-origin: center;
+  transition:
+    width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-inline-end 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-width 0.32s ease,
+    opacity 0.24s ease-out,
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.maison-header.is-scrolled .maison-crest .brand-medallion {
+  width: 0;
+  height: 0;
+  margin-inline-end: 0;
+  border-width: 0;
+  opacity: 0;
+  transform: scale(0.65) translateY(-4px);
+  box-shadow: none;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maison-crest .brand-medallion {
+    transition: none;
+  }
 }
 
 .brand-medallion--lg {
@@ -773,7 +803,7 @@ p,
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-primary);
+  color: var(--amethyst-imperial);
   line-height: 1.05;
 }
 
@@ -804,8 +834,13 @@ p,
   .maison-header {
     padding-left: env(safe-area-inset-left, 0px);
     padding-right: env(safe-area-inset-right, 0px);
-    background-color: rgba(251, 247, 253, 0.94);
-    border-bottom: 1px solid var(--border-soft);
+    background-color: rgba(251, 247, 253, 0.78);
+    border-bottom: 1px solid rgba(197, 155, 94, 0.24);
+  }
+
+  .maison-header.is-scrolled {
+    background-color: rgba(251, 247, 253, 0.96);
+    border-bottom-color: var(--border-soft);
   }
 
   .maison-header__inner {
@@ -821,9 +856,25 @@ p,
     gap: 0;
   }
 
-  .maison-crest .brand-medallion,
   .maison-trigger__glyph {
     display: none;
+  }
+
+  .maison-crest .brand-medallion {
+    width: 30px;
+    height: 30px;
+    margin-inline-end: 0.42rem;
+    border-width: 1px;
+    box-shadow: 0 2px 8px rgba(70, 33, 84, 0.12);
+  }
+
+  .maison-header.is-scrolled .maison-crest .brand-medallion {
+    width: 0;
+    height: 0;
+    margin-inline-end: 0;
+    border-width: 0;
+    opacity: 0;
+    box-shadow: none;
   }
 
   .maison-crest__text {
@@ -832,10 +883,10 @@ p,
   }
 
   .maison-crest__name {
-    font-size: 1.32rem;
+    font-size: 1.24rem;
     font-weight: 500;
-    letter-spacing: 0.14em;
-    color: var(--ink-primary);
+    letter-spacing: 0.12em;
+    color: var(--amethyst-imperial);
   }
 
   .maison-crest__sub {
@@ -886,9 +937,21 @@ p,
     gap: 0.2rem;
   }
 
+  .maison-crest .brand-medallion {
+    width: 24px;
+    height: 24px;
+    margin-inline-end: 0.3rem;
+  }
+
+  .maison-header.is-scrolled .maison-crest .brand-medallion {
+    width: 0;
+    height: 0;
+    margin-inline-end: 0;
+  }
+
   .maison-crest__name {
-    font-size: 1.08rem;
-    letter-spacing: 0.1em;
+    font-size: 1.02rem;
+    letter-spacing: 0.09em;
   }
 
   .maison-crest__sub {
@@ -1548,8 +1611,11 @@ body:has(dialog[open]) .chapter-whisper {
    ========================================================================== */
 .royal-hero {
   padding-block: 1.35rem 2rem;
-  background: var(--bg-pearl);
-  border-bottom: 1px solid var(--border-soft);
+  background:
+    radial-gradient(circle at 80% 18%, rgba(230, 208, 238, 0.78), transparent 54%),
+    radial-gradient(circle at 12% 85%, rgba(197, 155, 94, 0.14), transparent 44%),
+    linear-gradient(180deg, var(--bg-pearl) 0%, var(--bg-blush-lilac) 100%);
+  border-bottom: 1px solid var(--border-gold);
 }
 
 .royal-hero__grid {
@@ -1811,8 +1877,8 @@ body:has(dialog[open]) .chapter-whisper {
 
   .royal-frame {
     padding: 0.5rem;
-    border-color: var(--border-soft);
-    background-color: #F6EFFA;
+    border-color: var(--border-gold);
+    background-color: rgba(251, 247, 253, 0.88);
     box-shadow: none;
   }
 
@@ -1862,7 +1928,7 @@ body:has(dialog[open]) .chapter-whisper {
   }
 
   .royal-hero__showcase {
-    border-top: 1px solid var(--border-soft);
+    border-top: 1px solid var(--border-gold);
     padding-top: 1.35rem;
     display: flex;
     flex-direction: column;
@@ -1870,8 +1936,8 @@ body:has(dialog[open]) .chapter-whisper {
   }
 
   .hero-placard {
-    background-color: #F6EFFA;
-    border-color: var(--border-soft);
+    background-color: rgba(251, 247, 253, 0.92);
+    border-color: var(--border-gold);
     padding: 1.4rem 1.15rem;
     flex-direction: column;
     align-items: center;
@@ -1921,14 +1987,12 @@ body:has(dialog[open]) .chapter-whisper {
 
 @media (min-width: 740px) {
   .royal-hero {
-    padding-block: clamp(1.75rem, 3.6vw, 3rem) clamp(2rem, 4vw, 3.25rem);
-    background: var(--bg-pearl);
-    border-bottom: 1px solid var(--border-soft);
+    padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(1.75rem, 3.4vw, 2.75rem);
   }
 
   .royal-hero__grid {
     grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-rows: 1fr auto auto auto;
     grid-template-areas:
       ". portrait"
       "intro portrait"
@@ -1959,9 +2023,9 @@ body:has(dialog[open]) .chapter-whisper {
   }
 
   .royal-hero h1 {
-    font-size: clamp(2.25rem, 1.45rem + 2.05vw, 3.2rem);
+    font-size: clamp(2.35rem, 1.5rem + 2.25vw, 3.6rem);
     font-weight: 500;
-    line-height: 1.1;
+    line-height: 1.08;
     letter-spacing: -0.015em;
     margin-bottom: 1.35rem;
     text-wrap: balance;
@@ -2044,7 +2108,7 @@ body:has(dialog[open]) .chapter-whisper {
 
   .royal-hero__whisper {
     padding-top: 1.25rem;
-    border-top: 1px solid var(--border-soft);
+    border-top: 1px solid rgba(197, 155, 94, 0.32);
     font-size: 0.78rem;
     font-weight: 400;
     letter-spacing: 0.02em;
@@ -2064,14 +2128,14 @@ body:has(dialog[open]) .chapter-whisper {
     justify-self: end;
     margin-inline: 0;
     width: 100%;
-    max-width: 470px;
+    max-width: 448px;
   }
 
   .royal-hero .royal-frame {
-    padding: 0;
-    border: 1px solid var(--border-soft);
-    background-color: #F6EFFA;
-    box-shadow: none;
+    padding: 0.35rem;
+    border: 1px solid var(--border-gold);
+    background-color: rgba(251, 247, 253, 0.88);
+    box-shadow: 0 18px 40px -28px rgba(70, 33, 84, 0.22);
   }
 
   .royal-hero .royal-frame__inner {
@@ -2083,7 +2147,7 @@ body:has(dialog[open]) .chapter-whisper {
     align-self: start;
     justify-self: end;
     width: 100%;
-    max-width: 470px;
+    max-width: 448px;
     z-index: 1;
     padding: 0;
     margin-top: 1rem;
@@ -2093,16 +2157,16 @@ body:has(dialog[open]) .chapter-whisper {
   .royal-hero .hero-placard {
     padding: 1.05rem 1.25rem;
     gap: 1.25rem;
-    background-color: #F6EFFA;
-    border: 1px solid var(--border-soft);
-    backdrop-filter: none;
+    background-color: rgba(251, 247, 253, 0.9);
+    border: 1px solid var(--border-gold);
+    backdrop-filter: blur(8px);
     transition: border-color 150ms ease-out, background-color 150ms ease-out;
   }
 
   .royal-hero .hero-placard:hover {
     transform: none;
     border-color: var(--amethyst-imperial);
-    background-color: #F2E7F8;
+    background-color: #FFFFFF;
   }
 
   .royal-hero .hero-placard__meta {
@@ -2213,16 +2277,24 @@ body:has(dialog[open]) .chapter-whisper {
 
 @media (min-width: 920px) and (max-height: 820px) {
   .royal-hero {
-    padding-block: 1.4rem 1.75rem;
+    padding-block: 1.15rem 1.45rem;
   }
 
   .royal-hero__portrait,
   .royal-hero__showcase {
-    max-width: 400px;
+    max-width: 375px;
   }
 
   .royal-hero .royal-frame__inner {
-    aspect-ratio: 4 / 4.85;
+    aspect-ratio: 4 / 4.7;
+  }
+
+  .royal-hero__showcase {
+    margin-top: 0.85rem;
+  }
+
+  .royal-hero .hero-placard {
+    padding: 0.85rem 1.05rem;
   }
 }
 
