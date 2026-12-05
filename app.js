@@ -4593,90 +4593,169 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function initKuromiEasterEgg() {
   const stage = document.getElementById('kuromi-stage');
-  const walker = document.getElementById('kuromi-walker');
-  if (!stage || !walker) return;
+  const anchor = document.getElementById('kuromi-anchor');
+  const mover = document.getElementById('kuromi-mover');
+  if (!stage || !anchor || !mover) return;
 
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const COOLDOWN_MS = 45000;
-  const MIN_SCROLL_Y = 420;
-  const MIN_SCROLL_DELTA = 340;
+  const COOLDOWN_MS = 16000;
+  const PEEK_DURATION_MS = 3300;
+  const MIN_SCROLL_Y = 260;
+  const MIN_SCROLL_DELTA = 320;
+  const SPOTS = ['right', 'bottom', 'left', 'top'];
 
   let lastShownAt = -COOLDOWN_MS;
   let lastTriggerScrollY = 0;
-  let walking = false;
+  let lastSpot = null;
+  let active = false;
+  let caught = false;
   let hideTimer = null;
   let settleTimer = null;
   let chapterTimer = null;
-  let happyTimer = null;
 
-  function stopWalk() {
+  function randomBetween(min, max) {
+    if (max <= min) return min;
+    return Math.round(min + Math.random() * (max - min));
+  }
+
+  function getBoxMetrics(w) {
+    if (w < 640) return { boxW: 54, boxH: 41 };
+    if (w < 960) return { boxW: 58, boxH: 44 };
+    return { boxW: 62, boxH: 47 };
+  }
+
+  function getTopBarBottom() {
+    const whisper = document.getElementById('chapter-whisper');
+    if (whisper && parseFloat(getComputedStyle(whisper).opacity) > 0.1) {
+      const r = whisper.getBoundingClientRect();
+      if (r.height > 0 && r.bottom > 0) return r.bottom;
+    }
+    const header = document.querySelector('.site-header');
+    if (header) {
+      const r = header.getBoundingClientRect();
+      if (r.bottom > 0) return r.bottom;
+    }
+    return 64;
+  }
+
+  function getDockRect() {
+    const dock = document.getElementById('mobile-atelier-dock') || document.querySelector('.atelier-dock');
+    if (!dock || getComputedStyle(dock).display === 'none') return null;
+    const rect = dock.getBoundingClientRect();
+    return rect.height > 0 ? rect : null;
+  }
+
+  function pickSpot(spotOverride) {
+    if (spotOverride && SPOTS.includes(spotOverride)) return spotOverride;
+    const candidates = SPOTS.filter((s) => s !== lastSpot);
+    return candidates[Math.floor(Math.random() * candidates.length)];
+  }
+
+  function positionSpot(spot) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const { boxW } = getBoxMetrics(w);
+    const topEdge = getTopBarBottom();
+    const dockRect = getDockRect();
+
+    anchor.style.removeProperty('--kuromi-x');
+    anchor.style.removeProperty('--kuromi-y');
+    anchor.style.removeProperty('--kuromi-bottom');
+    anchor.style.removeProperty('--kuromi-top');
+
+    if (spot === 'bottom') {
+      if (dockRect) {
+        const dockClear = Math.max(0, Math.round(h - dockRect.top));
+        const minX = Math.max(16, Math.round(dockRect.left + 20));
+        const maxX = Math.min(w - boxW - 16, Math.round(dockRect.right - boxW - 20));
+        anchor.style.setProperty('--kuromi-bottom', `${dockClear}px`);
+        anchor.style.setProperty('--kuromi-x', `${randomBetween(minX, Math.max(minX, maxX))}px`);
+      } else {
+        const minX = Math.round(w * 0.08);
+        const maxX = Math.round(w * 0.92 - boxW);
+        anchor.style.setProperty('--kuromi-bottom', '0px');
+        anchor.style.setProperty('--kuromi-x', `${randomBetween(minX, Math.max(minX, maxX))}px`);
+      }
+    } else if (spot === 'top') {
+      const minX = Math.max(18, Math.round(w * 0.08));
+      const maxX = Math.round(w * 0.92 - boxW);
+      anchor.style.setProperty('--kuromi-top', `${Math.round(topEdge)}px`);
+      anchor.style.setProperty('--kuromi-x', `${randomBetween(minX, Math.max(minX, maxX))}px`);
+    } else {
+      const minY = Math.round(topEdge + 40);
+      const maxY = Math.round((dockRect ? dockRect.top : h) - boxW - 40);
+      anchor.style.setProperty('--kuromi-y', `${randomBetween(minY, Math.max(minY, maxY))}px`);
+    }
+
+    anchor.dataset.spot = spot;
+  }
+
+  function stopPeek() {
     window.clearTimeout(hideTimer);
-    window.clearTimeout(happyTimer);
-    walking = false;
-    walker.classList.remove('is-walking', 'is-happy');
+    active = false;
+    caught = false;
+    mover.classList.remove('is-peeking', 'is-caught');
     stage.hidden = true;
   }
 
-  function getWalkDurationMs() {
-    const w = window.innerWidth;
-    if (w < 640) return 4200;
-    if (w < 960) return 4500;
-    return 4800;
-  }
-
-  function launchKuromi(force = false) {
+  function launchKuromi(force = false, spotOverride = null) {
     if (motionQuery.matches) return false;
     if (document.querySelector('dialog[open]')) return false;
-    if (walking && !force) return false;
+    if (active && !force) return false;
 
     const now = Date.now();
     if (!force && now - lastShownAt < COOLDOWN_MS) return false;
 
-    if (walking) stopWalk();
+    if (active) stopPeek();
 
+    const spot = pickSpot(spotOverride);
+    lastSpot = spot;
     lastShownAt = now;
     lastTriggerScrollY = window.scrollY;
-    const duration = getWalkDurationMs();
 
-    stage.style.setProperty('--kuromi-duration', `${duration}ms`);
+    positionSpot(spot);
+    stage.style.setProperty('--kuromi-duration', `${PEEK_DURATION_MS}ms`);
     stage.hidden = false;
-    walker.classList.remove('is-walking', 'is-happy');
-    void walker.offsetWidth;
-    walker.classList.add('is-walking');
-    walking = true;
+    mover.classList.remove('is-peeking', 'is-caught');
+    void mover.offsetWidth;
+    mover.classList.add('is-peeking');
+    active = true;
+    caught = false;
 
-    hideTimer = window.setTimeout(stopWalk, duration + 180);
-    return true;
+    hideTimer = window.setTimeout(stopPeek, PEEK_DURATION_MS + 180);
+    return spot;
   }
 
-  walker.addEventListener('animationend', (e) => {
-    if (e.target === walker && e.animationName === 'kuromi-stroll') {
-      stopWalk();
+  mover.addEventListener('animationend', (e) => {
+    if (
+      e.target === mover &&
+      (e.animationName === 'kuromi-peek' || e.animationName === 'kuromi-caught-dash')
+    ) {
+      stopPeek();
     }
   });
 
-  walker.addEventListener('click', () => {
-    if (!walking || motionQuery.matches) return;
-    walker.classList.remove('is-happy');
-    void walker.offsetWidth;
-    walker.classList.add('is-happy');
-    window.clearTimeout(happyTimer);
-    happyTimer = window.setTimeout(() => {
-      walker.classList.remove('is-happy');
-    }, 680);
+  mover.addEventListener('click', () => {
+    if (!active || caught || motionQuery.matches) return;
+    caught = true;
+    window.clearTimeout(hideTimer);
+    mover.classList.remove('is-peeking', 'is-caught');
+    void mover.offsetWidth;
+    mover.classList.add('is-caught');
+    hideTimer = window.setTimeout(stopPeek, 620);
   });
 
   window.addEventListener(
     'scroll',
     () => {
-      if (motionQuery.matches || walking) return;
+      if (motionQuery.matches || active) return;
       window.clearTimeout(settleTimer);
       settleTimer = window.setTimeout(() => {
         const y = window.scrollY;
         if (y >= MIN_SCROLL_Y && Math.abs(y - lastTriggerScrollY) >= MIN_SCROLL_DELTA) {
           launchKuromi(false);
         }
-      }, 220);
+      }, 240);
     },
     { passive: true }
   );
@@ -4687,15 +4766,16 @@ function initKuromiEasterEgg() {
     window.clearTimeout(chapterTimer);
     chapterTimer = window.setTimeout(() => {
       launchKuromi(false);
-    }, 900);
+    }, 850);
   });
 
   if (typeof motionQuery.addEventListener === 'function') {
     motionQuery.addEventListener('change', (e) => {
-      if (e.matches) stopWalk();
+      if (e.matches) stopPeek();
     });
   }
 
-  window.__triggerKuromiEasterEgg = () => launchKuromi(true);
+  window.__triggerKuromiEasterEgg = (spot) => launchKuromi(true, spot);
 }
+
 

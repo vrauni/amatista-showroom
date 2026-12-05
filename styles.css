@@ -6355,15 +6355,18 @@ dialog.reader-dialog {
 }
 
 /* ==========================================================================
-   Easter Egg Sutil: Paseo Kuromi Maison Amatista (Compositor-Only Motion)
+   Easter Egg Sutil: Kuromi Traviesa (Peek-a-Boo Multi-Borde)
    ========================================================================== */
 .kuromi-stage {
+  --k-w: 46px;
+  --k-h: 37px;
+  --k-pad-x: 8px;
+  --k-pad-top: 10px;
+  --k-box-w: 62px;
+  --k-box-h: 47px;
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 6px;
-  z-index: 44;
-  height: 78px;
+  inset: 0;
+  z-index: 36;
   overflow: hidden;
   pointer-events: none;
 }
@@ -6376,179 +6379,181 @@ body:has(dialog[open]) .kuromi-stage {
   display: none !important;
 }
 
-.kuromi-walker {
+.kuromi-anchor {
   position: absolute;
+  width: var(--k-box-w);
+  height: var(--k-box-h);
+  padding: var(--k-pad-top) var(--k-pad-x) 0;
+  overflow: hidden;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.kuromi-anchor[data-spot="bottom"] {
+  left: var(--kuromi-x, 70vw);
+  bottom: var(--kuromi-bottom, 0px);
+}
+
+.kuromi-anchor[data-spot="top"] {
+  left: var(--kuromi-x, 65vw);
+  top: var(--kuromi-top, 64px);
+  transform: rotate(180deg);
+}
+
+.kuromi-anchor[data-spot="left"] {
   left: 0;
-  bottom: 0;
+  top: var(--kuromi-y, 44vh);
+  transform-origin: top left;
+  transform: translate3d(var(--k-box-h), 0, 0) rotate(90deg);
+}
+
+.kuromi-anchor[data-spot="right"] {
+  right: 0;
+  top: var(--kuromi-y, 44vh);
+  transform-origin: top right;
+  transform: translate3d(calc(var(--k-box-h) * -1), 0, 0) rotate(-90deg);
+}
+
+.kuromi-mover {
+  width: var(--k-w);
+  height: var(--k-h);
   pointer-events: auto;
   cursor: pointer;
   opacity: 0;
   will-change: transform, opacity;
-  filter: drop-shadow(0 3px 6px rgba(24, 14, 32, 0.16));
+  filter: drop-shadow(0 2px 5px rgba(24, 14, 32, 0.16));
 }
 
 .kuromi-svg {
   display: block;
-  width: 56px;
-  height: 61px;
+  width: 100%;
+  height: 100%;
   overflow: visible;
-  will-change: transform;
 }
 
+.kuromi-eye--wink,
 .kuromi-sparkle {
-  opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
 }
 
+.kuromi-sparkle {
+  opacity: 0;
+}
+
 @media (min-width: 640px) and (max-width: 959px) {
   .kuromi-stage {
-    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
-    height: 72px;
-  }
-
-  .kuromi-svg {
-    width: 52px;
-    height: 57px;
+    --k-w: 42px;
+    --k-h: 34px;
+    --k-box-w: 58px;
+    --k-box-h: 44px;
   }
 }
 
 @media (max-width: 639px) {
   .kuromi-stage {
-    bottom: calc(60px + env(safe-area-inset-bottom, 0px));
-    height: 64px;
-  }
-
-  .kuromi-svg {
-    width: 46px;
-    height: 50px;
+    --k-w: 38px;
+    --k-h: 31px;
+    --k-box-w: 54px;
+    --k-box-h: 41px;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .kuromi-walker.is-walking {
-    animation: kuromi-stroll var(--kuromi-duration, 4.8s) linear forwards;
+  .kuromi-mover.is-peeking {
+    animation: kuromi-peek var(--kuromi-duration, 3.3s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  .kuromi-walker.is-walking .kuromi-body-bob {
-    animation: kuromi-bob 0.42s ease-in-out infinite;
+  .kuromi-mover.is-peeking .kuromi-eye--wink {
+    animation: kuromi-wink var(--kuromi-duration, 3.3s) ease-in-out forwards;
   }
 
-  .kuromi-walker.is-walking .kuromi-leg--front {
-    transform-box: fill-box;
-    transform-origin: top center;
-    animation: kuromi-stride-a 0.42s ease-in-out infinite;
+  .kuromi-mover.is-peeking .kuromi-sparkle {
+    animation: kuromi-twinkle var(--kuromi-duration, 3.3s) ease-in-out forwards;
   }
 
-  .kuromi-walker.is-walking .kuromi-leg--back {
-    transform-box: fill-box;
-    transform-origin: top center;
-    animation: kuromi-stride-b 0.42s ease-in-out infinite;
+  .kuromi-mover.is-caught {
+    animation: kuromi-caught-dash 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  .kuromi-walker.is-walking .kuromi-arm--front {
-    transform-box: fill-box;
-    transform-origin: top center;
-    animation: kuromi-stride-b 0.42s ease-in-out infinite;
+  .kuromi-mover.is-caught .kuromi-sparkle {
+    animation: kuromi-sparkle-pop 0.48s ease-out forwards;
   }
 
-  .kuromi-walker.is-walking .kuromi-arm--back {
-    transform-box: fill-box;
-    transform-origin: top center;
-    animation: kuromi-stride-a 0.42s ease-in-out infinite;
-  }
-
-  .kuromi-walker.is-walking .kuromi-tail {
-    transform-box: fill-box;
-    transform-origin: right center;
-    animation: kuromi-tail-wag 0.56s ease-in-out infinite;
-  }
-
-  .kuromi-walker.is-happy .kuromi-svg {
-    animation: kuromi-hop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  .kuromi-walker.is-happy .kuromi-sparkle {
-    animation: kuromi-sparkle-pop 0.62s ease-out forwards;
-  }
-
-  @keyframes kuromi-stroll {
+  @keyframes kuromi-peek {
     0% {
       opacity: 0;
-      transform: translate3d(-72px, 0, 0);
+      transform: translate3d(0, 108%, 0) rotate(0deg);
     }
-    8% {
+    14% {
       opacity: 1;
+      transform: translate3d(0, 4%, 0) rotate(-3deg);
     }
-    92% {
+    34% {
       opacity: 1;
+      transform: translate3d(0, 6%, 0) rotate(4deg);
+    }
+    56% {
+      opacity: 1;
+      transform: translate3d(0, 3%, 0) rotate(-4deg);
+    }
+    76% {
+      opacity: 1;
+      transform: translate3d(0, 7%, 0) rotate(2deg);
     }
     100% {
       opacity: 0;
-      transform: translate3d(calc(100vw + 24px), 0, 0);
+      transform: translate3d(0, 108%, 0) rotate(0deg);
     }
   }
 
-  @keyframes kuromi-bob {
-    0%, 100% {
-      transform: translate3d(0, 0, 0);
+  @keyframes kuromi-wink {
+    0%, 34%, 50%, 100% {
+      transform: scaleY(1);
     }
-    50% {
-      transform: translate3d(0, -3px, 0);
-    }
-  }
-
-  @keyframes kuromi-stride-a {
-    0%, 100% {
-      transform: rotate(-16deg);
-    }
-    50% {
-      transform: rotate(16deg);
+    40%, 44% {
+      transform: scaleY(0.14);
     }
   }
 
-  @keyframes kuromi-stride-b {
-    0%, 100% {
-      transform: rotate(16deg);
+  @keyframes kuromi-twinkle {
+    0%, 24%, 72%, 100% {
+      opacity: 0;
+      transform: scale(0.5) rotate(-10deg);
     }
-    50% {
-      transform: rotate(-16deg);
-    }
-  }
-
-  @keyframes kuromi-tail-wag {
-    0%, 100% {
-      transform: rotate(-8deg);
-    }
-    50% {
-      transform: rotate(10deg);
+    40%, 54% {
+      opacity: 0.95;
+      transform: scale(1) rotate(12deg);
     }
   }
 
-  @keyframes kuromi-hop {
+  @keyframes kuromi-caught-dash {
     0% {
-      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+      transform: translate3d(0, 4%, 0) scale(1);
     }
-    40% {
-      transform: translate3d(0, -10px, 0) scale(1.07);
+    28% {
+      opacity: 1;
+      transform: translate3d(0, -14%, 0) scale(1.08) rotate(5deg);
     }
     100% {
-      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0;
+      transform: translate3d(0, 112%, 0) scale(0.9) rotate(-8deg);
     }
   }
 
   @keyframes kuromi-sparkle-pop {
     0% {
       opacity: 0;
-      transform: scale(0.4) rotate(-20deg);
+      transform: scale(0.45) rotate(-18deg);
     }
-    40% {
+    38% {
       opacity: 1;
-      transform: scale(1.12) rotate(12deg);
+      transform: scale(1.22) rotate(14deg);
     }
     100% {
       opacity: 0;
-      transform: scale(0.85) rotate(28deg);
+      transform: scale(0.75) rotate(28deg);
     }
   }
 }
@@ -6558,4 +6563,5 @@ body:has(dialog[open]) .kuromi-stage {
     display: none !important;
   }
 }
+
 
