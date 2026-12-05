@@ -7158,6 +7158,10 @@ body:has(dialog[open]) .kuromi-stage {
   box-sizing: border-box;
 }
 
+.kuromi-anchor.is-holding {
+  overflow: visible;
+}
+
 .kuromi-anchor[data-spot="bottom"] {
   left: var(--kuromi-x, 70vw);
   bottom: var(--kuromi-bottom, 0px);
@@ -7184,6 +7188,7 @@ body:has(dialog[open]) .kuromi-stage {
 }
 
 .kuromi-mover {
+  position: relative;
   width: var(--k-w);
   height: var(--k-h);
   pointer-events: auto;
@@ -7191,6 +7196,75 @@ body:has(dialog[open]) .kuromi-stage {
   opacity: 0;
   will-change: transform, opacity;
   filter: drop-shadow(0 2px 5px rgba(24, 14, 32, 0.16));
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.kuromi-hold-ring {
+  position: absolute;
+  inset: -11px -7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.76);
+  transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kuromi-hold-ring__svg {
+  width: 56px;
+  height: 56px;
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 0 6px rgba(244, 166, 209, 0.72));
+}
+
+.kuromi-hold-ring__track {
+  fill: rgba(251, 247, 253, 0.24);
+  stroke: rgba(244, 166, 209, 0.38);
+  stroke-width: 2.5;
+}
+
+.kuromi-hold-ring__fill {
+  fill: none;
+  stroke: #F294C5;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 151;
+  stroke-dashoffset: 151;
+}
+
+.kuromi-hold-ring__heart {
+  position: absolute;
+  top: -7px;
+  right: -3px;
+  font-size: 0.72rem;
+  color: #D94E91;
+  opacity: 0;
+}
+
+.kuromi-mover.is-holding {
+  opacity: 1 !important;
+  animation-play-state: paused !important;
+}
+
+.kuromi-mover.is-holding .kuromi-hold-ring {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.kuromi-mover.is-holding .kuromi-svg {
+  animation: kuromi-hold-excited 0.26s ease-in-out infinite alternate;
+}
+
+.kuromi-mover.is-holding .kuromi-hold-ring__fill {
+  animation: kuromi-hold-sweep var(--kuromi-hold-ms, 520ms) linear forwards;
+}
+
+.kuromi-mover.is-holding .kuromi-hold-ring__heart {
+  animation: kuromi-hold-heart 0.52s ease-out forwards;
 }
 
 .kuromi-svg {
@@ -7247,6 +7321,39 @@ body:has(dialog[open]) .kuromi-stage {
 
   .kuromi-mover.is-caught .kuromi-sparkle {
     animation: kuromi-sparkle-pop 0.48s ease-out forwards;
+  }
+
+  @keyframes kuromi-hold-sweep {
+    from {
+      stroke-dashoffset: 151;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes kuromi-hold-excited {
+    from {
+      transform: scale(1.03) rotate(-3deg);
+    }
+    to {
+      transform: scale(1.09) rotate(3deg);
+    }
+  }
+
+  @keyframes kuromi-hold-heart {
+    0% {
+      opacity: 0;
+      transform: translateY(4px) scale(0.5);
+    }
+    55% {
+      opacity: 1;
+      transform: translateY(-4px) scale(1.1);
+    }
+    100% {
+      opacity: 0.95;
+      transform: translateY(-7px) scale(1);
+    }
   }
 
   @keyframes kuromi-peek {
@@ -7330,6 +7437,530 @@ body:has(dialog[open]) .kuromi-stage {
 @media (prefers-reduced-motion: reduce) {
   .kuromi-stage {
     display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Mini-Juego Secreto Coquette: El Secreto de Kuromi
+   ========================================================================== */
+dialog.kuromi-game-dialog {
+  width: min(100% - 1rem, 740px);
+  max-height: min(94dvh, 760px);
+  border-radius: 22px;
+  border: 1.5px solid rgba(235, 165, 208, 0.65);
+  background: linear-gradient(180deg, #FFF9FD 0%, #FBEFF9 56%, #F5E3F7 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(197, 155, 94, 0.34),
+    0 28px 68px -18px rgba(43, 19, 54, 0.45);
+  overflow: visible;
+}
+
+dialog.kuromi-game-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.kuromi-game-dialog::backdrop {
+  background-color: rgba(27, 16, 36, 0.56);
+  backdrop-filter: blur(6px);
+}
+
+.kuromi-game__shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.25rem 1.05rem;
+  border-radius: 22px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+.kuromi-game__bow-crest {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.35rem;
+  pointer-events: none;
+}
+
+.kuromi-game__bow-svg {
+  width: 68px;
+  height: 28px;
+  filter: drop-shadow(0 3px 6px rgba(217, 80, 150, 0.22));
+}
+
+.kuromi-game__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px dashed rgba(217, 128, 178, 0.45);
+}
+
+.kuromi-game__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.kuromi-game__badge-icon {
+  width: 40px;
+  height: 34px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(43, 19, 54, 0.14));
+}
+
+.kuromi-game__eyebrow {
+  display: block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #C24886;
+}
+
+.kuromi-game__title {
+  margin: 0.08rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 1.05rem + 0.9vw, 1.72rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--amethyst-imperial);
+}
+
+.kuromi-game__head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.kuromi-sound-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(235, 165, 208, 0.65);
+  background: rgba(255, 255, 255, 0.78);
+  color: #B43F7D;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: transform 150ms ease-out, border-color 150ms ease-out, background-color 150ms ease-out;
+}
+
+.kuromi-sound-btn:hover {
+  border-color: var(--amethyst-imperial);
+  background: #FFFFFF;
+}
+
+.kuromi-sound-btn:active {
+  transform: scale(0.95);
+}
+
+.kuromi-sound-btn[aria-pressed="false"] {
+  color: var(--ink-muted);
+  opacity: 0.72;
+}
+
+.kuromi-game-dialog .jewel-close {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border-color: rgba(235, 165, 208, 0.65);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.kuromi-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 0.7rem;
+}
+
+.kuromi-hud__group {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.kuromi-hud__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(235, 165, 208, 0.55);
+  box-shadow: 0 3px 10px -6px rgba(70, 33, 84, 0.16);
+}
+
+.kuromi-hud__label {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9E4A7B;
+}
+
+.kuromi-hud__value {
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--amethyst-imperial);
+}
+
+.kuromi-hud__combo {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #F7B7DA 0%, #E6CCA6 100%);
+  color: #361542;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kuromi-hud__hearts {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18rem;
+}
+
+.kuromi-hud-heart {
+  font-size: 0.95rem;
+  line-height: 1;
+  color: #DF4B92;
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.kuromi-hud-heart.is-lost {
+  color: rgba(158, 74, 123, 0.35);
+  transform: scale(0.88);
+}
+
+.kuromi-stage-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 680 / 390;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(197, 155, 94, 0.48);
+  background: #FBF1FA;
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, 0.72),
+    0 16px 34px -22px rgba(70, 33, 84, 0.34);
+}
+
+.kuromi-game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.kuromi-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem;
+  background: rgba(251, 244, 251, 0.64);
+  backdrop-filter: blur(4px);
+}
+
+.kuromi-overlay__card {
+  width: min(100%, 420px);
+  padding: 1.15rem 1.25rem;
+  border-radius: 18px;
+  border: 1.5px solid rgba(235, 165, 208, 0.75);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(253, 240, 250, 0.96) 100%);
+  box-shadow: 0 18px 40px -18px rgba(70, 33, 84, 0.28);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.kuromi-overlay__ribbon {
+  display: inline-block;
+  padding: 0.24rem 0.78rem;
+  border-radius: 999px;
+  background: #FCE4F1;
+  border: 1px solid rgba(223, 75, 146, 0.35);
+  color: #B43B78;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.kuromi-overlay__ribbon--gold {
+  background: linear-gradient(135deg, #FCE9D2 0%, #FADCF0 100%);
+  border-color: var(--gold-foil);
+  color: var(--gold-antique);
+}
+
+.kuromi-overlay__title {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 1rem + 0.8vw, 1.52rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--amethyst-imperial);
+}
+
+.kuromi-overlay__desc {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+  max-width: 36ch;
+}
+
+.kuromi-overlay__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem 0.85rem;
+  padding: 0.42rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(246, 232, 247, 0.75);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.kuromi-overlay__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.kuromi-legend-gem {
+  color: #9D5BB9;
+}
+
+.kuromi-legend-heart {
+  color: #DF4B92;
+}
+
+.kuromi-legend-crown {
+  color: #B5853E;
+}
+
+.kuromi-over-stats {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+  margin-block: 0.2rem;
+}
+
+.kuromi-over-stat {
+  padding: 0.45rem 0.35rem;
+  border-radius: 12px;
+  background: #FFF9FE;
+  border: 1px solid rgba(235, 165, 208, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.kuromi-over-stat span {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9E4A7B;
+}
+
+.kuromi-over-stat strong {
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--amethyst-imperial);
+}
+
+.kuromi-overlay__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 0.25rem;
+  width: 100%;
+}
+
+.kuromi-coquette-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.68rem 1.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(223, 75, 146, 0.38);
+  background: linear-gradient(135deg, #5A286E 0%, #9E3E7B 55%, #D965A5 100%);
+  color: #FFF9FD;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -12px rgba(158, 62, 123, 0.72);
+  transition: transform 150ms ease-out, filter 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.kuromi-coquette-btn:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 12px 26px -12px rgba(158, 62, 123, 0.85);
+}
+
+.kuromi-coquette-btn:active {
+  transform: scale(0.97);
+}
+
+.kuromi-coquette-btn:disabled {
+  opacity: 0.48;
+  cursor: default;
+  filter: none;
+  box-shadow: none;
+}
+
+.kuromi-coquette-btn--ghost {
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--amethyst-imperial);
+  border-color: rgba(70, 33, 84, 0.22);
+  box-shadow: none;
+}
+
+.kuromi-coquette-btn--ghost:hover {
+  border-color: var(--amethyst-imperial);
+  background: #FFFFFF;
+}
+
+.kuromi-coquette-btn--jump {
+  width: 100%;
+  min-height: 50px;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  touch-action: manipulation;
+}
+
+.kuromi-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.42rem;
+  margin-top: 0.75rem;
+}
+
+.kuromi-controls__hint {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+@media (max-width: 639px) {
+  dialog.kuromi-game-dialog {
+    width: calc(100% - 0.75rem);
+    max-height: 95dvh;
+    border-radius: 18px;
+  }
+
+  .kuromi-game__shell {
+    padding: 0.8rem 0.75rem 0.85rem;
+  }
+
+  .kuromi-game__bow-svg {
+    width: 54px;
+    height: 22px;
+  }
+
+  .kuromi-game__badge-icon {
+    width: 34px;
+    height: 28px;
+  }
+
+  .kuromi-hud {
+    margin-block: 0.5rem;
+    gap: 0.35rem;
+  }
+
+  .kuromi-hud__pill {
+    padding: 0.28rem 0.58rem;
+  }
+
+  .kuromi-hud__label {
+    font-size: 0.58rem;
+  }
+
+  .kuromi-hud__value {
+    font-size: 0.82rem;
+  }
+
+  .kuromi-stage-frame {
+    border-radius: 12px;
+    aspect-ratio: 4 / 3.4;
+    min-height: 278px;
+  }
+
+  .kuromi-overlay {
+    padding: 0.45rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .kuromi-overlay__card {
+    padding: 0.72rem 0.8rem;
+    gap: 0.34rem;
+    border-radius: 14px;
+  }
+
+  .kuromi-overlay__desc {
+    font-size: 0.74rem;
+    line-height: 1.36;
+  }
+
+  .kuromi-overlay__legend {
+    font-size: 0.66rem;
+    gap: 0.35rem 0.6rem;
+    padding: 0.3rem 0.55rem;
+  }
+
+  .kuromi-over-stats {
+    gap: 0.35rem;
+    margin-block: 0.1rem;
+  }
+
+  .kuromi-over-stat {
+    padding: 0.34rem 0.25rem;
+  }
+
+  .kuromi-overlay__card .kuromi-coquette-btn {
+    min-height: 44px;
+    padding: 0.52rem 1.15rem;
+    font-size: 0.72rem;
+  }
+
+  .kuromi-controls {
+    margin-top: 0.55rem;
+    gap: 0.32rem;
+  }
+
+  .kuromi-controls__hint {
+    font-size: 0.66rem;
   }
 }
 

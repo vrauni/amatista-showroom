@@ -3691,6 +3691,7 @@ function reRenderDynamicViews() {
   updateRateNotes();
   updateConciergeLinks();
   updateOrdersBadge();
+  window.AmatistaKuromiGame?.syncLanguage();
 
   if (state.concierge.presetNote && !state.concierge.notesEdited) {
     const notesEl = document.getElementById('concierge-notes');
@@ -3984,6 +3985,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const articleDialog = document.getElementById('article-dialog');
 
   [salonMenuDialog, productDialog, bagDialog, checkoutDialog, ordersDialog, articleDialog].forEach(wireDialogBehavior);
+  window.AmatistaKuromiGame?.init();
 
   articleDialog?.addEventListener('close', () => {
     state.activeArticleId = null;
@@ -4728,10 +4730,34 @@ function initKuromiEasterEgg() {
     anchor.dataset.spot = spot;
   }
 
+  const HOLD_DURATION_MS = 520;
+  let holding = false;
+  let holdCompleted = false;
+  let holdTimer = null;
+  let holdPointerId = null;
+
+  function clearHoldState() {
+    window.clearTimeout(holdTimer);
+    holdTimer = null;
+    holding = false;
+    mover.classList.remove('is-holding');
+    anchor.classList.remove('is-holding');
+    if (holdPointerId !== null) {
+      try {
+        mover.releasePointerCapture?.(holdPointerId);
+      } catch {
+        // Ignore capture release error
+      }
+      holdPointerId = null;
+    }
+  }
+
   function stopPeek() {
+    clearHoldState();
     window.clearTimeout(hideTimer);
     active = false;
     caught = false;
+    holdCompleted = false;
     mover.classList.remove('is-peeking', 'is-caught');
     stage.hidden = true;
   }
@@ -4753,15 +4779,28 @@ function initKuromiEasterEgg() {
 
     positionSpot(spot);
     stage.style.setProperty('--kuromi-duration', `${PEEK_DURATION_MS}ms`);
+    stage.style.setProperty('--kuromi-hold-ms', `${HOLD_DURATION_MS}ms`);
     stage.hidden = false;
-    mover.classList.remove('is-peeking', 'is-caught');
+    mover.classList.remove('is-peeking', 'is-caught', 'is-holding');
+    anchor.classList.remove('is-holding');
     void mover.offsetWidth;
     mover.classList.add('is-peeking');
     active = true;
     caught = false;
+    holdCompleted = false;
 
     hideTimer = window.setTimeout(stopPeek, PEEK_DURATION_MS + 180);
     return spot;
+  }
+
+  function triggerCaughtDash() {
+    if (!active || caught || motionQuery.matches) return;
+    caught = true;
+    window.clearTimeout(hideTimer);
+    mover.classList.remove('is-peeking', 'is-caught');
+    void mover.offsetWidth;
+    mover.classList.add('is-caught');
+    hideTimer = window.setTimeout(stopPeek, 620);
   }
 
   mover.addEventListener('animationend', (e) => {
@@ -4773,14 +4812,50 @@ function initKuromiEasterEgg() {
     }
   });
 
-  mover.addEventListener('click', () => {
-    if (!active || caught || motionQuery.matches) return;
-    caught = true;
+  mover.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+  });
+
+  mover.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (!active || caught || holding || holdCompleted || motionQuery.matches) return;
+    e.preventDefault();
     window.clearTimeout(hideTimer);
-    mover.classList.remove('is-peeking', 'is-caught');
+    holding = true;
+    holdPointerId = e.pointerId;
+    try {
+      mover.setPointerCapture?.(e.pointerId);
+    } catch {
+      // Ignore synthetic PointerEvent capture failures
+    }
+    anchor.classList.add('is-holding');
+    mover.classList.remove('is-holding');
     void mover.offsetWidth;
-    mover.classList.add('is-caught');
-    hideTimer = window.setTimeout(stopPeek, 620);
+    mover.classList.add('is-holding');
+
+    holdTimer = window.setTimeout(() => {
+      holdCompleted = true;
+      stopPeek();
+      window.AmatistaKuromiGame?.open();
+    }, HOLD_DURATION_MS);
+  });
+
+  mover.addEventListener('pointerup', () => {
+    if (!holding) return;
+    clearHoldState();
+    triggerCaughtDash();
+  });
+
+  mover.addEventListener('pointercancel', () => {
+    if (!holding) return;
+    clearHoldState();
+    if (active && !caught) {
+      hideTimer = window.setTimeout(stopPeek, 1400);
+    }
+  });
+
+  mover.addEventListener('click', (e) => {
+    if (e.detail === 0) triggerCaughtDash();
   });
 
   window.addEventListener(
@@ -4814,6 +4889,7 @@ function initKuromiEasterEgg() {
   }
 
   window.__triggerKuromiEasterEgg = (spot) => launchKuromi(true, spot);
+  window.__openKuromiGame = () => window.AmatistaKuromiGame?.open();
 }
 
 
