@@ -1897,6 +1897,9 @@
         </div>
 
         <div class="kuromi-game__head-actions">
+          <button id="kuromi-pause-toggle" type="button" class="kuromi-sound-btn kuromi-pause-btn is-inactive" aria-label="Pausar partida" title="Pausar partida" disabled aria-hidden="true">
+            <span class="kuromi-pause-icon" aria-hidden="true">⏸</span>
+          </button>
           <button id="kuromi-sound-toggle" type="button" class="kuromi-sound-btn" aria-pressed="true" aria-label="Silenciar sonido del juego" title="Silenciar sonido del juego">
             <span class="kuromi-sound-icon" aria-hidden="true">♪</span>
           </button>
@@ -1909,15 +1912,12 @@
       </header>
 
       <div class="kuromi-hud" aria-live="off">
-        <div class="kuromi-hud__group">
-          <div class="kuromi-hud__pill">
-            <span class="kuromi-hud__label" data-i18n="kuromiGame.scoreLabel">Puntos</span>
-            <strong id="kuromi-hud-score" class="kuromi-hud__value">0</strong>
-          </div>
-          <span id="kuromi-hud-combo" class="kuromi-hud__combo" hidden>Racha 2</span>
+        <div class="kuromi-hud__pill kuromi-hud__pill--score">
+          <span class="kuromi-hud__label" data-i18n="kuromiGame.scoreLabel">Puntos</span>
+          <strong id="kuromi-hud-score" class="kuromi-hud__value">0</strong>
         </div>
 
-        <div class="kuromi-hud__pill">
+        <div class="kuromi-hud__pill kuromi-hud__pill--lives">
           <span class="kuromi-hud__label" data-i18n="kuromiGame.livesLabel">Vidas</span>
           <span id="kuromi-hud-hearts" class="kuromi-hud__hearts" aria-label="3 vidas">
             <span class="kuromi-hud-heart">♥</span>
@@ -1926,7 +1926,7 @@
           </span>
         </div>
 
-        <div class="kuromi-hud__pill">
+        <div class="kuromi-hud__pill kuromi-hud__pill--best">
           <span class="kuromi-hud__label" data-i18n="kuromiGame.bestLabel">Récord</span>
           <strong id="kuromi-hud-best" class="kuromi-hud__value">0</strong>
         </div>
@@ -1939,14 +1939,27 @@
           <div class="kuromi-overlay__card">
             <span class="kuromi-overlay__ribbon" data-i18n="kuromiGame.startBadge">♡ Mini-Juego Secreto ♡</span>
             <h2 class="kuromi-overlay__title" data-i18n="kuromiGame.startTitle">Ayuda a Kuromi en el Atelier</h2>
-            <p class="kuromi-overlay__desc" data-i18n="kuromiGame.startDesc">Salta los obstáculos coquetos y atrapa corazones, gemas amatista y coronitas doradas.</p>
+            <p class="kuromi-overlay__desc" data-i18n="kuromiGame.startDesc">Salta en cojines mágicos, esquiva sorpresas del Atelier y abre cajas misteriosas — ¡nunca sabes qué pasará después!</p>
             <div class="kuromi-overlay__legend" aria-hidden="true">
               <span class="kuromi-overlay__legend-item"><span class="kuromi-legend-gem">◆</span> <span data-i18n="kuromiGame.legendGem">Gema +10</span></span>
               <span class="kuromi-overlay__legend-item"><span class="kuromi-legend-heart">♥</span> <span data-i18n="kuromiGame.legendHeart">Corazón +15</span></span>
               <span class="kuromi-overlay__legend-item"><span class="kuromi-legend-crown">♛</span> <span data-i18n="kuromiGame.legendCrown">Corona +30</span></span>
+              <span class="kuromi-overlay__legend-item"><span class="kuromi-legend-mystery">?</span> <span data-i18n="kuromiGame.legendMystery">Sorpresa ?</span></span>
             </div>
             <div class="kuromi-overlay__actions">
               <button id="kuromi-game-start-btn" type="button" class="kuromi-coquette-btn" autofocus data-i18n="kuromiGame.startBtn">Comenzar a jugar ♡</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="kuromi-overlay-pause" class="kuromi-overlay" hidden>
+          <div class="kuromi-overlay__card">
+            <span class="kuromi-overlay__ribbon" data-i18n="kuromiGame.pauseBadge">♡ Pausa en el Atelier ♡</span>
+            <h2 class="kuromi-overlay__title" data-i18n="kuromiGame.pauseTitle">Kuromi te espera</h2>
+            <p class="kuromi-overlay__desc" data-i18n="kuromiGame.pauseDesc">Tómate un respiro; tu racha y tus corazones siguen a salvo aquí.</p>
+            <div class="kuromi-overlay__actions">
+              <button id="kuromi-game-resume-btn" type="button" class="kuromi-coquette-btn" data-i18n="kuromiGame.resumeBtn">Continuar ♡</button>
+              <button id="kuromi-game-restart-btn" type="button" class="kuromi-coquette-btn kuromi-coquette-btn--ghost" data-i18n="kuromiGame.restartBtn">Reiniciar</button>
             </div>
           </div>
         </div>
@@ -1980,7 +1993,7 @@
 
       <div class="kuromi-controls">
         <button id="kuromi-jump-btn" type="button" class="kuromi-coquette-btn kuromi-coquette-btn--jump" data-i18n="kuromiGame.jumpBtn">Saltar · Doble Salto ♡</button>
-        <p class="kuromi-controls__hint" data-i18n="kuromiGame.controlsHint">Toca o presiona Espacio / ↑ · ¡Doble salto disponible!</p>
+        <p class="kuromi-controls__hint" data-i18n="kuromiGame.controlsHint">Toca o presiona Espacio / ↑ para saltar doble · Desliza ↓ para bajar</p>
       </div>
     </div>
   </dialog>
