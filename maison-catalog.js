@@ -37,9 +37,26 @@
       image: 'assets/house-lashes.jpg',
     },
     {
+      id: 'nails',
+      route: '#/nails',
+      roman: 'III',
+      name: 'Nails',
+      label: { es: 'Nails · Uñas', en: 'Nails' },
+      subtitle: {
+        es: 'Manicura rusa, Soft Gel y pedicura spa a domicilio.',
+        en: 'Russian manicure, Soft Gel & spa pedicure at home.',
+      },
+      policy: {
+        es: 'A domicilio · Depósito 30%',
+        en: 'At-home · 30% deposit',
+      },
+      cta: { es: 'Entrar a Nails', en: 'Enter Nails' },
+      image: 'assets/house-nails.jpg',
+    },
+    {
       id: 'massage',
       route: '#/massage',
-      roman: 'III',
+      roman: 'IV',
       name: 'Massage',
       label: { es: 'Massage · Spa', en: 'Massage' },
       subtitle: {
@@ -56,7 +73,7 @@
     {
       id: 'cosmetics',
       route: '#/cosmetics',
-      roman: 'IV',
+      roman: 'V',
       name: 'Cosmetics',
       label: { es: 'Cosmetics', en: 'Cosmetics' },
       subtitle: {
@@ -184,6 +201,114 @@
       prepAndCleanMin: 15,
       intakeForm: 'lashes',
       image: 'assets/house-lashes.jpg',
+      featuredOrder: 5,
+    },
+  ];
+
+  const NAIL_SERVICES = [
+    {
+      id: 'nails-russian-gel',
+      house: 'nails',
+      kind: 'service',
+      active: true,
+      name: { es: 'Manicura Rusa + Gel Semipermanente', en: 'Russian Manicure & Gel Polish' },
+      tag: { es: 'Acabado Limpio', en: 'Clean Cuticle' },
+      description: {
+        es: 'Cutícula impecable en seco, nivelación ligera y color gel de brillo espejo con acabado editorial.',
+        en: 'Precision dry cuticle care, light strengthening coat, and mirror-shine gel polish.',
+      },
+      paymentPolicy: 'deposit_30',
+      depositPercent: 30,
+      durationMin: 75,
+      durationOptions: [{ min: 75, priceUsd: 45 }],
+      priceUsd: 45,
+      prepAndCleanMin: 15,
+      intakeForm: 'nails',
+      image: 'assets/house-nails.jpg',
+      featuredOrder: 1,
+    },
+    {
+      id: 'nails-soft-gel',
+      house: 'nails',
+      kind: 'service',
+      active: true,
+      name: { es: 'Extensiones Soft Gel / Gel-X', en: 'Soft Gel / Gel-X Extensions' },
+      tag: { es: 'Favorita', en: 'Client Favorite' },
+      description: {
+        es: 'Extensiones ultraligeras de gel completo con silueta natural almendra, cuadrada o ballerina.',
+        en: 'Featherlight full-cover soft gel extensions sculpted in almond, square, or ballerina shapes.',
+      },
+      paymentPolicy: 'deposit_30',
+      depositPercent: 30,
+      durationMin: 105,
+      durationOptions: [{ min: 105, priceUsd: 65 }],
+      priceUsd: 65,
+      prepAndCleanMin: 15,
+      intakeForm: 'nails',
+      image: 'assets/house-nails.jpg',
+      featuredOrder: 2,
+    },
+    {
+      id: 'nails-acrylic',
+      house: 'nails',
+      kind: 'service',
+      active: true,
+      name: { es: 'Acrílico Esculpido Atelier', en: 'Atelier Sculpted Acrylic' },
+      tag: { es: 'Alta Duración', en: 'Long Wear' },
+      description: {
+        es: 'Estructura resistente y refinada con sellado de cutícula para mayor duración en clima tropical.',
+        en: 'Refined, durable acrylic architecture sealed for lasting wear in tropical weather.',
+      },
+      paymentPolicy: 'deposit_30',
+      depositPercent: 30,
+      durationMin: 120,
+      durationOptions: [{ min: 120, priceUsd: 75 }],
+      priceUsd: 75,
+      prepAndCleanMin: 15,
+      intakeForm: 'nails',
+      image: 'assets/house-nails.jpg',
+      featuredOrder: 3,
+    },
+    {
+      id: 'nails-refill',
+      house: 'nails',
+      kind: 'service',
+      active: true,
+      name: { es: 'Retoque y Nivelación (2–3 Semanas)', en: 'Builder Gel Refill (2–3 Weeks)' },
+      tag: { es: 'Mantenimiento', en: 'Maintenance' },
+      description: {
+        es: 'Renovación de crecimiento, refuerzo de ápice y cambio de tono para prolongar tu set intacto.',
+        en: 'Growth rebalance, apex reinforcement, and fresh gel shade to extend your set.',
+      },
+      paymentPolicy: 'deposit_30',
+      depositPercent: 30,
+      durationMin: 75,
+      durationOptions: [{ min: 75, priceUsd: 48 }],
+      priceUsd: 48,
+      prepAndCleanMin: 15,
+      intakeForm: 'nails',
+      image: 'assets/house-nails.jpg',
+      featuredOrder: 4,
+    },
+    {
+      id: 'nails-spa-pedi',
+      house: 'nails',
+      kind: 'service',
+      active: true,
+      name: { es: 'Pedicura Spa + Gel', en: 'Luxury Spa Pedicure & Gel' },
+      tag: { es: 'Ritual Pies', en: 'Foot Ritual' },
+      description: {
+        es: 'Exfoliación suave, hidratación profunda, cutícula prolija y esmaltado gel duradero en tu hogar.',
+        en: 'Gentle exfoliation, deep hydration, neat cuticle work, and lasting gel color at home.',
+      },
+      paymentPolicy: 'deposit_30',
+      depositPercent: 30,
+      durationMin: 75,
+      durationOptions: [{ min: 75, priceUsd: 55 }],
+      priceUsd: 55,
+      prepAndCleanMin: 15,
+      intakeForm: 'nails',
+      image: 'assets/house-nails.jpg',
       featuredOrder: 5,
     },
   ];
@@ -475,7 +600,7 @@
   }
 
   function getAllServices() {
-    return [...LASH_SERVICES, ...MASSAGE_SERVICES, HAIR_FITTING_SERVICE];
+    return [...LASH_SERVICES, ...NAIL_SERVICES, ...MASSAGE_SERVICES, HAIR_FITTING_SERVICE];
   }
 
   function getServiceById(id) {
@@ -494,6 +619,7 @@
     HOUSES,
     SERVICE_ZONES,
     LASH_SERVICES,
+    NAIL_SERVICES,
     MASSAGE_SERVICES,
     HAIR_FITTING_SERVICE,
     COSMETICS_PRODUCTS,

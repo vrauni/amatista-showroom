@@ -340,7 +340,10 @@ function getLocalizedBagItemDisplay(item) {
       zoneLabel,
       timeLabel,
       dateDisplay: item.dateIso ? formatDisplayDateFromIso(item.dateIso) : item.dateDisplay || '',
-      image: item.image || svc?.image || 'assets/house-massage.jpg',
+      image:
+        item.image ||
+        svc?.image ||
+        (item.house === 'nails' ? 'assets/house-nails.jpg' : item.house === 'lashes' ? 'assets/house-lashes.jpg' : 'assets/house-massage.jpg'),
     };
   }
 
@@ -4123,6 +4126,7 @@ function reRenderDynamicViews() {
   renderCatalog();
   renderMaisonHub();
   renderLashesHouse();
+  renderNailsHouse();
   renderMassageHouse();
   renderCosmeticsHouse();
   renderBag();
@@ -4399,7 +4403,7 @@ function initScrollNavigation() {
 /* ==========================================================================
    Maison Amatista — Enrutador SPA de 4 Casas, Catálogos y Agenda Maestra
    ========================================================================== */
-const VALID_HOUSES = ['maison', 'hair', 'lashes', 'massage', 'cosmetics'];
+const VALID_HOUSES = ['maison', 'hair', 'lashes', 'nails', 'massage', 'cosmetics'];
 const HAIR_CHAPTER_IDS = new Set(['top', 'coleccion', 'experiencia', 'diario', 'empaque', 'cuidados', 'cobertura']);
 
 function resolveHouseFromHash(hash = window.location.hash) {
@@ -4586,10 +4590,24 @@ function renderServiceCardsInto(containerId, services, ctaKey) {
     .join('');
 }
 
+function getHouseLabel(house) {
+  if (house === 'lashes') return 'Lashes';
+  if (house === 'nails') return 'Nails';
+  if (house === 'massage') return 'Massage';
+  if (house === 'cosmetics') return 'Cosmetics';
+  return 'Hair';
+}
+
 function renderLashesHouse() {
   const catalog = window.MaisonCatalog;
   if (!catalog) return;
   renderServiceCardsInto('lashes-services-grid', catalog.LASH_SERVICES, 'houses.lashesBookBtn');
+}
+
+function renderNailsHouse() {
+  const catalog = window.MaisonCatalog;
+  if (!catalog) return;
+  renderServiceCardsInto('nails-services-grid', catalog.NAIL_SERVICES, 'houses.nailsBookBtn');
 }
 
 function renderMassageHouse() {
@@ -4734,15 +4752,14 @@ function renderServiceBookingModal() {
 
   const houseCrumb = document.getElementById('booking-house-crumb');
   if (houseCrumb) {
-    houseCrumb.textContent =
-      service.house === 'lashes' ? 'Lashes' : service.house === 'massage' ? 'Massage' : 'Hair';
+    houseCrumb.textContent = getHouseLabel(service.house);
   }
 
   const selectEl = document.getElementById('booking-service-select');
   if (selectEl) {
     selectEl.innerHTML = allServices
       .map((s) => {
-        const labelPrefix = s.house === 'lashes' ? 'Lashes' : s.house === 'massage' ? 'Massage' : 'Hair';
+        const labelPrefix = getHouseLabel(s.house);
         return `<option value="${escapeHtml(s.id)}"${s.id === service.id ? ' selected' : ''}>${labelPrefix} — ${escapeHtml(catalog.getLocalized(s.name, state.lang))}</option>`;
       })
       .join('');
@@ -4858,6 +4875,11 @@ function renderServiceBookingModal() {
       intakeEl.innerHTML = `
         <label for="booking-intake-notes">${escapeHtml(t('booking.intakeLashesLabel'))}</label>
         <input id="booking-intake-notes" type="text" class="atelier-input" value="${notesVal}" placeholder="${escapeHtml(t('booking.intakeLashesPlaceholder'))}">
+      `;
+    } else if (service.intakeForm === 'nails') {
+      intakeEl.innerHTML = `
+        <label for="booking-intake-notes">${escapeHtml(t('booking.intakeNailsLabel'))}</label>
+        <input id="booking-intake-notes" type="text" class="atelier-input" value="${notesVal}" placeholder="${escapeHtml(t('booking.intakeNailsPlaceholder'))}">
       `;
     } else {
       intakeEl.innerHTML = `
