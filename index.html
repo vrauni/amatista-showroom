@@ -313,6 +313,9 @@
 
   <link rel="stylesheet" href="styles.css">
   <script src="i18n.js" defer></script>
+  <script src="maison-catalog.js" defer></script>
+  <script src="booking-engine.js" defer></script>
+  <script src="payment-gateway.js" defer></script>
   <script src="journal.js" defer></script>
   <script src="kuromi-game.js" defer></script>
   <script src="app.js" defer></script>
@@ -336,7 +339,7 @@
         </div>
       </div>
 
-      <a href="#top" class="maison-crest" aria-label="Inicio Maison Amatista" data-i18n-aria="aria.home">
+      <a href="#/maison" data-house-link="maison" class="maison-crest" aria-label="Inicio Maison Amatista" data-i18n-aria="aria.home">
         <span class="brand-medallion">
           <img src="assets/logo-medallion.jpg" alt="Sello Real Amatista Premium Hair By Alexa" data-i18n-alt="aria.headerLogoAlt" width="1024" height="1024">
         </span>
@@ -367,6 +370,31 @@
       </div>
     </div>
   </header>
+
+  <!-- Selector Persistente de las 4 Casas de Amatista -->
+  <nav id="maison-house-bar" class="maison-house-bar" aria-label="Las 4 casas de Maison Amatista" data-i18n-aria="houses.barAria">
+    <div class="container maison-house-bar__inner">
+      <a href="#/maison" class="house-tab" data-house-link="maison" aria-current="page">
+        <span data-i18n="houses.maisonNav">Maison</span>
+      </a>
+      <span class="house-tab__sep" aria-hidden="true">·</span>
+      <a href="#/hair" class="house-tab" data-house-link="hair">
+        <span data-i18n="houses.hairNav">Hair</span>
+      </a>
+      <span class="house-tab__sep" aria-hidden="true">·</span>
+      <a href="#/lashes" class="house-tab" data-house-link="lashes">
+        <span data-i18n="houses.lashesNav">Lashes</span>
+      </a>
+      <span class="house-tab__sep" aria-hidden="true">·</span>
+      <a href="#/massage" class="house-tab" data-house-link="massage">
+        <span data-i18n="houses.massageNav">Massage</span>
+      </a>
+      <span class="house-tab__sep" aria-hidden="true">·</span>
+      <a href="#/cosmetics" class="house-tab" data-house-link="cosmetics">
+        <span data-i18n="houses.cosmeticsNav">Cosmetics</span>
+      </a>
+    </div>
+  </nav>
 
   <!-- Hilo Editorial Flotante de Capítulos -->
   <div id="chapter-whisper" class="chapter-whisper" aria-hidden="true">
@@ -409,7 +437,43 @@
     <span id="chapter-whisper-progress" class="chapter-whisper__progress" aria-hidden="true"></span>
   </div>
 
-  <main>
+  <main id="maison-main">
+    <!-- Vista 0: Portada Maison Hub (#/maison) -->
+    <div id="view-maison" class="maison-view" data-view="maison">
+      <section class="maison-hub">
+        <div class="container">
+          <div class="maison-hub__intro">
+            <span class="royal-eyebrow">
+              <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+              <span data-i18n="houses.hubEyebrow">Amatista · By Alexa</span>
+            </span>
+            <h1 tabindex="-1" class="maison-hub__title" data-i18n-html="houses.hubTitleHtml">Cuatro expresiones de <em>belleza y descanso</em></h1>
+            <p class="maison-hub__lead" data-i18n="houses.hubLead">Una sola casa, cuatro experiencias curadas: pelucas HD Lace, pestañas de seda, masajes terapéuticos a domicilio y cosmética esencial.</p>
+          </div>
+
+          <div id="maison-doors-grid" class="maison-doors-grid"></div>
+
+          <div class="maison-hub__strip">
+            <ul class="maison-hub__promises">
+              <li data-i18n="houses.hubWhisper1">100% a domicilio en Zona Este</li>
+              <li data-i18n="houses.hubWhisper2">Cofre Unificado inteligente</li>
+              <li data-i18n="houses.hubWhisper3">Calendario compartido · 30% reserva</li>
+            </ul>
+            <div class="maison-hub__strip-actions">
+              <button id="hub-open-booking-btn" type="button" class="royal-plaque royal-plaque--sm">
+                <span data-i18n="houses.hubCtaBook">Agendar cita a domicilio</span>
+              </button>
+              <button id="hub-open-journal-btn" type="button" class="editorial-action">
+                <span data-i18n="houses.hubCtaJournal">Leer El Diario</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Vista 1: Amatista Hair (#/hair) -->
+    <div id="view-hair" class="maison-view" data-view="hair" hidden>
     <!-- Capítulo I: Apertura Editorial Real -->
     <section id="top" class="royal-hero">
       <div class="container royal-hero__grid">
@@ -418,7 +482,7 @@
             <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
             <span data-i18n="hero.eyebrow">Maison Amatista · By Alexa</span>
           </span>
-          <h1 data-i18n-html="hero.titleHtml">Tu corona de lujo, <em>pensada para lucir natural</em></h1>
+          <h1 tabindex="-1" data-i18n-html="hero.titleHtml">Tu corona de lujo, <em>pensada para lucir natural</em></h1>
           <p class="royal-hero__lead" data-i18n-html="hero.leadHtml">
             Adéntrate en el universo de <strong>Amatista Premium Hair</strong>. Piezas de encaje HD invisible y cabello 100% humano virgen curadas para acompañarte sin prisa: explora cada textura, personaliza tu caída ideal y <strong>adquiere o aparta tu corona con solo un 30%</strong>.
           </p>
@@ -1161,6 +1225,138 @@
         </div>
       </div>
     </section>
+    </div>
+
+    <!-- Vista 2: Amatista Lashes (#/lashes) -->
+    <div id="view-lashes" class="maison-view" data-view="lashes" hidden>
+      <section class="house-hero house-hero--lashes">
+        <div class="container house-hero__grid">
+          <div class="house-hero__copy">
+            <span class="royal-eyebrow">
+              <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+              <span data-i18n="houses.lashesEyebrow">Amatista · Lashes</span>
+            </span>
+            <h1 tabindex="-1" data-i18n-html="houses.lashesTitleHtml">Miradas de seda, <em>creadas en tu hogar</em></h1>
+            <p class="house-hero__lead" data-i18n="houses.lashesLead">Extensiones pelo a pelo, híbridas, volumen suave y lifting con queratina. Alexa llega a tu domicilio con kit esterilizado; aparta tu espacio con el 30%.</p>
+            <div class="house-hero__actions">
+              <button type="button" class="royal-plaque" data-open-booking="lashes-hybrid">
+                <span data-i18n="houses.lashesCta">Agendar cita de pestañas</span>
+              </button>
+            </div>
+            <ul class="royal-hero__whisper">
+              <li data-i18n="houses.lashesNote1">Kit estéril individual</li>
+              <li data-i18n="houses.lashesNote2">Depósito 30% · 70% al finalizar</li>
+              <li data-i18n="houses.lashesNote3">Zona Este a domicilio</li>
+            </ul>
+          </div>
+          <div class="house-hero__media">
+            <div class="royal-frame">
+              <div class="royal-frame__inner">
+                <img src="assets/house-lashes.jpg" alt="Amatista Lashes — Extensiones de seda a domicilio" width="896" height="1200">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2 data-i18n="houses.lashesSectionTitle">Servicios de Pestañas a Domicilio</h2>
+            <p class="section-lead" data-i18n="houses.lashesSectionLead">Cada cita bloquea automáticamente el tiempo de traslado y preparación en el calendario maestro de Alexa.</p>
+          </div>
+          <div id="lashes-services-grid" class="house-cards-grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Vista 3: Amatista Massage (#/massage) -->
+    <div id="view-massage" class="maison-view" data-view="massage" hidden>
+      <section class="house-hero house-hero--massage">
+        <div class="container house-hero__grid">
+          <div class="house-hero__copy">
+            <span class="royal-eyebrow">
+              <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+              <span data-i18n="houses.massageEyebrow">Amatista · Massage</span>
+            </span>
+            <h1 tabindex="-1" data-i18n-html="houses.massageTitleHtml">Bienestar privado, <em>sin salir de casa</em></h1>
+            <p class="house-hero__lead" data-i18n="houses.massageLead">Camilla profesional, lino limpio y aceites botánicos tibios en Punta Cana, Bávaro, Friusa, Verón, Higüey y La Romana. Reserva tu ritual con el 30%.</p>
+            <div class="house-hero__actions">
+              <button type="button" class="royal-plaque" data-open-booking="massage-relax">
+                <span data-i18n="houses.massageCta">Reservar ritual spa</span>
+              </button>
+            </div>
+            <ul class="royal-hero__whisper">
+              <li data-i18n="houses.massageNote1">Camilla y lino de spa incluidos</li>
+              <li data-i18n="houses.massageNote2">Aceites botánicos tibios</li>
+              <li data-i18n="houses.massageNote3">Bloqueo de traslado automático</li>
+            </ul>
+          </div>
+          <div class="house-hero__media">
+            <div class="royal-frame">
+              <div class="royal-frame__inner">
+                <img src="assets/house-massage.jpg" alt="Amatista Massage — Rituales spa privados a domicilio" width="896" height="1200">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2 data-i18n="houses.massageSectionTitle">Rituales Terapéuticos y Descanso</h2>
+            <p class="section-lead" data-i18n="houses.massageSectionLead">Elige duración (60 o 90 min en rituales seleccionados) y asegura tu fecha con depósito del 30%.</p>
+          </div>
+          <div id="massage-services-grid" class="house-cards-grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Vista 4: Amatista Cosmetics (#/cosmetics) -->
+    <div id="view-cosmetics" class="maison-view" data-view="cosmetics" hidden>
+      <section class="house-hero house-hero--cosmetics">
+        <div class="container house-hero__grid">
+          <div class="house-hero__copy">
+            <span class="royal-eyebrow">
+              <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+              <span data-i18n="houses.cosmeticsEyebrow">Amatista · Cosmetics</span>
+            </span>
+            <h1 tabindex="-1" data-i18n-html="houses.cosmeticsTitleHtml">Esenciales de autor <em>para cada ritual</em></h1>
+            <p class="house-hero__lead" data-i18n="houses.cosmeticsLead">Fórmulas limpias para cuidar tu encaje HD, piel y brillo labial. Compra 100% con envío nacional o entrega sin costo el día de tu cita.</p>
+            <div class="synergy-callout">
+              <strong data-i18n="houses.cosmeticsSynergyTitle">¿Tienes una cita de Lashes o Massage?</strong>
+              <span data-i18n="houses.cosmeticsSynergyDesc">Añade cualquier producto al Cofre y Alexa lo llevará el día de tu sesión sin costo de envío.</span>
+              <button type="button" class="editorial-action" data-open-booking="massage-relax">
+                <span data-i18n="houses.cosmeticsSynergyBtn">Agendar una cita</span>
+              </button>
+            </div>
+          </div>
+          <div class="house-hero__media">
+            <div class="royal-frame">
+              <div class="royal-frame__inner">
+                <img src="assets/house-cosmetics.jpg" alt="Amatista Cosmetics — Cuidado capilar, facial y corporal" width="896" height="1200">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2 data-i18n="houses.cosmeticsSectionTitle">Botica Editorial</h2>
+          </div>
+          <div id="cosmetics-filter-tabs" class="silk-tabs cosmetics-filter-tabs" role="group" aria-label="Categorías de cosméticos" data-i18n-aria="cosmetics.filterAria">
+            <button type="button" class="silk-tab" data-cosmetics-cat="all" aria-pressed="true" data-i18n="cosmetics.tabAll">Todo</button>
+            <button type="button" class="silk-tab" data-cosmetics-cat="hair-care" aria-pressed="false" data-i18n="cosmetics.tabHairCare">Cuidado Capilar</button>
+            <button type="button" class="silk-tab" data-cosmetics-cat="body-spa" aria-pressed="false" data-i18n="cosmetics.tabBodySpa">Cuerpo &amp; Spa</button>
+            <button type="button" class="silk-tab" data-cosmetics-cat="lips-face" aria-pressed="false" data-i18n="cosmetics.tabLipsFace">Labios &amp; Rostro</button>
+          </div>
+          <div id="cosmetics-grid" class="house-cards-grid house-cards-grid--3"></div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <!-- Pie Ceremonial Obsidiana (solo marfil nacarado y oro champán) -->
@@ -1261,15 +1457,15 @@
 
   <!-- Acceso Rápido Móvil del Atelier (Solo < 960px, sin botones pastilla) -->
   <nav id="mobile-atelier-dock" class="atelier-dock" aria-label="Accesos rápidos de la Maison" data-i18n-aria="aria.mobileDock">
-    <a href="#coleccion" class="atelier-dock__link" data-dock-chapter="coleccion">
+    <a href="#/maison" class="atelier-dock__link" data-house-link="maison">
       <span class="atelier-dock__glyph" aria-hidden="true">◇</span>
-      <span data-i18n="dock.collection">Colección</span>
+      <span data-i18n="dock.houses">Casas</span>
     </a>
     <span class="atelier-dock__sep" aria-hidden="true"></span>
-    <a href="#experiencia" class="atelier-dock__link atelier-dock__link--accent" data-dock-chapter="experiencia">
+    <button id="dock-open-booking-btn" type="button" class="atelier-dock__link atelier-dock__link--accent atelier-dock__action-btn">
       <span class="atelier-dock__glyph" aria-hidden="true">◆</span>
-      <span data-i18n="dock.book">Cita · 30%</span>
-    </a>
+      <span data-i18n="dock.book">Agenda · 30%</span>
+    </button>
     <span class="atelier-dock__sep" aria-hidden="true"></span>
     <button
       id="dock-prefs-trigger"
@@ -1332,6 +1528,17 @@
           </svg>
         </button>
       </div>
+
+      <nav aria-label="Las 4 casas de Maison Amatista" data-i18n-aria="houses.barAria" class="salon-veil__houses-nav">
+        <span class="salon-veil__section-label" data-i18n="veil.housesHeading">Las 4 Casas de Amatista</span>
+        <div id="salon-veil-houses" class="salon-veil__houses">
+          <a href="#/maison" class="salon-veil__house-link" data-house-link="maison" aria-current="page" data-i18n="houses.maisonNav">Maison</a>
+          <a href="#/hair" class="salon-veil__house-link" data-house-link="hair" data-i18n="houses.hairNav">Hair</a>
+          <a href="#/lashes" class="salon-veil__house-link" data-house-link="lashes" data-i18n="houses.lashesNav">Lashes</a>
+          <a href="#/massage" class="salon-veil__house-link" data-house-link="massage" data-i18n="houses.massageNav">Massage</a>
+          <a href="#/cosmetics" class="salon-veil__house-link" data-house-link="cosmetics" data-i18n="houses.cosmeticsNav">Cosmetics</a>
+        </div>
+      </nav>
 
       <nav aria-label="Capítulos del Salón" data-i18n-aria="nav.railLabel">
         <ul id="salon-veil-links" class="salon-veil__nav">
@@ -1547,6 +1754,15 @@
       <div id="bag-body" class="dialog-body"></div>
 
       <div id="bag-footer" class="dialog-footer" hidden>
+        <div id="bag-synergy-wrap" class="bag-synergy" hidden>
+          <label class="bag-synergy__label" for="bag-bundle-checkbox">
+            <input id="bag-bundle-checkbox" type="checkbox" checked>
+            <span class="bag-synergy__text">
+              <strong data-i18n="bag.bundleWithApptLabel">Entregar mis productos el día de mi cita</strong>
+              <small data-i18n="bag.bundleWithApptSub">Alexa los lleva directamente a tu domicilio · Envío US$0</small>
+            </span>
+          </label>
+        </div>
         <div class="atelier-summary-card bag-totals">
           <div class="atelier-summary-row">
             <span data-i18n="bag.totalValueLabel">Valor total de tu selección</span>
@@ -1610,7 +1826,12 @@
               <h3 class="wizard-pane__title" tabindex="-1" style="font-size:1.45rem;" data-i18n="checkout.step1Title">¿Cómo prefieres recibir tu corona?</h3>
               <p class="wizard-pane__sub" style="margin-bottom:1rem;" data-i18n="checkout.step1Sub">Elige envío en empaque oficial a todo el país o coordina una visita privada en la Zona Este antes de liquidar.</p>
 
-              <div class="atelier-tile-grid atelier-tile-grid--2" style="margin-bottom:1.25rem;">
+              <div id="chk-appt-only-box" class="chk-appt-only-box" hidden>
+                <span class="chk-appt-only-box__badge" data-i18n="checkout.apptOnlyBadge">Entrega en tu cita · Envío US$0</span>
+                <p data-i18n="checkout.apptOnlyNote">Revisa los datos de tus citas en el resumen antes de continuar.</p>
+              </div>
+
+              <div id="chk-delivery-tiles" class="atelier-tile-grid atelier-tile-grid--2" style="margin-bottom:1.25rem;">
                 <label class="atelier-tile" style="padding:0.9rem 1rem;">
                   <input type="radio" name="deliveryType" value="envio" checked>
                   <span class="atelier-tile__eyebrow" data-i18n="checkout.delEnvioEyebrow">Envíos a Todo el País</span>
@@ -1754,26 +1975,7 @@
 
               <div id="chk-recap-box" class="summary-ribbon" style="margin-bottom:1.15rem;"></div>
 
-              <div class="atelier-tile-grid atelier-tile-grid--3">
-                <label class="atelier-tile" style="padding:0.85rem 0.95rem;">
-                  <input type="radio" name="paymentMethod" value="Transferencia Bancaria" data-payment-key="transfer" checked>
-                  <span class="atelier-tile__eyebrow" data-i18n="checkout.pay1Eyebrow">Directo</span>
-                  <strong style="font-size:1.1rem;" data-i18n="checkout.pay1Title">Transferencia</strong>
-                  <span class="desc" data-i18n="checkout.pay1Desc">Coordinación bancaria directa con Alexa</span>
-                </label>
-                <label class="atelier-tile" style="padding:0.85rem 0.95rem;">
-                  <input type="radio" name="paymentMethod" value="Tarjeta de Crédito / Débito" data-payment-key="card">
-                  <span class="atelier-tile__eyebrow" data-i18n="checkout.pay2Eyebrow">En Línea</span>
-                  <strong style="font-size:1.1rem;" data-i18n="checkout.pay2Title">Tarjeta</strong>
-                  <span class="desc" data-i18n="checkout.pay2Desc">Enlace de pago personalizado vía concierge</span>
-                </label>
-                <label class="atelier-tile" style="padding:0.85rem 0.95rem;">
-                  <input type="radio" name="paymentMethod" value="Cerrar directo con Alexa por WhatsApp" data-payment-key="whatsapp">
-                  <span class="atelier-tile__eyebrow" data-i18n="checkout.pay3Eyebrow">Concierge</span>
-                  <strong style="font-size:1.1rem;" data-i18n="checkout.pay3Title">WhatsApp</strong>
-                  <span class="desc" data-i18n="checkout.pay3Desc">Cierre directo por WhatsApp o IG DM</span>
-                </label>
-              </div>
+              <div id="chk-payment-grid" class="atelier-tile-grid atelier-tile-grid--2 chk-payment-grid"></div>
 
               <div class="wizard-nav-row">
                 <button type="button" class="editorial-action" data-chk-back="2">
@@ -1995,6 +2197,98 @@
         <button id="kuromi-jump-btn" type="button" class="kuromi-coquette-btn kuromi-coquette-btn--jump" data-i18n="kuromiGame.jumpBtn">Saltar · Doble Salto ♡</button>
         <p class="kuromi-controls__hint" data-i18n="kuromiGame.controlsHint">Toca o presiona Espacio / ↑ para saltar doble · Desliza ↓ para bajar</p>
       </div>
+    </div>
+  </dialog>
+
+  <!-- Modal Agenda Maestra 100% a Domicilio (#service-booking-dialog) -->
+  <dialog id="service-booking-dialog" class="modal-dialog modal-dialog--atelier" aria-labelledby="booking-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header dialog-header--atelier">
+        <div class="atelier-breadcrumb">
+          <span class="atelier-breadcrumb__house" data-i18n="booking.housePrefix">Agenda Maestra</span>
+          <span class="atelier-breadcrumb__sep" aria-hidden="true">/</span>
+          <span id="booking-house-crumb" class="atelier-breadcrumb__cat">Amatista</span>
+        </div>
+        <button id="booking-close-btn" type="button" class="jewel-close" aria-label="Cerrar agenda" data-i18n-aria="aria.closeCheckout">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="service-booking-form" class="dialog-body dialog-body--atelier" novalidate>
+        <div class="booking-heading">
+          <span class="royal-eyebrow" data-i18n="booking.eyebrow">100% a Domicilio · Zona Este</span>
+          <h2 id="booking-dialog-title" data-i18n="booking.title">Reserva tu cita con Alexa</h2>
+        </div>
+
+        <div class="booking-grid">
+          <div class="booking-col">
+            <div class="field">
+              <label for="booking-service-select" data-i18n="booking.serviceLabel">Servicio</label>
+              <select id="booking-service-select" class="atelier-input"></select>
+            </div>
+
+            <div id="booking-duration-wrap" class="field" hidden>
+              <span class="qv-label" data-i18n="booking.durationLabel">Duración</span>
+              <div id="booking-duration-chips" class="qv-chip-grid" role="group"></div>
+            </div>
+
+            <div class="field">
+              <span class="qv-label" data-i18n="booking.zoneLabel">Zona en Zona Este</span>
+              <span class="hint" data-i18n="booking.zoneHint">El traslado se bloquea automáticamente antes y después para garantizar puntualidad.</span>
+              <div id="booking-zone-chips" class="city-chips booking-zone-chips"></div>
+              <p id="booking-buffer-note" class="booking-buffer-note"></p>
+            </div>
+
+            <div class="field">
+              <label for="booking-date-input" data-i18n="booking.dateLabel">Fecha disponible (Lun–Sáb)</label>
+              <div id="booking-quick-dates" class="date-slot-row"></div>
+              <input id="booking-date-input" type="date" class="atelier-input" required>
+              <p id="booking-date-error" class="booking-inline-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="booking-col">
+            <div class="field">
+              <span class="qv-label" data-i18n="booking.slotsLabel">Horarios libres</span>
+              <div id="booking-slots-grid" class="booking-slots-grid" role="group"></div>
+              <p id="booking-slot-error" class="booking-inline-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="booking-address" data-i18n="booking.addressLabel">Dirección exacta / villa / residencial</label>
+              <textarea id="booking-address" class="atelier-input" rows="2" required minlength="6" placeholder="Ej. Cocotal Golf, Villa 12, Bávaro (incluir parqueo o acceso)" data-i18n-placeholder="booking.addressPlaceholder"></textarea>
+              <p id="booking-address-error" class="booking-inline-error" hidden></p>
+            </div>
+
+            <div id="booking-intake-fields" class="field"></div>
+
+            <div class="atelier-summary-card booking-summary-card">
+              <div class="atelier-summary-row">
+                <span data-i18n="booking.totalLabel">Tarifa del servicio</span>
+                <strong id="booking-service-price">US$0</strong>
+              </div>
+              <div class="atelier-summary-row">
+                <span id="booking-travel-label">Traslado</span>
+                <span id="booking-travel-price">US$0</span>
+              </div>
+              <div class="atelier-summary-row">
+                <span data-i18n="booking.balanceLabel">Saldo restante al finalizar (70%)</span>
+                <span id="booking-balance-price">US$0</span>
+              </div>
+              <div class="atelier-summary-row atelier-summary-row--main">
+                <span data-i18n="booking.depositLabel">Depósito hoy (30%)</span>
+                <span id="booking-deposit-price" class="qv-summary-due">US$0</span>
+              </div>
+            </div>
+
+            <button id="booking-submit-btn" type="submit" class="atelier-primary-btn">
+              <span data-i18n="booking.addBtn">Añadir Cita al Cofre</span>
+            </button>
+          </div>
+        </div>
+      </form>
     </div>
   </dialog>
 
