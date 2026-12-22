@@ -518,8 +518,165 @@ function loadJson(key, fallback) {
 function saveJson(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch {
-    // Continúa en memoria si el almacenamiento está restringido
+    return false;
+  }
+}
+
+function saveOrdersSafe(ordersList) {
+  if (saveJson(STORAGE_KEYS.orders, ordersList)) return true;
+  // QuotaExceededError fallback: strip older embedded proof data URLs first
+  const clone = ordersList.map((order, idx) => {
+    if (idx === 0 || !order?.receiptProof?.dataUrl) return order;
+    return {
+      ...order,
+      receiptProof: {
+        name: order.receiptProof.name,
+        size: order.receiptProof.size,
+        type: order.receiptProof.type,
+        dataUrl: '',
+        strippedForQuota: true,
+      },
+    };
+  });
+  if (saveJson(STORAGE_KEYS.orders, clone)) return true;
+  // Last resort: store metadata for the newest order too so order is never lost
+  const minimal = clone.map((order) => {
+    if (!order?.receiptProof?.dataUrl) return order;
+    return {
+      ...order,
+      receiptProof: {
+        name: order.receiptProof.name,
+        size: order.receiptProof.size,
+        type: order.receiptProof.type,
+        dataUrl: '',
+        strippedForQuota: true,
+      },
+    };
+  });
+  return saveJson(STORAGE_KEYS.orders, minimal);
+}
+
+function formatFileSizeLabel(bytes) {
+  const n = Number(bytes) || 0;
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${Math.round(n / 1024)} KB`;
+  return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onerror = () => reject(new Error('READ_FAILED'));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function compressReceiptImage(file) {
+  if (!file || !String(file.type || '').startsWith('image/')) {
+    throw new Error('INVALID_TYPE');
+  }
+  const MAX_BYTES = 10 * 1024 * 1024;
+  if (file.size > MAX_BYTES) {
+    throw new Error('TOO_LARGE');
+  }
+
+  const rawDataUrl = await readFileAsDataUrl(file);
+  const maxWidth = 640;
+
+  try {
+    const img = await new Promise((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error('IMG_LOAD_FAILED'));
+      el.src = rawDataUrl;
+    });
+
+    const scale = img.naturalWidth > maxWidth ? maxWidth / img.naturalWidth : 1;
+    const width = Math.max(1, Math.round(img.naturalWidth * scale));
+    const height = Math.max(1, Math.round(img.naturalHeight * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(img, 0, 0, width, height);
+      const compressed = canvas.toDataURL('image/jpeg', 0.72);
+      if (compressed && compressed.startsWith('data:image/')) {
+        return {
+          name: file.name || 'comprobante.jpg',
+          size: file.size,
+          type: 'image/jpeg',
+          dataUrl: compressed,
+        };
+      }
+    }
+  } catch {
+    // Fallback below if canvas decoding fails
+  }
+
+  return {
+    name: file.name || 'comprobante.png',
+    size: file.size,
+    type: file.type || 'image/png',
+    dataUrl: file.size <= 350 * 1024 ? rawDataUrl : rawDataUrl.slice(0, 0),
+  };
+}
+
+const copyResetTimers = new WeakMap();
+
+async function handleCopyCommand(button, target) {
+  if (!button || !target) return;
+  const text = (target.value ?? target.textContent ?? '').trim();
+  if (!text) return;
+  const tip = button.nextElementSibling?.classList?.contains('copy-tip') ? button.nextElementSibling : null;
+  const ok = await copyTextSafe(text);
+
+  delete button.dataset.copied;
+  delete button.dataset.failed;
+  const stateAttr = ok ? 'copied' : 'failed';
+  button.dataset[stateAttr] = '';
+
+  const baseMsg = ok ? t('checkout.transferCopied') : t('checkout.transferCopyFailed');
+  if (tip) {
+    // Alternate trailing NBSP so screen readers announce repeated copies
+    const nextMsg = tip.textContent === baseMsg ? `${baseMsg}\u00A0` : baseMsg;
+    tip.textContent = nextMsg;
+  }
+
+  const prevTimer = copyResetTimers.get(button);
+  if (prevTimer) clearTimeout(prevTimer);
+  const timer = setTimeout(() => {
+    delete button.dataset.copied;
+    delete button.dataset.failed;
+    if (tip) tip.textContent = '';
+  }, 2000);
+  copyResetTimers.set(button, timer);
+}
+
+function initCopyCommandDelegation() {
+  if ('CommandEvent' in window) {
+    document.addEventListener(
+      'command',
+      (e) => {
+        if (e.command !== '--copy') return;
+        const btn = e.source;
+        if (!btn) return;
+        handleCopyCommand(btn, e.target);
+      },
+      true
+    );
+  } else {
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest?.('button[command="--copy"][commandfor]');
+      if (!btn) return;
+      const target = document.getElementById(btn.getAttribute('commandfor'));
+      if (target) handleCopyCommand(btn, target);
+    });
   }
 }
 
@@ -596,10 +753,11 @@ function getUpcomingOpenDates(count = 5) {
 
   while (results.length < count) {
     cursor.setDate(cursor.getDate() + 1);
-    if (cursor.getDay() === 0) continue; // Domingos cerrado
+    const iso = formatLocalIsoDate(cursor);
+    if (window.MaisonBooking?.isClosedDate?.(iso)) continue;
     const dd = String(cursor.getDate()).padStart(2, '0');
     results.push({
-      iso: formatLocalIsoDate(cursor),
+      iso,
       label: `${daysArr[cursor.getDay()]} ${dd} ${monthsArr[cursor.getMonth()]}`,
     });
   }
@@ -859,19 +1017,19 @@ function renderRoyalDatePicker(inputId) {
       const cellDate = new Date(picker.year, picker.month, 1 - startOffset + i);
       const iso = formatLocalIsoDate(cellDate);
       const isOutside = cellDate.getMonth() !== picker.month;
-      const isSunday = cellDate.getDay() === 0;
+      const isClosed = Boolean(window.MaisonBooking?.isClosedDate?.(iso));
       const isPast = iso < todayIso;
-      const isDisabled = isPast || isSunday;
+      const isDisabled = isPast || isClosed;
       const isToday = iso === todayIso;
       const isSelected = Boolean(input.value && iso === input.value);
 
       const fullLabel = formatFullDisplayDateFromIso(iso);
       const ariaParts = [fullLabel];
       if (isToday) ariaParts.push(t('datepicker.todayLabel'));
-      if (isSunday) ariaParts.push(t('datepicker.closedDay'));
+      if (isClosed) ariaParts.push(t('datepicker.closedDay'));
 
       daysCells.push(
-        `<button type="button" class="royal-dp-day${isOutside ? ' is-outside' : ''}${isToday ? ' is-today' : ''}${isSelected ? ' is-selected' : ''}${isSunday ? ' is-sunday' : ''}" data-dp-date="${iso}" aria-label="${escapeHtml(ariaParts.join(' · '))}" aria-pressed="${isSelected}" ${isDisabled ? 'disabled' : ''}>${cellDate.getDate()}</button>`
+        `<button type="button" class="royal-dp-day${isOutside ? ' is-outside' : ''}${isToday ? ' is-today' : ''}${isSelected ? ' is-selected' : ''}${isClosed ? ' is-sunday' : ''}" data-dp-date="${iso}" aria-label="${escapeHtml(ariaParts.join(' · '))}" aria-pressed="${isSelected}" ${isDisabled ? 'disabled' : ''}>${cellDate.getDate()}</button>`
       );
     }
 
@@ -925,30 +1083,34 @@ function handleRoyalCalendarKeydown(e, picker) {
   let targetDate = parseLocalIsoDate(activeDay.dataset.dpDate);
   if (!targetDate) return;
 
+  const isClosed = (d) => Boolean(window.MaisonBooking?.isClosedDate?.(formatLocalIsoDate(d)));
+
   if (stepMap[e.key] !== undefined) {
     e.preventDefault();
     const delta = stepMap[e.key];
     const unitSign = delta < 0 ? -1 : 1;
     targetDate.setDate(targetDate.getDate() + delta);
-    if (targetDate.getDay() === 0) {
+    if (isClosed(targetDate)) {
       targetDate.setDate(targetDate.getDate() + unitSign);
     }
   } else if (e.key === 'PageUp') {
     e.preventDefault();
     targetDate.setMonth(targetDate.getMonth() - 1);
-    if (targetDate.getDay() === 0) targetDate.setDate(targetDate.getDate() + 1);
+    if (isClosed(targetDate)) targetDate.setDate(targetDate.getDate() + 1);
   } else if (e.key === 'PageDown') {
     e.preventDefault();
     targetDate.setMonth(targetDate.getMonth() + 1);
-    if (targetDate.getDay() === 0) targetDate.setDate(targetDate.getDate() + 1);
+    if (isClosed(targetDate)) targetDate.setDate(targetDate.getDate() + 1);
   } else if (e.key === 'Home') {
     e.preventDefault();
     const dow = (targetDate.getDay() + 6) % 7;
     targetDate.setDate(targetDate.getDate() - dow);
+    if (isClosed(targetDate)) targetDate.setDate(targetDate.getDate() + 1);
   } else if (e.key === 'End') {
     e.preventDefault();
     const dow = (targetDate.getDay() + 6) % 7;
-    targetDate.setDate(targetDate.getDate() + Math.max(0, 5 - dow));
+    targetDate.setDate(targetDate.getDate() + Math.max(0, 6 - dow));
+    if (isClosed(targetDate)) targetDate.setDate(targetDate.getDate() - 1);
   } else {
     return;
   }
@@ -1351,7 +1513,7 @@ function applyCustomFieldValidity(el) {
         const msg = t('concierge.datePastError');
         el.setCustomValidity(msg);
         if (errTextEl) errTextEl.textContent = msg;
-      } else if (dt.getDay() === 0) {
+      } else if (window.MaisonBooking?.isClosedDate?.(el.value)) {
         const msg = t('concierge.dateSundayError');
         el.setCustomValidity(msg);
         if (errTextEl) errTextEl.textContent = msg;
@@ -1575,7 +1737,7 @@ const state = {
   booking: {
     serviceId: 'massage-relax',
     durationMin: 60,
-    zoneId: 'punta-cana',
+    zoneId: 'uvero-alto',
     dateIso: '',
     startMin: null,
     address: '',
@@ -1583,6 +1745,9 @@ const state = {
     intakeNotes: '',
   },
   checkoutStep: 1,
+  checkoutBankId: 'popular',
+  checkoutProof: null,
+  checkoutTransferRef: '',
 };
 
 let toastTimer;
@@ -2192,6 +2357,10 @@ function renderBagItemCard(rawItem, idx) {
       Number(item.travelFeeUsd) > 0
         ? `${t('bag.travelFeeLabel')}: ${formatPrice(item.travelFeeUsd)}`
         : t('bag.travelIncluded');
+    const nightPillHtml =
+      Number(item.nightSurchargeUsd) > 0
+        ? `<span class="bag-pill bag-pill--night">🌙 ${escapeHtml(t('bag.nightBadge', { fee: formatPrice(item.nightSurchargeUsd) }))}</span>`
+        : '';
 
     return `
       <article class="bag-item bag-item--appointment">
@@ -2202,6 +2371,7 @@ function renderBagItemCard(rawItem, idx) {
           <div style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.55rem;">
             <span class="bag-pill">${escapeHtml(t('bag.depositBadge'))}</span>
             <span class="bag-pill">${escapeHtml(travelText)}</span>
+            ${nightPillHtml}
           </div>
           ${item.address ? `<p class="bag-item__meta" style="margin-bottom:0.5rem;">${escapeHtml(item.address)}</p>` : ''}
           <div class="bag-item__controls">
@@ -2460,7 +2630,7 @@ function getConciergeDateDisplay(isoDate = state.concierge.date, fallbackLabel =
 }
 
 function getConciergeTimeDisplay(slotKey = state.concierge.timeSlotKey, fallbackTime = state.concierge.time) {
-  if (slotKey && /^slot[1-5]$/.test(slotKey)) {
+  if (slotKey && /^slot[1-6]$/.test(slotKey)) {
     return t(`concierge.${slotKey}`);
   }
   return fallbackTime || '';
@@ -2775,6 +2945,10 @@ async function preselectConcierge({
     await closeTopLayer(productDialog);
   }
 
+  if (state.activeHouse !== 'hair') {
+    await navigateToHouse('hair', { scrollToId: 'experiencia', updateHash: true, focusHeading: false });
+  }
+
   goToConciergeStep(step, { scroll: true, focus: true });
 }
 
@@ -2947,37 +3121,202 @@ function getCheckoutApptSummaryText() {
   return appts.length > 1 ? `${base} (+${appts.length - 1})` : base;
 }
 
-function renderCheckoutPaymentOptions() {
-  const grid = document.getElementById('chk-payment-grid');
-  if (!grid) return;
-  const prevKey = grid.querySelector('input[name="paymentMethod"]:checked')?.dataset.paymentKey || '';
-  const options = window.MaisonPayments?.getCheckoutOptions?.(state.lang) || [];
-  let chosenKey = options.some((o) => o.enabled && o.key === prevKey)
-    ? prevKey
-    : options.find((o) => o.enabled && o.defaultChecked)?.key || options.find((o) => o.enabled)?.key || '';
+function setProofError(message = '') {
+  const errBox = document.getElementById('chk-proof-error');
+  const errText = document.getElementById('chk-proof-error-text');
+  const dropzone = document.getElementById('chk-proof-dropzone');
+  const fileInput = document.getElementById('chk-receipt-file');
+  if (message) {
+    if (errText) errText.textContent = message;
+    if (errBox) errBox.hidden = false;
+    dropzone?.classList.add('is-invalid');
+    fileInput?.setAttribute('aria-invalid', 'true');
+  } else {
+    if (errBox) errBox.hidden = true;
+    dropzone?.classList.remove('is-invalid');
+    fileInput?.removeAttribute('aria-invalid');
+  }
+}
 
-  grid.innerHTML = options
-    .map((opt) => {
-      if (!opt.enabled && opt.comingSoon) {
-        return `
-          <div class="atelier-tile is-coming-soon" style="padding:0.9rem 1rem;" aria-disabled="true">
-            <span class="atelier-tile__eyebrow">${escapeHtml(opt.eyebrow)}</span>
-            <strong style="font-size:1.1rem;">${escapeHtml(opt.title)}</strong>
-            <span class="desc">${escapeHtml(opt.desc)}</span>
-          </div>
-        `;
+function renderCheckoutAmountBox() {
+  const box = document.getElementById('chk-transfer-amount-box');
+  if (!box) return;
+  const totals = getBagTotals();
+  const dueDisplay = formatPrice(totals.dueToday);
+  const balanceText =
+    totals.balanceDue > 0
+      ? `${t('checkout.receiptRemaining')} ${formatPrice(totals.balanceDue, totals.balanceDop)}`
+      : '';
+  const copyPlain = `US$${totals.dueToday} / RD$${toDop(totals.dueToday).toLocaleString('en-US')}`;
+
+  box.innerHTML = `
+    <div class="chk-transfer-amount">
+      <div class="chk-transfer-amount__meta">
+        <span class="chk-transfer-amount__eyebrow">${escapeHtml(t('checkout.transferAmountLabel'))}</span>
+        <strong class="chk-transfer-amount__value">${escapeHtml(dueDisplay)}</strong>
+        ${balanceText ? `<span class="chk-transfer-amount__sub">${escapeHtml(balanceText)}</span>` : ''}
+      </div>
+      <span id="chk-transfer-amount-copy-val" class="visually-hidden">${escapeHtml(copyPlain)}</span>
+      <span class="copy-wrap">
+        <button type="button" class="copy-btn" command="--copy" commandfor="chk-transfer-amount-copy-val">
+          <span>${escapeHtml(t('checkout.transferCopyAmount'))}</span>
+        </button>
+        <span class="copy-tip" role="status"></span>
+      </span>
+    </div>
+  `;
+}
+
+function renderBankDetailsCard() {
+  const card = document.getElementById('chk-bank-details-card');
+  if (!card) return;
+  const bank = window.MaisonPayments?.getBankById?.(state.checkoutBankId);
+  if (!bank) {
+    card.innerHTML = '';
+    return;
+  }
+  const typeText = typeof bank.accountType === 'string' ? bank.accountType : bank.accountType?.[state.lang] || bank.accountType?.es || '';
+  const noteText = typeof bank.note === 'string' ? bank.note : bank.note?.[state.lang] || bank.note?.es || '';
+  const hasAccount = Boolean(String(bank.accountNumber || '').trim());
+  const hasId = Boolean(String(bank.idDocument || '').trim());
+  const askWaMsg =
+    state.lang === 'en'
+      ? `Hi Alexa, please share your ${bank.name} account number to complete my transfer.`
+      : `Hola Alexa, por favor compárteme el número de cuenta de ${bank.name} para hacer mi transferencia.`;
+
+  card.innerHTML = `
+    <p class="chk-bank-details__title">${escapeHtml(bank.name)}</p>
+    <div class="chk-bank-details__row">
+      <span class="chk-bank-details__label">${escapeHtml(t('checkout.bankHolderLabel'))}</span>
+      <span class="chk-bank-details__val">${escapeHtml(bank.holder || 'Maison Amatista · By Alexa')}</span>
+    </div>
+    <div class="chk-bank-details__row">
+      <span class="chk-bank-details__label">${escapeHtml(t('checkout.bankTypeLabel'))}</span>
+      <span class="chk-bank-details__val">${escapeHtml(typeText)}</span>
+    </div>
+    ${
+      hasAccount
+        ? `
+      <div class="chk-bank-details__row">
+        <span class="chk-bank-details__label">${escapeHtml(t('checkout.bankAccountLabel'))}</span>
+        <span style="display:inline-flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <span id="chk-bank-acct-copy-val" class="chk-bank-details__val">${escapeHtml(bank.accountNumber)}</span>
+          <span class="copy-wrap">
+            <button type="button" class="copy-btn" command="--copy" commandfor="chk-bank-acct-copy-val">
+              <span>${escapeHtml(t('checkout.bankCopyAccount'))}</span>
+            </button>
+            <span class="copy-tip" role="status"></span>
+          </span>
+        </span>
+      </div>
+    `
+        : ''
+    }
+    ${
+      hasId
+        ? `
+      <div class="chk-bank-details__row">
+        <span class="chk-bank-details__label">${escapeHtml(t('checkout.bankIdLabel'))}</span>
+        <span class="chk-bank-details__val">${escapeHtml(bank.idDocument)}</span>
+      </div>
+    `
+        : ''
+    }
+    ${
+      !hasAccount
+        ? `
+      <div class="chk-bank-details__pending">
+        ${escapeHtml(t('checkout.bankPendingNumber', { bank: bank.name }))}
+        <br>
+        <a href="${escapeHtml(buildWhatsAppUrl(askWaMsg))}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('checkout.bankAskWhatsapp', { bank: bank.shortName || bank.name }))}</a>
+      </div>
+    `
+        : ''
+    }
+    ${noteText ? `<p class="chk-bank-details__note">${escapeHtml(noteText)}</p>` : ''}
+  `;
+}
+
+function renderProofPreview() {
+  const dropzone = document.getElementById('chk-proof-dropzone');
+  const preview = document.getElementById('chk-proof-preview');
+  const img = document.getElementById('chk-proof-preview-img');
+  const nameEl = document.getElementById('chk-proof-preview-name');
+  const sizeEl = document.getElementById('chk-proof-preview-size');
+  const proof = state.checkoutProof;
+
+  if (!dropzone || !preview) return;
+
+  if (proof) {
+    dropzone.hidden = true;
+    preview.hidden = false;
+    if (img) {
+      if (proof.dataUrl) {
+        img.src = proof.dataUrl;
+        img.hidden = false;
+      } else {
+        img.removeAttribute('src');
+        img.hidden = true;
       }
-      const isChecked = opt.key === chosenKey;
-      return `
-        <label class="atelier-tile" style="padding:0.9rem 1rem;">
-          <input type="radio" name="paymentMethod" value="${escapeHtml(opt.key)}" data-payment-key="${escapeHtml(opt.key)}"${isChecked ? ' checked' : ''}>
-          <span class="atelier-tile__eyebrow">${escapeHtml(opt.eyebrow)}</span>
-          <strong style="font-size:1.1rem;">${escapeHtml(opt.title)}</strong>
-          <span class="desc">${escapeHtml(opt.desc)}</span>
-        </label>
-      `;
-    })
-    .join('');
+      img.alt = proof.name || '';
+    }
+    if (nameEl) nameEl.textContent = proof.name || 'comprobante.jpg';
+    if (sizeEl) sizeEl.textContent = formatFileSizeLabel(proof.size);
+    setProofError('');
+  } else {
+    dropzone.hidden = false;
+    preview.hidden = true;
+    if (img) {
+      img.removeAttribute('src');
+      img.alt = '';
+    }
+    if (nameEl) nameEl.textContent = '';
+    if (sizeEl) sizeEl.textContent = '';
+  }
+}
+
+function renderCheckoutTransferStep() {
+  renderCheckoutAmountBox();
+
+  const selector = document.getElementById('chk-bank-selector');
+  const banks = window.MaisonPayments?.getBanks?.() || [];
+  if (banks.length > 0 && !banks.some((b) => b.id === state.checkoutBankId)) {
+    state.checkoutBankId = banks[0].id;
+  }
+
+  if (selector) {
+    selector.innerHTML = banks
+      .map((bank) => {
+        const isChecked = bank.id === state.checkoutBankId;
+        const typeShort =
+          typeof bank.accountType === 'string'
+            ? bank.accountType
+            : bank.accountType?.[state.lang] || bank.accountType?.es || '';
+        return `
+          <label class="chk-bank-card" style="--bank-accent: ${escapeHtml(bank.accent || '#462154')};">
+            <input type="radio" name="bankId" value="${escapeHtml(bank.id)}" class="visually-hidden"${isChecked ? ' checked' : ''}>
+            <span class="chk-bank-card__top">
+              <strong>${escapeHtml(bank.shortName || bank.name)}</strong>
+              <span class="chk-bank-card__check" aria-hidden="true">✓</span>
+            </span>
+            <small>${escapeHtml(typeShort)}</small>
+          </label>
+        `;
+      })
+      .join('');
+  }
+
+  renderBankDetailsCard();
+  renderProofPreview();
+
+  const refInput = document.getElementById('chk-transfer-ref');
+  if (refInput && refInput.value !== state.checkoutTransferRef) {
+    refInput.value = state.checkoutTransferRef || '';
+  }
+}
+
+function renderCheckoutPaymentOptions() {
+  renderCheckoutTransferStep();
 }
 
 function syncDeliveryFields() {
@@ -3158,7 +3497,7 @@ function goToCheckoutStep(stepNum, { focus = false } = {}) {
   }
 
   if (stepNum === 3) {
-    renderCheckoutPaymentOptions();
+    renderCheckoutTransferStep();
     const totals = getBagTotals();
     const apptBundled = isCheckoutApptOnlyOrBundled();
     const deliveryType = document.querySelector('input[name="deliveryType"]:checked')?.value || 'envio';
@@ -3197,8 +3536,18 @@ function openCheckoutDialog() {
     return;
   }
   state.activeReceiptRecord = null;
+  const banks = window.MaisonPayments?.getBanks?.() || [];
+  state.checkoutBankId = banks[0]?.id || 'popular';
+  state.checkoutProof = null;
+  state.checkoutTransferRef = '';
+  const fileInput = document.getElementById('chk-receipt-file');
+  if (fileInput) fileInput.value = '';
+  const refInput = document.getElementById('chk-transfer-ref');
+  if (refInput) refInput.value = '';
+  setProofError('');
+
   refreshCheckoutSummaryStrip();
-  renderCheckoutPaymentOptions();
+  renderCheckoutTransferStep();
 
   document.getElementById('checkout-wizard').hidden = false;
   document.getElementById('checkout-receipt').hidden = true;
@@ -3221,8 +3570,11 @@ function openCheckoutDialog() {
   openTopLayer(document.getElementById('checkout-dialog'));
 }
 
-function getCheckoutPaymentLabel(payKey, fallback = '') {
-  if (payKey === 'transfer') return t('checkout.payTransferTitle');
+function getCheckoutPaymentLabel(payKey, fallback = '', bankName = '') {
+  if (payKey === 'transfer') {
+    const base = t('checkout.payTransferTitle');
+    return bankName ? `${base} · ${bankName}` : base;
+  }
   if (payKey === 'whatsapp') return `WhatsApp (${t('checkout.payWhatsappDesc')})`;
   if (payKey === 'azul') return t('checkout.payAzulTitle');
   if (payKey === 'paypal') return t('checkout.payPaypalTitle');
@@ -3251,7 +3603,11 @@ function resolveOrderDeliveryDisplay(entry) {
 function formatLineItemText(item) {
   if (item.kind === 'appointment') {
     const dep = calcDeposit(Number(item.unitPrice) || 0);
-    return `• [Cita ${item.house?.toUpperCase?.() || ''}] ${item.name} (${item.dateDisplay} · ${item.timeLabel} · ${item.durationMin} ${t('bag.durationUnit')} · ${item.zoneLabel}) — ${t('bag.depositBadge')} (${formatPrice(dep)})`;
+    const nightNote =
+      Number(item.nightSurchargeUsd) > 0
+        ? ` · ${t('bag.nightBadge', { fee: formatPrice(item.nightSurchargeUsd) })}`
+        : '';
+    return `• [Cita ${item.house?.toUpperCase?.() || ''}] ${item.name} (${item.dateDisplay} · ${item.timeLabel}${nightNote} · ${item.durationMin} ${t('bag.durationUnit')} · ${item.zoneLabel}) — ${t('bag.depositBadge')} (${formatPrice(dep)})`;
   }
   if (item.house === 'cosmetics') {
     const variantPart = item.variantLabel ? ` (${item.variantLabel})` : '';
@@ -3268,7 +3624,7 @@ function buildOrderSummaryText(record) {
   if (!record) return '';
   const localizedItems = (record.items || []).map((i) => getLocalizedBagItemDisplay(i));
   const deliveryDisplay = resolveOrderDeliveryDisplay(record);
-  const paymentDisplay = getCheckoutPaymentLabel(record.paymentMethodKey, record.paymentMethod);
+  const paymentDisplay = getCheckoutPaymentLabel(record.paymentMethodKey, record.paymentMethod, record.bankName);
   const totals = record.totals || { totalValue: 0, dueToday: 0, balanceDue: 0 };
   const balanceDop =
     totals.balanceDop !== undefined && totals.balanceDop !== null
@@ -3279,6 +3635,11 @@ function buildOrderSummaryText(record) {
   const travelLine =
     totals.travelFeeTotal > 0 ? `${t('checkout.travelFeeLine')}: ${formatPrice(totals.travelFeeTotal)}` : '';
   const synergyLine = record.bundleWithAppointment ? t('checkout.synergyIncludedLabel') : '';
+  const bankLine = record.bankName ? `${t('checkout.waOrderBank')} ${record.bankName}` : '';
+  const refLine = record.transferReference ? `${t('checkout.waOrderRef')} ${record.transferReference}` : '';
+  const proofLine = record.receiptProof?.name
+    ? `${t('checkout.waOrderProof')} ${record.receiptProof.name}`
+    : '';
 
   return [
     t('checkout.waOrderIntro'),
@@ -3287,6 +3648,9 @@ function buildOrderSummaryText(record) {
     deliveryDisplay,
     synergyLine,
     `${t('checkout.waOrderMethod')} ${paymentDisplay}`,
+    bankLine,
+    refLine,
+    proofLine,
     `${t('checkout.waOrderPieces')}\n${linesText}`,
     travelLine,
     `${t('checkout.waOrderTotal')} ${formatPrice(totals.totalValue)} | ${t('checkout.waOrderDue')} ${formatPrice(totals.dueToday)}${
@@ -3302,7 +3666,7 @@ function renderCheckoutReceipt(record = state.activeReceiptRecord) {
   if (!record) return '';
   const localizedItems = (record.items || []).map((i) => getLocalizedBagItemDisplay(i));
   const deliveryDisplay = resolveOrderDeliveryDisplay(record);
-  const paymentDisplay = getCheckoutPaymentLabel(record.paymentMethodKey, record.paymentMethod);
+  const paymentDisplay = getCheckoutPaymentLabel(record.paymentMethodKey, record.paymentMethod, record.bankName);
   const totals = record.totals || { totalValue: 0, dueToday: 0, balanceDue: 0 };
   const balanceDop =
     totals.balanceDop !== undefined && totals.balanceDop !== null
@@ -3315,25 +3679,35 @@ function renderCheckoutReceipt(record = state.activeReceiptRecord) {
   const waLinkEl = document.getElementById('receipt-whatsapp-link');
   const copyBtn = document.getElementById('receipt-copy-btn');
 
-  let bankBoxHtml = '';
-  if (record.paymentMethodKey === 'transfer') {
-    const banks = window.MaisonPayments?.getConfig?.()?.bankTransfer?.banks || [];
-    if (banks.length > 0) {
-      bankBoxHtml = `
-        <div class="receipt-bank-box">
-          <strong>${escapeHtml(t('checkout.bankInstructionsTitle'))}</strong>
-          <p style="margin:0 0 0.25rem;">${escapeHtml(t('checkout.bankInstructionsSub', { code: record.id }))}</p>
-          <ul>
-            ${banks
-              .map(
-                (b) =>
-                  `<li><strong>${escapeHtml(b.name)}:</strong> ${escapeHtml(window.MaisonCatalog?.getLocalized(b.note, state.lang) || '')}</li>`
-              )
-              .join('')}
-          </ul>
+  let proofCardHtml = '';
+  if (record.receiptProof) {
+    const thumbHtml = record.receiptProof.dataUrl
+      ? `<img class="receipt-proof-card__img" src="${escapeHtml(record.receiptProof.dataUrl)}" alt="${escapeHtml(record.receiptProof.name || '')}">`
+      : '';
+    const refPart = record.transferReference
+      ? ` · ${escapeHtml(t('checkout.waOrderRef'))} <strong>${escapeHtml(record.transferReference)}</strong>`
+      : '';
+    proofCardHtml = `
+      <div class="receipt-proof-card">
+        ${thumbHtml}
+        <div class="receipt-proof-card__info">
+          <strong>✓ ${escapeHtml(t('checkout.receiptProofTitle'))}</strong>
+          <span>${escapeHtml(t('checkout.receiptProofStatus'))}</span><br>
+          <span>${escapeHtml(record.bankName || '')}${record.bankName ? ' · ' : ''}${escapeHtml(record.receiptProof.name || '')}${refPart}</span>
         </div>
-      `;
-    }
+      </div>
+      <p class="receipt-wa-note">${escapeHtml(t('checkout.receiptWhatsappProofNote'))}</p>
+    `;
+  }
+
+  let bankBoxHtml = '';
+  if (record.paymentMethodKey === 'transfer' && record.bankName) {
+    bankBoxHtml = `
+      <div class="receipt-bank-box">
+        <strong>${escapeHtml(t('checkout.bankInstructionsTitle'))}</strong>
+        <p style="margin:0;">${escapeHtml(record.bankName)} · ${escapeHtml(t('checkout.bankInstructionsSub', { code: record.id }))}</p>
+      </div>
+    `;
   }
 
   if (codeEl) codeEl.textContent = record.id;
@@ -3343,7 +3717,11 @@ function renderCheckoutReceipt(record = state.activeReceiptRecord) {
         ${localizedItems
           .map((i) => {
             if (i.kind === 'appointment') {
-              return `<li><strong>${escapeHtml(i.name)}</strong> (${escapeHtml(i.dateDisplay)} · ${escapeHtml(i.timeLabel)} · ${escapeHtml(i.zoneLabel)}) — <em>${escapeHtml(t('bag.depositBadge'))}</em></li>`;
+              const nightPart =
+                Number(i.nightSurchargeUsd) > 0
+                  ? ` · 🌙 ${escapeHtml(t('bag.nightBadge', { fee: formatPrice(i.nightSurchargeUsd) }))}`
+                  : '';
+              return `<li><strong>${escapeHtml(i.name)}</strong> (${escapeHtml(i.dateDisplay)} · ${escapeHtml(i.timeLabel)}${nightPart} · ${escapeHtml(i.zoneLabel)}) — <em>${escapeHtml(t('bag.depositBadge'))}</em></li>`;
             }
             if (i.house === 'cosmetics') {
               return `<li><strong>${i.qty}× ${escapeHtml(i.name)}</strong>${i.variantLabel ? ` (${escapeHtml(i.variantLabel)})` : ''} — <em>${escapeHtml(t('checkout.itemModeBuy'))}</em></li>`;
@@ -3370,6 +3748,7 @@ function renderCheckoutReceipt(record = state.activeReceiptRecord) {
         totals.balanceDue > 0 ? ` · ${escapeHtml(t('checkout.receiptRemaining'))} ${escapeHtml(formatPrice(totals.balanceDue, balanceDop))}` : ''
       }</p>
       ${bankBoxHtml}
+      ${proofCardHtml}
     `;
   }
   if (waLinkEl) waLinkEl.href = buildWhatsAppUrl(summary);
@@ -3417,143 +3796,175 @@ async function handleCheckoutSubmit(event) {
     }
   }
   if (!validateStepControls(document.getElementById('chk-step-3'))) return;
+
+  // Mandatory transfer receipt screenshot check (never use native required on hidden file input)
+  if (!state.checkoutProof) {
+    setProofError(t('checkout.proofRequiredError'));
+    const dropzone = document.getElementById('chk-proof-dropzone');
+    dropzone?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    dropzone?.focus({ preventScroll: true });
+    return;
+  }
+  setProofError('');
+
   if (state.bag.length === 0) return;
 
-  // Re-validar disponibilidad en el calendario maestro antes de sellar
-  const apptsInBag = state.bag.filter((i) => i?.kind === 'appointment');
-  if (window.MaisonBooking && apptsInBag.length > 0) {
-    for (const appt of apptsInBag) {
-      const ok = window.MaisonBooking.isSlotStillAvailable({
-        dateIso: appt.dateIso,
-        startMin: appt.startMin,
-        durationMin: appt.durationMin || 60,
-        zoneId: appt.zoneId,
-        prepCleanMin: appt.prepCleanMin || window.MaisonBooking.DEFAULT_PREP_MIN,
-        pendingBagItems: [],
-      });
-      if (!ok) {
-        showToast(t('booking.conflictToast'));
-        return;
+  const submitBtn = document.getElementById('chk-submit-btn');
+  if (submitBtn) submitBtn.disabled = true;
+
+  try {
+    // Re-validar disponibilidad en el calendario maestro antes de sellar
+    const apptsInBag = state.bag.filter((i) => i?.kind === 'appointment');
+    if (window.MaisonBooking && apptsInBag.length > 0) {
+      for (const appt of apptsInBag) {
+        const ok = window.MaisonBooking.isSlotStillAvailable({
+          dateIso: appt.dateIso,
+          startMin: appt.startMin,
+          durationMin: appt.durationMin || 60,
+          zoneId: appt.zoneId,
+          prepCleanMin: appt.prepCleanMin || window.MaisonBooking.DEFAULT_PREP_MIN,
+          pendingBagItems: [],
+          house: appt.house || 'massage',
+        });
+        if (!ok) {
+          showToast(t('booking.conflictToast'));
+          return;
+        }
       }
     }
-  }
 
-  const form = event.currentTarget;
-  const formData = new FormData(form);
-  const totals = getBagTotals();
-  const apptBundled = isCheckoutApptOnlyOrBundled();
-  const deliveryType = apptBundled ? 'appointment_bundle' : String(formData.get('deliveryType') || 'envio');
-  const checkedPay = form.querySelector('input[name="paymentMethod"]:checked');
-  const payKey = checkedPay?.dataset.paymentKey || 'transfer';
-  const paymentMethod = getCheckoutPaymentLabel(payKey);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const totals = getBagTotals();
+    const apptBundled = isCheckoutApptOnlyOrBundled();
+    const deliveryType = apptBundled ? 'appointment_bundle' : String(formData.get('deliveryType') || 'envio');
+    const payKey = 'transfer';
+    const selectedBank = window.MaisonPayments?.getBankById?.(state.checkoutBankId);
+    const bankId = selectedBank?.id || state.checkoutBankId || 'popular';
+    const bankName = selectedBank?.name || '';
+    const transferReference = String(state.checkoutTransferRef || formData.get('transferRef') || '').trim();
+    const receiptProofSnapshot = { ...state.checkoutProof };
+    const paymentMethod = getCheckoutPaymentLabel(payKey, '', bankName);
 
-  const customerName = String(formData.get('name') || '').trim();
-  const customerPhone = String(formData.get('phone') || '').trim();
-  const customerEmail = String(formData.get('email') || '').trim();
-  const firstAppt = apptsInBag[0];
-  const rawAddress = apptBundled
-    ? firstAppt?.address || ''
-    : String(formData.get('address') || '').trim();
-  const visitZone = apptBundled
-    ? firstAppt?.zoneLabel || ''
-    : String(formData.get('visitZone') || '').trim();
-  const pickupIso = apptBundled
-    ? firstAppt?.dateIso || ''
-    : String(formData.get('pickupDate') || '').trim();
-  const matchedCity =
-    ['Punta Cana', 'Bávaro', 'Friusa', 'Verón', 'Higüey', 'La Romana', 'Santo Domingo', 'Santiago'].find((c) =>
-      rawAddress.toLowerCase().includes(c.toLowerCase())
-    ) || '';
-  const deliveryInfo = apptBundled
-    ? getCheckoutApptSummaryText()
-    : deliveryType === 'envio'
-      ? t('checkout.recapEnvio', { addr: rawAddress })
-      : visitZone
-        ? t('checkout.recapPickupZone', { zone: visitZone, date: formatDisplayDateFromIso(pickupIso) })
-        : t('checkout.recapPickup', { date: formatDisplayDateFromIso(pickupIso) });
+    const customerName = String(formData.get('name') || '').trim();
+    const customerPhone = String(formData.get('phone') || '').trim();
+    const customerEmail = String(formData.get('email') || '').trim();
+    const firstAppt = apptsInBag[0];
+    const rawAddress = apptBundled
+      ? firstAppt?.address || ''
+      : String(formData.get('address') || '').trim();
+    const visitZone = apptBundled
+      ? firstAppt?.zoneLabel || ''
+      : String(formData.get('visitZone') || '').trim();
+    const pickupIso = apptBundled
+      ? firstAppt?.dateIso || ''
+      : String(formData.get('pickupDate') || '').trim();
+    const matchedCity =
+      ['Uvero Alto', 'Punta Cana', 'Bávaro', 'Friusa', 'Verón', 'Higüey', 'La Romana', 'Santo Domingo', 'Santiago'].find((c) =>
+        rawAddress.toLowerCase().includes(c.toLowerCase())
+      ) || '';
+    const deliveryInfo = apptBundled
+      ? getCheckoutApptSummaryText()
+      : deliveryType === 'envio'
+        ? t('checkout.recapEnvio', { addr: rawAddress })
+        : visitZone
+          ? t('checkout.recapPickupZone', { zone: visitZone, date: formatDisplayDateFromIso(pickupIso) })
+          : t('checkout.recapPickup', { date: formatDisplayDateFromIso(pickupIso) });
 
-  saveGuestProfile({
-    name: customerName,
-    phone: customerPhone,
-    email: customerEmail,
-    address: rawAddress,
-    zone: deliveryType === 'envio' ? matchedCity : visitZone,
-  });
+    saveGuestProfile({
+      name: customerName,
+      phone: customerPhone,
+      email: customerEmail,
+      address: rawAddress,
+      zone: deliveryType === 'envio' ? matchedCity : visitZone,
+    });
 
-  const code = generateMaisonCode('AMT');
-  const nowIso = new Date().toISOString();
-  const itemsSnapshot = state.bag.map((i) => ({ ...getLocalizedBagItemDisplay(i) }));
-  const hasReserve = itemsSnapshot.some((i) => i.mode === 'reserva' || i.kind === 'appointment');
-  const orderTypeLabel = hasReserve ? t('checkout.orderTypeReserve') : t('checkout.orderTypeBuy');
+    const code = generateMaisonCode('AMT');
+    const nowIso = new Date().toISOString();
+    const itemsSnapshot = state.bag.map((i) => ({ ...getLocalizedBagItemDisplay(i) }));
+    const hasReserve = itemsSnapshot.some((i) => i.mode === 'reserva' || i.kind === 'appointment');
+    const orderTypeLabel = hasReserve ? t('checkout.orderTypeReserve') : t('checkout.orderTypeBuy');
 
-  const record = {
-    id: code,
-    kind: 'order',
-    typeLabel: orderTypeLabel,
-    hasReserve,
-    bundleWithAppointment: totals.hasProducts && totals.hasAppointments && state.deliverWithAppointment,
-    deliveryType,
-    address: deliveryType === 'envio' || deliveryType === 'appointment_bundle' ? rawAddress : '',
-    visitZone: deliveryType === 'showroom' || deliveryType === 'appointment_bundle' ? visitZone : '',
-    city: deliveryType === 'envio' ? matchedCity : visitZone || 'Punta Cana / Zona Este',
-    isoDate: deliveryType === 'showroom' || deliveryType === 'appointment_bundle' ? pickupIso : '',
-    paymentMethodKey: payKey,
-    createdAtIso: nowIso,
-    createdAt: formatCreatedDateFromIso(nowIso),
-    customerName,
-    customerPhone,
-    customerEmail,
-    deliveryInfo,
-    paymentMethod,
-    totals,
-    items: itemsSnapshot,
-  };
+    const record = {
+      id: code,
+      kind: 'order',
+      typeLabel: orderTypeLabel,
+      hasReserve,
+      bundleWithAppointment: totals.hasProducts && totals.hasAppointments && state.deliverWithAppointment,
+      deliveryType,
+      address: deliveryType === 'envio' || deliveryType === 'appointment_bundle' ? rawAddress : '',
+      visitZone: deliveryType === 'showroom' || deliveryType === 'appointment_bundle' ? visitZone : '',
+      city: deliveryType === 'envio' ? matchedCity : visitZone || 'Uvero Alto / Zona Este',
+      isoDate: deliveryType === 'showroom' || deliveryType === 'appointment_bundle' ? pickupIso : '',
+      paymentMethodKey: payKey,
+      paymentStatus: 'proof_uploaded',
+      bankId,
+      bankName,
+      transferReference,
+      receiptProof: receiptProofSnapshot,
+      createdAtIso: nowIso,
+      createdAt: formatCreatedDateFromIso(nowIso),
+      customerName,
+      customerPhone,
+      customerEmail,
+      deliveryInfo,
+      paymentMethod,
+      totals,
+      items: itemsSnapshot,
+    };
 
-  if (window.MaisonPayments?.createSession) {
-    await window.MaisonPayments.createSession(payKey, record);
-  }
-
-  // Bloquear cada cita y su traslado en el calendario maestro compartido
-  if (window.MaisonBooking && apptsInBag.length > 0) {
-    for (const appt of itemsSnapshot.filter((i) => i.kind === 'appointment')) {
-      window.MaisonBooking.reserveBooking({
-        orderId: code,
-        house: appt.house,
-        serviceId: appt.serviceId,
-        serviceName: appt.name,
-        dateIso: appt.dateIso,
-        zoneId: appt.zoneId,
-        address: appt.address || rawAddress,
-        customerName,
-        customerPhone,
-        startMin: appt.startMin,
-        durationMin: appt.durationMin || 60,
-        travelMin: appt.travelMin,
-        prepCleanMin: appt.prepCleanMin || window.MaisonBooking.DEFAULT_PREP_MIN,
-      });
+    if (window.MaisonPayments?.createSession) {
+      await window.MaisonPayments.createSession(payKey, record);
     }
+
+    // Bloquear cada cita y su traslado en el calendario maestro compartido
+    if (window.MaisonBooking && apptsInBag.length > 0) {
+      for (const appt of itemsSnapshot.filter((i) => i.kind === 'appointment')) {
+        window.MaisonBooking.reserveBooking({
+          orderId: code,
+          house: appt.house,
+          serviceId: appt.serviceId,
+          serviceName: appt.name,
+          dateIso: appt.dateIso,
+          zoneId: appt.zoneId,
+          address: appt.address || rawAddress,
+          customerName,
+          customerPhone,
+          startMin: appt.startMin,
+          durationMin: appt.durationMin || 60,
+          travelMin: appt.travelMin,
+          prepCleanMin: appt.prepCleanMin || window.MaisonBooking.DEFAULT_PREP_MIN,
+          isNight: Boolean(appt.isNight),
+          nightSurchargeUsd: Number(appt.nightSurchargeUsd) || 0,
+        });
+      }
+    }
+
+    state.activeReceiptRecord = record;
+    state.orders.unshift(record);
+    saveOrdersSafe(state.orders);
+
+    renderCheckoutReceipt(record);
+
+    state.bag = [];
+    state.checkoutProof = null;
+    state.checkoutTransferRef = '';
+    persistBag();
+    renderBag();
+    updateOrdersBadge();
+
+    form.reset();
+    document.getElementById('checkout-wizard').hidden = true;
+    document.getElementById('checkout-receipt').hidden = false;
+    const receiptH3 = document.querySelector('#checkout-receipt h3');
+    if (receiptH3) {
+      receiptH3.setAttribute('tabindex', '-1');
+      receiptH3.focus({ preventScroll: true });
+    }
+    showToast(t('toast.certificateIssued', { code }));
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
   }
-
-  state.activeReceiptRecord = record;
-  state.orders.unshift(record);
-  saveJson(STORAGE_KEYS.orders, state.orders);
-
-  renderCheckoutReceipt(record);
-
-  state.bag = [];
-  persistBag();
-  renderBag();
-  updateOrdersBadge();
-
-  form.reset();
-  document.getElementById('checkout-wizard').hidden = true;
-  document.getElementById('checkout-receipt').hidden = false;
-  const receiptH3 = document.querySelector('#checkout-receipt h3');
-  if (receiptH3) {
-    receiptH3.setAttribute('tabindex', '-1');
-    receiptH3.focus({ preventScroll: true });
-  }
-  showToast(t('toast.certificateIssued', { code }));
 }
 
 /* ==========================================================================
@@ -3618,7 +4029,7 @@ function renderOrdersHistory() {
               : entry.typeLabel;
 
           const deliveryDisp = resolveOrderDeliveryDisplay(entry);
-          const paymentDisp = getCheckoutPaymentLabel(entry.paymentMethodKey, entry.paymentMethod);
+          const paymentDisp = getCheckoutPaymentLabel(entry.paymentMethodKey, entry.paymentMethod, entry.bankName);
           const createdDisp = entry.createdAtIso ? formatCreatedDateFromIso(entry.createdAtIso) : entry.createdAt || '';
           const metaLine = [
             deliveryDisp,
@@ -3632,6 +4043,23 @@ function renderOrdersHistory() {
             entry.totals.balanceDop !== undefined && entry.totals.balanceDop !== null
               ? entry.totals.balanceDop
               : calcDopBalance(entry.totals.totalValue, entry.totals.dueToday);
+          const proofHtml = entry.receiptProof
+            ? `
+              <div class="order-proof-row">
+                ${
+                  entry.receiptProof.dataUrl
+                    ? `<img class="order-proof-thumb" src="${escapeHtml(entry.receiptProof.dataUrl)}" alt="${escapeHtml(entry.receiptProof.name || '')}">`
+                    : ''
+                }
+                <div style="display:flex; flex-direction:column; gap:0.2rem; min-width:0;">
+                  <span class="order-proof-badge">✓ ${escapeHtml(t('orders.proofAttachedBadge'))}</span>
+                  <span style="font-size:0.74rem; color:var(--ink-secondary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                    ${escapeHtml(entry.receiptProof.name || '')}${entry.transferReference ? ` · Ref: ${escapeHtml(entry.transferReference)}` : ''}
+                  </span>
+                </div>
+              </div>
+            `
+            : '';
 
           return `
             <article class="order-history-card">
@@ -3662,6 +4090,7 @@ function renderOrdersHistory() {
                     : ''
                 }
               </p>
+              ${proofHtml}
             </article>
           `;
         })
@@ -4170,7 +4599,7 @@ function reRenderDynamicViews() {
       renderCheckoutReceipt(state.activeReceiptRecord);
     } else {
       refreshCheckoutSummaryStrip();
-      renderCheckoutPaymentOptions();
+      renderCheckoutTransferStep();
       renderCheckoutPickupQuickDates();
       syncDeliveryFields();
       goToCheckoutStep(state.checkoutStep);
@@ -4180,7 +4609,6 @@ function reRenderDynamicViews() {
     openArticle(state.activeArticleId, { preserveScroll: true, focusTitle: false });
   }
   syncAllRoyalDatePickers();
-  syncActiveChapterWhisperLabel(false);
 }
 
 function applyLanguage(lang, announce = false) {
@@ -4207,163 +4635,16 @@ function applyCurrencyPrimary(currency, announce = false) {
 }
 
 /* ==========================================================================
-   Encabezado flotante, Hilo Editorial de Capítulos y Revelado al Deslizar
+   Encabezado flotante, Scrollspy de Pelucas y Revelado al Deslizar
    ========================================================================== */
-const MAISON_CHAPTERS = [
-  { id: 'top', roman: 'I', key: 'nav.ch1' },
-  { id: 'coleccion', roman: 'II', key: 'nav.ch2' },
-  { id: 'experiencia', roman: 'III', key: 'nav.ch3' },
-  { id: 'diario', roman: 'IV', key: 'nav.ch4' },
-  { id: 'empaque', roman: 'V', key: 'nav.ch5' },
-  { id: 'cuidados', roman: 'VI', key: 'nav.ch6' },
-  { id: 'cobertura', roman: 'VII', key: 'nav.ch7' },
-];
-
-let activeChapterId = 'top';
-
-function syncActiveChapterWhisperLabel(shouldAnimate = false) {
-  const ch = MAISON_CHAPTERS.find((c) => c.id === activeChapterId) || MAISON_CHAPTERS[0];
-  const romanEl = document.getElementById('chapter-whisper-roman');
-  const titleEl = document.getElementById('chapter-whisper-title');
-  const triggerEl = document.getElementById('chapter-whisper-trigger');
-  if (romanEl) romanEl.textContent = ch.roman;
-  if (titleEl) titleEl.textContent = t(ch.key);
-  if (shouldAnimate && triggerEl) {
-    triggerEl.classList.remove('is-chapter-swap');
-    requestAnimationFrame(() => {
-      triggerEl.classList.add('is-chapter-swap');
-    });
-  }
-}
-
 function initScrollNavigation() {
   const header = document.getElementById('maison-header');
-  const whisperBar = document.getElementById('chapter-whisper');
-  const whisperTrigger = document.getElementById('chapter-whisper-trigger');
-  const jumpPopover = document.getElementById('chapter-jump-popover');
-  const progressEl = document.getElementById('chapter-whisper-progress');
-  const whisperLinks = [...document.querySelectorAll('.chapter-whisper__link, .chapter-jump__link')];
-  const dockLinks = [...document.querySelectorAll('.atelier-dock__link[data-dock-chapter]')];
-  const sections = MAISON_CHAPTERS.map((c) => document.getElementById(c.id)).filter(Boolean);
-
-  const supportsNativeScrollProgress = Boolean(window.CSS?.supports?.('animation-timeline', 'scroll()'));
-  let popoverFallbackOpen = false;
-
-  const closeChapterPopover = () => {
-    if (!jumpPopover) return;
-    const isOpen =
-      jumpPopover.matches?.(':popover-open') || jumpPopover.classList.contains('is-open') || popoverFallbackOpen;
-    if (!isOpen) return;
-    if (supportsPopoverNativeOrPolyfill(jumpPopover)) {
-      try {
-        jumpPopover.hidePopover();
-      } catch {
-        jumpPopover.classList.remove('is-open');
-      }
-    } else {
-      jumpPopover.classList.remove('is-open');
-    }
-    popoverFallbackOpen = false;
-    whisperTrigger?.setAttribute('aria-expanded', 'false');
-  };
-
-  if (jumpPopover && whisperTrigger) {
-    jumpPopover.addEventListener('toggle', (event) => {
-      const isOpen = event.newState === 'open';
-      popoverFallbackOpen = isOpen;
-      whisperTrigger.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    whisperTrigger.addEventListener('click', () => {
-      if (supportsPopoverNativeOrPolyfill(jumpPopover)) return;
-      const willOpen = !popoverFallbackOpen;
-      if (willOpen) {
-        popoverFallbackOpen = true;
-        jumpPopover.classList.add('is-open');
-        whisperTrigger.setAttribute('aria-expanded', 'true');
-      } else {
-        closeChapterPopover();
-      }
-    });
-
-    jumpPopover.querySelectorAll('.chapter-jump__link').forEach((link) => {
-      link.addEventListener('click', () => closeChapterPopover());
-    });
-
-    window.matchMedia?.('(min-width: 960px)')?.addEventListener?.('change', (mq) => {
-      if (mq.matches) closeChapterPopover();
-    });
-
-    document.addEventListener('click', (e) => {
-      if (supportsPopoverNativeOrPolyfill(jumpPopover) || !popoverFallbackOpen) return;
-      if (!jumpPopover.contains(e.target) && !whisperTrigger.contains(e.target)) {
-        closeChapterPopover();
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && popoverFallbackOpen) {
-        closeChapterPopover();
-        whisperTrigger.focus();
-      }
-    });
-  }
 
   let rafPending = false;
   const updateScrollState = () => {
     rafPending = false;
     const scrollY = window.scrollY || window.pageYOffset || 0;
     if (header) header.classList.toggle('is-scrolled', scrollY > 24);
-
-    const isHairActive = state.activeHouse === 'hair';
-    const showWhisper = isHairActive && scrollY > 180;
-    if (whisperBar) {
-      whisperBar.classList.toggle('is-visible', showWhisper);
-      whisperBar.setAttribute('aria-hidden', String(!showWhisper));
-      if (!showWhisper) closeChapterPopover();
-    }
-
-    if (!supportsNativeScrollProgress && progressEl) {
-      const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const ratio = Math.min(1, Math.max(0, scrollY / scrollable));
-      progressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
-    }
-
-    if (!sections.length) return;
-    let nextId = sections[0].id;
-    if (scrollY < 160) {
-      nextId = 'top';
-    } else if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 48) {
-      nextId = sections[sections.length - 1].id;
-    } else {
-      const headerBottom = header ? header.getBoundingClientRect().bottom : 78;
-      const threshold = headerBottom + window.innerHeight * 0.26;
-      for (const sec of sections) {
-        if (sec.getBoundingClientRect().top <= threshold) {
-          nextId = sec.id;
-        }
-      }
-    }
-
-    const chapterChanged = nextId !== activeChapterId;
-    activeChapterId = nextId;
-    whisperLinks.forEach((link) => {
-      if (link.dataset.chapter === activeChapterId) {
-        link.setAttribute('aria-current', 'location');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-    });
-    dockLinks.forEach((link) => {
-      if (link.dataset.dockChapter === activeChapterId) {
-        link.setAttribute('aria-current', 'true');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-    });
-    if (chapterChanged) {
-      syncActiveChapterWhisperLabel(showWhisper);
-    }
   };
 
   const scheduleScrollUpdate = () => {
@@ -4373,9 +4654,50 @@ function initScrollNavigation() {
   };
 
   updateScrollState();
-  syncActiveChapterWhisperLabel(false);
   window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
   window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
+
+  // MWG scrollspy for .hair-subnav inside #/hair
+  const hairSubnavLinks = [...document.querySelectorAll('.hair-subnav a')];
+  if (hairSubnavLinks.length > 0) {
+    if (CSS.supports('scroll-target-group: auto')) {
+      const syncHairSubnavAria = () => {
+        const currentLink = document.querySelector('.hair-subnav a:target-current');
+        hairSubnavLinks.forEach((link) => {
+          if (link === currentLink) {
+            link.setAttribute('aria-current', 'true');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      };
+      syncHairSubnavAria();
+      document.addEventListener('scrollend', syncHairSubnavAria, { passive: true });
+    } else if ('IntersectionObserver' in window) {
+      const subTargets = hairSubnavLinks
+        .map((l) => document.getElementById((l.getAttribute('href') || '').slice(1)))
+        .filter(Boolean);
+      const subObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.getAttribute('id');
+            hairSubnavLinks.forEach((link) => {
+              const isActive = link.getAttribute('href') === `#${id}`;
+              link.classList.toggle('target-current', isActive);
+              if (isActive) {
+                link.setAttribute('aria-current', 'true');
+              } else {
+                link.removeAttribute('aria-current');
+              }
+            });
+          });
+        },
+        { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
+      );
+      subTargets.forEach((sec) => subObserver.observe(sec));
+    }
+  }
 
   // Respaldo de revelado suave para navegadores sin animation-timeline: view()
   if (
@@ -4401,10 +4723,19 @@ function initScrollNavigation() {
 }
 
 /* ==========================================================================
-   Maison Amatista — Enrutador SPA de 4 Casas, Catálogos y Agenda Maestra
+   Maison Amatista — Enrutador SPA Multi-Servicio + Diario
    ========================================================================== */
-const VALID_HOUSES = ['maison', 'hair', 'lashes', 'nails', 'massage', 'cosmetics'];
-const HAIR_CHAPTER_IDS = new Set(['top', 'coleccion', 'experiencia', 'diario', 'empaque', 'cuidados', 'cobertura']);
+const VALID_HOUSES = ['maison', 'massage', 'lashes', 'nails', 'hair', 'cosmetics', 'diario'];
+const SECTION_HOUSE_MAP = {
+  'como-funciona': 'maison',
+  cobertura: 'maison',
+  top: 'hair',
+  coleccion: 'hair',
+  experiencia: 'hair',
+  empaque: 'hair',
+  cuidados: 'hair',
+  diario: 'diario',
+};
 
 function resolveHouseFromHash(hash = window.location.hash) {
   const raw = String(hash || '').replace(/^#/, '');
@@ -4417,8 +4748,11 @@ function resolveHouseFromHash(hash = window.location.hash) {
       return { house: seg, scrollToId: null };
     }
   }
-  if (HAIR_CHAPTER_IDS.has(raw)) {
-    return { house: 'hair', scrollToId: raw };
+  if (raw === 'diario') {
+    return { house: 'diario', scrollToId: null };
+  }
+  if (Object.hasOwn(SECTION_HOUSE_MAP, raw)) {
+    return { house: SECTION_HOUSE_MAP[raw], scrollToId: raw };
   }
   return { house: 'maison', scrollToId: null };
 }
@@ -4431,6 +4765,8 @@ function syncHouseNavCurrent(targetHouse) {
       el.removeAttribute('aria-current');
     }
   });
+  const activeTab = document.querySelector('#maison-house-bar .house-tab[aria-current="page"]');
+  activeTab?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' });
 }
 
 async function navigateToHouse(houseId, { scrollToId = null, updateHash = true, focusHeading = true } = {}) {
@@ -4444,12 +4780,6 @@ async function navigateToHouse(houseId, { scrollToId = null, updateHash = true, 
       view.hidden = view.dataset.view !== target;
     });
     syncHouseNavCurrent(target);
-
-    const whisperBar = document.getElementById('chapter-whisper');
-    if (whisperBar && target !== 'hair') {
-      whisperBar.classList.remove('is-visible');
-      whisperBar.setAttribute('aria-hidden', 'true');
-    }
   };
 
   const canTransition =
@@ -4480,13 +4810,15 @@ async function navigateToHouse(houseId, { scrollToId = null, updateHash = true, 
     }
   }
 
-  if (target === 'hair') {
-    window.dispatchEvent(new Event('scroll'));
-  }
-
   if (scrollToId) {
     requestAnimationFrame(() => {
-      document.getElementById(scrollToId)?.scrollIntoView({ behavior: 'smooth' });
+      const targetEl = document.getElementById(scrollToId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth' });
+        if (targetEl.hasAttribute('tabindex')) {
+          targetEl.focus({ preventScroll: true });
+        }
+      }
     });
   } else if (changedHouse) {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -4800,7 +5132,7 @@ function renderServiceBookingModal() {
   }
 
   const quickDates = getUpcomingOpenDates(5);
-  if (!state.booking.dateIso || booking.isSunday(state.booking.dateIso)) {
+  if (!state.booking.dateIso || booking.isClosedDate(state.booking.dateIso)) {
     state.booking.dateIso = quickDates[0]?.iso || '';
   }
 
@@ -4822,6 +5154,14 @@ function renderServiceBookingModal() {
     }
   }
 
+  const scheduleInfo = booking.getScheduleForDate(state.booking.dateIso);
+  const scheduleNote = document.getElementById('booking-schedule-note');
+  if (scheduleNote) {
+    const baseNote = scheduleInfo.isWeekend ? t('booking.scheduleNoteWeekend') : t('booking.scheduleNoteWeekday');
+    const nightNote = service.house === 'massage' ? t('booking.scheduleNoteNightSuffix') : '';
+    scheduleNote.textContent = `${baseNote}${nightNote}`;
+  }
+
   const slotsGrid = document.getElementById('booking-slots-grid');
   if (slotsGrid) {
     const slots = booking.getAvailableSlots({
@@ -4830,6 +5170,7 @@ function renderServiceBookingModal() {
       zoneId: zone.id,
       prepCleanMin: service.prepAndCleanMin || booking.DEFAULT_PREP_MIN,
       pendingBagItems: state.bag,
+      house: service.house,
     });
 
     if (slots.length === 0) {
@@ -4839,13 +5180,33 @@ function renderServiceBookingModal() {
       const stillValid = slots.some((s) => s.startMin === state.booking.startMin && s.available);
       if (!stillValid) state.booking.startMin = null;
 
-      slotsGrid.innerHTML = slots
-        .map((s) => {
-          const isSelected = s.available && s.startMin === state.booking.startMin;
-          const label = s.available ? s.label : `${s.label} · ${t('booking.slotsBusy')}`;
-          return `<button type="button" class="slot-btn" data-booking-slot="${s.startMin}" aria-pressed="${isSelected}"${s.available ? '' : ' disabled'}>${escapeHtml(label)}</button>`;
-        })
-        .join('');
+      const daySlots = slots.filter((s) => !s.isNight);
+      const nightSlots = slots.filter((s) => s.isNight);
+      const renderSlotBtn = (s) => {
+        const isSelected = s.available && s.startMin === state.booking.startMin;
+        const nightClass = s.isNight ? ' slot-btn--night' : '';
+        const tagHtml = !s.available
+          ? `<span class="slot-btn__tag">${escapeHtml(t('booking.slotsBusy'))}</span>`
+          : s.nightApplies
+            ? `<span class="slot-btn__tag">${escapeHtml(t('booking.nightTagShort'))}</span>`
+            : '';
+        return `<button type="button" class="slot-btn${nightClass}" data-booking-slot="${s.startMin}" aria-pressed="${isSelected}"${s.available ? '' : ' disabled'}><span>${escapeHtml(s.label)}</span>${tagHtml}</button>`;
+      };
+
+      const parts = [];
+      if (daySlots.length > 0) {
+        parts.push(`<div class="booking-slots-heading">${escapeHtml(t('booking.slotsDayHeading'))}</div>`);
+        parts.push(...daySlots.map(renderSlotBtn));
+      }
+      if (nightSlots.length > 0) {
+        const nightHeadingKey =
+          service.house === 'massage' ? 'booking.slotsNightMassageHeading' : 'booking.slotsNightHeading';
+        parts.push(
+          `<div class="booking-slots-heading booking-slots-heading--night">🌙 ${escapeHtml(t(nightHeadingKey))}</div>`
+        );
+        parts.push(...nightSlots.map(renderSlotBtn));
+      }
+      slotsGrid.innerHTML = parts.join('');
     }
   }
 
@@ -4889,17 +5250,29 @@ function renderServiceBookingModal() {
     }
   }
 
-  const serviceTotal = Number(option.priceUsd) || 0;
+  const baseServicePrice = Number(option.priceUsd) || 0;
+  const nightSurchargeUsd =
+    typeof state.booking.startMin === 'number'
+      ? booking.computeNightSurcharge(baseServicePrice, state.booking.startMin, service.house)
+      : 0;
+  const effectiveServiceTotal = baseServicePrice + nightSurchargeUsd;
   const travelFee = Number(zone.travelFeeUsd) || 0;
-  const combinedTotal = serviceTotal + travelFee;
-  const deposit = calcDeposit(serviceTotal) + (travelFee > 0 ? calcDeposit(travelFee) : 0);
+  const combinedTotal = effectiveServiceTotal + travelFee;
+  const deposit = calcDeposit(effectiveServiceTotal) + (travelFee > 0 ? calcDeposit(travelFee) : 0);
   const balance = calcBalance(combinedTotal, deposit);
 
-  document.getElementById('booking-service-price').textContent = formatPrice(serviceTotal);
+  document.getElementById('booking-service-price').textContent = formatPrice(baseServicePrice);
+  const nightRow = document.getElementById('booking-night-row');
+  const nightPriceEl = document.getElementById('booking-night-price');
+  if (nightRow && nightPriceEl) {
+    nightRow.hidden = nightSurchargeUsd <= 0;
+    nightPriceEl.textContent = `+${formatPrice(nightSurchargeUsd)}`;
+  }
   document.getElementById('booking-travel-label').textContent = t('booking.travelLabel', { zone: zone.label });
   document.getElementById('booking-travel-price').textContent =
     travelFee > 0 ? formatPrice(travelFee) : t('bag.travelIncluded');
-  document.getElementById('booking-balance-price').textContent = formatPrice(balance);
+  const balanceDop = calcDopBalance(combinedTotal, deposit);
+  document.getElementById('booking-balance-price').textContent = formatPrice(balance, balanceDop);
   document.getElementById('booking-deposit-price').textContent = formatPrice(deposit);
 }
 
@@ -4915,7 +5288,7 @@ function openServiceBookingModal(serviceId = 'massage-relax', durationMin = null
   state.booking.serviceId = svc.id;
   state.booking.durationMin = opts.some((o) => o.min === desiredDur) ? desiredDur : opts[0].min;
   state.booking.startMin = null;
-  if (!state.booking.dateIso || window.MaisonBooking?.isSunday?.(state.booking.dateIso)) {
+  if (!state.booking.dateIso || window.MaisonBooking?.isClosedDate?.(state.booking.dateIso)) {
     state.booking.dateIso = getUpcomingOpenDates(5)[0]?.iso || '';
   }
   const guest = getGuestProfile();
@@ -4951,7 +5324,7 @@ async function handleServiceBookingSubmit(event) {
   if (notesInput) state.booking.intakeNotes = notesInput.value.trim();
 
   let valid = true;
-  if (!dateIso || booking.isSunday(dateIso)) {
+  if (!dateIso || booking.isClosedDate(dateIso)) {
     const err = document.getElementById('booking-date-error');
     if (err) {
       err.textContent = t('booking.noSlots');
@@ -4969,6 +5342,7 @@ async function handleServiceBookingSubmit(event) {
       zoneId: zone.id,
       prepCleanMin: service.prepAndCleanMin || booking.DEFAULT_PREP_MIN,
       pendingBagItems: state.bag,
+      house: service.house,
     })
   ) {
     const err = document.getElementById('booking-slot-error');
@@ -4999,6 +5373,9 @@ async function handleServiceBookingSubmit(event) {
     prepCleanMin: service.prepAndCleanMin || booking.DEFAULT_PREP_MIN,
   });
 
+  const basePriceUsd = Number(option.priceUsd) || 0;
+  const isNight = booking.isNightSlot(win.startMin);
+  const nightSurchargeUsd = booking.computeNightSurcharge(basePriceUsd, win.startMin, service.house);
   const serviceName = catalog.getLocalized(service.name, state.lang);
   const key = `appt|${service.id}|${dateIso}|${state.booking.startMin}|${zone.id}`;
   state.bag.push({
@@ -5009,13 +5386,16 @@ async function handleServiceBookingSubmit(event) {
     serviceName,
     name: serviceName,
     image: service.image,
-    unitPrice: Number(option.priceUsd) || 0,
+    basePriceUsd,
+    nightSurchargeUsd,
+    isNight,
+    unitPrice: basePriceUsd + nightSurchargeUsd,
     mode: 'reserva',
     durationMin: option.min,
     zoneId: zone.id,
     zoneLabel: zone.label,
     travelFeeUsd: Number(zone.travelFeeUsd) || 0,
-    travelMin: Number(zone.travelMin) || 30,
+    travelMin: Number(zone.travelMin) || 15,
     prepCleanMin: service.prepAndCleanMin || booking.DEFAULT_PREP_MIN,
     dateIso,
     startMin: win.startMin,
@@ -5097,6 +5477,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const targetHouse = houseLink.dataset.houseLink;
       const salonDialog = document.getElementById('salon-menu-dialog');
       if (salonDialog?.open) closeTopLayer(salonDialog);
+      document.getElementById('atelier-prefs-popover')?.hidePopover?.();
       navigateToHouse(targetHouse, { updateHash: true, focusHeading: true });
       return;
     }
@@ -5104,6 +5485,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const openBookingBtn = e.target.closest('[data-open-booking]');
     if (openBookingBtn) {
       e.preventDefault();
+      const salonDialog = document.getElementById('salon-menu-dialog');
+      if (salonDialog?.open) closeTopLayer(salonDialog);
       const svcId = openBookingBtn.dataset.openBooking || 'massage-relax';
       const dur = openBookingBtn.dataset.bookingDuration || null;
       openServiceBookingModal(svcId, dur);
@@ -5114,11 +5497,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (anchorLink) {
       const hrefVal = anchorLink.getAttribute('href') || '';
       const rawId = hrefVal.slice(1);
-      if (HAIR_CHAPTER_IDS.has(rawId)) {
+      if (Object.hasOwn(SECTION_HOUSE_MAP, rawId)) {
         e.preventDefault();
         const salonDialog = document.getElementById('salon-menu-dialog');
         if (salonDialog?.open) closeTopLayer(salonDialog);
-        navigateToHouse('hair', { scrollToId: rawId, updateHash: true, focusHeading: false });
+        navigateToHouse(SECTION_HOUSE_MAP[rawId], {
+          scrollToId: rawId === 'diario' ? null : rawId,
+          updateHash: true,
+          focusHeading: rawId === 'diario',
+        });
       }
     }
   });
@@ -5135,10 +5522,10 @@ document.addEventListener('DOMContentLoaded', () => {
   [salonMenuDialog, productDialog, bagDialog, checkoutDialog, ordersDialog, articleDialog, serviceBookingDialog].forEach(wireDialogBehavior);
   window.AmatistaKuromiGame?.init();
 
-  // Acciones del Maison Hub, Dock móvil y vistas de las 4 casas
+  // Acciones del Maison Hub, Dock móvil y vistas de las 5 casas + Diario
   document.getElementById('hub-open-booking-btn')?.addEventListener('click', () => openServiceBookingModal('massage-relax'));
   document.getElementById('hub-open-journal-btn')?.addEventListener('click', () => {
-    navigateToHouse('hair', { scrollToId: 'diario', updateHash: true, focusHeading: false });
+    navigateToHouse('diario', { updateHash: true, focusHeading: true });
   });
   document.getElementById('dock-open-booking-btn')?.addEventListener('click', () => openServiceBookingModal('massage-relax'));
 
@@ -5852,6 +6239,78 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
     showToast(t('toast.chkAutofilled'));
+  });
+
+  // Accessible --copy Invoker Command delegation
+  initCopyCommandDelegation();
+
+  // Multi-bank transfer selector & mandatory receipt screenshot upload
+  document.getElementById('chk-bank-selector')?.addEventListener('change', (e) => {
+    const radio = e.target.closest('input[name="bankId"]');
+    if (!radio) return;
+    state.checkoutBankId = radio.value;
+    renderBankDetailsCard();
+  });
+
+  const handleReceiptFileSelection = async (file) => {
+    if (!file) return;
+    try {
+      const processed = await compressReceiptImage(file);
+      state.checkoutProof = processed;
+      renderProofPreview();
+    } catch (err) {
+      const code = err?.message || '';
+      if (code === 'INVALID_TYPE') {
+        setProofError(t('checkout.proofInvalidTypeError'));
+      } else if (code === 'TOO_LARGE') {
+        setProofError(t('checkout.proofTooLargeError'));
+      } else {
+        setProofError(t('checkout.proofRequiredError'));
+      }
+      const fileInput = document.getElementById('chk-receipt-file');
+      if (fileInput) fileInput.value = '';
+    }
+  };
+
+  document.getElementById('chk-receipt-file')?.addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (file) handleReceiptFileSelection(file);
+  });
+
+  const proofDropzone = document.getElementById('chk-proof-dropzone');
+  if (proofDropzone) {
+    ['dragenter', 'dragover'].forEach((evt) => {
+      proofDropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        proofDropzone.classList.add('is-dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach((evt) => {
+      proofDropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        proofDropzone.classList.remove('is-dragover');
+      });
+    });
+    proofDropzone.addEventListener('drop', (e) => {
+      const file = e.dataTransfer?.files?.[0];
+      if (file) handleReceiptFileSelection(file);
+    });
+  }
+
+  document.getElementById('chk-proof-change-btn')?.addEventListener('click', () => {
+    document.getElementById('chk-receipt-file')?.click();
+  });
+
+  document.getElementById('chk-proof-remove-btn')?.addEventListener('click', () => {
+    state.checkoutProof = null;
+    const fileInput = document.getElementById('chk-receipt-file');
+    if (fileInput) fileInput.value = '';
+    renderProofPreview();
+    document.getElementById('chk-proof-dropzone')?.focus({ preventScroll: true });
+  });
+
+  document.getElementById('chk-transfer-ref')?.addEventListener('input', (e) => {
+    state.checkoutTransferRef = e.target.value;
   });
 
   document.getElementById('checkout-form')?.addEventListener('submit', handleCheckoutSubmit);

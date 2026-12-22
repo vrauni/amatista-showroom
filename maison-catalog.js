@@ -3,28 +3,28 @@
 
   const HOUSES = [
     {
-      id: 'hair',
-      route: '#/hair',
+      id: 'massage',
+      route: '#/massage',
       roman: 'I',
-      name: 'Hair',
-      label: { es: 'Hair · Pelucas', en: 'Hair · Wigs' },
+      name: { es: 'Masajes', en: 'Massage' },
+      label: { es: 'Masajes · Spa', en: 'Massage · Spa' },
       subtitle: {
-        es: 'Pelucas HD Lace y extensiones 100% cabello humano virgen.',
-        en: 'HD Lace wigs & 100% virgin human hair extensions.',
+        es: 'Rituales terapéuticos y descanso privado en tu hogar, incluso en horario nocturno.',
+        en: 'Therapeutic rituals & private spa care at home, including evening & night hours.',
       },
       policy: {
-        es: 'Compra 100% o reserva 30%',
-        en: 'Full purchase or 30% hold',
+        es: 'A domicilio · Depósito 30%',
+        en: 'At-home · 30% deposit',
       },
-      cta: { es: 'Entrar a Hair', en: 'Enter Hair' },
-      image: 'assets/hero-editorial.jpg',
+      cta: { es: 'Ver Masajes', en: 'Explore Massage' },
+      image: 'assets/house-massage.jpg',
     },
     {
       id: 'lashes',
       route: '#/lashes',
       roman: 'II',
-      name: 'Lashes',
-      label: { es: 'Lashes · Pestañas', en: 'Lashes' },
+      name: { es: 'Pestañas', en: 'Lashes' },
+      label: { es: 'Pestañas de Seda', en: 'Silk Lashes' },
       subtitle: {
         es: 'Extensiones de seda y lifting natural a domicilio.',
         en: 'Silk lash extensions & natural lift at home.',
@@ -33,15 +33,15 @@
         es: 'A domicilio · Depósito 30%',
         en: 'At-home · 30% deposit',
       },
-      cta: { es: 'Entrar a Lashes', en: 'Enter Lashes' },
+      cta: { es: 'Ver Pestañas', en: 'Explore Lashes' },
       image: 'assets/house-lashes.jpg',
     },
     {
       id: 'nails',
       route: '#/nails',
       roman: 'III',
-      name: 'Nails',
-      label: { es: 'Nails · Uñas', en: 'Nails' },
+      name: { es: 'Uñas', en: 'Nails' },
+      label: { es: 'Uñas y Pedicura Spa', en: 'Nails & Spa Pedicure' },
       subtitle: {
         es: 'Manicura rusa, Soft Gel y pedicura spa a domicilio.',
         en: 'Russian manicure, Soft Gel & spa pedicure at home.',
@@ -50,32 +50,32 @@
         es: 'A domicilio · Depósito 30%',
         en: 'At-home · 30% deposit',
       },
-      cta: { es: 'Entrar a Nails', en: 'Enter Nails' },
+      cta: { es: 'Ver Uñas', en: 'Explore Nails' },
       image: 'assets/house-nails.jpg',
     },
     {
-      id: 'massage',
-      route: '#/massage',
+      id: 'hair',
+      route: '#/hair',
       roman: 'IV',
-      name: 'Massage',
-      label: { es: 'Massage · Spa', en: 'Massage' },
+      name: { es: 'Pelucas', en: 'Hair' },
+      label: { es: 'Pelucas y Extensiones HD', en: 'HD Lace Wigs & Extensions' },
       subtitle: {
-        es: 'Rituales terapéuticos y descanso privado en tu hogar.',
-        en: 'Therapeutic rituals & private spa care at home.',
+        es: 'Pelucas HD Lace y extensiones 100% cabello humano virgen.',
+        en: 'HD Lace wigs & 100% virgin human hair extensions.',
       },
       policy: {
-        es: 'A domicilio · Depósito 30%',
-        en: 'At-home · 30% deposit',
+        es: 'Compra 100% o reserva 30%',
+        en: 'Full purchase or 30% hold',
       },
-      cta: { es: 'Entrar a Massage', en: 'Enter Massage' },
-      image: 'assets/house-massage.jpg',
+      cta: { es: 'Ver Pelucas', en: 'Explore Hair' },
+      image: 'assets/hero-editorial.jpg',
     },
     {
       id: 'cosmetics',
       route: '#/cosmetics',
       roman: 'V',
-      name: 'Cosmetics',
-      label: { es: 'Cosmetics', en: 'Cosmetics' },
+      name: { es: 'Cosmética', en: 'Cosmetics' },
+      label: { es: 'Cosmética Esencial', en: 'Essential Cosmetics' },
       subtitle: {
         es: 'Cuidado capilar, corporal y labial de autor.',
         en: 'Signature hair, body & lip care essentials.',
@@ -84,17 +84,18 @@
         es: 'Compra 100% · Envío o cita',
         en: '100% purchase · Ship or bundle',
       },
-      cta: { es: 'Entrar a Cosmetics', en: 'Enter Cosmetics' },
+      cta: { es: 'Ver Cosmética', en: 'Explore Cosmetics' },
       image: 'assets/house-cosmetics.jpg',
     },
   ];
 
   const SERVICE_ZONES = [
-    { id: 'punta-cana', label: 'Punta Cana', travelMin: 30, travelFeeUsd: 0 },
-    { id: 'bavaro', label: 'Bávaro', travelMin: 30, travelFeeUsd: 0 },
-    { id: 'friusa-veron', label: 'Friusa / Verón', travelMin: 35, travelFeeUsd: 5 },
-    { id: 'higuey', label: 'Higüey', travelMin: 50, travelFeeUsd: 12 },
-    { id: 'la-romana', label: 'La Romana', travelMin: 60, travelFeeUsd: 18 },
+    { id: 'uvero-alto', label: 'Uvero Alto / Macao', travelMin: 15, travelFeeUsd: 0 },
+    { id: 'bavaro-friusa', label: 'Bávaro / Friusa', travelMin: 25, travelFeeUsd: 8 },
+    { id: 'veron-vistacana', label: 'Verón / Vista Cana', travelMin: 35, travelFeeUsd: 14 },
+    { id: 'higuey', label: 'Higüey', travelMin: 40, travelFeeUsd: 18 },
+    { id: 'punta-cana-cap-cana', label: 'Punta Cana / Cap Cana', travelMin: 45, travelFeeUsd: 22 },
+    { id: 'la-romana', label: 'La Romana / Bayahíbe', travelMin: 75, travelFeeUsd: 35 },
   ];
 
   const LASH_SERVICES = [
@@ -329,10 +330,10 @@
       depositPercent: 30,
       durationMin: 60,
       durationOptions: [
-        { min: 60, priceUsd: 70 },
-        { min: 90, priceUsd: 95 },
+        { min: 60, priceUsd: 85 },
+        { min: 90, priceUsd: 120 },
       ],
-      priceUsd: 70,
+      priceUsd: 85,
       prepAndCleanMin: 15,
       intakeForm: 'massage',
       image: 'assets/house-massage.jpg',
@@ -353,10 +354,10 @@
       depositPercent: 30,
       durationMin: 60,
       durationOptions: [
-        { min: 60, priceUsd: 80 },
-        { min: 90, priceUsd: 110 },
+        { min: 60, priceUsd: 95 },
+        { min: 90, priceUsd: 135 },
       ],
-      priceUsd: 80,
+      priceUsd: 95,
       prepAndCleanMin: 15,
       intakeForm: 'massage',
       image: 'assets/house-massage.jpg',
@@ -376,8 +377,8 @@
       paymentPolicy: 'deposit_30',
       depositPercent: 30,
       durationMin: 75,
-      durationOptions: [{ min: 75, priceUsd: 95 }],
-      priceUsd: 95,
+      durationOptions: [{ min: 75, priceUsd: 110 }],
+      priceUsd: 110,
       prepAndCleanMin: 15,
       intakeForm: 'massage',
       image: 'assets/massage-stones.jpg',
@@ -397,8 +398,11 @@
       paymentPolicy: 'deposit_30',
       depositPercent: 30,
       durationMin: 60,
-      durationOptions: [{ min: 60, priceUsd: 85 }],
-      priceUsd: 85,
+      durationOptions: [
+        { min: 60, priceUsd: 100 },
+        { min: 90, priceUsd: 140 },
+      ],
+      priceUsd: 100,
       prepAndCleanMin: 15,
       intakeForm: 'massage',
       image: 'assets/house-massage.jpg',
@@ -417,9 +421,12 @@
       },
       paymentPolicy: 'deposit_30',
       depositPercent: 30,
-      durationMin: 90,
-      durationOptions: [{ min: 90, priceUsd: 165 }],
-      priceUsd: 165,
+      durationMin: 60,
+      durationOptions: [
+        { min: 60, priceUsd: 160 },
+        { min: 90, priceUsd: 225 },
+      ],
+      priceUsd: 160,
       prepAndCleanMin: 15,
       intakeForm: 'massage',
       image: 'assets/massage-stones.jpg',
@@ -611,8 +618,15 @@
     return COSMETICS_PRODUCTS.find((p) => p.id === id) || null;
   }
 
+  const LEGACY_ZONE_ALIASES = {
+    bavaro: 'bavaro-friusa',
+    'friusa-veron': 'bavaro-friusa',
+    'punta-cana': 'punta-cana-cap-cana',
+  };
+
   function getZoneById(id) {
-    return SERVICE_ZONES.find((z) => z.id === id) || SERVICE_ZONES[0];
+    const resolvedId = LEGACY_ZONE_ALIASES[id] || id;
+    return SERVICE_ZONES.find((z) => z.id === resolvedId) || SERVICE_ZONES[0];
   }
 
   window.MaisonCatalog = {

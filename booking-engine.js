@@ -2,10 +2,33 @@
   'use strict';
 
   const STORAGE_KEY = 'amatista_master_bookings_v1';
-  const WORK_START_MIN = 9 * 60; // 09:00
-  const WORK_END_MIN = 19 * 60;  // 19:00
-  const SLOT_STEP_MIN = 30;
-  const DEFAULT_PREP_MIN = 15;
+  const SCHEDULE_CONFIG = {
+    // 'transition' = Etapa actual (trabajo diurno Lun–Vie -> turno tarde-noche Lun–Vie + jornada completa Sáb y Dom)
+    // 'fulltime'   = Etapa dedicación completa (jornada completa + turno nocturno todos los días)
+    activePhase: 'transition',
+    slotStepMin: 30,
+    defaultPrepMin: 15,
+    nightStartMin: 19 * 60, // 7:00 PM
+    nightSurchargeRate: 0.2, // +20% en horario nocturno
+    nightSurchargeHouses: ['massage'],
+    phases: {
+      transition: {
+        weekday: { startMin: 18 * 60, endMin: 23 * 60 + 30 }, // Lun–Vie 6:00 PM – 11:30 PM
+        weekend: { startMin: 9 * 60, endMin: 23 * 60 + 30 }, // Sáb–Dom 9:00 AM – 11:30 PM
+        closedDays: [], // 7 días abiertos en etapa de transición
+      },
+      fulltime: {
+        weekday: { startMin: 9 * 60, endMin: 23 * 60 + 30 },
+        weekend: { startMin: 9 * 60, endMin: 23 * 60 + 30 },
+        closedDays: [],
+      },
+    },
+  };
+
+  const WORK_START_MIN = 9 * 60; // 09:00 (referencia global compat.)
+  const WORK_END_MIN = 23 * 60 + 30; // 23:30 (referencia global compat.)
+  const SLOT_STEP_MIN = SCHEDULE_CONFIG.slotStepMin;
+  const DEFAULT_PREP_MIN = SCHEDULE_CONFIG.defaultPrepMin;
 
   function loadBookings() {
     try {
@@ -28,13 +51,13 @@
 
   function getZoneTravelMin(zoneId) {
     const zone = window.MaisonCatalog?.getZoneById?.(zoneId);
-    return zone ? Number(zone.travelMin) || 30 : 30;
+    return zone ? Number(zone.travelMin) || 15 : 15;
   }
 
   function computeBlockedWindow({
     startMin,
     durationMin = 60,
-    travelMin = 30,
+    travelMin = 15,
     prepCleanMin = DEFAULT_PREP_MIN,
   }) {
     const endMin = startMin + durationMin;
@@ -57,10 +80,53 @@
     return `${h12}:${String(m).padStart(2, '0')} ${period}`;
   }
 
-  function isSunday(dateIso) {
-    if (!dateIso || !/^\d{4}-\d{2}-\d{2}$/.test(dateIso)) return false;
+  function getDayOfWeek(dateIso) {
+    if (!dateIso || !/^\d{4}-\d{2}-\d{2}$/.test(dateIso)) return -1;
     const [y, m, d] = dateIso.split('-').map(Number);
-    return new Date(y, m - 1, d).getDay() === 0;
+    const dt = new Date(y, m - 1, d);
+    if (Number.isNaN(dt.getTime())) return -1;
+    return dt.getDay();
+  }
+
+  function isSunday(dateIso) {
+    return getDayOfWeek(dateIso) === 0;
+  }
+
+  function getScheduleForDate(dateIso) {
+    const phaseName = SCHEDULE_CONFIG.phases[SCHEDULE_CONFIG.activePhase] ? SCHEDULE_CONFIG.activePhase : 'transition';
+    const phase = SCHEDULE_CONFIG.phases[phaseName];
+    const dow = getDayOfWeek(dateIso);
+    if (dow === -1) {
+      return { closed: true, isWeekend: false, startMin: phase.weekday.startMin, endMin: phase.weekday.endMin, phase: phaseName };
+    }
+    const closed = Array.isArray(phase.closedDays) && phase.closedDays.includes(dow);
+    const isWeekend = dow === 0 || dow === 6;
+    const win = isWeekend ? phase.weekend : phase.weekday;
+    return {
+      closed,
+      isWeekend,
+      startMin: win.startMin,
+      endMin: win.endMin,
+      phase: phaseName,
+    };
+  }
+
+  function isClosedDate(dateIso) {
+    if (!dateIso) return true;
+    return getScheduleForDate(dateIso).closed;
+  }
+
+  function isNightSlot(startMin) {
+    return typeof startMin === 'number' && startMin >= SCHEDULE_CONFIG.nightStartMin;
+  }
+
+  function hasNightSurcharge(startMin, house = 'massage') {
+    return isNightSlot(startMin) && SCHEDULE_CONFIG.nightSurchargeHouses.includes(house);
+  }
+
+  function computeNightSurcharge(basePriceUsd, startMin, house = 'massage') {
+    if (!hasNightSurcharge(startMin, house)) return 0;
+    return Math.round((Number(basePriceUsd) || 0) * SCHEDULE_CONFIG.nightSurchargeRate);
   }
 
   function getBookedBlocksForDate(dateIso, pendingBagItems = []) {
@@ -115,14 +181,22 @@
     return blocks;
   }
 
-  function getAvailableSlots({ dateIso, durationMin = 60, zoneId = 'punta-cana', prepCleanMin = DEFAULT_PREP_MIN, pendingBagItems = [] }) {
-    if (!dateIso || isSunday(dateIso)) return [];
+  function getAvailableSlots({
+    dateIso,
+    durationMin = 60,
+    zoneId = 'uvero-alto',
+    prepCleanMin = DEFAULT_PREP_MIN,
+    pendingBagItems = [],
+    house = 'massage',
+  }) {
+    if (!dateIso || isClosedDate(dateIso)) return [];
+    const schedule = getScheduleForDate(dateIso);
     const travelMin = getZoneTravelMin(zoneId);
     const existing = getBookedBlocksForDate(dateIso, pendingBagItems);
     const slots = [];
-    const latestStart = WORK_END_MIN - durationMin;
+    const latestStart = schedule.endMin - durationMin;
 
-    for (let startMin = WORK_START_MIN; startMin <= latestStart; startMin += SLOT_STEP_MIN) {
+    for (let startMin = schedule.startMin; startMin <= latestStart; startMin += SLOT_STEP_MIN) {
       const cand = computeBlockedWindow({ startMin, durationMin, travelMin, prepCleanMin });
       const conflict = existing.find(
         (b) => cand.blockedStart < b.blockedEnd && cand.blockedEnd > b.blockedStart
@@ -135,15 +209,25 @@
         label: formatMinutes(startMin),
         available: !conflict,
         conflictReason: conflict ? (conflict.source === 'bag' ? 'in_coffer' : 'booked') : null,
+        isNight: isNightSlot(startMin),
+        nightApplies: hasNightSurcharge(startMin, house),
       });
     }
 
     return slots;
   }
 
-  function isSlotStillAvailable({ dateIso, startMin, durationMin, zoneId, prepCleanMin = DEFAULT_PREP_MIN, pendingBagItems = [] }) {
-    if (typeof startMin !== 'number' || !dateIso || isSunday(dateIso)) return false;
-    const slots = getAvailableSlots({ dateIso, durationMin, zoneId, prepCleanMin, pendingBagItems });
+  function isSlotStillAvailable({
+    dateIso,
+    startMin,
+    durationMin,
+    zoneId,
+    prepCleanMin = DEFAULT_PREP_MIN,
+    pendingBagItems = [],
+    house = 'massage',
+  }) {
+    if (typeof startMin !== 'number' || !dateIso || isClosedDate(dateIso)) return false;
+    const slots = getAvailableSlots({ dateIso, durationMin, zoneId, prepCleanMin, pendingBagItems, house });
     const match = slots.find((s) => s.startMin === startMin);
     return Boolean(match && match.available);
   }
@@ -167,11 +251,13 @@
       serviceId: record.serviceId || '',
       serviceName: record.serviceName || '',
       dateIso: record.dateIso,
-      zoneId: record.zoneId || 'punta-cana',
+      zoneId: record.zoneId || 'uvero-alto',
       address: record.address || '',
       customerName: record.customerName || '',
       customerPhone: record.customerPhone || '',
       durationMin,
+      isNight: Boolean(record.isNight ?? isNightSlot(record.startMin)),
+      nightSurchargeUsd: Number(record.nightSurchargeUsd) || 0,
       ...win,
       createdAtIso: new Date().toISOString(),
     };
@@ -192,13 +278,20 @@
 
   window.MaisonBooking = {
     STORAGE_KEY,
+    SCHEDULE_CONFIG,
     WORK_START_MIN,
     WORK_END_MIN,
     SLOT_STEP_MIN,
     DEFAULT_PREP_MIN,
     computeBlockedWindow,
     formatMinutes,
+    getDayOfWeek,
     isSunday,
+    getScheduleForDate,
+    isClosedDate,
+    isNightSlot,
+    hasNightSurcharge,
+    computeNightSurcharge,
     getBookedBlocksForDate,
     getAvailableSlots,
     isSlotStillAvailable,

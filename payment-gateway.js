@@ -3,39 +3,107 @@
 
   /* ==========================================================================
      Capa Modular de Pagos — Maison Amatista · By Alexa
-     Fase 1: Transferencia Bancaria RD + WhatsApp activos.
-     Fase 2: Azul (Banco Popular RD, HMAC-SHA512 server-side) y PayPal Orders v2
-             listos detrás de feature flags sin reescribir la UI de checkout.
+     Fase actual: Transferencia Bancaria RD (múltiples bancos) con subida
+     obligatoria de captura del comprobante para confirmar cada orden.
+     Fase 2: Azul (Banco Popular RD) y PayPal Orders v2 quedan listos detrás
+     de feature flags sin reescribir la UI de checkout.
      ========================================================================== */
   const PAYMENT_CONFIG = {
     bankTransfer: {
       key: 'transfer',
       enabled: true,
       showComingSoon: false,
+      requireProofUpload: true,
+      // Completa accountNumber e idDocument con tus datos reales antes de publicar.
       banks: [
-        { name: 'Banco Popular Dominicano', note: { es: 'Cuenta corriente RD$ / US$ (datos al confirmar)', en: 'DOP / USD checking account (details upon confirm)' } },
-        { name: 'Banreservas', note: { es: 'Cuenta de ahorros RD$ (datos al confirmar)', en: 'DOP savings account (details upon confirm)' } },
-        { name: 'BHD', note: { es: 'Cuenta digital RD$ / US$ (datos al confirmar)', en: 'DOP / USD account (details upon confirm)' } },
+        {
+          id: 'popular',
+          name: 'Banco Popular Dominicano',
+          shortName: 'Popular',
+          accent: '#003B71',
+          accountType: {
+            es: 'Cuenta de Ahorros · RD$ / US$',
+            en: 'Savings Account · DOP / USD',
+          },
+          holder: 'Maison Amatista · By Alexa',
+          accountNumber: '',
+          idDocument: '',
+          note: {
+            es: 'Transferencias inmediatas del mismo banco o LBTR.',
+            en: 'Instant same-bank or LBTR transfers.',
+          },
+        },
+        {
+          id: 'banreservas',
+          name: 'Banreservas',
+          shortName: 'Banreservas',
+          accent: '#005596',
+          accountType: {
+            es: 'Cuenta de Ahorros · RD$',
+            en: 'Savings Account · DOP',
+          },
+          holder: 'Maison Amatista · By Alexa',
+          accountNumber: '',
+          idDocument: '',
+          note: {
+            es: 'Transferencia rápida desde App Banreservas o LBTR.',
+            en: 'Fast transfer from Banreservas App or LBTR.',
+          },
+        },
+        {
+          id: 'bhd',
+          name: 'Banco BHD',
+          shortName: 'BHD',
+          accent: '#00843D',
+          accountType: {
+            es: 'Cuenta Digital / Ahorros · RD$ / US$',
+            en: 'Digital / Savings Account · DOP / USD',
+          },
+          holder: 'Maison Amatista · By Alexa',
+          accountNumber: '',
+          idDocument: '',
+          note: {
+            es: 'Transferencia directa BHD o interbancaria.',
+            en: 'Direct BHD or interbank transfer.',
+          },
+        },
+        {
+          id: 'qik',
+          name: 'Qik Banco Digital',
+          shortName: 'Qik',
+          accent: '#5B21B6',
+          accountType: {
+            es: 'Cuenta Digital · RD$',
+            en: 'Digital Account · DOP',
+          },
+          holder: 'Maison Amatista · By Alexa',
+          accountNumber: '',
+          idDocument: '',
+          note: {
+            es: 'Transferencia inmediata sin comisiones desde Qik o LBTR.',
+            en: 'Instant transfer from Qik or LBTR.',
+          },
+        },
       ],
     },
     whatsappConcierge: {
       key: 'whatsapp',
-      enabled: true,
+      enabled: false,
       showComingSoon: false,
     },
     azul: {
       key: 'azul',
-      enabled: false,         // Cambiar a true cuando Azul apruebe credenciales
-      showComingSoon: true,   // Muestra tarjeta discreta "Próximamente"
-      mode: 'test',           // 'test' | 'production'
+      enabled: false, // Cambiar a true cuando Azul apruebe credenciales
+      showComingSoon: false,
+      mode: 'test', // 'test' | 'production'
       currency: 'DOP',
       endpointPath: '/api/payments/azul/session',
     },
     paypal: {
       key: 'paypal',
-      enabled: false,         // Cambiar a true cuando se agreguen Client ID y Secret
-      showComingSoon: true,
-      mode: 'sandbox',        // 'sandbox' | 'live'
+      enabled: false, // Cambiar a true cuando se agreguen Client ID y Secret
+      showComingSoon: false,
+      mode: 'sandbox', // 'sandbox' | 'live'
       currency: 'USD',
       endpointPath: '/api/payments/paypal/create-order',
     },
@@ -43,6 +111,16 @@
 
   function getConfig() {
     return PAYMENT_CONFIG;
+  }
+
+  function getBanks() {
+    return Array.isArray(PAYMENT_CONFIG.bankTransfer?.banks) ? PAYMENT_CONFIG.bankTransfer.banks : [];
+  }
+
+  function getBankById(bankId) {
+    const banks = getBanks();
+    if (!banks.length) return null;
+    return banks.find((b) => b.id === bankId) || banks[0];
   }
 
   function getCheckoutOptions(lang = 'es') {
@@ -64,8 +142,14 @@
         comingSoon: false,
         defaultChecked: true,
         eyebrow: tUi('checkout.payTransferEyebrow', lang === 'en' ? 'Active · DR Banks' : 'Activo · Bancos RD'),
-        title: tUi('checkout.payTransferTitle', lang === 'en' ? 'DR Bank Transfer' : 'Transferencia RD'),
-        desc: tUi('checkout.payTransferDesc', lang === 'en' ? 'Popular, Banreservas & BHD — details upon seal.' : 'Popular, Banreservas y BHD — datos al sellar.'),
+        title: tUi('checkout.payTransferTitle', lang === 'en' ? 'DR Bank Transfer' : 'Transferencia Bancaria RD'),
+        desc: tUi(
+          'checkout.payTransferDesc',
+          lang === 'en'
+            ? 'Popular, Banreservas, BHD or Qik — upload receipt screenshot to confirm.'
+            : 'Popular, Banreservas, BHD o Qik — sube tu comprobante para confirmar.'
+        ),
+        banks: getBanks(),
       });
     }
 
@@ -77,7 +161,10 @@
         defaultChecked: !PAYMENT_CONFIG.bankTransfer.enabled,
         eyebrow: tUi('checkout.payWhatsappEyebrow', lang === 'en' ? 'Direct Concierge' : 'Concierge Directo'),
         title: tUi('checkout.payWhatsappTitle', 'WhatsApp'),
-        desc: tUi('checkout.payWhatsappDesc', lang === 'en' ? 'Finalize payment & timing directly with Alexa.' : 'Coordina el abono y detalles directo con Alexa.'),
+        desc: tUi(
+          'checkout.payWhatsappDesc',
+          lang === 'en' ? 'Finalize payment & timing directly with Alexa.' : 'Coordina el abono y detalles directo con Alexa.'
+        ),
       });
     }
 
@@ -93,9 +180,7 @@
         title: tUi('checkout.payAzulTitle', 'Azul · Tarjeta RD$'),
         desc: tUi(
           'checkout.payAzulDesc',
-          lang === 'en'
-            ? 'Banco Popular secure card checkout in DOP.'
-            : 'Pago seguro con Visa/Mastercard vía Banco Popular.'
+          lang === 'en' ? 'Banco Popular secure card checkout in DOP.' : 'Pago seguro con Visa/Mastercard vía Banco Popular.'
         ),
         banks: tr(PAYMENT_CONFIG.azul.currency),
       });
@@ -113,9 +198,7 @@
         title: tUi('checkout.payPaypalTitle', 'PayPal · US$'),
         desc: tUi(
           'checkout.payPaypalDesc',
-          lang === 'en'
-            ? 'Fast international checkout in US dollars.'
-            : 'Pago internacional rápido en dólares (US$).'
+          lang === 'en' ? 'Fast international checkout in US dollars.' : 'Pago internacional rápido en dólares (US$).'
         ),
       });
     }
@@ -129,9 +212,12 @@
       return {
         ok: true,
         provider: 'transfer',
-        status: 'pending_transfer',
+        status: 'proof_uploaded_pending_verification',
         reference: order?.id || '',
-        banks: PAYMENT_CONFIG.bankTransfer.banks,
+        bankId: order?.bankId || '',
+        bankName: order?.bankName || '',
+        hasReceiptProof: Boolean(order?.receiptProof),
+        banks: getBanks(),
       };
     }
 
@@ -153,7 +239,6 @@
           endpointPath: PAYMENT_CONFIG.azul.endpointPath,
         };
       }
-      // Fase 2: POST PAYMENT_CONFIG.azul.endpointPath -> Cloud Function firma AuthHash HMAC-SHA512
       return {
         ok: false,
         provider: 'azul',
@@ -171,7 +256,6 @@
           endpointPath: PAYMENT_CONFIG.paypal.endpointPath,
         };
       }
-      // Fase 2: POST PAYMENT_CONFIG.paypal.endpointPath -> Cloud Function crea Order v2 en USD
       return {
         ok: false,
         provider: 'paypal',
@@ -184,7 +268,7 @@
   }
 
   async function getStatus(orderId) {
-    return { orderId, status: 'pending_local_phase1' };
+    return { orderId, status: 'proof_uploaded_pending_verification' };
   }
 
   function handleCallback(searchParams) {
@@ -199,6 +283,8 @@
   window.MaisonPayments = {
     PAYMENT_CONFIG,
     getConfig,
+    getBanks,
+    getBankById,
     getCheckoutOptions,
     createSession,
     getStatus,
