@@ -180,13 +180,36 @@
         </span>
       </a>
       <nav class="seo-header__nav" aria-label="Primary navigation">
-        <a href="../en/punta-cana-mobile-massage/">Massage</a>
-        <a href="../en/punta-cana-lashes/">Lashes</a>
-        <a href="../en/punta-cana-mobile-nails/">Nails</a>
-        <a href="../en/punta-cana-makeup-artist/">Makeup</a>
-        <a href="../en/human-hair-wigs-dominican-republic/">Wigs</a>
-        <a href="../en/about-alexa/">Alexa</a>
-        <a href="../en/journal/">Journal</a>
+        <div class="maison-nav-group">
+          <button type="button" class="house-tab house-tab--trigger" popovertarget="seo-pop-services" aria-controls="seo-pop-services" aria-expanded="false">
+            <span>Services</span>
+            <span class="house-tab__caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="seo-pop-services" class="maison-nav-popover" popover="auto" aria-label="At-home services">
+            <p class="maison-nav-popover__eyebrow">At-home · 30% booking hold</p>
+            <ul class="maison-nav-popover__list">
+              <li><a href="../en/punta-cana-mobile-massage/" class="maison-nav-popover__link"><strong>Massage</strong><span>US$85+</span></a></li>
+              <li><a href="../en/punta-cana-lashes/" class="maison-nav-popover__link"><strong>Lashes</strong><span>US$48+</span></a></li>
+              <li><a href="../en/punta-cana-mobile-nails/" class="maison-nav-popover__link"><strong>Nails</strong><span>US$45+</span></a></li>
+              <li><a href="../en/punta-cana-makeup-artist/" class="maison-nav-popover__link"><strong>Makeup</strong><span>US$75+</span></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="maison-nav-group">
+          <button type="button" class="house-tab house-tab--trigger" popovertarget="seo-pop-boutique" aria-controls="seo-pop-boutique" aria-expanded="false">
+            <span>Boutique</span>
+            <span class="house-tab__caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="seo-pop-boutique" class="maison-nav-popover" popover="auto" aria-label="Maison Amatista Boutique">
+            <p class="maison-nav-popover__eyebrow">Online boutique · DR shipping</p>
+            <ul class="maison-nav-popover__list">
+              <li><a href="../en/human-hair-wigs-dominican-republic/" class="maison-nav-popover__link"><strong>Wigs</strong><span>US$155+</span></a></li>
+              <li><a href="../en/cosmetics/" class="maison-nav-popover__link"><strong>Cosmetics</strong><span>US$18+</span></a></li>
+            </ul>
+          </div>
+        </div>
+        <a href="../en/about-alexa/" class="house-tab">Alexa</a>
+        <a href="../en/journal/" class="house-tab">Journal</a>
         <a href="../" class="seo-lang-pill" hreflang="es-DO">ES</a>
       </nav>
     </div>
@@ -194,54 +217,164 @@
 
   <main>
     
-      <section class="seo-hero">
-        <div class="container seo-hero__grid">
-          <div class="seo-hero__copy">
-            <span class="royal-eyebrow"><span class="royal-eyebrow__diamond" aria-hidden="true">◇</span><span>Maison Amatista · By Alexa</span></span>
-            <h1>Private beauty &amp; wellness, brought to your villa or home</h1>
-            <p class="seo-hero__lead">Six curated disciplines from our Uvero Alto base across Bávaro, Punta Cana, Cap Cana, Casa de Campo, Bayahíbe &amp; La Romana. Published USD &amp; DOP pricing, sterile kits, evening &amp; night massage hours, and bilingual concierge coordination.</p>
-            <div class="seo-hero__actions">
-              <a href="../?book=massage-relax&amp;lang=en#/massage" class="royal-plaque"><span>Book At-Home Visit (30% Hold)</span></a>
-              <a href="../en/about-alexa/" class="editorial-action"><span>Read Alexa's Story</span><span class="editorial-action__diamond" aria-hidden="true">◇</span></a>
-            </div>
-          </div>
-          <div class="seo-hero__media">
-            <div class="royal-frame"><div class="royal-frame__inner"><img src="../assets/hero-editorial.jpg" alt="Maison Amatista · By Alexa" width="896" height="1200"></div></div>
-          </div>
-        </div>
-      </section>
-      <section class="section">
+      <section class="maison-hub">
         <div class="container">
-          <div class="section-header section-header--center">
-            <h2>Explore All Six Houses</h2>
-            <p class="section-lead">Every service shares Alexa's master calendar with automatic travel blocking from Uvero Alto.</p>
+          <div class="maison-hub__hero">
+            <span class="royal-eyebrow" style="justify-content:center;">
+              <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+              <span>Maison Amatista · By Alexa</span>
+            </span>
+            <h1 class="maison-hub__title">Private beauty &amp; wellness <em>at your home</em></h1>
+            <p class="maison-hub__lead">Private in-villa and at-home rituals across East DR, paired with our curated HD Lace wig and essential cosmetics boutique.</p>
+            <div class="maison-hub__hero-actions">
+              <a href="../?book=massage-relax&amp;lang=en#/massage" class="royal-plaque"><span>Book At-Home Visit</span></a>
+              <a href="#hub-boutique" class="editorial-action"><span>Explore Boutique</span><span class="editorial-action__diamond" aria-hidden="true">◇</span></a>
+            </div>
+            <ul class="maison-hub__whisper">
+              <li>Uvero Alto Base · Mobile Service</li>
+              <li>DR Bank Transfer or International Concierge</li>
+              <li>Receipt Screenshot Confirmation</li>
+            </ul>
           </div>
-          <div class="maison-doors-grid">
-            <a href="../en/punta-cana-mobile-massage/" class="house-door" data-door="massage">
-                <div class="house-door__media"><img src="../assets/house-massage.jpg" alt="Massage · Spa" width="896" height="1200" loading="lazy"><span class="house-door__roman">I</span></div>
-                <div class="house-door__body"><h3 class="house-door__name">Massage</h3><p class="house-door__sub">Therapeutic rituals &amp; private spa care at home, including evening &amp; night hours.</p><p class="house-door__policy">At-home · 30% deposit</p><span class="house-door__cta">Explore Massage →</span></div>
+
+          <section id="hub-servicios" class="hub-chapter" aria-labelledby="en-hub-servicios-title">
+            <div class="hub-chapter__head">
+              <span class="royal-eyebrow">
+                <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+                <span>01 · At-Home · 30% Hold</span>
+              </span>
+              <h2 id="en-hub-servicios-title" class="hub-chapter__title">Services in your space</h2>
+              <p class="hub-chapter__lead">Alexa comes to your home, Airbnb, or villa from Uvero Alto with sterile kits, punctual scheduling, and transparent USD &amp; DOP pricing.</p>
+            </div>
+            <div class="hub-services-grid">
+              <a href="../en/punta-cana-mobile-massage/" class="hub-service-card">
+                <div class="hub-service-card__media"><img src="../assets/house-massage.jpg" alt="Massage · Spa" width="896" height="1200" loading="lazy"></div>
+                <div class="hub-service-card__body">
+                  <div class="hub-service-card__head">
+                    <h3 class="hub-service-card__title">Massage</h3>
+                    <span class="hub-service-card__price">From US$85</span>
+                  </div>
+                  <p class="hub-service-card__note">Therapeutic, couples &amp; night hours</p>
+                  <span class="hub-service-card__link">Explore <span aria-hidden="true">→</span></span>
+                </div>
               </a>
-<a href="../en/punta-cana-lashes/" class="house-door" data-door="lashes">
-                <div class="house-door__media"><img src="../assets/house-lashes.jpg" alt="Silk Lashes" width="896" height="1200" loading="lazy"><span class="house-door__roman">II</span></div>
-                <div class="house-door__body"><h3 class="house-door__name">Lashes</h3><p class="house-door__sub">Silk lash extensions &amp; natural lift at home.</p><p class="house-door__policy">At-home · 30% deposit</p><span class="house-door__cta">Explore Lashes →</span></div>
+              <a href="../en/punta-cana-lashes/" class="hub-service-card">
+                <div class="hub-service-card__media"><img src="../assets/house-lashes.jpg" alt="Silk Lashes" width="896" height="1200" loading="lazy"></div>
+                <div class="hub-service-card__body">
+                  <div class="hub-service-card__head">
+                    <h3 class="hub-service-card__title">Lashes</h3>
+                    <span class="hub-service-card__price">From US$48</span>
+                  </div>
+                  <p class="hub-service-card__note">Silk extensions &amp; keratin lift</p>
+                  <span class="hub-service-card__link">Explore <span aria-hidden="true">→</span></span>
+                </div>
               </a>
-<a href="../en/punta-cana-mobile-nails/" class="house-door" data-door="nails">
-                <div class="house-door__media"><img src="../assets/house-nails.jpg" alt="Nails &amp; Spa Pedicure" width="896" height="1200" loading="lazy"><span class="house-door__roman">III</span></div>
-                <div class="house-door__body"><h3 class="house-door__name">Nails</h3><p class="house-door__sub">Russian manicure, Soft Gel &amp; spa pedicure at home.</p><p class="house-door__policy">At-home · 30% deposit</p><span class="house-door__cta">Explore Nails →</span></div>
+              <a href="../en/punta-cana-mobile-nails/" class="hub-service-card">
+                <div class="hub-service-card__media"><img src="../assets/house-nails.jpg" alt="Nails &amp; Spa Pedicure" width="896" height="1200" loading="lazy"></div>
+                <div class="hub-service-card__body">
+                  <div class="hub-service-card__head">
+                    <h3 class="hub-service-card__title">Nails</h3>
+                    <span class="hub-service-card__price">From US$45</span>
+                  </div>
+                  <p class="hub-service-card__note">Russian manicure, Soft Gel &amp; pedicure</p>
+                  <span class="hub-service-card__link">Explore <span aria-hidden="true">→</span></span>
+                </div>
               </a>
-<a href="../en/punta-cana-makeup-artist/" class="house-door" data-door="makeup">
-                <div class="house-door__media"><img src="../assets/house-makeup.jpg" alt="Bridal &amp; Event Makeup" width="896" height="1200" loading="lazy"><span class="house-door__roman">IV</span></div>
-                <div class="house-door__body"><h3 class="house-door__name">Makeup</h3><p class="house-door__sub">Humidity-proof bridal, social, editorial makeup &amp; private lessons at your door.</p><p class="house-door__policy">At-home · 30% deposit</p><span class="house-door__cta">Explore Makeup →</span></div>
+              <a href="../en/punta-cana-makeup-artist/" class="hub-service-card">
+                <div class="hub-service-card__media"><img src="../assets/house-makeup.jpg" alt="Bridal &amp; Event Makeup" width="896" height="1200" loading="lazy"></div>
+                <div class="hub-service-card__body">
+                  <div class="hub-service-card__head">
+                    <h3 class="hub-service-card__title">Makeup</h3>
+                    <span class="hub-service-card__price">From US$75</span>
+                  </div>
+                  <p class="hub-service-card__note">Social, bridal &amp; tropical lessons</p>
+                  <span class="hub-service-card__link">Explore <span aria-hidden="true">→</span></span>
+                </div>
               </a>
-<a href="../en/human-hair-wigs-dominican-republic/" class="house-door" data-door="hair">
-                <div class="house-door__media"><img src="../assets/hero-editorial.jpg" alt="HD Lace Wigs &amp; Extensions" width="896" height="1200" loading="lazy"><span class="house-door__roman">V</span></div>
-                <div class="house-door__body"><h3 class="house-door__name">Hair</h3><p class="house-door__sub">HD Lace wigs &amp; 100% virgin human hair extensions.</p><p class="house-door__policy">Full purchase or 30% hold</p><span class="house-door__cta">Explore Hair →</span></div>
+            </div>
+          </section>
+
+          <section id="hub-boutique" class="hub-chapter" aria-labelledby="en-hub-boutique-title">
+            <div class="hub-chapter__head">
+              <span class="royal-eyebrow">
+                <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+                <span>02 · Showroom &amp; Apothecary · DR Shipping</span>
+              </span>
+              <h2 id="en-hub-boutique-title" class="hub-chapter__title">The Amatista Boutique</h2>
+              <p class="hub-chapter__lead">Signature virgin-hair pieces and daily care essentials shipped island-wide across the Dominican Republic—or US$0 delivery with your appointment.</p>
+            </div>
+            <div class="hub-boutique-grid">
+              <a href="../en/human-hair-wigs-dominican-republic/" class="hub-boutique-card">
+                <div class="hub-boutique-card__media"><img src="../assets/hero-editorial.jpg" alt="HD Lace Wigs &amp; Extensions" width="896" height="1200" loading="lazy"></div>
+                <div class="hub-boutique-card__body">
+                  <span class="hub-boutique-card__meta">Full purchase or 30% hold</span>
+                  <h3 class="hub-boutique-card__title">Hair</h3>
+                  <p class="hub-boutique-card__note">100% virgin human hair HD Lace wigs</p>
+                  <p class="hub-boutique-card__price">From US$155</p>
+                  <span class="hub-boutique-card__link">Explore Hair <span aria-hidden="true">→</span></span>
+                </div>
               </a>
-<a href="../en/cosmetics/" class="house-door" data-door="cosmetics">
-                <div class="house-door__media"><img src="../assets/house-cosmetics.jpg" alt="Essential Cosmetics" width="896" height="1200" loading="lazy"><span class="house-door__roman">VI</span></div>
-                <div class="house-door__body"><h3 class="house-door__name">Cosmetics</h3><p class="house-door__sub">Signature hair, body &amp; lip care essentials.</p><p class="house-door__policy">100% purchase · Ship or bundle</p><span class="house-door__cta">Explore Cosmetics →</span></div>
+              <a href="../en/cosmetics/" class="hub-boutique-card">
+                <div class="hub-boutique-card__media"><img src="../assets/house-cosmetics.jpg" alt="Essential Cosmetics" width="896" height="1200" loading="lazy"></div>
+                <div class="hub-boutique-card__body">
+                  <span class="hub-boutique-card__meta">100% purchase · Ship or bundle</span>
+                  <h3 class="hub-boutique-card__title">Cosmetics</h3>
+                  <p class="hub-boutique-card__note">Hair serum, spa oil &amp; gloss · US$0 with visits</p>
+                  <p class="hub-boutique-card__price">From US$18</p>
+                  <span class="hub-boutique-card__link">Explore Cosmetics <span aria-hidden="true">→</span></span>
+                </div>
               </a>
-          </div>
+            </div>
+          </section>
+
+          <section id="como-funciona" class="hub-chapter maison-howto" aria-labelledby="en-howto-title">
+            <div class="maison-howto__head">
+              <span class="royal-eyebrow" style="justify-content:center;">
+                <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+                <span>Simple &amp; transparent</span>
+              </span>
+              <h2 id="en-howto-title" class="maison-howto__title">How to book or shop in 3 steps</h2>
+            </div>
+            <div class="maison-howto__grid">
+              <article class="maison-howto__step">
+                <span class="maison-howto__num" aria-hidden="true">01</span>
+                <h3>Choose your service or piece</h3>
+                <p>Explore massage, lashes, nails, makeup, wigs, or cosmetics and add them to your Bag.</p>
+              </article>
+              <article class="maison-howto__step">
+                <span class="maison-howto__num" aria-hidden="true">02</span>
+                <h3>Transfer or coordinate hold</h3>
+                <p>Pay via DR bank (30% hold for bookings, 100% for products) or coordinate via WhatsApp/IG DM from abroad.</p>
+              </article>
+              <article class="maison-howto__step">
+                <span class="maison-howto__num" aria-hidden="true">03</span>
+                <h3>Upload your receipt</h3>
+                <p>Attach your transfer screenshot inside checkout to lock in your date or dispatch instantly.</p>
+              </article>
+            </div>
+          </section>
+
+          <aside class="hub-chapter alexa-editorial-band" aria-labelledby="en-alexa-hub-title">
+            <div class="alexa-editorial-band__media">
+              <div class="royal-frame">
+                <div class="royal-frame__inner">
+                  <img src="../assets/house-makeup.jpg" alt="Alexa — Founder of Maison Amatista" loading="lazy" width="896" height="1200">
+                </div>
+              </div>
+            </div>
+            <div class="alexa-editorial-band__copy">
+              <span class="royal-eyebrow">
+                <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+                <span>The Founder · Maison Amatista</span>
+              </span>
+              <h2 id="en-alexa-hub-title">Meet Alexa</h2>
+              <p>From Uvero Alto to all of La Altagracia and La Romana: discover why Maison Amatista was built 100% private and on-location, uniting six disciplines with calm, strict hygiene, and transparent rates.</p>
+              <div class="alexa-editorial-band__actions">
+                <a href="../en/about-alexa/" class="royal-plaque royal-plaque--sm"><span>Read Alexa's Story</span></a>
+                <a href="../en/journal/" class="editorial-action"><span>Read the Journal (22 Guides)</span><span class="editorial-action__diamond" aria-hidden="true">◇</span></a>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
       <section class="section section--orchid">
@@ -310,18 +443,20 @@
       </div>
 
       <div class="footer-seo-directory">
-        <p class="footer-seo-directory__title">Destination & Service Guides</p>
-        <div class="footer-seo-directory__links">
-          <a href="../en/uvero-alto-in-villa-massage/">Uvero Alto &amp; Macao (US$0 Travel)</a>
-          <a href="../en/bavaro-punta-cana-mobile-spa/">Bávaro &amp; Punta Cana</a>
-          <a href="../en/cap-cana-private-villa-spa/">Cap Cana Private Villas</a>
-          <a href="../en/casa-de-campo-la-romana-mobile-spa/">Casa de Campo, La Romana &amp; Bayahíbe</a>
-          <a href="../en/punta-cana-makeup-artist/">Bridal &amp; Event Makeup</a>
-          <a href="../en/cosmetics/">Essential Cosmetics</a>
-          <a href="../en/about-alexa/">Alexa&#39;s Story</a>
-          <a href="../en/journal/">Alexa&#39;s Journal (22 Guides)</a>
-          <a href="../" hreflang="es-DO">Versión en Español</a>
-        </div>
+        <details class="footer-seo-disclosure">
+          <summary class="footer-seo-directory__title">Browse destination & service guides (ES / EN)</summary>
+          <div class="footer-seo-directory__links">
+            <a href="../en/uvero-alto-in-villa-massage/">Uvero Alto &amp; Macao (US$0 Travel)</a>
+            <a href="../en/bavaro-punta-cana-mobile-spa/">Bávaro &amp; Punta Cana</a>
+            <a href="../en/cap-cana-private-villa-spa/">Cap Cana Private Villas</a>
+            <a href="../en/casa-de-campo-la-romana-mobile-spa/">Casa de Campo, La Romana &amp; Bayahíbe</a>
+            <a href="../en/punta-cana-makeup-artist/">Bridal &amp; Event Makeup</a>
+            <a href="../en/cosmetics/">Essential Cosmetics</a>
+            <a href="../en/about-alexa/">Alexa&#39;s Story</a>
+            <a href="../en/journal/">Alexa&#39;s Journal (22 Guides)</a>
+            <a href="../" hreflang="es-DO">Versión en Español</a>
+          </div>
+        </details>
       </div>
 
       <div class="footer-bottom">
@@ -331,5 +466,27 @@
       </div>
     </div>
   </footer>
+  <script>
+  (() => {
+    const nav = document.querySelector('.seo-header__nav');
+    if (!nav) return;
+    const hasAnchor = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('position-area', 'block-end');
+    const pos = (pop, btn) => {
+      if (hasAnchor || !btn) return;
+      const r = btn.getBoundingClientRect();
+      const pr = pop.getBoundingClientRect();
+      pop.style.top = Math.round(r.bottom + 8) + 'px';
+      pop.style.left = Math.round(Math.max(12, Math.min(r.left, window.innerWidth - pr.width - 12))) + 'px';
+    };
+    nav.querySelectorAll('.maison-nav-popover').forEach((pop) => {
+      const btn = nav.querySelector('[popovertarget="' + pop.id + '"]');
+      pop.addEventListener('toggle', (e) => {
+        const open = e.newState === 'open';
+        if (btn) btn.setAttribute('aria-expanded', String(open));
+        if (open) requestAnimationFrame(() => pos(pop, btn));
+      });
+    });
+  })();
+  </script>
 </body>
 </html>

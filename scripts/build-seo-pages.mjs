@@ -260,26 +260,34 @@ function renderLayout({
   const alexaHref = lang === 'en' ? `${rootRel}en/about-alexa/` : `${rootRel}es/sobre-alexa/`;
   const spaHref = `${rootRel}?lang=${lang}#/maison`;
 
-  const navItems =
+  const serviceItems =
     lang === 'en'
       ? [
-          { href: `${rootRel}en/punta-cana-mobile-massage/`, label: 'Massage' },
-          { href: `${rootRel}en/punta-cana-lashes/`, label: 'Lashes' },
-          { href: `${rootRel}en/punta-cana-mobile-nails/`, label: 'Nails' },
-          { href: `${rootRel}en/punta-cana-makeup-artist/`, label: 'Makeup' },
-          { href: `${rootRel}en/human-hair-wigs-dominican-republic/`, label: 'Wigs' },
-          { href: alexaHref, label: 'Alexa' },
-          { href: journalHref, label: 'Journal' },
+          { id: 'massage', href: `${rootRel}en/punta-cana-mobile-massage/`, label: 'Massage', price: 'US$85+' },
+          { id: 'lashes', href: `${rootRel}en/punta-cana-lashes/`, label: 'Lashes', price: 'US$48+' },
+          { id: 'nails', href: `${rootRel}en/punta-cana-mobile-nails/`, label: 'Nails', price: 'US$45+' },
+          { id: 'makeup', href: `${rootRel}en/punta-cana-makeup-artist/`, label: 'Makeup', price: 'US$75+' },
         ]
       : [
-          { href: `${rootRel}es/masajes-punta-cana/`, label: 'Masajes' },
-          { href: `${rootRel}es/pestanas-punta-cana/`, label: 'Pestañas' },
-          { href: `${rootRel}es/unas-a-domicilio-punta-cana/`, label: 'Uñas' },
-          { href: `${rootRel}es/maquillaje-punta-cana/`, label: 'Maquillaje' },
-          { href: `${rootRel}es/pelucas-hd-lace-rd/`, label: 'Pelucas' },
-          { href: alexaHref, label: 'Alexa' },
-          { href: journalHref, label: 'Diario' },
+          { id: 'massage', href: `${rootRel}es/masajes-punta-cana/`, label: 'Masajes', price: 'US$85+' },
+          { id: 'lashes', href: `${rootRel}es/pestanas-punta-cana/`, label: 'Pestañas', price: 'US$48+' },
+          { id: 'nails', href: `${rootRel}es/unas-a-domicilio-punta-cana/`, label: 'Uñas', price: 'US$45+' },
+          { id: 'makeup', href: `${rootRel}es/maquillaje-punta-cana/`, label: 'Maquillaje', price: 'US$75+' },
         ];
+  const boutiqueItems =
+    lang === 'en'
+      ? [
+          { id: 'hair', href: `${rootRel}en/human-hair-wigs-dominican-republic/`, label: 'Wigs', price: 'US$155+' },
+          { id: 'cosmetics', href: `${rootRel}en/cosmetics/`, label: 'Cosmetics', price: 'US$18+' },
+        ]
+      : [
+          { id: 'hair', href: `${rootRel}es/pelucas-hd-lace-rd/`, label: 'Pelucas', price: 'US$155+' },
+          { id: 'cosmetics', href: `${rootRel}es/cosmetica/`, label: 'Cosmética', price: 'US$18+' },
+        ];
+  const isServicesActive = serviceItems.some((it) => it.id === house);
+  const isBoutiqueActive = boutiqueItems.some((it) => it.id === house);
+  const isAlexaActive = house === 'alexa';
+  const isJournalActive = house === 'diario';
 
   const dirLinks =
     lang === 'en'
@@ -364,7 +372,42 @@ function renderLayout({
         </span>
       </a>
       <nav class="seo-header__nav" aria-label="${lang === 'en' ? 'Primary navigation' : 'Navegación principal'}">
-        ${navItems.map((it) => `<a href="${escHtml(it.href)}">${escHtml(it.label)}</a>`).join('\n        ')}
+        <div class="maison-nav-group">
+          <button type="button" class="house-tab house-tab--trigger" popovertarget="seo-pop-services" aria-controls="seo-pop-services" aria-expanded="false"${isServicesActive ? ' aria-current="true"' : ''}>
+            <span>${lang === 'en' ? 'Services' : 'Servicios'}</span>
+            <span class="house-tab__caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="seo-pop-services" class="maison-nav-popover" popover="auto" aria-label="${lang === 'en' ? 'At-home services' : 'Servicios a domicilio'}">
+            <p class="maison-nav-popover__eyebrow">${lang === 'en' ? 'At-home · 30% booking hold' : 'A domicilio · Reserva 30%'}</p>
+            <ul class="maison-nav-popover__list">
+              ${serviceItems
+                .map(
+                  (it) =>
+                    `<li><a href="${escHtml(it.href)}" class="maison-nav-popover__link"${it.id === house ? ' aria-current="page"' : ''}><strong>${escHtml(it.label)}</strong><span>${escHtml(it.price)}</span></a></li>`
+                )
+                .join('\n              ')}
+            </ul>
+          </div>
+        </div>
+        <div class="maison-nav-group">
+          <button type="button" class="house-tab house-tab--trigger" popovertarget="seo-pop-boutique" aria-controls="seo-pop-boutique" aria-expanded="false"${isBoutiqueActive ? ' aria-current="true"' : ''}>
+            <span>Boutique</span>
+            <span class="house-tab__caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="seo-pop-boutique" class="maison-nav-popover" popover="auto" aria-label="${lang === 'en' ? 'Maison Amatista Boutique' : 'Boutique Maison Amatista'}">
+            <p class="maison-nav-popover__eyebrow">${lang === 'en' ? 'Online boutique · DR shipping' : 'Tienda virtual · Envíos a toda RD'}</p>
+            <ul class="maison-nav-popover__list">
+              ${boutiqueItems
+                .map(
+                  (it) =>
+                    `<li><a href="${escHtml(it.href)}" class="maison-nav-popover__link"${it.id === house ? ' aria-current="page"' : ''}><strong>${escHtml(it.label)}</strong><span>${escHtml(it.price)}</span></a></li>`
+                )
+                .join('\n              ')}
+            </ul>
+          </div>
+        </div>
+        <a href="${escHtml(alexaHref)}" class="house-tab"${isAlexaActive ? ' aria-current="page"' : ''}>Alexa</a>
+        <a href="${escHtml(journalHref)}" class="house-tab"${isJournalActive ? ' aria-current="page"' : ''}>${lang === 'en' ? 'Journal' : 'Diario'}</a>
         <a href="${escHtml(altLangHref)}" class="seo-lang-pill" hreflang="${lang === 'en' ? 'es-DO' : 'en'}">${altLangLabel}</a>
       </nav>
     </div>
@@ -415,11 +458,13 @@ function renderLayout({
       </div>
 
       <div class="footer-seo-directory">
-        <p class="footer-seo-directory__title">${lang === 'en' ? 'Destination & Service Guides' : 'Guías por Zona y Servicio'}</p>
-        <div class="footer-seo-directory__links">
-          ${dirLinks.map(([p, l]) => `<a href="${escHtml(rootRel + p)}">${escHtml(l)}</a>`).join('\n          ')}
-          <a href="${escHtml(altLangHref)}" hreflang="${lang === 'en' ? 'es-DO' : 'en'}">${lang === 'en' ? 'Versión en Español' : 'English Version'}</a>
-        </div>
+        <details class="footer-seo-disclosure">
+          <summary class="footer-seo-directory__title">${lang === 'en' ? 'Browse destination & service guides (ES / EN)' : 'Ver guías por zona y servicio (ES / EN)'}</summary>
+          <div class="footer-seo-directory__links">
+            ${dirLinks.map(([p, l]) => `<a href="${escHtml(rootRel + p)}">${escHtml(l)}</a>`).join('\n            ')}
+            <a href="${escHtml(altLangHref)}" hreflang="${lang === 'en' ? 'es-DO' : 'en'}">${lang === 'en' ? 'Versión en Español' : 'English Version'}</a>
+          </div>
+        </details>
       </div>
 
       <div class="footer-bottom">
@@ -429,6 +474,28 @@ function renderLayout({
       </div>
     </div>
   </footer>
+  <script>
+  (() => {
+    const nav = document.querySelector('.seo-header__nav');
+    if (!nav) return;
+    const hasAnchor = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('position-area', 'block-end');
+    const pos = (pop, btn) => {
+      if (hasAnchor || !btn) return;
+      const r = btn.getBoundingClientRect();
+      const pr = pop.getBoundingClientRect();
+      pop.style.top = Math.round(r.bottom + 8) + 'px';
+      pop.style.left = Math.round(Math.max(12, Math.min(r.left, window.innerWidth - pr.width - 12))) + 'px';
+    };
+    nav.querySelectorAll('.maison-nav-popover').forEach((pop) => {
+      const btn = nav.querySelector('[popovertarget="' + pop.id + '"]');
+      pop.addEventListener('toggle', (e) => {
+        const open = e.newState === 'open';
+        if (btn) btn.setAttribute('aria-expanded', String(open));
+        if (open) requestAnimationFrame(() => pos(pop, btn));
+      });
+    });
+  })();
+  </script>
 </body>
 </html>
 `;
@@ -588,44 +655,139 @@ let generatedCount = 0;
     sitemapPriority: '1.0',
     jsonLdGraph: [baseOrgNode(), alexaPersonNode('en'), { '@type': 'WebSite', '@id': WEBSITE_ID, url: `${SITE_BASE_URL}/`, name: 'Maison Amatista · By Alexa', inLanguage: ['es-DO', 'en'], publisher: { '@id': ORG_ID } }],
     bodyHtml: `
-      <section class="seo-hero">
-        <div class="container seo-hero__grid">
-          <div class="seo-hero__copy">
-            <span class="royal-eyebrow"><span class="royal-eyebrow__diamond" aria-hidden="true">◇</span><span>Maison Amatista · By Alexa</span></span>
-            <h1>Private beauty &amp; wellness, brought to your villa or home</h1>
-            <p class="seo-hero__lead">Six curated disciplines from our Uvero Alto base across Bávaro, Punta Cana, Cap Cana, Casa de Campo, Bayahíbe &amp; La Romana. Published USD &amp; DOP pricing, sterile kits, evening &amp; night massage hours, and bilingual concierge coordination.</p>
-            <div class="seo-hero__actions">
-              <a href="${rootRel}?book=massage-relax&amp;lang=en#/massage" class="royal-plaque"><span>Book At-Home Visit (30% Hold)</span></a>
-              <a href="${rootRel}en/about-alexa/" class="editorial-action"><span>Read Alexa's Story</span><span class="editorial-action__diamond" aria-hidden="true">◇</span></a>
-            </div>
-          </div>
-          <div class="seo-hero__media">
-            <div class="royal-frame"><div class="royal-frame__inner"><img src="${rootRel}assets/hero-editorial.jpg" alt="Maison Amatista · By Alexa" width="896" height="1200"></div></div>
-          </div>
-        </div>
-      </section>
-      <section class="section">
+      <section class="maison-hub">
         <div class="container">
-          <div class="section-header section-header--center">
-            <h2>Explore All Six Houses</h2>
-            <p class="section-lead">Every service shares Alexa's master calendar with automatic travel blocking from Uvero Alto.</p>
+          <div class="maison-hub__hero">
+            <span class="royal-eyebrow" style="justify-content:center;">
+              <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+              <span>Maison Amatista · By Alexa</span>
+            </span>
+            <h1 class="maison-hub__title">Private beauty &amp; wellness <em>at your home</em></h1>
+            <p class="maison-hub__lead">Private in-villa and at-home rituals across East DR, paired with our curated HD Lace wig and essential cosmetics boutique.</p>
+            <div class="maison-hub__hero-actions">
+              <a href="${rootRel}?book=massage-relax&amp;lang=en#/massage" class="royal-plaque"><span>Book At-Home Visit</span></a>
+              <a href="#hub-boutique" class="editorial-action"><span>Explore Boutique</span><span class="editorial-action__diamond" aria-hidden="true">◇</span></a>
+            </div>
+            <ul class="maison-hub__whisper">
+              <li>Uvero Alto Base · Mobile Service</li>
+              <li>DR Bank Transfer or International Concierge</li>
+              <li>Receipt Screenshot Confirmation</li>
+            </ul>
           </div>
-          <div class="maison-doors-grid">
-            ${catalog.HOUSES.map((h) => {
-              const servicePaths = {
-                massage: 'en/punta-cana-mobile-massage/',
-                lashes: 'en/punta-cana-lashes/',
-                nails: 'en/punta-cana-mobile-nails/',
-                makeup: 'en/punta-cana-makeup-artist/',
-                hair: 'en/human-hair-wigs-dominican-republic/',
-                cosmetics: 'en/cosmetics/',
-              };
-              return `<a href="${rootRel}${servicePaths[h.id]}" class="house-door" data-door="${escHtml(h.id)}">
-                <div class="house-door__media"><img src="${rootRel}${escHtml(h.image)}" alt="${escHtml(loc(h.label, 'en'))}" width="896" height="1200" loading="lazy"><span class="house-door__roman">${escHtml(h.roman)}</span></div>
-                <div class="house-door__body"><h3 class="house-door__name">${escHtml(loc(h.name, 'en'))}</h3><p class="house-door__sub">${escHtml(loc(h.subtitle, 'en'))}</p><p class="house-door__policy">${escHtml(loc(h.policy, 'en'))}</p><span class="house-door__cta">${escHtml(loc(h.cta, 'en'))} →</span></div>
+
+          <section id="hub-servicios" class="hub-chapter" aria-labelledby="en-hub-servicios-title">
+            <div class="hub-chapter__head">
+              <span class="royal-eyebrow">
+                <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+                <span>01 · At-Home · 30% Hold</span>
+              </span>
+              <h2 id="en-hub-servicios-title" class="hub-chapter__title">Services in your space</h2>
+              <p class="hub-chapter__lead">Alexa comes to your home, Airbnb, or villa from Uvero Alto with sterile kits, punctual scheduling, and transparent USD &amp; DOP pricing.</p>
+            </div>
+            <div class="hub-services-grid">
+              ${catalog.HOUSES.filter((h) => h.pillar === 'services')
+                .map((h) => {
+                  const servicePaths = {
+                    massage: 'en/punta-cana-mobile-massage/',
+                    lashes: 'en/punta-cana-lashes/',
+                    nails: 'en/punta-cana-mobile-nails/',
+                    makeup: 'en/punta-cana-makeup-artist/',
+                  };
+                  return `<a href="${rootRel}${servicePaths[h.id]}" class="hub-service-card">
+                <div class="hub-service-card__media"><img src="${rootRel}${escHtml(h.image)}" alt="${escHtml(loc(h.label, 'en'))}" width="896" height="1200" loading="lazy"></div>
+                <div class="hub-service-card__body">
+                  <div class="hub-service-card__head">
+                    <h3 class="hub-service-card__title">${escHtml(loc(h.navLabel || h.name, 'en'))}</h3>
+                    <span class="hub-service-card__price">From US$${h.fromUsd}</span>
+                  </div>
+                  <p class="hub-service-card__note">${escHtml(loc(h.shortNote || h.subtitle, 'en'))}</p>
+                  <span class="hub-service-card__link">Explore <span aria-hidden="true">→</span></span>
+                </div>
               </a>`;
-            }).join('\n')}
-          </div>
+                })
+                .join('\n              ')}
+            </div>
+          </section>
+
+          <section id="hub-boutique" class="hub-chapter" aria-labelledby="en-hub-boutique-title">
+            <div class="hub-chapter__head">
+              <span class="royal-eyebrow">
+                <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+                <span>02 · Showroom &amp; Apothecary · DR Shipping</span>
+              </span>
+              <h2 id="en-hub-boutique-title" class="hub-chapter__title">The Amatista Boutique</h2>
+              <p class="hub-chapter__lead">Signature virgin-hair pieces and daily care essentials shipped island-wide across the Dominican Republic—or US$0 delivery with your appointment.</p>
+            </div>
+            <div class="hub-boutique-grid">
+              ${catalog.HOUSES.filter((h) => h.pillar === 'boutique')
+                .map((h) => {
+                  const boutiquePaths = {
+                    hair: 'en/human-hair-wigs-dominican-republic/',
+                    cosmetics: 'en/cosmetics/',
+                  };
+                  return `<a href="${rootRel}${boutiquePaths[h.id]}" class="hub-boutique-card">
+                <div class="hub-boutique-card__media"><img src="${rootRel}${escHtml(h.image)}" alt="${escHtml(loc(h.label, 'en'))}" width="896" height="1200" loading="lazy"></div>
+                <div class="hub-boutique-card__body">
+                  <span class="hub-boutique-card__meta">${escHtml(loc(h.policy, 'en'))}</span>
+                  <h3 class="hub-boutique-card__title">${escHtml(loc(h.navLabel || h.name, 'en'))}</h3>
+                  <p class="hub-boutique-card__note">${escHtml(loc(h.shortNote || h.subtitle, 'en'))}</p>
+                  <p class="hub-boutique-card__price">From US$${h.fromUsd}</p>
+                  <span class="hub-boutique-card__link">${escHtml(loc(h.cta, 'en'))} <span aria-hidden="true">→</span></span>
+                </div>
+              </a>`;
+                })
+                .join('\n              ')}
+            </div>
+          </section>
+
+          <section id="como-funciona" class="hub-chapter maison-howto" aria-labelledby="en-howto-title">
+            <div class="maison-howto__head">
+              <span class="royal-eyebrow" style="justify-content:center;">
+                <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+                <span>Simple &amp; transparent</span>
+              </span>
+              <h2 id="en-howto-title" class="maison-howto__title">How to book or shop in 3 steps</h2>
+            </div>
+            <div class="maison-howto__grid">
+              <article class="maison-howto__step">
+                <span class="maison-howto__num" aria-hidden="true">01</span>
+                <h3>Choose your service or piece</h3>
+                <p>Explore massage, lashes, nails, makeup, wigs, or cosmetics and add them to your Bag.</p>
+              </article>
+              <article class="maison-howto__step">
+                <span class="maison-howto__num" aria-hidden="true">02</span>
+                <h3>Transfer or coordinate hold</h3>
+                <p>Pay via DR bank (30% hold for bookings, 100% for products) or coordinate via WhatsApp/IG DM from abroad.</p>
+              </article>
+              <article class="maison-howto__step">
+                <span class="maison-howto__num" aria-hidden="true">03</span>
+                <h3>Upload your receipt</h3>
+                <p>Attach your transfer screenshot inside checkout to lock in your date or dispatch instantly.</p>
+              </article>
+            </div>
+          </section>
+
+          <aside class="hub-chapter alexa-editorial-band" aria-labelledby="en-alexa-hub-title">
+            <div class="alexa-editorial-band__media">
+              <div class="royal-frame">
+                <div class="royal-frame__inner">
+                  <img src="${rootRel}assets/house-makeup.jpg" alt="Alexa — Founder of Maison Amatista" loading="lazy" width="896" height="1200">
+                </div>
+              </div>
+            </div>
+            <div class="alexa-editorial-band__copy">
+              <span class="royal-eyebrow">
+                <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+                <span>The Founder · Maison Amatista</span>
+              </span>
+              <h2 id="en-alexa-hub-title">Meet Alexa</h2>
+              <p>From Uvero Alto to all of La Altagracia and La Romana: discover why Maison Amatista was built 100% private and on-location, uniting six disciplines with calm, strict hygiene, and transparent rates.</p>
+              <div class="alexa-editorial-band__actions">
+                <a href="${rootRel}en/about-alexa/" class="royal-plaque royal-plaque--sm"><span>Read Alexa's Story</span></a>
+                <a href="${rootRel}en/journal/" class="editorial-action"><span>Read the Journal (22 Guides)</span><span class="editorial-action__diamond" aria-hidden="true">◇</span></a>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
       <section class="section section--orchid">

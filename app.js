@@ -4790,6 +4790,10 @@ function applyLanguage(lang, announce = false) {
   savePrefs();
   syncPrefButtons();
   applyStaticTranslations();
+  const alexaStaticLink = document.getElementById('alexa-static-link');
+  if (alexaStaticLink) {
+    alexaStaticLink.setAttribute('href', nextLang === 'en' ? 'en/about-alexa/' : 'es/sobre-alexa/');
+  }
   reRenderDynamicViews();
   if (announce) {
     showToast(nextLang === 'en' ? t('prefs.toastLangEn') : t('prefs.toastLangEs'));
@@ -4812,12 +4816,27 @@ function applyCurrencyPrimary(currency, announce = false) {
    ========================================================================== */
 function initScrollNavigation() {
   const header = document.getElementById('maison-header');
+  const houseBar = document.getElementById('maison-house-bar');
+  let lastScrollY = window.scrollY || window.pageYOffset || 0;
 
   let rafPending = false;
   const updateScrollState = () => {
     rafPending = false;
-    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const rawY = window.scrollY || window.pageYOffset || 0;
+    const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const scrollY = Math.max(0, Math.min(rawY, maxY));
     if (header) header.classList.toggle('is-scrolled', scrollY > 24);
+    if (houseBar) {
+      const hasOpenPopover = Boolean(houseBar.querySelector('.maison-nav-popover:popover-open'));
+      if (scrollY <= 160 || hasOpenPopover) {
+        houseBar.classList.remove('is-scroll-hidden');
+      } else if (scrollY > lastScrollY + 4) {
+        houseBar.classList.add('is-scroll-hidden');
+      } else if (scrollY < lastScrollY - 4) {
+        houseBar.classList.remove('is-scroll-hidden');
+      }
+    }
+    lastScrollY = scrollY;
   };
 
   const scheduleScrollUpdate = () => {
@@ -4900,6 +4919,8 @@ function initScrollNavigation() {
    ========================================================================== */
 const VALID_HOUSES = ['maison', 'massage', 'lashes', 'nails', 'makeup', 'hair', 'cosmetics', 'alexa', 'diario'];
 const SECTION_HOUSE_MAP = {
+  'hub-servicios': 'maison',
+  'hub-boutique': 'maison',
   'como-funciona': 'maison',
   cobertura: 'maison',
   top: 'hair',
@@ -4916,6 +4937,9 @@ const SECTION_HOUSE_MAP = {
   'sobre-alexa': 'alexa',
   diario: 'diario',
 };
+
+const SERVICE_PILLAR_HOUSES = ['massage', 'lashes', 'nails', 'makeup'];
+const BOUTIQUE_PILLAR_HOUSES = ['hair', 'cosmetics'];
 
 function resolveHouseFromHash(hash = window.location.hash) {
   const raw = String(hash || '').replace(/^#/, '');
@@ -4954,8 +4978,70 @@ function syncHouseNavCurrent(targetHouse) {
       el.removeAttribute('aria-current');
     }
   });
-  const activeTab = document.querySelector('#maison-house-bar .house-tab[aria-current="page"]');
-  activeTab?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' });
+  const activePillar = SERVICE_PILLAR_HOUSES.includes(targetHouse)
+    ? 'services'
+    : BOUTIQUE_PILLAR_HOUSES.includes(targetHouse)
+      ? 'boutique'
+      : null;
+  document.querySelectorAll('[data-nav-pillar]').forEach((btn) => {
+    if (btn.dataset.navPillar === activePillar) {
+      btn.setAttribute('aria-current', 'true');
+    } else {
+      btn.removeAttribute('aria-current');
+    }
+  });
+}
+
+function initNavPopovers() {
+  const houseBar = document.getElementById('maison-house-bar');
+  if (!houseBar) return;
+
+  const supportsAnchor =
+    typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('position-area', 'block-end');
+
+  const positionFallback = (pop, trigger) => {
+    if (supportsAnchor || !trigger) return;
+    const rect = trigger.getBoundingClientRect();
+    const popRect = pop.getBoundingClientRect();
+    const margin = 12;
+    const desiredTop = rect.bottom + 8;
+    const desiredLeft = Math.max(margin, Math.min(rect.left, window.innerWidth - popRect.width - margin));
+    pop.style.top = `${Math.round(desiredTop)}px`;
+    pop.style.left = `${Math.round(desiredLeft)}px`;
+  };
+
+  houseBar.querySelectorAll('.maison-nav-popover').forEach((pop) => {
+    const trigger = houseBar.querySelector(`[popovertarget="${pop.id}"]`);
+    pop.addEventListener('toggle', (e) => {
+      const isOpen = e.newState === 'open';
+      if (trigger) trigger.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) {
+        houseBar.classList.remove('is-scroll-hidden');
+        requestAnimationFrame(() => positionFallback(pop, trigger));
+      }
+    });
+    pop.addEventListener('click', (e) => {
+      if (e.target.closest('[data-house-link]')) {
+        try {
+          pop.hidePopover?.();
+        } catch {
+          // Ignore if already closed
+        }
+      }
+    });
+  });
+
+  window.addEventListener(
+    'resize',
+    () => {
+      houseBar.querySelectorAll('.maison-nav-popover').forEach((pop) => {
+        if (!pop.matches?.(':popover-open')) return;
+        const trigger = houseBar.querySelector(`[popovertarget="${pop.id}"]`);
+        positionFallback(pop, trigger);
+      });
+    },
+    { passive: true }
+  );
 }
 
 async function navigateToHouse(houseId, { scrollToId = null, journalHouse = null, updateHash = true, focusHeading = true } = {}) {
@@ -5034,30 +5120,90 @@ async function navigateToHouse(houseId, { scrollToId = null, journalHouse = null
 }
 
 function renderMaisonHub() {
-  const grid = document.getElementById('maison-doors-grid');
   const catalog = window.MaisonCatalog;
-  if (!grid || !catalog) return;
+  if (!catalog) return;
 
-  grid.innerHTML = catalog.HOUSES.map((h) => {
-    const name = catalog.getLocalized(h.name, state.lang);
-    const sub = catalog.getLocalized(h.subtitle, state.lang);
-    const policy = catalog.getLocalized(h.policy, state.lang);
-    const cta = catalog.getLocalized(h.cta, state.lang);
-    return `
-      <a href="${escapeHtml(h.route)}" class="house-door" data-door="${escapeHtml(h.id)}" data-house-link="${escapeHtml(h.id)}">
-        <div class="house-door__media">
-          <img src="${escapeHtml(h.image)}" alt="${escapeHtml(catalog.getLocalized(h.label, state.lang))}" width="896" height="1200" loading="eager">
-          <span class="house-door__roman">${escapeHtml(h.roman)}</span>
-        </div>
-        <div class="house-door__body">
-          <h2 class="house-door__name">${escapeHtml(name)}</h2>
-          <p class="house-door__sub">${escapeHtml(sub)}</p>
-          <p class="house-door__policy">${escapeHtml(policy)}</p>
-          <span class="house-door__cta">${escapeHtml(cta)} <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
-    `;
-  }).join('');
+  const fromLabel = t('houses.fromPricePrefix');
+  const exploreLabel = t('houses.hubCardExplore');
+
+  const servicesGrid = document.getElementById('maison-services-grid');
+  if (servicesGrid) {
+    const servicesHouses = catalog.HOUSES.filter((h) => h.pillar === 'services');
+    servicesGrid.innerHTML = servicesHouses
+      .map((h) => {
+        const name = catalog.getLocalized(h.name, state.lang);
+        const note = catalog.getLocalized(h.shortNote || h.subtitle, state.lang);
+        const priceText = h.fromUsd ? `${fromLabel} ${formatUsd(h.fromUsd)}` : '';
+        return `
+          <a href="${escapeHtml(h.route)}" class="hub-service-card" data-house-link="${escapeHtml(h.id)}">
+            <div class="hub-service-card__media">
+              <img src="${escapeHtml(h.image)}" alt="${escapeHtml(catalog.getLocalized(h.label, state.lang))}" width="896" height="1200" loading="eager">
+            </div>
+            <div class="hub-service-card__body">
+              <div class="hub-service-card__head">
+                <h3 class="hub-service-card__title">${escapeHtml(name)}</h3>
+                ${priceText ? `<span class="hub-service-card__price">${escapeHtml(priceText)}</span>` : ''}
+              </div>
+              <p class="hub-service-card__note">${escapeHtml(note)}</p>
+              <span class="hub-service-card__link">${escapeHtml(exploreLabel)} <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        `;
+      })
+      .join('');
+  }
+
+  const boutiqueGrid = document.getElementById('maison-boutique-grid');
+  if (boutiqueGrid) {
+    const boutiqueHouses = catalog.HOUSES.filter((h) => h.pillar === 'boutique');
+    boutiqueGrid.innerHTML = boutiqueHouses
+      .map((h) => {
+        const name = catalog.getLocalized(h.name, state.lang);
+        const note = catalog.getLocalized(h.shortNote || h.subtitle, state.lang);
+        const policy = catalog.getLocalized(h.policy, state.lang);
+        const cta = catalog.getLocalized(h.cta, state.lang);
+        const priceText = h.fromUsd ? `${fromLabel} ${formatUsd(h.fromUsd)}` : '';
+        return `
+          <a href="${escapeHtml(h.route)}" class="hub-boutique-card" data-house-link="${escapeHtml(h.id)}">
+            <div class="hub-boutique-card__media">
+              <img src="${escapeHtml(h.image)}" alt="${escapeHtml(catalog.getLocalized(h.label, state.lang))}" width="896" height="1200" loading="lazy">
+            </div>
+            <div class="hub-boutique-card__body">
+              <span class="hub-boutique-card__meta">${escapeHtml(policy)}</span>
+              <h3 class="hub-boutique-card__title">${escapeHtml(name)}</h3>
+              <p class="hub-boutique-card__note">${escapeHtml(note)}</p>
+              ${priceText ? `<p class="hub-boutique-card__price">${escapeHtml(priceText)}</p>` : ''}
+              <span class="hub-boutique-card__link">${escapeHtml(cta)} <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        `;
+      })
+      .join('');
+  }
+
+  // Fallback compatibility if legacy #maison-doors-grid exists
+  const legacyGrid = document.getElementById('maison-doors-grid');
+  if (legacyGrid) {
+    legacyGrid.innerHTML = catalog.HOUSES.map((h) => {
+      const name = catalog.getLocalized(h.name, state.lang);
+      const sub = catalog.getLocalized(h.subtitle, state.lang);
+      const policy = catalog.getLocalized(h.policy, state.lang);
+      const cta = catalog.getLocalized(h.cta, state.lang);
+      return `
+        <a href="${escapeHtml(h.route)}" class="house-door" data-door="${escapeHtml(h.id)}" data-house-link="${escapeHtml(h.id)}">
+          <div class="house-door__media">
+            <img src="${escapeHtml(h.image)}" alt="${escapeHtml(catalog.getLocalized(h.label, state.lang))}" width="896" height="1200" loading="eager">
+          </div>
+          <div class="house-door__body">
+            <h2 class="house-door__name">${escapeHtml(name)}</h2>
+            <p class="house-door__sub">${escapeHtml(sub)}</p>
+            <p class="house-door__policy">${escapeHtml(policy)}</p>
+            <span class="house-door__cta">${escapeHtml(cta)} <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      `;
+    }).join('');
+  }
 }
 
 function getServiceActiveOption(service) {
@@ -5651,6 +5797,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAccessibleValidation();
   initRoyalDatePickers();
   initScrollNavigation();
+  initNavPopovers();
   updateCategoryCounts();
   const urlParams = new URLSearchParams(window.location.search);
   const paramLang = urlParams.get('lang');

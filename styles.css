@@ -224,7 +224,10 @@ main > section#top {
   flex-shrink: 0;
 }
 
-.section-header--center .royal-eyebrow::before {
+.section-header--center .royal-eyebrow::before,
+.maison-hub__hero .royal-eyebrow::before,
+.hub-chapter__head .royal-eyebrow::before,
+.maison-howto__head .royal-eyebrow::before {
   content: "";
   width: 22px;
   height: 1px;
@@ -8149,38 +8152,36 @@ dialog.kuromi-game-dialog::backdrop {
   }
 }
 
-/* Barra persistente de selección de casas */
+/* Barra persistente de 4 pilares (Servicios · Boutique · Alexa · Diario) */
 .maison-house-bar {
   position: sticky;
   top: var(--header-h);
   z-index: 39;
   height: var(--house-bar-h);
-  background-color: rgba(251, 247, 253, 0.94);
+  background-color: rgba(251, 247, 253, 0.96);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--house-border);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.maison-house-bar.is-scroll-hidden:not(:focus-within) {
+  transform: translateY(-100%);
+  pointer-events: none;
 }
 
 .maison-house-bar__inner {
   height: 100%;
   display: flex;
   align-items: center;
-  justify-content: safe center;
-  gap: 0.45rem;
-  overflow-x: auto;
-  scrollbar-width: none;
+  justify-content: center;
+  gap: clamp(0.4rem, 1.8vw, 1.15rem);
   white-space: nowrap;
 }
 
-@media (max-width: 960px) {
-  .maison-house-bar__inner {
-    justify-content: flex-start;
-    padding-inline: 0.75rem;
-  }
-}
-
-.maison-house-bar__inner::-webkit-scrollbar {
-  display: none;
+.maison-nav-group {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
 }
 
 .house-tab {
@@ -8188,27 +8189,50 @@ dialog.kuromi-game-dialog::backdrop {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.28rem;
   height: 100%;
-  padding-inline: 0.55rem;
-  font-size: 0.68rem;
+  padding-inline: 0.5rem;
+  font-family: inherit;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-secondary);
   text-decoration: none;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
   flex-shrink: 0;
   transition: color 0.2s ease;
 }
 
-.house-tab:hover {
+.house-tab__caret {
+  font-size: 0.65rem;
+  opacity: 0.7;
+  transition: transform 0.2s ease;
+}
+
+.house-tab[aria-expanded="true"] .house-tab__caret {
+  transform: rotate(180deg);
+}
+
+.house-tab:hover,
+.house-tab:focus-visible {
   color: var(--house-accent);
 }
 
-.house-tab[aria-current="page"] {
+.house-tab:focus-visible {
+  outline: 2px solid var(--house-accent);
+  outline-offset: -4px;
+}
+
+.house-tab[aria-current="page"],
+.house-tab[aria-current="true"] {
   color: var(--house-accent);
 }
 
-.house-tab[aria-current="page"]::after {
+.house-tab[aria-current="page"]::after,
+.house-tab[aria-current="true"]::after {
   content: "";
   position: absolute;
   inset: auto 0.35rem 0;
@@ -8216,9 +8240,134 @@ dialog.kuromi-game-dialog::backdrop {
 }
 
 .house-tab__sep {
-  color: rgba(70, 33, 84, 0.28);
+  color: rgba(70, 33, 84, 0.24);
   font-size: 0.72rem;
   user-select: none;
+}
+
+/* Native Popover API dropdown panels for Servicios & Boutique */
+@supports not selector(:popover-open) {
+  .maison-nav-popover:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.maison-nav-popover {
+  min-inline-size: min(17rem, calc(100dvw - 1.5rem));
+  max-inline-size: calc(100dvw - 1.5rem);
+  padding: 0.95rem 1rem 0.75rem;
+  border: 1px solid rgba(197, 155, 94, 0.42);
+  border-radius: 2px;
+  background-color: #FFFFFF;
+  color: var(--ink-primary);
+  box-shadow: 0 22px 44px -20px rgba(34, 22, 39, 0.24);
+  opacity: 0;
+  translate: 0 -6px;
+  transition: opacity 0.18s ease, translate 0.18s ease, display 0.18s ease, overlay 0.18s ease;
+  transition-behavior: allow-discrete;
+}
+
+.maison-nav-popover:is(:popover-open, .\:popover-open) {
+  display: block;
+  opacity: 1;
+  translate: 0 0;
+}
+
+@starting-style {
+  .maison-nav-popover:is(:popover-open, .\:popover-open) {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+@supports (position-area: block-end) {
+  .maison-nav-popover {
+    position: fixed;
+    inset: auto;
+    height: auto;
+    margin: 0.45rem 0 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+
+@supports not (position-area: block-end) {
+  .maison-nav-popover {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+  }
+}
+
+.maison-nav-popover__eyebrow {
+  margin: 0 0 0.55rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(197, 155, 94, 0.24);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-imperial);
+}
+
+.maison-nav-popover__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.maison-nav-popover__link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.6rem;
+  text-decoration: none;
+  color: var(--ink-primary);
+  border-radius: 2px;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.maison-nav-popover__link strong {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--amethyst-imperial);
+}
+
+.maison-nav-popover__link span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.maison-nav-popover__link:hover,
+.maison-nav-popover__link:focus-visible,
+.maison-nav-popover__link[aria-current="page"] {
+  background-color: #F6EFFA;
+}
+
+.maison-nav-popover__link[aria-current="page"] strong {
+  color: var(--house-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .maison-house-bar__inner {
+    gap: 0.2rem;
+    padding-inline: 0.45rem;
+  }
+
+  .house-tab {
+    padding-inline: 0.34rem;
+    font-size: 0.63rem;
+    letter-spacing: 0.1em;
+  }
 }
 
 .chapter-whisper {
@@ -8236,10 +8385,10 @@ dialog.kuromi-game-dialog::backdrop {
   width: 100%;
 }
 
-/* Botones de las 4 casas dentro del menú Velo Real */
+/* Grupos limpios dentro del menú Velo Real */
 .salon-veil__houses-nav {
-  margin-bottom: 1.15rem;
-  padding-bottom: 1rem;
+  margin-bottom: 1.05rem;
+  padding-bottom: 0.95rem;
   border-bottom: 1px solid rgba(230, 204, 166, 0.22);
 }
 
@@ -8250,13 +8399,13 @@ dialog.kuromi-game-dialog::backdrop {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gold-shimmer);
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.55rem;
 }
 
 .salon-veil__houses {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 0.9rem;
+  gap: 0.45rem 1.05rem;
 }
 
 .salon-veil__house-link {
@@ -8267,7 +8416,7 @@ dialog.kuromi-game-dialog::backdrop {
   font-family: var(--font-display);
   font-size: 1.28rem;
   font-weight: 500;
-  color: rgba(251, 247, 253, 0.78);
+  color: rgba(251, 247, 253, 0.8);
   text-decoration: none;
   padding-bottom: 0.1rem;
   border-bottom: 1px solid transparent;
@@ -8281,37 +8430,33 @@ dialog.kuromi-game-dialog::backdrop {
 }
 
 /* ==========================================================================
-   Portada Maison Hub (#/maison)
+   Portada Editorial Calma (#/maison)
    ========================================================================== */
 .maison-view h1[tabindex="-1"]:focus {
   outline: none;
 }
 
 .maison-hub {
-  min-height: calc(100vh - var(--header-h) - var(--house-bar-h) - var(--dock-h));
-  min-height: calc(100dvh - var(--header-h) - var(--house-bar-h) - var(--dock-h));
-  padding-block: clamp(0.95rem, 2dvh, 1.65rem) clamp(1.4rem, 2.8dvh, 2.2rem);
-  background:
-    radial-gradient(circle at 82% 14%, rgba(230, 208, 238, 0.55), transparent 52%),
-    radial-gradient(circle at 12% 86%, rgba(197, 155, 94, 0.14), transparent 44%),
-    linear-gradient(180deg, var(--bg-pearl) 0%, #F7F1FA 100%);
-  border-bottom: 1px solid var(--border-gold);
+  padding-block: clamp(2.2rem, 5vw, 4rem) clamp(3rem, 6vw, 4.8rem);
+  background: linear-gradient(180deg, #FBF8FC 0%, #F7F2F9 100%);
+  border-bottom: 1px solid rgba(197, 155, 94, 0.26);
 }
 
-.maison-hub__intro {
+.maison-hub__hero {
   text-align: center;
   max-width: 720px;
-  margin: 0 auto clamp(0.95rem, 1.8dvh, 1.45rem);
+  margin: 0 auto;
+  padding-bottom: 0.5rem;
 }
 
 .maison-hub__title {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 1.1rem + 2.6vw, 3.1rem);
+  font-size: clamp(2.25rem, 1.35rem + 3vw, 3.7rem);
   font-weight: 500;
-  line-height: 1.06;
+  line-height: 1.05;
   letter-spacing: -0.015em;
   color: var(--amethyst-imperial);
-  margin: 0.35rem 0 0.45rem;
+  margin: 0.55rem 0 0.85rem;
   text-wrap: balance;
 }
 
@@ -8322,94 +8467,116 @@ dialog.kuromi-game-dialog::backdrop {
 }
 
 .maison-hub__lead {
-  margin: 0 auto;
-  max-width: 58ch;
-  font-size: clamp(0.84rem, 0.78rem + 0.3vw, 0.94rem);
-  line-height: 1.5;
+  margin: 0 auto 1.65rem;
+  max-width: 52ch;
+  font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.06rem);
+  line-height: 1.6;
   color: var(--ink-secondary);
   text-wrap: pretty;
 }
 
-.maison-doors-grid {
+.maison-hub__hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.9rem 1.6rem;
+}
+
+.maison-hub__whisper {
+  list-style: none;
+  margin: 1.6rem 0 0;
+  padding: 1.15rem 0 0;
+  border-top: 1px solid rgba(70, 33, 84, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.maison-hub__whisper li::before {
+  content: "◇ ";
+  color: var(--gold-imperial);
+}
+
+/* Capítulos con respiración editorial */
+.hub-chapter {
+  margin-top: clamp(1.8rem, 3.5vw, 2.8rem);
+  padding-top: clamp(1.8rem, 3.5vw, 2.6rem);
+  border-top: 1px solid rgba(70, 33, 84, 0.08);
+}
+
+.hub-chapter__head {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto clamp(1.5rem, 3vw, 2.3rem);
+}
+
+.hub-chapter__head .royal-eyebrow {
+  justify-content: center;
+}
+
+.hub-chapter__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 1.3rem + 1.8vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--amethyst-imperial);
+  margin: 0.4rem 0 0.5rem;
+  text-wrap: balance;
+}
+
+.hub-chapter__lead {
+  margin: 0 auto;
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
+/* Capítulo 01: 4 Servicios (2x2 móvil, 4x1 escritorio) — paleta unificada sin bordes chillones */
+.hub-services-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.65rem, 1.3vw, 1rem);
+  gap: clamp(0.85rem, 1.8vw, 1.45rem);
 }
 
-.maison-doors-grid .house-door:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-  flex-direction: row;
-}
-
-.maison-doors-grid .house-door:last-child:nth-child(odd) .house-door__media {
-  width: 42%;
-  aspect-ratio: 4 / 5;
-  flex-shrink: 0;
-}
-
-@media (min-width: 720px) {
-  .maison-doors-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .maison-doors-grid .house-door:last-child:nth-child(odd) {
-    grid-column: auto;
-    flex-direction: column;
-  }
-
-  .maison-doors-grid .house-door:last-child:nth-child(odd) .house-door__media {
-    width: auto;
-    aspect-ratio: 3 / 4;
+@media (min-width: 960px) {
+  .hub-services-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 1024px) {
-  .maison-doors-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(0.85rem, 1.4vw, 1.25rem);
-  }
-
-  .maison-doors-grid .house-door__media {
-    aspect-ratio: 4 / 4.6;
-  }
-
-  .maison-doors-grid .house-door__body {
-    padding: 0.85rem 1rem 1rem;
-  }
-}
-
-.house-door {
+.hub-service-card {
   display: flex;
   flex-direction: column;
   text-decoration: none;
   color: var(--ink-primary);
-  border: 1px solid var(--door-border, var(--border-gold));
-  background-color: rgba(255, 255, 255, 0.88);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  background: #FFFFFF;
+  border: 1px solid rgba(197, 155, 94, 0.24);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
   overflow: hidden;
 }
 
-.house-door:hover {
+.hub-service-card:hover,
+.hub-service-card:focus-visible {
   transform: translateY(-3px);
-  border-color: var(--door-accent, var(--amethyst-imperial));
-  box-shadow: 0 18px 34px -22px rgba(34, 22, 39, 0.26);
+  border-color: rgba(70, 33, 84, 0.36);
+  box-shadow: 0 20px 38px -26px rgba(34, 22, 39, 0.26);
 }
 
-.house-door[data-door="hair"] { --door-accent: #462154; --door-tint: #E6D0EE; --door-border: rgba(70, 33, 84, 0.22); }
-.house-door[data-door="lashes"] { --door-accent: #8A4367; --door-tint: #F6E4EE; --door-border: rgba(138, 67, 103, 0.24); }
-.house-door[data-door="nails"] { --door-accent: #7D4E57; --door-tint: #F7ECEF; --door-border: rgba(125, 78, 87, 0.26); }
-.house-door[data-door="makeup"] { --door-accent: #9A4259; --door-tint: #FBF0F2; --door-border: rgba(154, 66, 89, 0.26); }
-.house-door[data-door="massage"] { --door-accent: #5C5243; --door-tint: #EFECE4; --door-border: rgba(92, 82, 67, 0.24); }
-.house-door[data-door="cosmetics"] { --door-accent: #7A5B30; --door-tint: #F7F1E7; --door-border: rgba(122, 91, 48, 0.26); }
-
-.house-door__media {
-  position: relative;
+.hub-service-card__media {
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  background-color: var(--door-tint);
+  background-color: #F4EDF7;
 }
 
-.house-door__media img {
+.hub-service-card__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -8418,30 +8585,277 @@ dialog.kuromi-game-dialog::backdrop {
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.house-door:hover .house-door__media img {
+.hub-service-card:hover .hub-service-card__media img {
   transform: scale(1.03);
 }
 
-.house-door__roman {
-  position: absolute;
-  top: 0.65rem;
-  left: 0.65rem;
-  padding: 0.2rem 0.5rem;
-  background-color: rgba(251, 247, 253, 0.9);
-  border: 1px solid var(--door-border);
-  font-size: 0.62rem;
+.hub-service-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: clamp(0.75rem, 1.4vw, 1.05rem);
+  gap: 0.3rem;
+}
+
+.hub-service-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.hub-service-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 1.02rem + 0.5vw, 1.48rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--amethyst-imperial);
+}
+
+.hub-service-card__price {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.hub-service-card__note {
+  margin: 0.1rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.hub-service-card__link {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--amethyst-imperial);
+  align-self: flex-start;
+  border-bottom: 1px solid rgba(70, 33, 84, 0.35);
+  padding-bottom: 0.14rem;
+}
+
+/* Capítulo 02: La Boutique (2 tarjetas editoriales split) */
+.hub-boutique-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1rem, 2vw, 1.65rem);
+}
+
+@media (min-width: 860px) {
+  .hub-boutique-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.hub-boutique-card {
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  text-decoration: none;
+  color: var(--ink-primary);
+  background: #FFFFFF;
+  border: 1px solid rgba(197, 155, 94, 0.28);
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hub-boutique-card:hover,
+.hub-boutique-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(70, 33, 84, 0.36);
+  box-shadow: 0 22px 42px -28px rgba(34, 22, 39, 0.26);
+}
+
+.hub-boutique-card__media {
+  min-height: 220px;
+  overflow: hidden;
+  background-color: #F4EDF7;
+}
+
+.hub-boutique-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hub-boutique-card:hover .hub-boutique-card__media img {
+  transform: scale(1.03);
+}
+
+.hub-boutique-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.1rem, 2.2vw, 1.85rem);
+  gap: 0.4rem;
+}
+
+.hub-boutique-card__meta {
+  font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: var(--door-accent);
+  text-transform: uppercase;
+  color: var(--gold-imperial);
+}
+
+.hub-boutique-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--amethyst-imperial);
+}
+
+.hub-boutique-card__note {
+  margin: 0.1rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.hub-boutique-card__price {
+  margin: 0.25rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.hub-boutique-card__link {
+  margin-top: 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amethyst-imperial);
+  align-self: flex-start;
+  border-bottom: 1px solid rgba(70, 33, 84, 0.4);
+  padding-bottom: 0.16rem;
+}
+
+@media (max-width: 480px) {
+  .hub-boutique-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-boutique-card__media {
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+}
+
+/* Banda Editorial Alexa (Capítulo 04) */
+.alexa-editorial-band {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  align-items: center;
+  gap: clamp(1.6rem, 4vw, 3.6rem);
+  max-width: 980px;
+  margin-inline: auto;
+}
+
+.alexa-editorial-band__media {
+  max-width: 310px;
+  width: 100%;
+  justify-self: center;
+}
+
+.alexa-editorial-band__copy h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 1.35rem + 1.5vw, 2.55rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--amethyst-imperial);
+  margin: 0.4rem 0 0.75rem;
+}
+
+.alexa-editorial-band__copy p {
+  margin: 0 0 1.4rem;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: var(--ink-secondary);
+  max-width: 56ch;
+}
+
+.alexa-editorial-band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.45rem;
+}
+
+@media (max-width: 760px) {
+  .alexa-editorial-band {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .alexa-editorial-band__copy .royal-eyebrow,
+  .alexa-editorial-band__actions {
+    justify-content: center;
+  }
+}
+
+/* Legacy fallback house-door grid (preserved for any static reference) */
+.maison-doors-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.65rem, 1.3vw, 1rem);
+}
+
+@media (min-width: 720px) {
+  .maison-doors-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.house-door {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--ink-primary);
+  border: 1px solid rgba(197, 155, 94, 0.28);
+  background-color: #FFFFFF;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.house-door:hover {
+  transform: translateY(-3px);
+  border-color: rgba(70, 33, 84, 0.36);
+}
+
+.house-door__media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: #F4EDF7;
+}
+
+.house-door__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
 }
 
 .house-door__body {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: clamp(0.7rem, 1.4vw, 1rem);
+  padding: clamp(0.75rem, 1.4vw, 1rem);
   gap: 0.28rem;
-  background: linear-gradient(180deg, #FFFFFF 0%, var(--door-tint) 180%);
 }
 
 .house-door__name {
@@ -8449,38 +8863,35 @@ dialog.kuromi-game-dialog::backdrop {
   font-size: clamp(1.22rem, 1rem + 0.6vw, 1.52rem);
   font-weight: 600;
   line-height: 1.1;
-  color: var(--door-accent);
+  color: var(--amethyst-imperial);
   margin: 0;
 }
 
 .house-door__sub {
   margin: 0;
-  font-size: clamp(0.72rem, 0.68rem + 0.18vw, 0.8rem);
+  font-size: 0.8rem;
   line-height: 1.42;
   color: var(--ink-secondary);
 }
 
 .house-door__policy {
-  margin: 0.25rem 0 0;
+  margin: 0.2rem 0 0;
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--door-accent);
+  color: var(--gold-imperial);
 }
 
 .house-door__cta {
   margin-top: auto;
   padding-top: 0.55rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-primary);
-  border-bottom: 1px solid var(--door-accent);
+  color: var(--amethyst-imperial);
+  border-bottom: 1px solid rgba(70, 33, 84, 0.35);
   align-self: flex-start;
   padding-bottom: 0.16rem;
 }
@@ -9098,21 +9509,21 @@ dialog.kuromi-game-dialog::backdrop {
 }
 
 .maison-howto {
-  margin: 2.2rem 0 1.6rem;
-  padding: 1.5rem 1.25rem;
-  border-block: 1px solid var(--border-gold);
-  background: linear-gradient(180deg, rgba(251, 247, 253, 0.9), rgba(245, 231, 239, 0.45));
+  margin: clamp(2.4rem, 5vw, 3.8rem) 0 0;
+  padding: clamp(2.2rem, 4.5vw, 3.2rem) 0 0;
+  border-top: 1px solid rgba(70, 33, 84, 0.08);
+  background: transparent;
 }
 
 .maison-howto__head {
   text-align: center;
-  margin-bottom: 1.25rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.2rem);
 }
 
 .maison-howto__title {
   margin: 0.4rem 0 0;
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-size: clamp(1.65rem, 1.25rem + 1.4vw, 2.3rem);
   font-weight: 500;
   color: var(--amethyst-imperial);
 }
@@ -9120,36 +9531,38 @@ dialog.kuromi-game-dialog::backdrop {
 .maison-howto__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: clamp(1.25rem, 3vw, 2.4rem);
 }
 
 .maison-howto__step {
-  padding: 1rem;
-  background: #FFFFFF;
-  border: 1px solid var(--border-soft);
+  padding: 1.15rem 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid rgba(197, 155, 94, 0.45);
 }
 
 .maison-howto__num {
   display: inline-block;
-  margin-bottom: 0.35rem;
-  font-size: 0.72rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--gold-antique);
+  letter-spacing: 0.18em;
+  color: var(--gold-imperial);
 }
 
 .maison-howto__step h3 {
-  margin: 0 0 0.3rem;
+  margin: 0 0 0.4rem;
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.28rem;
   font-weight: 600;
-  color: var(--ink-primary);
+  line-height: 1.18;
+  color: var(--amethyst-imperial);
 }
 
 .maison-howto__step p {
   margin: 0;
-  font-size: 0.84rem;
-  line-height: 1.48;
+  font-size: 0.88rem;
+  line-height: 1.56;
   color: var(--ink-secondary);
 }
 
@@ -9653,13 +10066,13 @@ dialog.kuromi-game-dialog::backdrop {
 
 @media (max-width: 639px) {
   :root {
-    --house-bar-h: 38px;
+    --house-bar-h: 42px;
   }
 
   .maison-house-bar__inner {
-    justify-content: space-between;
-    padding-inline: 0.45rem;
-    gap: 0.08rem;
+    justify-content: center;
+    padding-inline: 0.5rem;
+    gap: 0.25rem;
   }
 
   .house-tab__sep {
@@ -9667,9 +10080,9 @@ dialog.kuromi-game-dialog::backdrop {
   }
 
   .house-tab {
-    padding-inline: 0.16rem;
-    font-size: 0.54rem;
-    letter-spacing: 0.05em;
+    padding-inline: 0.48rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
   }
 
   .maison-doors-grid {
@@ -9693,13 +10106,13 @@ dialog.kuromi-game-dialog::backdrop {
 @media (max-width: 359px) {
   .maison-house-bar__inner {
     padding-inline: 0.3rem;
-    gap: 0.04rem;
+    gap: 0.1rem;
   }
 
   .house-tab {
-    padding-inline: 0.1rem;
-    font-size: 0.48rem;
-    letter-spacing: 0.02em;
+    padding-inline: 0.32rem;
+    font-size: 0.61rem;
+    letter-spacing: 0.06em;
   }
 }
 
@@ -9738,22 +10151,6 @@ dialog.kuromi-game-dialog::backdrop {
   border-top: 1px solid rgba(197, 155, 94, 0.3);
   font-weight: 700;
   color: var(--amethyst-imperial);
-}
-
-/* Ensure narrow horizontal house bar never clips the first link ("Inicio") */
-@media (max-width: 719px) {
-  .maison-house-bar__inner {
-    justify-content: flex-start;
-    padding-inline: 0.75rem;
-    gap: 0.35rem;
-    scroll-padding-inline: 0.75rem;
-  }
-
-  .house-tab {
-    padding-inline: 0.45rem;
-    font-size: 0.64rem;
-    letter-spacing: 0.09em;
-  }
 }
 
 /* Vista dedicada #/diario */
@@ -10133,12 +10530,53 @@ dialog.kuromi-game-dialog::backdrop {
    ========================================================================== */
 .footer-seo-directory {
   margin-top: 2rem;
-  padding-top: 1.35rem;
+  padding-top: 1.15rem;
   border-top: 1px solid rgba(230, 204, 166, 0.2);
 }
 
+.footer-seo-disclosure summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  margin: 0;
+  padding-block: 0.25rem;
+  user-select: none;
+  transition: color 0.2s ease;
+}
+
+.footer-seo-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.footer-seo-disclosure summary::before {
+  content: "▸";
+  font-size: 0.72rem;
+  color: var(--gold-shimmer);
+  transition: transform 0.2s ease;
+}
+
+.footer-seo-disclosure[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.footer-seo-disclosure summary:hover,
+.footer-seo-disclosure summary:focus-visible {
+  color: #FFFFFF;
+}
+
+.footer-seo-disclosure summary:focus-visible {
+  outline: 1px solid var(--gold-shimmer);
+  outline-offset: 4px;
+}
+
+.footer-seo-disclosure[open] .footer-seo-directory__links {
+  margin-top: 0.85rem;
+}
+
 .footer-seo-directory__title {
-  margin: 0 0 0.7rem;
+  margin: 0;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -10178,7 +10616,7 @@ dialog.kuromi-game-dialog::backdrop {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgba(251, 247, 253, 0.95);
+  background-color: rgba(251, 247, 253, 0.96);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-gold);
 }
@@ -10188,7 +10626,7 @@ dialog.kuromi-game-dialog::backdrop {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem 1rem;
+  gap: 0.55rem 1rem;
   min-height: 68px;
   padding-block: 0.5rem;
 }
@@ -10196,28 +10634,73 @@ dialog.kuromi-game-dialog::backdrop {
 .seo-header__nav {
   display: flex;
   align-items: center;
-  gap: 0.95rem;
-  flex-wrap: wrap;
-  font-size: 0.72rem;
+  justify-content: center;
+  gap: 0.35rem 0.65rem;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.seo-header__nav a {
+.seo-header__nav .maison-nav-group {
+  height: auto;
+}
+
+.seo-header__nav .house-tab {
+  height: auto;
+  padding-block: 0.42rem;
+  padding-inline: 0.4rem;
+}
+
+.seo-header__nav .house-tab[aria-current="page"]::after,
+.seo-header__nav .house-tab[aria-current="true"]::after {
+  inset: auto 0.25rem 0;
+}
+
+.seo-header__nav > a:not(.seo-lang-pill) {
   color: var(--ink-secondary);
   text-decoration: none;
 }
 
-.seo-header__nav a:hover {
+.seo-header__nav > a:not(.seo-lang-pill):hover {
   color: var(--amethyst-imperial);
 }
 
 .seo-lang-pill {
-  padding: 0.34rem 0.68rem;
+  padding: 0.32rem 0.62rem;
   border: 1px solid rgba(70, 33, 84, 0.26);
   color: var(--amethyst-imperial) !important;
   background: #FFFFFF;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+@media (max-width: 719px) {
+  .seo-header__inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding-block: 0.55rem 0.4rem;
+  }
+
+  .seo-header__nav {
+    width: 100%;
+    justify-content: center;
+    gap: 0.15rem 0.35rem;
+  }
+
+  .seo-header__nav .house-tab {
+    padding-inline: 0.36rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+  }
+
+  .seo-lang-pill {
+    padding: 0.24rem 0.48rem;
+    font-size: 0.62rem;
+  }
 }
 
 .seo-breadcrumbs {

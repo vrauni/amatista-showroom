@@ -211,13 +211,36 @@
         </span>
       </a>
       <nav class="seo-header__nav" aria-label="Navegación principal">
-        <a href="../../../es/masajes-punta-cana/">Masajes</a>
-        <a href="../../../es/pestanas-punta-cana/">Pestañas</a>
-        <a href="../../../es/unas-a-domicilio-punta-cana/">Uñas</a>
-        <a href="../../../es/maquillaje-punta-cana/">Maquillaje</a>
-        <a href="../../../es/pelucas-hd-lace-rd/">Pelucas</a>
-        <a href="../../../es/sobre-alexa/">Alexa</a>
-        <a href="../../../es/diario/">Diario</a>
+        <div class="maison-nav-group">
+          <button type="button" class="house-tab house-tab--trigger" popovertarget="seo-pop-services" aria-controls="seo-pop-services" aria-expanded="false">
+            <span>Servicios</span>
+            <span class="house-tab__caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="seo-pop-services" class="maison-nav-popover" popover="auto" aria-label="Servicios a domicilio">
+            <p class="maison-nav-popover__eyebrow">A domicilio · Reserva 30%</p>
+            <ul class="maison-nav-popover__list">
+              <li><a href="../../../es/masajes-punta-cana/" class="maison-nav-popover__link"><strong>Masajes</strong><span>US$85+</span></a></li>
+              <li><a href="../../../es/pestanas-punta-cana/" class="maison-nav-popover__link"><strong>Pestañas</strong><span>US$48+</span></a></li>
+              <li><a href="../../../es/unas-a-domicilio-punta-cana/" class="maison-nav-popover__link"><strong>Uñas</strong><span>US$45+</span></a></li>
+              <li><a href="../../../es/maquillaje-punta-cana/" class="maison-nav-popover__link"><strong>Maquillaje</strong><span>US$75+</span></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="maison-nav-group">
+          <button type="button" class="house-tab house-tab--trigger" popovertarget="seo-pop-boutique" aria-controls="seo-pop-boutique" aria-expanded="false" aria-current="true">
+            <span>Boutique</span>
+            <span class="house-tab__caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="seo-pop-boutique" class="maison-nav-popover" popover="auto" aria-label="Boutique Maison Amatista">
+            <p class="maison-nav-popover__eyebrow">Tienda virtual · Envíos a toda RD</p>
+            <ul class="maison-nav-popover__list">
+              <li><a href="../../../es/pelucas-hd-lace-rd/" class="maison-nav-popover__link" aria-current="page"><strong>Pelucas</strong><span>US$155+</span></a></li>
+              <li><a href="../../../es/cosmetica/" class="maison-nav-popover__link"><strong>Cosmética</strong><span>US$18+</span></a></li>
+            </ul>
+          </div>
+        </div>
+        <a href="../../../es/sobre-alexa/" class="house-tab">Alexa</a>
+        <a href="../../../es/diario/" class="house-tab">Diario</a>
         <a href="../../../en/journal/talla-densidad-rostro-subtono/" class="seo-lang-pill" hreflang="en">EN</a>
       </nav>
     </div>
@@ -288,18 +311,20 @@
       </div>
 
       <div class="footer-seo-directory">
-        <p class="footer-seo-directory__title">Guías por Zona y Servicio</p>
-        <div class="footer-seo-directory__links">
-          <a href="../../../es/masajes-uvero-alto-macao/">Uvero Alto y Macao (Traslado US$0)</a>
-          <a href="../../../es/masajes-belleza-bavaro-punta-cana/">Bávaro y Punta Cana</a>
-          <a href="../../../es/spa-privado-cap-cana/">Cap Cana Villas Privadas</a>
-          <a href="../../../es/masajes-belleza-la-romana-bayahibe/">Casa de Campo, La Romana y Bayahíbe</a>
-          <a href="../../../es/maquillaje-punta-cana/">Maquillaje Novias y Social</a>
-          <a href="../../../es/cosmetica/">Cosmética Esencial</a>
-          <a href="../../../es/sobre-alexa/">Sobre Alexa</a>
-          <a href="../../../es/diario/">El Diario (22 Guías)</a>
-          <a href="../../../en/journal/talla-densidad-rostro-subtono/" hreflang="en">English Version</a>
-        </div>
+        <details class="footer-seo-disclosure">
+          <summary class="footer-seo-directory__title">Ver guías por zona y servicio (ES / EN)</summary>
+          <div class="footer-seo-directory__links">
+            <a href="../../../es/masajes-uvero-alto-macao/">Uvero Alto y Macao (Traslado US$0)</a>
+            <a href="../../../es/masajes-belleza-bavaro-punta-cana/">Bávaro y Punta Cana</a>
+            <a href="../../../es/spa-privado-cap-cana/">Cap Cana Villas Privadas</a>
+            <a href="../../../es/masajes-belleza-la-romana-bayahibe/">Casa de Campo, La Romana y Bayahíbe</a>
+            <a href="../../../es/maquillaje-punta-cana/">Maquillaje Novias y Social</a>
+            <a href="../../../es/cosmetica/">Cosmética Esencial</a>
+            <a href="../../../es/sobre-alexa/">Sobre Alexa</a>
+            <a href="../../../es/diario/">El Diario (22 Guías)</a>
+            <a href="../../../en/journal/talla-densidad-rostro-subtono/" hreflang="en">English Version</a>
+          </div>
+        </details>
       </div>
 
       <div class="footer-bottom">
@@ -309,5 +334,27 @@
       </div>
     </div>
   </footer>
+  <script>
+  (() => {
+    const nav = document.querySelector('.seo-header__nav');
+    if (!nav) return;
+    const hasAnchor = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('position-area', 'block-end');
+    const pos = (pop, btn) => {
+      if (hasAnchor || !btn) return;
+      const r = btn.getBoundingClientRect();
+      const pr = pop.getBoundingClientRect();
+      pop.style.top = Math.round(r.bottom + 8) + 'px';
+      pop.style.left = Math.round(Math.max(12, Math.min(r.left, window.innerWidth - pr.width - 12))) + 'px';
+    };
+    nav.querySelectorAll('.maison-nav-popover').forEach((pop) => {
+      const btn = nav.querySelector('[popovertarget="' + pop.id + '"]');
+      pop.addEventListener('toggle', (e) => {
+        const open = e.newState === 'open';
+        if (btn) btn.setAttribute('aria-expanded', String(open));
+        if (open) requestAnimationFrame(() => pos(pop, btn));
+      });
+    });
+  })();
+  </script>
 </body>
 </html>

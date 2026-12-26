@@ -211,13 +211,36 @@
         </span>
       </a>
       <nav class="seo-header__nav" aria-label="Primary navigation">
-        <a href="../../../en/punta-cana-mobile-massage/">Massage</a>
-        <a href="../../../en/punta-cana-lashes/">Lashes</a>
-        <a href="../../../en/punta-cana-mobile-nails/">Nails</a>
-        <a href="../../../en/punta-cana-makeup-artist/">Makeup</a>
-        <a href="../../../en/human-hair-wigs-dominican-republic/">Wigs</a>
-        <a href="../../../en/about-alexa/">Alexa</a>
-        <a href="../../../en/journal/">Journal</a>
+        <div class="maison-nav-group">
+          <button type="button" class="house-tab house-tab--trigger" popovertarget="seo-pop-services" aria-controls="seo-pop-services" aria-expanded="false">
+            <span>Services</span>
+            <span class="house-tab__caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="seo-pop-services" class="maison-nav-popover" popover="auto" aria-label="At-home services">
+            <p class="maison-nav-popover__eyebrow">At-home · 30% booking hold</p>
+            <ul class="maison-nav-popover__list">
+              <li><a href="../../../en/punta-cana-mobile-massage/" class="maison-nav-popover__link"><strong>Massage</strong><span>US$85+</span></a></li>
+              <li><a href="../../../en/punta-cana-lashes/" class="maison-nav-popover__link"><strong>Lashes</strong><span>US$48+</span></a></li>
+              <li><a href="../../../en/punta-cana-mobile-nails/" class="maison-nav-popover__link"><strong>Nails</strong><span>US$45+</span></a></li>
+              <li><a href="../../../en/punta-cana-makeup-artist/" class="maison-nav-popover__link"><strong>Makeup</strong><span>US$75+</span></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="maison-nav-group">
+          <button type="button" class="house-tab house-tab--trigger" popovertarget="seo-pop-boutique" aria-controls="seo-pop-boutique" aria-expanded="false" aria-current="true">
+            <span>Boutique</span>
+            <span class="house-tab__caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="seo-pop-boutique" class="maison-nav-popover" popover="auto" aria-label="Maison Amatista Boutique">
+            <p class="maison-nav-popover__eyebrow">Online boutique · DR shipping</p>
+            <ul class="maison-nav-popover__list">
+              <li><a href="../../../en/human-hair-wigs-dominican-republic/" class="maison-nav-popover__link" aria-current="page"><strong>Wigs</strong><span>US$155+</span></a></li>
+              <li><a href="../../../en/cosmetics/" class="maison-nav-popover__link"><strong>Cosmetics</strong><span>US$18+</span></a></li>
+            </ul>
+          </div>
+        </div>
+        <a href="../../../en/about-alexa/" class="house-tab">Alexa</a>
+        <a href="../../../en/journal/" class="house-tab">Journal</a>
         <a href="../../../es/diario/personalizacion-fijacion-autenticidad/" class="seo-lang-pill" hreflang="es-DO">ES</a>
       </nav>
     </div>
@@ -281,18 +304,20 @@
       </div>
 
       <div class="footer-seo-directory">
-        <p class="footer-seo-directory__title">Destination & Service Guides</p>
-        <div class="footer-seo-directory__links">
-          <a href="../../../en/uvero-alto-in-villa-massage/">Uvero Alto &amp; Macao (US$0 Travel)</a>
-          <a href="../../../en/bavaro-punta-cana-mobile-spa/">Bávaro &amp; Punta Cana</a>
-          <a href="../../../en/cap-cana-private-villa-spa/">Cap Cana Private Villas</a>
-          <a href="../../../en/casa-de-campo-la-romana-mobile-spa/">Casa de Campo, La Romana &amp; Bayahíbe</a>
-          <a href="../../../en/punta-cana-makeup-artist/">Bridal &amp; Event Makeup</a>
-          <a href="../../../en/cosmetics/">Essential Cosmetics</a>
-          <a href="../../../en/about-alexa/">Alexa&#39;s Story</a>
-          <a href="../../../en/journal/">Alexa&#39;s Journal (22 Guides)</a>
-          <a href="../../../es/diario/personalizacion-fijacion-autenticidad/" hreflang="es-DO">Versión en Español</a>
-        </div>
+        <details class="footer-seo-disclosure">
+          <summary class="footer-seo-directory__title">Browse destination & service guides (ES / EN)</summary>
+          <div class="footer-seo-directory__links">
+            <a href="../../../en/uvero-alto-in-villa-massage/">Uvero Alto &amp; Macao (US$0 Travel)</a>
+            <a href="../../../en/bavaro-punta-cana-mobile-spa/">Bávaro &amp; Punta Cana</a>
+            <a href="../../../en/cap-cana-private-villa-spa/">Cap Cana Private Villas</a>
+            <a href="../../../en/casa-de-campo-la-romana-mobile-spa/">Casa de Campo, La Romana &amp; Bayahíbe</a>
+            <a href="../../../en/punta-cana-makeup-artist/">Bridal &amp; Event Makeup</a>
+            <a href="../../../en/cosmetics/">Essential Cosmetics</a>
+            <a href="../../../en/about-alexa/">Alexa&#39;s Story</a>
+            <a href="../../../en/journal/">Alexa&#39;s Journal (22 Guides)</a>
+            <a href="../../../es/diario/personalizacion-fijacion-autenticidad/" hreflang="es-DO">Versión en Español</a>
+          </div>
+        </details>
       </div>
 
       <div class="footer-bottom">
@@ -302,5 +327,27 @@
       </div>
     </div>
   </footer>
+  <script>
+  (() => {
+    const nav = document.querySelector('.seo-header__nav');
+    if (!nav) return;
+    const hasAnchor = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('position-area', 'block-end');
+    const pos = (pop, btn) => {
+      if (hasAnchor || !btn) return;
+      const r = btn.getBoundingClientRect();
+      const pr = pop.getBoundingClientRect();
+      pop.style.top = Math.round(r.bottom + 8) + 'px';
+      pop.style.left = Math.round(Math.max(12, Math.min(r.left, window.innerWidth - pr.width - 12))) + 'px';
+    };
+    nav.querySelectorAll('.maison-nav-popover').forEach((pop) => {
+      const btn = nav.querySelector('[popovertarget="' + pop.id + '"]');
+      pop.addEventListener('toggle', (e) => {
+        const open = e.newState === 'open';
+        if (btn) btn.setAttribute('aria-expanded', String(open));
+        if (open) requestAnimationFrame(() => pos(pop, btn));
+      });
+    });
+  })();
+  </script>
 </body>
 </html>

@@ -386,64 +386,102 @@
     </div>
   </header>
 
-  <!-- Barra Persistente de Navegación Principal (Servicios + Diario) -->
+  <!-- Barra Persistente de 4 Pilares (Servicios · Boutique · Alexa · Diario) -->
   <nav id="maison-house-bar" class="maison-house-bar" aria-label="Navegación principal de Maison Amatista" data-i18n-aria="houses.barAria">
     <div class="container maison-house-bar__inner">
-      <a href="#/maison" class="house-tab" data-house-link="maison" aria-current="page">
-        <span data-i18n="houses.maisonNav">Inicio</span>
-      </a>
+      <div class="maison-nav-group">
+        <button id="nav-services-trigger" type="button" class="house-tab house-tab--trigger" popovertarget="nav-pop-services" aria-controls="nav-pop-services" aria-expanded="false" data-nav-pillar="services">
+          <span data-i18n="nav.pillarServices">Servicios</span>
+          <span class="house-tab__caret" aria-hidden="true">▾</span>
+        </button>
+        <div id="nav-pop-services" class="maison-nav-popover" popover="auto" aria-label="Servicios a domicilio" data-i18n-aria="nav.servicesPopAria">
+          <p class="maison-nav-popover__eyebrow" data-i18n="nav.servicesPopHead">Citas a domicilio · Reserva 30%</p>
+          <ul class="maison-nav-popover__list">
+            <li><a href="#/massage" class="maison-nav-popover__link" data-house-link="massage"><strong data-i18n="houses.massageNav">Masajes</strong><span>US$85+</span></a></li>
+            <li><a href="#/lashes" class="maison-nav-popover__link" data-house-link="lashes"><strong data-i18n="houses.lashesNav">Pestañas</strong><span>US$48+</span></a></li>
+            <li><a href="#/nails" class="maison-nav-popover__link" data-house-link="nails"><strong data-i18n="houses.nailsNav">Uñas</strong><span>US$45+</span></a></li>
+            <li><a href="#/makeup" class="maison-nav-popover__link" data-house-link="makeup"><strong data-i18n="houses.makeupNav">Maquillaje</strong><span>US$75+</span></a></li>
+          </ul>
+        </div>
+      </div>
       <span class="house-tab__sep" aria-hidden="true">·</span>
-      <a href="#/massage" class="house-tab" data-house-link="massage">
-        <span data-i18n="houses.massageNav">Masajes</span>
-      </a>
+      <div class="maison-nav-group">
+        <button id="nav-boutique-trigger" type="button" class="house-tab house-tab--trigger" popovertarget="nav-pop-boutique" aria-controls="nav-pop-boutique" aria-expanded="false" data-nav-pillar="boutique">
+          <span data-i18n="nav.pillarBoutique">Boutique</span>
+          <span class="house-tab__caret" aria-hidden="true">▾</span>
+        </button>
+        <div id="nav-pop-boutique" class="maison-nav-popover" popover="auto" aria-label="Boutique Maison Amatista" data-i18n-aria="nav.boutiquePopAria">
+          <p class="maison-nav-popover__eyebrow" data-i18n="nav.boutiquePopHead">Tienda virtual · Envíos a toda RD</p>
+          <ul class="maison-nav-popover__list">
+            <li><a href="#/hair" class="maison-nav-popover__link" data-house-link="hair"><strong data-i18n="houses.hairNav">Pelucas</strong><span>US$155+</span></a></li>
+            <li><a href="#/cosmetics" class="maison-nav-popover__link" data-house-link="cosmetics"><strong data-i18n="houses.cosmeticsNav">Cosmética</strong><span>US$18+</span></a></li>
+          </ul>
+        </div>
+      </div>
       <span class="house-tab__sep" aria-hidden="true">·</span>
-      <a href="#/lashes" class="house-tab" data-house-link="lashes">
-        <span data-i18n="houses.lashesNav">Pestañas</span>
-      </a>
+      <a href="#/alexa" class="house-tab" data-house-link="alexa"><span data-i18n="houses.alexaNav">Alexa</span></a>
       <span class="house-tab__sep" aria-hidden="true">·</span>
-      <a href="#/nails" class="house-tab" data-house-link="nails">
-        <span data-i18n="houses.nailsNav">Uñas</span>
-      </a>
-      <span class="house-tab__sep" aria-hidden="true">·</span>
-      <a href="#/makeup" class="house-tab" data-house-link="makeup">
-        <span data-i18n="houses.makeupNav">Maquillaje</span>
-      </a>
-      <span class="house-tab__sep" aria-hidden="true">·</span>
-      <a href="#/hair" class="house-tab" data-house-link="hair">
-        <span data-i18n="houses.hairNav">Pelucas</span>
-      </a>
-      <span class="house-tab__sep" aria-hidden="true">·</span>
-      <a href="#/cosmetics" class="house-tab" data-house-link="cosmetics">
-        <span data-i18n="houses.cosmeticsNav">Cosmética</span>
-      </a>
-      <span class="house-tab__sep" aria-hidden="true">·</span>
-      <a href="#/alexa" class="house-tab" data-house-link="alexa">
-        <span data-i18n="houses.alexaNav">Alexa</span>
-      </a>
-      <span class="house-tab__sep" aria-hidden="true">·</span>
-      <a href="#/diario" class="house-tab" data-house-link="diario">
-        <span data-i18n="houses.journalNav">Diario</span>
-      </a>
+      <a href="#/diario" class="house-tab" data-house-link="diario"><span data-i18n="houses.journalNav">Diario</span></a>
     </div>
   </nav>
 
   <main id="maison-main">
-    <!-- Vista 0: Portada Multi-Servicio Maison Amatista (#/maison) -->
+    <!-- Vista 0: Portada Editorial Calma de Maison Amatista (#/maison) -->
     <div id="view-maison" class="maison-view" data-view="maison">
       <section class="maison-hub">
         <div class="container">
-          <div class="maison-hub__intro">
-            <span class="royal-eyebrow">
+          <!-- Hero Calmado -->
+          <div class="maison-hub__hero">
+            <span class="royal-eyebrow" style="justify-content:center;">
               <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
               <span data-i18n="houses.hubEyebrow">Maison Amatista · By Alexa</span>
             </span>
             <h1 tabindex="-1" class="maison-hub__title" data-i18n-html="houses.hubTitleHtml">Belleza y bienestar privado <em>en tu hogar</em></h1>
-            <p class="maison-hub__lead" data-i18n="houses.hubLead">Elige entre masajes terapéuticos (incluso en horario nocturno), pestañas de seda, uñas a domicilio, maquillaje social y de novias, pelucas HD Lace y cosmética esencial. Base operativa en Uvero Alto.</p>
+            <p class="maison-hub__lead" data-i18n="houses.hubLead">Citas privadas de bienestar y belleza en tu hogar o villa, junto a nuestra boutique de pelucas HD Lace y cosmética.</p>
+            <div class="maison-hub__hero-actions">
+              <button id="hub-open-booking-btn" type="button" class="royal-plaque">
+                <span data-i18n="houses.hubCtaBook">Reservar cita a domicilio</span>
+              </button>
+              <a href="#hub-boutique" class="editorial-action">
+                <span data-i18n="houses.hubCtaBoutique">Explorar Boutique</span>
+                <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+              </a>
+            </div>
+            <ul class="maison-hub__whisper">
+              <li data-i18n="houses.hubWhisper1">Base Uvero Alto · Servicio a domicilio</li>
+              <li data-i18n="houses.hubWhisper2">Transferencia RD o concierge internacional</li>
+              <li data-i18n="houses.hubWhisper3">Confirmación con captura del comprobante</li>
+            </ul>
           </div>
 
-          <div id="maison-doors-grid" class="maison-doors-grid"></div>
+          <!-- Capítulo 01: Servicios a Domicilio -->
+          <section id="hub-servicios" class="hub-chapter" aria-labelledby="hub-servicios-title" tabindex="-1">
+            <div class="hub-chapter__head">
+              <span class="royal-eyebrow">
+                <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+                <span data-i18n="houses.servicesChapEyebrow">01 · A Domicilio · Depósito 30%</span>
+              </span>
+              <h2 id="hub-servicios-title" class="hub-chapter__title" data-i18n="houses.servicesChapTitle">Servicios en tu espacio</h2>
+              <p class="hub-chapter__lead" data-i18n="houses.servicesChapLead">Alexa llega a tu hogar o villa desde Uvero Alto con kits estériles, agenda puntual y tarifas transparentes.</p>
+            </div>
+            <div id="maison-services-grid" class="hub-services-grid"></div>
+          </section>
 
-          <section id="como-funciona" class="maison-howto" aria-labelledby="maison-howto-title" tabindex="-1">
+          <!-- Capítulo 02: La Boutique Amatista -->
+          <section id="hub-boutique" class="hub-chapter" aria-labelledby="hub-boutique-title" tabindex="-1">
+            <div class="hub-chapter__head">
+              <span class="royal-eyebrow">
+                <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+                <span data-i18n="houses.boutiqueChapEyebrow">02 · Showroom &amp; Botica · Envíos RD</span>
+              </span>
+              <h2 id="hub-boutique-title" class="hub-chapter__title" data-i18n="houses.boutiqueChapTitle">La Boutique Amatista</h2>
+              <p class="hub-chapter__lead" data-i18n="houses.boutiqueChapLead">Piezas y esenciales de autor con envío a toda República Dominicana o entrega US$0 el día de tu cita.</p>
+            </div>
+            <div id="maison-boutique-grid" class="hub-boutique-grid"></div>
+          </section>
+
+          <!-- Capítulo 03: Cómo Reservar (3 pasos aireados sin cajas pesadas) -->
+          <section id="como-funciona" class="hub-chapter maison-howto" aria-labelledby="maison-howto-title" tabindex="-1">
             <div class="maison-howto__head">
               <span class="royal-eyebrow" style="justify-content:center;">
                 <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
@@ -470,43 +508,33 @@
             </div>
           </section>
 
-          <aside class="alexa-hub-card" aria-labelledby="alexa-hub-title">
-            <div class="alexa-hub-card__crest">
-              <span class="brand-medallion brand-medallion--lg">
-                <img src="assets/logo-medallion.jpg" alt="Sello oficial Maison Amatista · By Alexa" loading="lazy" width="1024" height="1024">
-              </span>
+          <!-- Capítulo 04: Editorial "La Historia de Alexa" -->
+          <aside class="hub-chapter alexa-editorial-band" aria-labelledby="alexa-hub-title">
+            <div class="alexa-editorial-band__media">
+              <div class="royal-frame">
+                <div class="royal-frame__inner">
+                  <img src="assets/house-makeup.jpg" alt="Alexa — Fundadora de Maison Amatista" loading="lazy" width="896" height="1200">
+                </div>
+              </div>
             </div>
-            <div class="alexa-hub-card__copy">
+            <div class="alexa-editorial-band__copy">
               <span class="royal-eyebrow">
                 <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
                 <span data-i18n="alexa.hubEyebrow">La Fundadora · Maison Amatista</span>
               </span>
               <h2 id="alexa-hub-title" data-i18n="alexa.hubTitle">Conoce la historia de Alexa</h2>
               <p data-i18n="alexa.hubBody">De Uvero Alto a toda La Altagracia y La Romana: descubre por qué Maison Amatista nació 100% privada y a domicilio, uniendo seis disciplinas con calma, higiene rigurosa y precios transparentes.</p>
-            </div>
-            <div class="alexa-hub-card__action">
-              <a href="#/alexa" class="editorial-action" data-house-link="alexa">
-                <span data-i18n="alexa.hubCta">Leer la historia de Alexa</span>
-                <span class="editorial-action__diamond" aria-hidden="true">◇</span>
-              </a>
+              <div class="alexa-editorial-band__actions">
+                <a href="#/alexa" class="royal-plaque royal-plaque--sm" data-house-link="alexa">
+                  <span data-i18n="alexa.hubCta">Leer la historia de Alexa</span>
+                </a>
+                <button id="hub-open-journal-btn" type="button" class="editorial-action">
+                  <span data-i18n="houses.alexaChapterCtaJournal">Leer El Diario (22 guías)</span>
+                  <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+                </button>
+              </div>
             </div>
           </aside>
-
-          <div class="maison-hub__strip">
-            <ul class="maison-hub__promises">
-              <li data-i18n="houses.hubWhisper1">Base Uvero Alto · Servicio a domicilio</li>
-              <li data-i18n="houses.hubWhisper2">Transferencia RD o concierge internacional</li>
-              <li data-i18n="houses.hubWhisper3">Confirmación con captura del comprobante</li>
-            </ul>
-            <div class="maison-hub__strip-actions">
-              <button id="hub-open-booking-btn" type="button" class="royal-plaque royal-plaque--sm">
-                <span data-i18n="houses.hubCtaBook">Reservar cita a domicilio</span>
-              </button>
-              <button id="hub-open-journal-btn" type="button" class="editorial-action">
-                <span data-i18n="houses.hubCtaJournal">Leer El Diario</span>
-              </button>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -1601,7 +1629,7 @@
               </table>
             </div>
             <p style="margin-top:1.35rem;">
-              <a href="es/sobre-alexa/" class="editorial-action">
+              <a id="alexa-static-link" href="es/sobre-alexa/" class="editorial-action">
                 <span data-i18n="alexa.ctaStaticLink">Abrir página editorial permanente</span>
                 <span class="editorial-action__diamond" aria-hidden="true">◇</span>
               </a>
@@ -1736,22 +1764,24 @@
       </div>
 
       <div class="footer-seo-directory">
-        <p class="footer-seo-directory__title" data-i18n="footer.guidesTitle">Guías por Zona y Servicio</p>
-        <div class="footer-seo-directory__links">
-          <a href="en/" hreflang="en">English Version</a>
-          <a href="es/sobre-alexa/">Sobre Alexa</a>
-          <a href="es/masajes-punta-cana/">Masajes en Punta Cana</a>
-          <a href="es/pestanas-punta-cana/">Pestañas Punta Cana</a>
-          <a href="es/unas-a-domicilio-punta-cana/">Uñas a Domicilio</a>
-          <a href="es/maquillaje-punta-cana/">Maquillaje Punta Cana</a>
-          <a href="es/pelucas-hd-lace-rd/">Pelucas HD Lace RD</a>
-          <a href="es/cosmetica/">Cosmética Esencial</a>
-          <a href="es/masajes-uvero-alto-macao/">Uvero Alto y Macao</a>
-          <a href="es/masajes-belleza-bavaro-punta-cana/">Bávaro y Punta Cana</a>
-          <a href="es/spa-privado-cap-cana/">Cap Cana Private Spa</a>
-          <a href="es/masajes-belleza-la-romana-bayahibe/">Casa de Campo, La Romana y Bayahíbe</a>
-          <a href="es/diario/">El Diario (22 Guías)</a>
-        </div>
+        <details class="footer-seo-disclosure">
+          <summary class="footer-seo-directory__title" data-i18n="footer.directorySummary">Ver guías por zona y servicio (ES / EN)</summary>
+          <div class="footer-seo-directory__links">
+            <a href="en/" hreflang="en">English Version</a>
+            <a href="es/sobre-alexa/">Sobre Alexa</a>
+            <a href="es/masajes-punta-cana/">Masajes en Punta Cana</a>
+            <a href="es/pestanas-punta-cana/">Pestañas Punta Cana</a>
+            <a href="es/unas-a-domicilio-punta-cana/">Uñas a Domicilio</a>
+            <a href="es/maquillaje-punta-cana/">Maquillaje Punta Cana</a>
+            <a href="es/pelucas-hd-lace-rd/">Pelucas HD Lace RD</a>
+            <a href="es/cosmetica/">Cosmética Esencial</a>
+            <a href="es/masajes-uvero-alto-macao/">Uvero Alto y Macao</a>
+            <a href="es/masajes-belleza-bavaro-punta-cana/">Bávaro y Punta Cana</a>
+            <a href="es/spa-privado-cap-cana/">Cap Cana Private Spa</a>
+            <a href="es/masajes-belleza-la-romana-bayahibe/">Casa de Campo, La Romana y Bayahíbe</a>
+            <a href="es/diario/">El Diario (22 Guías)</a>
+          </div>
+        </details>
       </div>
 
       <div class="footer-policies">
@@ -1855,14 +1885,19 @@
         </button>
       </div>
 
-      <nav aria-label="Navegación principal de Maison Amatista" data-i18n-aria="houses.barAria" class="salon-veil__houses-nav">
-        <span class="salon-veil__section-label" data-i18n="veil.housesHeading">Nuestros Servicios</span>
-        <div id="salon-veil-houses" class="salon-veil__houses">
-          <a href="#/maison" class="salon-veil__house-link" data-house-link="maison" aria-current="page" data-i18n="houses.maisonNav">Inicio</a>
+      <nav aria-label="Servicios a domicilio" data-i18n-aria="veil.servicesHeading" class="salon-veil__houses-nav">
+        <span class="salon-veil__section-label" data-i18n="veil.servicesHeading">Servicios a Domicilio</span>
+        <div id="salon-veil-services" class="salon-veil__houses">
           <a href="#/massage" class="salon-veil__house-link" data-house-link="massage" data-i18n="houses.massageNav">Masajes</a>
           <a href="#/lashes" class="salon-veil__house-link" data-house-link="lashes" data-i18n="houses.lashesNav">Pestañas</a>
           <a href="#/nails" class="salon-veil__house-link" data-house-link="nails" data-i18n="houses.nailsNav">Uñas</a>
           <a href="#/makeup" class="salon-veil__house-link" data-house-link="makeup" data-i18n="houses.makeupNav">Maquillaje</a>
+        </div>
+      </nav>
+
+      <nav aria-label="La Boutique" data-i18n-aria="veil.boutiqueHeading" class="salon-veil__houses-nav">
+        <span class="salon-veil__section-label" data-i18n="veil.boutiqueHeading">La Boutique</span>
+        <div id="salon-veil-boutique" class="salon-veil__houses">
           <a href="#/hair" class="salon-veil__house-link" data-house-link="hair" data-i18n="houses.hairNav">Pelucas</a>
           <a href="#/cosmetics" class="salon-veil__house-link" data-house-link="cosmetics" data-i18n="houses.cosmeticsNav">Cosmética</a>
         </div>
@@ -1871,6 +1906,7 @@
       <nav aria-label="Explorar la Maison" data-i18n-aria="veil.exploreHeading">
         <span class="salon-veil__section-label" data-i18n="veil.exploreHeading">Más en Maison Amatista</span>
         <ul id="salon-veil-links" class="salon-veil__nav">
+          <li><a href="#/maison" class="salon-veil__link" data-house-link="maison" aria-current="page"><span class="salon-veil__roman">◇</span> <span data-i18n="houses.maisonNav">Inicio</span></a></li>
           <li><a href="#/alexa" class="salon-veil__link" data-house-link="alexa"><span class="salon-veil__roman">◇</span> <span data-i18n="veil.navAlexa">Sobre Alexa (Nuestra Historia)</span></a></li>
           <li><a href="#/diario" class="salon-veil__link" data-house-link="diario"><span class="salon-veil__roman">◇</span> <span data-i18n="veil.navJournal">El Diario de Alexa (Blog)</span></a></li>
           <li><a href="#como-funciona" class="salon-veil__link"><span class="salon-veil__roman">◇</span> <span data-i18n="veil.navHowTo">Cómo reservar y pagar</span></a></li>

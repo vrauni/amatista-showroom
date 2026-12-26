@@ -6,8 +6,14 @@
       id: 'massage',
       route: '#/massage',
       roman: 'I',
+      pillar: 'services',
+      fromUsd: 85,
       name: { es: 'Masajes', en: 'Massage' },
       label: { es: 'Masajes · Spa', en: 'Massage · Spa' },
+      shortNote: {
+        es: 'Terapéuticos, pareja y horario nocturno',
+        en: 'Therapeutic, couples & night hours',
+      },
       subtitle: {
         es: 'Rituales terapéuticos y descanso privado en tu hogar, incluso en horario nocturno.',
         en: 'Therapeutic rituals & private spa care at home, including evening & night hours.',
@@ -23,8 +29,14 @@
       id: 'lashes',
       route: '#/lashes',
       roman: 'II',
+      pillar: 'services',
+      fromUsd: 48,
       name: { es: 'Pestañas', en: 'Lashes' },
       label: { es: 'Pestañas de Seda', en: 'Silk Lashes' },
+      shortNote: {
+        es: 'Extensiones de seda y lifting natural',
+        en: 'Silk extensions & keratin lift',
+      },
       subtitle: {
         es: 'Extensiones de seda y lifting natural a domicilio.',
         en: 'Silk lash extensions & natural lift at home.',
@@ -40,8 +52,14 @@
       id: 'nails',
       route: '#/nails',
       roman: 'III',
+      pillar: 'services',
+      fromUsd: 45,
       name: { es: 'Uñas', en: 'Nails' },
       label: { es: 'Uñas y Pedicura Spa', en: 'Nails & Spa Pedicure' },
+      shortNote: {
+        es: 'Manicura rusa, Soft Gel y pedicura',
+        en: 'Russian manicure, Soft Gel & pedicure',
+      },
       subtitle: {
         es: 'Manicura rusa, Soft Gel y pedicura spa a domicilio.',
         en: 'Russian manicure, Soft Gel & spa pedicure at home.',
@@ -57,8 +75,14 @@
       id: 'makeup',
       route: '#/makeup',
       roman: 'IV',
+      pillar: 'services',
+      fromUsd: 75,
       name: { es: 'Maquillaje', en: 'Makeup' },
       label: { es: 'Maquillaje Social & Novias', en: 'Bridal & Event Makeup' },
+      shortNote: {
+        es: 'Social, novias y automaquillaje tropical',
+        en: 'Social, bridal & tropical lessons',
+      },
       subtitle: {
         es: 'Maquillaje social, novias, quinceañeras y automaquillaje de larga duración tropical.',
         en: 'Humidity-proof bridal, social, editorial makeup & private lessons at your door.',
@@ -74,8 +98,14 @@
       id: 'hair',
       route: '#/hair',
       roman: 'V',
+      pillar: 'boutique',
+      fromUsd: 155,
       name: { es: 'Pelucas', en: 'Hair' },
       label: { es: 'Pelucas y Extensiones HD', en: 'HD Lace Wigs & Extensions' },
+      shortNote: {
+        es: 'Pelucas HD Lace 100% cabello humano virgen',
+        en: '100% virgin human hair HD Lace wigs',
+      },
       subtitle: {
         es: 'Pelucas HD Lace y extensiones 100% cabello humano virgen.',
         en: 'HD Lace wigs & 100% virgin human hair extensions.',
@@ -91,8 +121,14 @@
       id: 'cosmetics',
       route: '#/cosmetics',
       roman: 'VI',
+      pillar: 'boutique',
+      fromUsd: 18,
       name: { es: 'Cosmética', en: 'Cosmetics' },
       label: { es: 'Cosmética Esencial', en: 'Essential Cosmetics' },
+      shortNote: {
+        es: 'Sérum, spa corporal y gloss · US$0 con tu cita',
+        en: 'Hair serum, spa oil & gloss · US$0 with visits',
+      },
       subtitle: {
         es: 'Cuidado capilar, corporal y labial de autor.',
         en: 'Signature hair, body & lip care essentials.',
