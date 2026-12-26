@@ -8114,6 +8114,12 @@ dialog.kuromi-game-dialog::backdrop {
   --house-border: rgba(138, 67, 103, 0.28);
 }
 
+:root[data-house="brows"] {
+  --house-accent: #6E4F3D;
+  --house-tint: #F5EFEA;
+  --house-border: rgba(110, 79, 61, 0.28);
+}
+
 :root[data-house="nails"] {
   --house-accent: #7D4E57;
   --house-tint: #F7ECEF;
@@ -8539,16 +8545,48 @@ dialog.kuromi-game-dialog::backdrop {
   text-wrap: pretty;
 }
 
-/* Capítulo 01: 4 Servicios (2x2 móvil, 4x1 escritorio) — paleta unificada sin bordes chillones */
+/* Capítulo 01: 5 Servicios (2+2+1 split móvil, 3+2 tablet, 5x1 escritorio) — sin huecos huérfanos */
 .hub-services-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.85rem, 1.8vw, 1.45rem);
+  gap: clamp(0.75rem, 1.5vw, 1.15rem);
 }
 
-@media (min-width: 960px) {
+@media (max-width: 679px) {
+  .hub-services-grid .hub-service-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 42% minmax(0, 1fr);
+  }
+
+  .hub-services-grid .hub-service-card:last-child:nth-child(odd) .hub-service-card__media {
+    aspect-ratio: auto;
+    min-height: 175px;
+  }
+
+  .hub-services-grid .hub-service-card:last-child:nth-child(odd) .hub-service-card__body {
+    justify-content: center;
+  }
+}
+
+@media (min-width: 680px) and (max-width: 1039px) {
   .hub-services-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .hub-services-grid .hub-service-card:nth-child(-n+3) {
+    grid-column: span 2;
+  }
+
+  .hub-services-grid .hub-service-card:nth-child(n+4) {
+    grid-column: span 3;
+  }
+}
+
+@media (min-width: 1040px) {
+  .hub-services-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(0.72rem, 1.25vw, 1.15rem);
   }
 }
 
@@ -8593,7 +8631,7 @@ dialog.kuromi-game-dialog::backdrop {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: clamp(0.75rem, 1.4vw, 1.05rem);
+  padding: clamp(0.72rem, 1.15vw, 0.95rem);
   gap: 0.3rem;
 }
 
@@ -8608,7 +8646,7 @@ dialog.kuromi-game-dialog::backdrop {
 .hub-service-card__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.22rem, 1.02rem + 0.5vw, 1.48rem);
+  font-size: clamp(1.12rem, 0.96rem + 0.4vw, 1.36rem);
   font-weight: 600;
   line-height: 1.1;
   color: var(--amethyst-imperial);
@@ -10330,6 +10368,12 @@ dialog.kuromi-game-dialog::backdrop {
   --badge-border: rgba(138, 67, 103, 0.28);
 }
 
+.journal-house-pill[data-house-badge="brows"] {
+  --badge-fg: #583D2D;
+  --badge-bg: #F5EFEA;
+  --badge-border: rgba(110, 79, 61, 0.3);
+}
+
 .journal-house-pill[data-house-badge="nails"] {
   --badge-fg: #6B3E47;
   --badge-bg: #F7ECEF;
@@ -10360,6 +10404,11 @@ dialog.kuromi-game-dialog::backdrop {
   color: #753455;
 }
 
+.reader-article[data-article-house="brows"] .reader-title,
+.reader-article[data-article-house="brows"] .reader-prose h3 {
+  color: #583D2D;
+}
+
 .reader-article[data-article-house="nails"] .reader-title,
 .reader-article[data-article-house="nails"] .reader-prose h3 {
   color: #6B3E47;
@@ -10383,6 +10432,11 @@ dialog.kuromi-game-dialog::backdrop {
 .reader-bridge[data-article-house="lashes"] {
   background-color: #F6E4EE;
   border-color: rgba(138, 67, 103, 0.28);
+}
+
+.reader-bridge[data-article-house="brows"] {
+  background-color: #F5EFEA;
+  border-color: rgba(110, 79, 61, 0.28);
 }
 
 .reader-bridge[data-article-house="nails"] {

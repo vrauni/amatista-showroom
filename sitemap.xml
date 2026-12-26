@@ -13,6 +13,7 @@
     <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/hero-editorial.jpg</image:loc><image:title>Maison Amatista · By Alexa</image:title></image:image>
     <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-massage.jpg</image:loc><image:title>Amatista Massage</image:title></image:image>
     <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-lashes.jpg</image:loc><image:title>Amatista Lashes</image:title></image:image>
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-brows.jpg</image:loc><image:title>Amatista Brows</image:title></image:image>
     <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-nails.jpg</image:loc><image:title>Amatista Nails</image:title></image:image>
     <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-makeup.jpg</image:loc><image:title>Amatista Makeup</image:title></image:image>
     <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-cosmetics.jpg</image:loc><image:title>Amatista Cosmetics</image:title></image:image>
@@ -66,6 +67,26 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/punta-cana-lashes/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/pestanas-punta-cana/" />
     <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-lashes.jpg</image:loc><image:title>Silk lash extensions &amp; keratin lift at your door</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/cejas-punta-cana/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/cejas-punta-cana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/punta-cana-brows/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/cejas-punta-cana/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-brows.jpg</image:loc><image:title>Diseño de cejas, henna y laminado a domicilio</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/punta-cana-brows/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/cejas-punta-cana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/punta-cana-brows/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/cejas-punta-cana/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-brows.jpg</image:loc><image:title>Custom brow mapping, henna &amp; lamination at home</image:title></image:image>
   </url>
   <url>
     <loc>https://vrauni.github.io/amatista-showroom/es/unas-a-domicilio-punta-cana/</loc>
@@ -478,6 +499,26 @@
     <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-massage.jpg</image:loc><image:title>Espacio de masaje profesional con lino blanco y luz cálida en villa privada del este dominicano</image:title></image:image>
   </url>
   <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/cejas-laminado-henna-visagismo-guia/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/cejas-laminado-henna-visagismo-guia/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/cejas-laminado-henna-visagismo-guia/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/cejas-laminado-henna-visagismo-guia/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-brows.jpg</image:loc><image:title>Retrato editorial de cejas laminadas y peinadas naturalmente con luz cálida de mañana</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/cejas-cuidado-clima-tropical-playa-punta-cana/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/cejas-cuidado-clima-tropical-playa-punta-cana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/cejas-cuidado-clima-tropical-playa-punta-cana/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/cejas-cuidado-clima-tropical-playa-punta-cana/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-brows.jpg</image:loc><image:title>Primer plano de cejas naturales perfiladas con piel hidratada bajo luz solar suave del Caribe</image:title></image:image>
+  </url>
+  <url>
     <loc>https://vrauni.github.io/amatista-showroom/en/journal/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -706,5 +747,25 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/guia-spa-privado-uvero-alto-cap-cana/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/guia-spa-privado-uvero-alto-cap-cana/" />
     <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-massage.jpg</image:loc><image:title>Sunlit private villa massage setup with clean white linens in eastern Dominican Republic</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/cejas-laminado-henna-visagismo-guia/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/cejas-laminado-henna-visagismo-guia/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/cejas-laminado-henna-visagismo-guia/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/cejas-laminado-henna-visagismo-guia/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-brows.jpg</image:loc><image:title>Editorial close-up portrait of softly feathered laminated eyebrows in warm morning daylight</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/cejas-cuidado-clima-tropical-playa-punta-cana/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/cejas-cuidado-clima-tropical-playa-punta-cana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/cejas-cuidado-clima-tropical-playa-punta-cana/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/cejas-cuidado-clima-tropical-playa-punta-cana/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-brows.jpg</image:loc><image:title>Close-up of naturally shaped brows and hydrated skin in soft Caribbean daylight</image:title></image:image>
   </url>
 </urlset>

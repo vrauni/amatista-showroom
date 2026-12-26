@@ -347,6 +347,8 @@ function getLocalizedBagItemDisplay(item) {
           ? 'assets/house-nails.jpg'
           : item.house === 'lashes'
             ? 'assets/house-lashes.jpg'
+          : item.house === 'brows'
+            ? 'assets/house-brows.jpg'
             : item.house === 'makeup'
               ? 'assets/house-makeup.jpg'
               : 'assets/house-massage.jpg'),
@@ -4110,7 +4112,7 @@ function renderOrdersHistory() {
 /* ==========================================================================
    Capítulo IV — El Diario de Alexa (Blog Oficial Multi-Área & Lector Editorial)
    ========================================================================== */
-const JOURNAL_HOUSES = ['massage', 'lashes', 'nails', 'makeup', 'hair', 'cosmetics'];
+const JOURNAL_HOUSES = ['massage', 'lashes', 'brows', 'nails', 'makeup', 'hair', 'cosmetics'];
 
 function getJournalArticles() {
   if (state.lang === 'en' && typeof JOURNAL_ARTICLES_EN !== 'undefined' && Array.isArray(JOURNAL_ARTICLES_EN)) {
@@ -4123,6 +4125,7 @@ function getJournalHouseLabel(houseId) {
   const keyMap = {
     massage: 'journal.houseMassage',
     lashes: 'journal.houseLashes',
+    brows: 'journal.houseBrows',
     nails: 'journal.houseNails',
     makeup: 'journal.houseMakeup',
     hair: 'journal.houseHair',
@@ -4172,6 +4175,7 @@ function updateJournalCounts() {
     all: articles.length,
     massage: articles.filter((a) => a.house === 'massage').length,
     lashes: articles.filter((a) => a.house === 'lashes').length,
+    brows: articles.filter((a) => a.house === 'brows').length,
     nails: articles.filter((a) => a.house === 'nails').length,
     makeup: articles.filter((a) => a.house === 'makeup').length,
     hair: articles.filter((a) => (a.house || 'hair') === 'hair').length,
@@ -4725,6 +4729,7 @@ function reRenderDynamicViews() {
   renderCatalog();
   renderMaisonHub();
   renderLashesHouse();
+  renderBrowsHouse();
   renderNailsHouse();
   renderMakeupHouse();
   renderMassageHouse();
@@ -4917,7 +4922,7 @@ function initScrollNavigation() {
 /* ==========================================================================
    Maison Amatista — Enrutador SPA Multi-Servicio + Diario
    ========================================================================== */
-const VALID_HOUSES = ['maison', 'massage', 'lashes', 'nails', 'makeup', 'hair', 'cosmetics', 'alexa', 'diario'];
+const VALID_HOUSES = ['maison', 'massage', 'lashes', 'brows', 'nails', 'makeup', 'hair', 'cosmetics', 'alexa', 'diario'];
 const SECTION_HOUSE_MAP = {
   'hub-servicios': 'maison',
   'hub-boutique': 'maison',
@@ -4930,6 +4935,7 @@ const SECTION_HOUSE_MAP = {
   cuidados: 'hair',
   'diario-massage': 'massage',
   'diario-lashes': 'lashes',
+  'diario-brows': 'brows',
   'diario-nails': 'nails',
   'diario-makeup': 'makeup',
   'diario-hair': 'hair',
@@ -4938,7 +4944,7 @@ const SECTION_HOUSE_MAP = {
   diario: 'diario',
 };
 
-const SERVICE_PILLAR_HOUSES = ['massage', 'lashes', 'nails', 'makeup'];
+const SERVICE_PILLAR_HOUSES = ['massage', 'lashes', 'brows', 'nails', 'makeup'];
 const BOUTIQUE_PILLAR_HOUSES = ['hair', 'cosmetics'];
 
 function resolveHouseFromHash(hash = window.location.hash) {
@@ -5271,6 +5277,7 @@ function renderServiceCardsInto(containerId, services, ctaKey) {
 
 function getHouseLabel(house) {
   if (house === 'lashes') return 'Lashes';
+  if (house === 'brows') return state.lang === 'en' ? 'Brows' : 'Cejas';
   if (house === 'nails') return 'Nails';
   if (house === 'makeup') return state.lang === 'en' ? 'Makeup' : 'Maquillaje';
   if (house === 'massage') return 'Massage';
@@ -5282,6 +5289,12 @@ function renderLashesHouse() {
   const catalog = window.MaisonCatalog;
   if (!catalog) return;
   renderServiceCardsInto('lashes-services-grid', catalog.LASH_SERVICES, 'houses.lashesBookBtn');
+}
+
+function renderBrowsHouse() {
+  const catalog = window.MaisonCatalog;
+  if (!catalog) return;
+  renderServiceCardsInto('brows-services-grid', catalog.BROW_SERVICES, 'houses.browsBookBtn');
 }
 
 function renderNailsHouse() {
@@ -5590,6 +5603,11 @@ function renderServiceBookingModal() {
       intakeEl.innerHTML = `
         <label for="booking-intake-notes">${escapeHtml(t('booking.intakeLashesLabel'))}</label>
         <input id="booking-intake-notes" type="text" class="atelier-input" value="${notesVal}" placeholder="${escapeHtml(t('booking.intakeLashesPlaceholder'))}">
+      `;
+    } else if (service.intakeForm === 'brows') {
+      intakeEl.innerHTML = `
+        <label for="booking-intake-notes">${escapeHtml(t('booking.intakeBrowsLabel'))}</label>
+        <input id="booking-intake-notes" type="text" class="atelier-input" value="${notesVal}" placeholder="${escapeHtml(t('booking.intakeBrowsPlaceholder'))}">
       `;
     } else if (service.intakeForm === 'nails') {
       intakeEl.innerHTML = `

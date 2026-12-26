@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Zero-dependency static SEO/GEO generator for Maison Amatista · By Alexa.
- * Generates 70 crawlable bilingual HTML pages (es/* & en/*), sitemap.xml, and llms.txt
+ * Generates 75 crawlable bilingual HTML pages (es/* & en/*), sitemap.xml, and llms.txt
  * directly from the single-source-of-truth files (maison-catalog.js, journal.js, i18n.js, app.js).
  *
  * Switch domain in 1 line when launching a custom domain:
@@ -181,8 +181,8 @@ function alexaPersonNode(lang) {
     jobTitle: lang === 'en' ? 'Founder & Creative Director' : 'Fundadora y Directora Creativa',
     description:
       lang === 'en'
-        ? 'At-home beauty & wellness specialist based in Uvero Alto, La Altagracia. Founder of Maison Amatista · By Alexa across massage, silk lashes, nails, bridal & social makeup, HD Lace wigs, and essential cosmetics.'
-        : 'Especialista de belleza y bienestar a domicilio con base en Uvero Alto, La Altagracia. Fundadora de Maison Amatista · By Alexa: masajes, pestañas de seda, uñas, maquillaje social y de novias, pelucas HD Lace y cosmética esencial.',
+        ? 'At-home beauty & wellness specialist based in Uvero Alto, La Altagracia. Founder of Maison Amatista · By Alexa across massage, silk lashes, brow design & lamination, nails, bridal & social makeup, HD Lace wigs, and essential cosmetics.'
+        : 'Especialista de belleza y bienestar a domicilio con base en Uvero Alto, La Altagracia. Fundadora de Maison Amatista · By Alexa: masajes, pestañas de seda, diseño y laminado de cejas, uñas, maquillaje social y de novias, pelucas HD Lace y cosmética esencial.',
     url: absUrl(lang === 'en' ? 'en/about-alexa/' : 'es/sobre-alexa/'),
     worksFor: { '@id': ORG_ID },
     homeLocation: { '@type': 'Place', name: 'Uvero Alto, La Altagracia, Dominican Republic' },
@@ -192,6 +192,7 @@ function alexaPersonNode(lang) {
         ? [
             'Mobile therapeutic massage',
             'Silk lash extensions',
+            'Brow design, henna & lamination',
             'Russian manicure & Soft Gel',
             'Tropical bridal & social makeup',
             '100% virgin human hair HD Lace wigs',
@@ -200,6 +201,7 @@ function alexaPersonNode(lang) {
         : [
             'Masajes terapéuticos a domicilio',
             'Extensiones de pestañas de seda',
+            'Diseño y laminado de cejas',
             'Manicura rusa y Soft Gel',
             'Maquillaje social y de novias',
             'Pelucas HD Lace de cabello humano virgen',
@@ -265,12 +267,14 @@ function renderLayout({
       ? [
           { id: 'massage', href: `${rootRel}en/punta-cana-mobile-massage/`, label: 'Massage', price: 'US$85+' },
           { id: 'lashes', href: `${rootRel}en/punta-cana-lashes/`, label: 'Lashes', price: 'US$48+' },
+          { id: 'brows', href: `${rootRel}en/punta-cana-brows/`, label: 'Brows', price: 'US$25+' },
           { id: 'nails', href: `${rootRel}en/punta-cana-mobile-nails/`, label: 'Nails', price: 'US$45+' },
           { id: 'makeup', href: `${rootRel}en/punta-cana-makeup-artist/`, label: 'Makeup', price: 'US$75+' },
         ]
       : [
           { id: 'massage', href: `${rootRel}es/masajes-punta-cana/`, label: 'Masajes', price: 'US$85+' },
           { id: 'lashes', href: `${rootRel}es/pestanas-punta-cana/`, label: 'Pestañas', price: 'US$48+' },
+          { id: 'brows', href: `${rootRel}es/cejas-punta-cana/`, label: 'Cejas', price: 'US$25+' },
           { id: 'nails', href: `${rootRel}es/unas-a-domicilio-punta-cana/`, label: 'Uñas', price: 'US$45+' },
           { id: 'makeup', href: `${rootRel}es/maquillaje-punta-cana/`, label: 'Maquillaje', price: 'US$75+' },
         ];
@@ -296,20 +300,22 @@ function renderLayout({
           ['en/bavaro-punta-cana-mobile-spa/', 'Bávaro & Punta Cana'],
           ['en/cap-cana-private-villa-spa/', 'Cap Cana Private Villas'],
           ['en/casa-de-campo-la-romana-mobile-spa/', 'Casa de Campo, La Romana & Bayahíbe'],
+          ['en/punta-cana-brows/', 'Brow Design & Lamination'],
           ['en/punta-cana-makeup-artist/', 'Bridal & Event Makeup'],
           ['en/cosmetics/', 'Essential Cosmetics'],
           ['en/about-alexa/', "Alexa's Story"],
-          ['en/journal/', "Alexa's Journal (22 Guides)"],
+          ['en/journal/', "Alexa's Journal (24 Guides)"],
         ]
       : [
           ['es/masajes-uvero-alto-macao/', 'Uvero Alto y Macao (Traslado US$0)'],
           ['es/masajes-belleza-bavaro-punta-cana/', 'Bávaro y Punta Cana'],
           ['es/spa-privado-cap-cana/', 'Cap Cana Villas Privadas'],
           ['es/masajes-belleza-la-romana-bayahibe/', 'Casa de Campo, La Romana y Bayahíbe'],
+          ['es/cejas-punta-cana/', 'Cejas y Laminado'],
           ['es/maquillaje-punta-cana/', 'Maquillaje Novias y Social'],
           ['es/cosmetica/', 'Cosmética Esencial'],
           ['es/sobre-alexa/', 'Sobre Alexa'],
-          ['es/diario/', 'El Diario (22 Guías)'],
+          ['es/diario/', 'El Diario (24 Guías)'],
         ];
 
   const crumbsHtml = breadcrumbs.length
@@ -424,8 +430,8 @@ function renderLayout({
           <p class="footer-brand__title">Maison Amatista · By Alexa</p>
           <p class="footer-copy">${
             lang === 'en'
-              ? '100% private & at-home beauty and wellness from Uvero Alto: massage (including night hours from 7:00 PM), silk lashes, nails, bridal & event makeup, HD Lace wigs & essential cosmetics.'
-              : 'Belleza y bienestar 100% privado y a domicilio desde Uvero Alto: masajes (incluye horario nocturno desde las 7:00 PM), pestañas de seda, uñas, maquillaje, pelucas HD Lace y cosmética esencial.'
+              ? '100% private & at-home beauty and wellness from Uvero Alto: massage (including night hours from 7:00 PM), silk lashes, brow design & lamination, nails, bridal & event makeup, HD Lace wigs & essential cosmetics.'
+              : 'Belleza y bienestar 100% privado y a domicilio desde Uvero Alto: masajes (incluye horario nocturno desde las 7:00 PM), pestañas de seda, cejas y laminado, uñas, maquillaje, pelucas HD Lace y cosmética esencial.'
           }</p>
           <p class="footer-copy" style="margin-top:0.65rem; color:rgba(251,247,253,0.9);">
             <strong style="color:var(--gold-shimmer);">${
@@ -470,7 +476,7 @@ function renderLayout({
       <div class="footer-bottom">
         <span>© 2026 Maison Amatista · By Alexa</span>
         <span style="color:var(--gold-shimmer);">US$ · RD$ (Ref. ${DOP_RATE.toFixed(2)})</span>
-        <span>${lang === 'en' ? 'Massage · Lashes · Nails · Makeup · Hair · Cosmetics' : 'Masajes · Pestañas · Uñas · Maquillaje · Pelucas · Cosmética'}</span>
+        <span>${lang === 'en' ? 'Massage · Lashes · Brows · Nails · Makeup · Hair · Cosmetics' : 'Masajes · Pestañas · Cejas · Uñas · Maquillaje · Pelucas · Cosmética'}</span>
       </div>
     </div>
   </footer>
@@ -625,6 +631,7 @@ sitemapEntries.push({
     { loc: absUrl('assets/hero-editorial.jpg'), title: 'Maison Amatista · By Alexa' },
     { loc: absUrl('assets/house-massage.jpg'), title: 'Amatista Massage' },
     { loc: absUrl('assets/house-lashes.jpg'), title: 'Amatista Lashes' },
+    { loc: absUrl('assets/house-brows.jpg'), title: 'Amatista Brows' },
     { loc: absUrl('assets/house-nails.jpg'), title: 'Amatista Nails' },
     { loc: absUrl('assets/house-makeup.jpg'), title: 'Amatista Makeup' },
     { loc: absUrl('assets/house-cosmetics.jpg'), title: 'Amatista Cosmetics' },
@@ -644,9 +651,9 @@ let generatedCount = 0;
     relDir,
     lang: 'en',
     house: 'maison',
-    title: 'Maison Amatista · By Alexa | Mobile Massage, Lashes, Nails, Makeup & Wigs in Punta Cana',
+    title: 'Maison Amatista · By Alexa | Mobile Massage, Lashes, Brows, Nails, Makeup & Wigs in Punta Cana',
     description:
-      'Private at-home beauty & wellness from Uvero Alto to Bávaro, Cap Cana, Punta Cana, Casa de Campo, Bayahíbe & La Romana. Therapeutic massage (night hours), silk lashes, nails, bridal makeup, HD Lace wigs & cosmetics.',
+      'Private at-home beauty & wellness from Uvero Alto to Bávaro, Cap Cana, Punta Cana, Casa de Campo, Bayahíbe & La Romana. Therapeutic massage (night hours), silk lashes, brows, nails, bridal makeup, HD Lace wigs & cosmetics.',
     esPath: '',
     enPath: 'en/',
     xDefaultPath: '',
@@ -690,6 +697,7 @@ let generatedCount = 0;
                   const servicePaths = {
                     massage: 'en/punta-cana-mobile-massage/',
                     lashes: 'en/punta-cana-lashes/',
+                    brows: 'en/punta-cana-brows/',
                     nails: 'en/punta-cana-mobile-nails/',
                     makeup: 'en/punta-cana-makeup-artist/',
                   };
@@ -752,7 +760,7 @@ let generatedCount = 0;
               <article class="maison-howto__step">
                 <span class="maison-howto__num" aria-hidden="true">01</span>
                 <h3>Choose your service or piece</h3>
-                <p>Explore massage, lashes, nails, makeup, wigs, or cosmetics and add them to your Bag.</p>
+                <p>Explore massage, lashes, brows, nails, makeup, wigs, or cosmetics and add them to your Bag.</p>
               </article>
               <article class="maison-howto__step">
                 <span class="maison-howto__num" aria-hidden="true">02</span>
@@ -781,10 +789,10 @@ let generatedCount = 0;
                 <span>The Founder · Maison Amatista</span>
               </span>
               <h2 id="en-alexa-hub-title">Meet Alexa</h2>
-              <p>From Uvero Alto to all of La Altagracia and La Romana: discover why Maison Amatista was built 100% private and on-location, uniting six disciplines with calm, strict hygiene, and transparent rates.</p>
+              <p>From Uvero Alto to all of La Altagracia and La Romana: discover why Maison Amatista was built 100% private and on-location, uniting seven disciplines with calm, strict hygiene, and transparent rates.</p>
               <div class="alexa-editorial-band__actions">
                 <a href="${rootRel}en/about-alexa/" class="royal-plaque royal-plaque--sm"><span>Read Alexa's Story</span></a>
-                <a href="${rootRel}en/journal/" class="editorial-action"><span>Read the Journal (22 Guides)</span><span class="editorial-action__diamond" aria-hidden="true">◇</span></a>
+                <a href="${rootRel}en/journal/" class="editorial-action"><span>Read the Journal (24 Guides)</span><span class="editorial-action__diamond" aria-hidden="true">◇</span></a>
               </div>
             </div>
           </aside>
@@ -818,7 +826,7 @@ let generatedCount = 0;
 }
 
 // ---------------------------------------------------------------------------
-// 6. 6 Bilingual Service Landings (12 pages)
+// 6. 7 Bilingual Service Landings (14 pages)
 // ---------------------------------------------------------------------------
 const SERVICE_PAGES = [
   {
@@ -884,6 +892,39 @@ const SERVICE_PAGES = [
       ],
     },
     getItems: () => catalog.LASH_SERVICES,
+    kind: 'service',
+  },
+  {
+    house: 'brows',
+    esDir: 'es/cejas-punta-cana',
+    enDir: 'en/punta-cana-brows',
+    defaultBook: 'brows-lamination-hybrid',
+    image: 'assets/house-brows.jpg',
+    es: {
+      title: 'Diseño de Cejas, Henna y Laminado a Domicilio en Punta Cana | Amatista Brows',
+      desc: 'Diseño con visagismo (US$25), henna natural (US$38), laminado con queratina (US$52), ritual híbrido (US$65) y combo con Lash Lift a domicilio en Punta Cana, Uvero Alto y Zona Este.',
+      eyebrow: 'Amatista · Brows',
+      h1: 'Diseño de cejas, henna y laminado a domicilio',
+      lead: 'Visagismo personalizado según tu estructura ósea, pigmentación botánica con henna y laminado suave con queratina. Kit higiénico y agenda puntual desde Uvero Alto.',
+      cta: 'Agendar cejas (30%)',
+      faqs: [
+        { q: '¿Cuánto dura el laminado y la henna de cejas en clima de playa?', a: 'La henna dura 5–10 días en piel y 3–4 semanas en vello; el laminado con queratina mantiene la forma entre 5 y 7 semanas siguiendo las primeras 24 horas secas.' },
+        { q: '¿Puedo combinar cejas con Lash Lift en una misma cita?', a: 'Sí. El Combo Mirada (75 min · US$68) incluye diseño de cejas con visagismo y lifting de pestañas con queratina en una sola visita.' },
+      ],
+    },
+    en: {
+      title: 'Punta Cana Brow Lamination, Henna & Shaping at Home | Amatista Brows',
+      desc: 'Mobile brow mapping (US$25), natural henna tint (US$38), keratin brow lamination (US$52), hybrid ritual (US$65) & Lash Lift duos in Punta Cana, Uvero Alto, Cap Cana & Casa de Campo.',
+      eyebrow: 'Amatista · Brows',
+      h1: 'Custom brow mapping, henna & lamination at home',
+      lead: 'Balanced feathered brows tailored to your natural arch with gentle hypoallergenic formulas, brought straight to your villa or home from Uvero Alto.',
+      cta: 'Book Brows (30% Hold)',
+      faqs: [
+        { q: 'How long do brow lamination and henna last in tropical weather?', a: 'Henna stains skin for 5–10 days and tints brow hairs for 3–4 weeks; keratin lamination holds its feathered lift for 5–7 weeks with simple 24-hour dry care.' },
+        { q: 'Can I bundle brows with a lash lift?', a: 'Yes—our Eye Frame Duo (75 min · US$68) pairs custom brow shaping with a keratin lash lift in one appointment.' },
+      ],
+    },
+    getItems: () => catalog.BROW_SERVICES,
     kind: 'service',
   },
   {
@@ -992,7 +1033,7 @@ const SERVICE_PAGES = [
       desc: 'Fórmulas ligeras para cabello humano, encaje HD, piel y labios en clima tropical. Compra directa con envío nacional o US$0 entrega el día de tu cita.',
       eyebrow: 'Amatista · Cosmetics',
       h1: 'Botica editorial para cabello, piel y labios',
-      lead: 'Combina tus esenciales con cualquier cita de masajes, pestañas, uñas o maquillaje y Alexa los lleva sin costo de envío.',
+      lead: 'Combina tus esenciales con cualquier cita de masajes, pestañas, cejas, uñas o maquillaje y Alexa los lleva sin costo de envío.',
       cta: 'Abrir tienda interactiva',
       faqs: [
         { q: '¿Cómo ahorrar el envío?', a: 'Al añadir cosméticos junto a una cita en tu Bolsa, Alexa entrega los productos el mismo día de tu sesión con envío US$0.' },
@@ -1181,7 +1222,7 @@ const DESTINATION_PAGES = [
     image: 'assets/house-massage.jpg',
     es: {
       title: 'Masajes y Belleza Privada en Uvero Alto y Macao (Traslado US$0) | Maison Amatista',
-      desc: 'Nuestra base operativa está en Uvero Alto: masajes terapéuticos, pestañas, uñas y maquillaje a domicilio con traslado US$0 en Uvero Alto y Playa Macao.',
+      desc: 'Nuestra base operativa está en Uvero Alto: masajes terapéuticos, pestañas, cejas, uñas y maquillaje a domicilio con traslado US$0 en Uvero Alto y Playa Macao.',
       badge: 'Base Operativa · Traslado US$0',
       h1: 'Masajes y belleza a domicilio en Uvero Alto y Macao',
       lead: 'Al operar directamente desde Uvero Alto —en el corredor cercano a Playa Macao, Breathless, Dreams Onyx, Excellence y Nickelodeon— disfrutas de traslado US$0 y máxima flexibilidad de horario.',
@@ -1189,7 +1230,7 @@ const DESTINATION_PAGES = [
     },
     en: {
       title: 'Uvero Alto & Macao In-Villa Massage (US$0 Travel) | Maison Amatista',
-      desc: 'Our operating base is in Uvero Alto: private mobile massage, lashes, nails & makeup with US$0 travel fee in Uvero Alto & Macao—near Breathless, Excellence, Dreams Onyx & Nickelodeon.',
+      desc: 'Our operating base is in Uvero Alto: private mobile massage, lashes, brows, nails & makeup with US$0 travel fee in Uvero Alto & Macao—near Breathless, Excellence, Dreams Onyx & Nickelodeon.',
       badge: 'Home Base · US$0 Travel Fee',
       h1: 'Private massage & beauty in Uvero Alto & Macao',
       lead: 'Because Alexa is based right in Uvero Alto—along the Playa Macao corridor near Breathless, Dreams Onyx, Excellence, and Nickelodeon—you pay US$0 travel with priority scheduling.',
@@ -1206,15 +1247,15 @@ const DESTINATION_PAGES = [
       desc: 'Servicio privado en tu apartamento, Airbnb o villa en Bávaro, Friusa, Los Corales, El Cortecito, Cocotal y Vista Cana. Traslado claro desde +US$8.',
       badge: 'Traslado +US$8 (Bávaro) · +US$14 (Vista Cana)',
       h1: 'Spa y belleza privada en Bávaro, Los Corales y Punta Cana',
-      lead: 'Llevamos masajes terapéuticos (incluyendo horario nocturno desde 7:00 PM), pestañas de seda, uñas y maquillaje directamente a tu residencia en Bávaro, Friusa, El Cortecito, Cocotal o Vista Cana.',
+      lead: 'Llevamos masajes terapéuticos (incluyendo horario nocturno desde 7:00 PM), pestañas de seda, cejas, uñas y maquillaje directamente a tu residencia en Bávaro, Friusa, El Cortecito, Cocotal o Vista Cana.',
       note: 'Reserva tu visita después de un día de playa sin lidiar con tráfico ni sobreprecios de hotel.',
     },
     en: {
       title: 'Bávaro & Punta Cana Mobile Spa & Beauty (Airbnb & Villa) | Maison Amatista',
-      desc: 'In-villa & condo mobile massage, couples rituals, silk lashes, nails & event makeup across Bávaro, Los Corales, El Cortecito, Cocotal & Vista Cana. Travel from +US$8.',
+      desc: 'In-villa & condo mobile massage, couples rituals, silk lashes, brows, nails & event makeup across Bávaro, Los Corales, El Cortecito, Cocotal & Vista Cana. Travel from +US$8.',
       badge: '+US$8 (Bávaro) · +US$14 (Vista Cana)',
       h1: 'Mobile spa & beauty across Bávaro & Punta Cana',
-      lead: 'Skip salon traffic and hotel markups. Alexa brings therapeutic massage (including evening/night slots), lashes, nails, and humidity-proof makeup straight to your Airbnb, condo, or villa.',
+      lead: 'Skip salon traffic and hotel markups. Alexa brings therapeutic massage (including evening/night slots), lashes, brows, nails, and humidity-proof makeup straight to your Airbnb, condo, or villa.',
       note: 'Perfect for Los Corales, El Cortecito, Cocotal Golf & Country Club, White Sands, and Vista Cana guests.',
     },
   },
@@ -1225,7 +1266,7 @@ const DESTINATION_PAGES = [
     image: 'assets/house-makeup.jpg',
     es: {
       title: 'Spa Privado y Maquillaje de Novias en Villas de Cap Cana | Maison Amatista',
-      desc: 'Masajes terapéuticos, maquillaje de novias y social, pestañas y uñas a domicilio en villas de Cap Cana, Ciudad Las Canas y Puntacana Resort & Club (+US$22 traslado).',
+      desc: 'Masajes terapéuticos, maquillaje de novias y social, pestañas, cejas y uñas a domicilio en villas de Cap Cana, Ciudad Las Canas y Puntacana Resort & Club (+US$22 traslado).',
       badge: 'Traslado +US$22 · Villas Privadas',
       h1: 'Spa privado y belleza de autor en Cap Cana y Punta Cana',
       lead: 'Atención discreta, puntual y bilingüe en villas de Cap Cana, Ciudad Las Canas, Punta Cana Village y Puntacana Resort & Club. Ideal para bodas de destino, cenas y descanso en pareja.',
@@ -1233,7 +1274,7 @@ const DESTINATION_PAGES = [
     },
     en: {
       title: 'Cap Cana Private Villa Spa, Massage & Bridal Makeup | Maison Amatista',
-      desc: 'Discreet in-villa mobile massage, couples spa, bridal & guest makeup, silk lashes & nails across Cap Cana, Ciudad Las Canas & Puntacana Resort (+US$22 flat travel).',
+      desc: 'Discreet in-villa mobile massage, couples spa, bridal & guest makeup, silk lashes, brows & nails across Cap Cana, Ciudad Las Canas & Puntacana Resort (+US$22 flat travel).',
       badge: '+US$22 Flat Travel · Private Villas',
       h1: 'Private villa spa & bridal beauty in Cap Cana',
       lead: 'Calm, punctual, bilingual care delivered directly to Cap Cana estates, Punta Cana Village, and Puntacana Resort & Club—from deep-tissue recovery to tropical-proof wedding glam.',
@@ -1247,7 +1288,7 @@ const DESTINATION_PAGES = [
     image: 'assets/massage-stones.jpg',
     es: {
       title: 'Masajes y Belleza en Casa de Campo, La Romana y Bayahíbe | Maison Amatista',
-      desc: 'Servicio privado a domicilio en villas de Casa de Campo, La Romana y Bayahíbe: masajes, rituales en pareja, pestañas, uñas y maquillaje en una sola visita (+US$35 traslado).',
+      desc: 'Servicio privado a domicilio en villas de Casa de Campo, La Romana y Bayahíbe: masajes, rituales en pareja, pestañas, cejas, uñas y maquillaje en una sola visita (+US$35 traslado).',
       badge: 'Traslado +US$35 · Casa de Campo & Bayahíbe',
       h1: 'Spa y belleza privada en Casa de Campo, La Romana y Bayahíbe',
       lead: 'Combina masaje en villa, manicura rusa, pestañas de seda o maquillaje de evento sin salir de tu residencia en Casa de Campo, La Romana o Bayahíbe.',
@@ -1255,7 +1296,7 @@ const DESTINATION_PAGES = [
     },
     en: {
       title: 'Casa de Campo, La Romana & Bayahíbe Mobile Spa & Beauty | Maison Amatista',
-      desc: 'In-villa mobile massage, couples rituals, bridal makeup, lashes & nails in Casa de Campo, La Romana & Bayahíbe. Flat +US$35 travel with 75-min calendar buffer.',
+      desc: 'In-villa mobile massage, couples rituals, bridal makeup, lashes, brows & nails in Casa de Campo, La Romana & Bayahíbe. Flat +US$35 travel with 75-min calendar buffer.',
       badge: '+US$35 Flat Travel · Casa de Campo & Bayahíbe',
       h1: 'In-villa spa & beauty in Casa de Campo, La Romana & Bayahíbe',
       lead: 'Enjoy therapeutic massage, couples rituals, Russian manicure, lashes, and event glam directly inside your villa—coordinated cleanly with one trusted specialist.',
@@ -1334,6 +1375,7 @@ for (const dp of DESTINATION_PAGES) {
             <div class="seo-crosslinks" style="margin-top:2.2rem;">
               <a href="${rootRel}?book=massage-couples&amp;zone=${encodeURIComponent(dp.zoneId)}&amp;lang=${lang}#/massage" class="seo-crosslink-card"><strong>${lang === 'en' ? 'Couples Ritual' : 'Ritual en Pareja'}</strong><span>${lang === 'en' ? '60 min US$160 · 90 min US$225 (+20% from 7 PM)' : '60 min US$160 · 90 min US$225 (+20% desde 7 PM)'}</span></a>
               <a href="${rootRel}?book=lashes-hybrid&amp;zone=${encodeURIComponent(dp.zoneId)}&amp;lang=${lang}#/lashes" class="seo-crosslink-card"><strong>${lang === 'en' ? 'Silk Lashes' : 'Pestañas de Seda'}</strong><span>${lang === 'en' ? 'From US$48 (Lash Lift) · Classic US$60' : 'Desde US$48 (Lash Lift) · Clásicas US$60'}</span></a>
+              <a href="${rootRel}?book=brows-lamination-hybrid&amp;zone=${encodeURIComponent(dp.zoneId)}&amp;lang=${lang}#/brows" class="seo-crosslink-card"><strong>${lang === 'en' ? 'Brows &amp; Lamination' : 'Cejas y Laminado'}</strong><span>${lang === 'en' ? 'From US$25 · Lamination US$52' : 'Desde US$25 · Laminado US$52'}</span></a>
               <a href="${rootRel}?book=nails-russian-gel&amp;zone=${encodeURIComponent(dp.zoneId)}&amp;lang=${lang}#/nails" class="seo-crosslink-card"><strong>${lang === 'en' ? 'Nails & Pedicure' : 'Uñas y Pedicura'}</strong><span>${lang === 'en' ? 'Russian Mani US$45 · Soft Gel US$65' : 'Manicura Rusa US$45 · Soft Gel US$65'}</span></a>
               <a href="${rootRel}?book=makeup-bridal&amp;zone=${encodeURIComponent(dp.zoneId)}&amp;lang=${lang}#/makeup" class="seo-crosslink-card"><strong>${lang === 'en' ? 'Bridal & Social Makeup' : 'Maquillaje Novias y Social'}</strong><span>${lang === 'en' ? 'Social US$75 · Bridal + Trial US$185' : 'Social US$75 · Novia + Prueba US$185'}</span></a>
             </div>
@@ -1431,7 +1473,7 @@ for (const lang of ['es', 'en']) {
 }
 
 // ---------------------------------------------------------------------------
-// 9. Editorial Journal Hubs (2 pages) & All 22 Articles × 2 Languages (44 pages)
+// 9. Editorial Journal Hubs (2 pages) & All 24 Articles × 2 Languages (48 pages)
 // ---------------------------------------------------------------------------
 for (const lang of ['es', 'en']) {
   const articles = lang === 'en' ? journal.en : journal.es;
@@ -1449,8 +1491,8 @@ for (const lang of ['es', 'en']) {
     house: 'diario',
     title:
       lang === 'en'
-        ? "Alexa's Journal | 22 Guides on Massage, Makeup, Lashes, Nails & HD Lace Wigs"
-        : 'El Diario de Alexa | 22 Guías de Masajes, Maquillaje, Pestañas, Uñas y Pelucas',
+        ? "Alexa's Journal | 24 Guides on Massage, Brows, Makeup, Lashes, Nails & Wigs"
+        : 'El Diario de Alexa | 24 Guías de Masajes, Cejas, Maquillaje, Pestañas, Uñas y Pelucas',
     description:
       lang === 'en'
         ? 'Practical editorial guides written by Alexa covering Punta Cana mobile massage prices, Casa de Campo villa spa, tropical bridal makeup, Russian manicure, silk lashes & HD Lace wigs.'
@@ -1486,7 +1528,7 @@ for (const lang of ['es', 'en']) {
         <div class="container">
           <!--CRUMBS-->
           <div style="max-width:740px;">
-            <span class="royal-eyebrow"><span class="royal-eyebrow__diamond" aria-hidden="true">◇</span><span>${lang === 'en' ? 'Official Blog · 22 Guides' : 'Blog Oficial · 22 Guías'}</span></span>
+            <span class="royal-eyebrow"><span class="royal-eyebrow__diamond" aria-hidden="true">◇</span><span>${lang === 'en' ? 'Official Blog · 24 Guides' : 'Blog Oficial · 24 Guías'}</span></span>
             <h1>${lang === 'en' ? "Alexa's Journal" : 'El Diario de Alexa'}</h1>
             <p class="seo-hero__lead">${escHtml(i18n.ui[lang].journal.lead)}</p>
           </div>
@@ -1612,7 +1654,7 @@ for (const lang of ['es', 'en']) {
           <img class="seo-article-hero-img" src="${artRootRel}${escHtml(art.image)}" alt="${escHtml(art.imageAlt || art.title)}" width="1080" height="806" style="object-position:${escHtml(art.imagePosition || 'center center')}">
           <div class="reader-prose">${renderArticleBlocksStatic(art.blocks)}</div>
           ${recHtml}
-          <p style="margin-top:2rem;"><a href="${artRootRel}${relDir}/" class="editorial-action"><span>← ${lang === 'en' ? 'Back to all 22 guides' : 'Volver a las 22 guías'}</span></a></p>
+          <p style="margin-top:2rem;"><a href="${artRootRel}${relDir}/" class="editorial-action"><span>← ${lang === 'en' ? 'Back to all 24 guides' : 'Volver a las 24 guías'}</span></a></p>
         </article>
       `,
     });
@@ -1650,7 +1692,7 @@ fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemapXml, 'utf8');
 // ---------------------------------------------------------------------------
 const llmsTxt = `# Maison Amatista · By Alexa
 
-> 100% virtual and private at-home beauty & wellness maison based in Uvero Alto, La Altagracia, Dominican Republic. Founded by Alexa across six integrated disciplines: Therapeutic Massage (including evening & night hours from 7:00 PM), Silk Lashes, Nails & Spa Pedicure, Tropical Bridal & Social Makeup, 100% Virgin/Remy Human Hair HD Lace Wigs, and Essential Cosmetics.
+> 100% virtual and private at-home beauty & wellness maison based in Uvero Alto, La Altagracia, Dominican Republic. Founded by Alexa across seven integrated disciplines: Therapeutic Massage (including evening & night hours from 7:00 PM), Silk Lashes, Brow Design & Lamination, Nails & Spa Pedicure, Tropical Bridal & Social Makeup, 100% Virgin/Remy Human Hair HD Lace Wigs, and Essential Cosmetics.
 
 ## Founder Entity (Alexa)
 - Name: Alexa — Founder & Creative Director, Maison Amatista · By Alexa
@@ -1670,23 +1712,26 @@ const llmsTxt = `# Maison Amatista · By Alexa
 ## Zone Travel Fees (Calculated from Uvero Alto)
 ${catalog.SERVICE_ZONES.map((z) => `- ${z.label}: ${z.travelFeeUsd > 0 ? `+US$${z.travelFeeUsd}` : 'US$0 (Included)'} (${z.travelMin} min travel buffer each way)`).join('\n')}
 
-## Six Houses & Published Menus (USD)
+## Seven Houses & Published Menus (USD)
 ### I. Massage (${SITE_BASE_URL}/es/masajes-punta-cana/ | ${SITE_BASE_URL}/en/punta-cana-mobile-massage/)
 ${catalog.MASSAGE_SERVICES.map((s) => `- ${s.name.es} / ${s.name.en}: ${(s.durationOptions || [{ min: s.durationMin, priceUsd: s.priceUsd }]).map((o) => `${o.min} min US$${o.priceUsd}`).join(', ')}`).join('\n')}
 
 ### II. Lashes (${SITE_BASE_URL}/es/pestanas-punta-cana/ | ${SITE_BASE_URL}/en/punta-cana-lashes/)
 ${catalog.LASH_SERVICES.map((s) => `- ${s.name.es} / ${s.name.en}: ${s.durationMin} min US$${s.priceUsd}`).join('\n')}
 
-### III. Nails (${SITE_BASE_URL}/es/unas-a-domicilio-punta-cana/ | ${SITE_BASE_URL}/en/punta-cana-mobile-nails/)
-${catalog.NAIL_SERVICES.map((s) => `- ${s.name.es} / ${s.name.en}: ${s.durationMin} min US$${s.priceUsd}`).join('\n')}
+### III. Brows (${SITE_BASE_URL}/es/cejas-punta-cana/ | ${SITE_BASE_URL}/en/punta-cana-brows/)
+${catalog.BROW_SERVICES.map((s) => `- ${s.name.es} / ${s.name.en}: ${s.durationMin} min US${s.priceUsd}`).join('\n')}
 
-### IV. Makeup (${SITE_BASE_URL}/es/maquillaje-punta-cana/ | ${SITE_BASE_URL}/en/punta-cana-makeup-artist/)
-${catalog.MAKEUP_SERVICES.map((s) => `- ${s.name.es} / ${s.name.en}: ${s.durationMin} min US$${s.priceUsd}`).join('\n')}
+### IV. Nails (${SITE_BASE_URL}/es/unas-a-domicilio-punta-cana/ | ${SITE_BASE_URL}/en/punta-cana-mobile-nails/)
+${catalog.NAIL_SERVICES.map((s) => `- ${s.name.es} / ${s.name.en}: ${s.durationMin} min US${s.priceUsd}`).join('\n')}
 
-### V. Hair / HD Lace Wigs (${SITE_BASE_URL}/es/pelucas-hd-lace-rd/ | ${SITE_BASE_URL}/en/human-hair-wigs-dominican-republic/)
-${hairProducts.map((p) => `- ${p.name}: from US$${p.basePrice} (${p.hairGrade})`).join('\n')}
+### V. Makeup (${SITE_BASE_URL}/es/maquillaje-punta-cana/ | ${SITE_BASE_URL}/en/punta-cana-makeup-artist/)
+${catalog.MAKEUP_SERVICES.map((s) => `- ${s.name.es} / ${s.name.en}: ${s.durationMin} min US${s.priceUsd}`).join('\n')}
 
-### VI. Cosmetics (${SITE_BASE_URL}/es/cosmetica/ | ${SITE_BASE_URL}/en/cosmetics/)
+### VI. Hair / HD Lace Wigs (${SITE_BASE_URL}/es/pelucas-hd-lace-rd/ | ${SITE_BASE_URL}/en/human-hair-wigs-dominican-republic/)
+${hairProducts.map((p) => `- ${p.name}: from US${p.basePrice} (${p.hairGrade})`).join('\n')}
+
+### VII. Cosmetics (${SITE_BASE_URL}/es/cosmetica/ | ${SITE_BASE_URL}/en/cosmetics/)
 ${catalog.COSMETICS_PRODUCTS.map((p) => `- ${p.name.es} / ${p.name.en}: US$${p.priceUsd} (US$0 delivery when bundled with an appointment)`).join('\n')}
 
 ## Hyperlocal Destination Landings
@@ -1695,7 +1740,7 @@ ${catalog.COSMETICS_PRODUCTS.map((p) => `- ${p.name.es} / ${p.name.en}: US$${p.p
 - Cap Cana Private Villas (+US$22): ${SITE_BASE_URL}/es/spa-privado-cap-cana/ | ${SITE_BASE_URL}/en/cap-cana-private-villa-spa/
 - Casa de Campo, La Romana & Bayahíbe (+US$35): ${SITE_BASE_URL}/es/masajes-belleza-la-romana-bayahibe/ | ${SITE_BASE_URL}/en/casa-de-campo-la-romana-mobile-spa/
 
-## Alexa's Journal — All 22 Bilingual Official Guides
+## Alexa's Journal — All 24 Bilingual Official Guides
 - ES Index: ${SITE_BASE_URL}/es/diario/
 - EN Index: ${SITE_BASE_URL}/en/journal/
 ${journal.es

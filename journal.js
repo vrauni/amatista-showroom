@@ -1876,6 +1876,147 @@ const JOURNAL_ARTICLES = [
       },
     ],
   },
+  {
+    id: 'cejas-laminado-henna-visagismo-guia',
+    category: 'guias',
+    categoryLabel: 'Guías de Servicio',
+    title: 'Laminado de Cejas, Henna o Visagismo: Cómo Elegir el Diseño Ideal para tu Rostro',
+    subtitle: 'Compara técnicas, duración y precios claros a domicilio en Punta Cana, Uvero Alto, Bávaro, Cap Cana y La Romana para lograr cejas definidas y naturales.',
+    readTime: '5 min de lectura',
+    dateLabel: 'Dic 2026 · Maison Amatista',
+    image: 'assets/house-brows.jpg',
+    imageAlt: 'Retrato editorial de cejas laminadas y peinadas naturalmente con luz cálida de mañana',
+    imagePosition: 'center 22%',
+    house: 'brows',
+    houseLabel: 'Cejas',
+    featured: false,
+    houseFeatured: true,
+    recommendation: { kind: 'service', id: 'brows-lamination-hybrid' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Un diseño de cejas bien ejecutado equilibra toda la expresión del rostro sin endurecer las facciones. No necesitas el mismo protocolo si buscas ordenar vellos rebeldes, rellenar pequeños espacios sin maquillaje diario o simplemente mantener una forma simétrica con visagismo profesional.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Antes de tocar un solo vello, Alexa realiza un mapeo personalizado según la estructura ósea de tus ojos, el inicio de tu tabique nasal y el crecimiento natural. Así respetamos el grosor real de tu ceja y evitamos los arcos forzados.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-brows-compare',
+        caption: 'Tabla · Comparativa de servicios de Amatista Brows (base Uvero Alto)',
+        headers: ['Servicio', 'Duración', 'Ideal para', 'Tarifa ref.'],
+        rows: [
+          ['Diseño + Visagismo y Depilación', '30 min', 'Limpiar y simetrizar tu forma natural sin color', 'US$25'],
+          ['Diseño + Henna Natural', '45 min', 'Rellenar claros y definir con efecto sombreado suave', 'US$38'],
+          ['Laminado + Nutrición con Queratina', '50 min', 'Vellos finos o rebeldes buscando efecto peinado', 'US$52'],
+          ['Ritual Completo (Laminado + Híbrido + Diseño)', '60 min', 'Máxima definición, volumen y tono duradero', 'US$65'],
+          ['Combo Mirada (Diseño Cejas + Lash Lift)', '75 min', 'Renovar cejas y pestañas naturales en una sola visita', 'US$68'],
+        ],
+      },
+      {
+        type: 'steps',
+        title: 'Cómo se realiza tu cita de cejas a domicilio',
+        items: [
+          {
+            step: '01',
+            title: 'Higiene y mapeo con visagismo',
+            text: 'Limpiamos residuos de protector solar o maquillaje y trazamos la simetría exacta respetando tu arco natural.',
+          },
+          {
+            step: '02',
+            title: 'Técnica personalizada según tu tipo de vello',
+            text: 'Aplicamos henna natural, tinte híbrido o laminado con nutrición de queratina controlando tiempos al minuto para proteger el folículo.',
+          },
+          {
+            step: '03',
+            title: 'Depilación precisa y sellado calmante',
+            text: 'Perfilamos el contorno con pinza o cera suave hipoalergénica y finalizamos con bálsamo calmante e indicaciones claras de cuidado.',
+          },
+        ],
+      },
+      {
+        type: 'dosDonts',
+        dosTitle: 'Sí recomendamos',
+        dos: [
+          {
+            title: 'Dejar crecer las cejas 2 a 3 semanas antes',
+            text: 'Contar con tu vello natural completo permite diseñar un arco simétrico y rellenar zonas despobladas con armonía.',
+          },
+          {
+            title: 'Combinar con Lash Lift o maquillaje social',
+            text: 'En una misma visita ahorras tiempo y traslado desde Uvero Alto con un marco de mirada totalmente equilibrado.',
+          },
+        ],
+        dontsTitle: 'Evita antes de tu cita',
+        donts: [
+          {
+            title: 'Retinol, ácidos o exfoliantes 5 días antes',
+            text: 'Sensibilizan la piel y pueden causar irritación durante la depilación o el laminado.',
+          },
+          {
+            title: 'Recortar vellos en casa el mismo día',
+            text: 'Un corte desigual altera la caída natural del laminado y reduce el efecto plumado.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'Las cejas más elegantes no parecen dibujadas: acompañan tu expresión natural y te ahorran minutos frente al espejo cada mañana.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'cejas-cuidado-clima-tropical-playa-punta-cana',
+    category: 'cuidados',
+    categoryLabel: 'Cuidados Tropicales',
+    title: 'Cómo Hacer que tu Laminado y Henna de Cejas Duren Más en el Clima de Punta Cana',
+    subtitle: 'Reglas reales para las primeras 24 a 48 horas, protección frente al sol, playa y protector solar, y el calendario exacto de retoque en clima húmedo.',
+    readTime: '4 min de lectura',
+    dateLabel: 'Dic 2026 · Maison Amatista',
+    image: 'assets/house-brows.jpg',
+    imageAlt: 'Primer plano de cejas naturales perfiladas con piel hidratada bajo luz solar suave del Caribe',
+    imagePosition: 'center 25%',
+    house: 'brows',
+    houseLabel: 'Cejas',
+    featured: false,
+    houseFeatured: false,
+    recommendation: { kind: 'service', id: 'brows-henna' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'La humedad caribeña, el agua salada, el cloro de la piscina y los protectores solares en aceite aceleran la pérdida de pigmento en la henna y debilitan el fijado del laminado si no proteges la zona en los primeros dos días.',
+      },
+      {
+        type: 'checklist',
+        title: 'Protocolo esencial frente al sol y la humedad',
+        items: [
+          { label: 'Primeras 24 horas (laminado y henna)', text: 'Mantén las cejas secas: evita agua directa, vapor de ducha caliente, sauna, piscina y sudoración intensa.' },
+          { label: 'Protector solar con precaución', text: 'Aplica SPF alrededor del contorno sin frotar cremas densas ni aceites minerales directamente sobre el pigmento de henna.' },
+          { label: 'Hidratación nocturna del vello', text: 'A partir del segundo día, peina con un cepillo limpio (spoolie) y aplica una gota mínima de sérum nutritivo o aceite de ricino ligero si hiciste laminado.' },
+          { label: 'Limpieza suave sin desmaquillantes bifásicos', text: 'Usa limpiadores en gel suaves; los desmaquillantes aceitosos arrastran tanto la henna en piel como el tinte híbrido.' },
+        ],
+      },
+      {
+        type: 'table',
+        id: 'tbl-brows-aftercare',
+        caption: 'Tabla · Duración esperada y calendario de retoque en clima cálido',
+        headers: ['Tratamiento', 'Duración en piel/vello', 'Retoque sugerido', 'Cuidado clave'],
+        rows: [
+          ['Diseño con Visagismo', '2 a 3 semanas', 'Cada 2–3 semanas', 'Evitar depilar fuera del arco diseñado'],
+          ['Henna Natural', '5–10 días piel · 3–4 sem. vello', 'Cada 3–4 semanas', 'Evitar exfoliantes y limpiadores aceitosos'],
+          ['Laminado + Queratina', '5 a 7 semanas', 'Cada 6–8 semanas', 'Peinar a diario e hidratar puntas'],
+          ['Laminado + Tinte Híbrido', '5–7 sem. forma · 4–6 sem. vello', 'Cada 6 semanas', '48 h sin playa ni sauna al inicio'],
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'Respetar las primeras 24 horas y limpiar con suavidad es la diferencia entre unas cejas impecables por una semana o por todo un mes.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
 ];
 
 const JOURNAL_ARTICLES_EN = [
@@ -3747,6 +3888,147 @@ const JOURNAL_ARTICLES_EN = [
       {
         type: 'quote',
         text: 'Operating from Uvero Alto keeps northern Punta Cana US$0 travel while delivering scheduled punctuality all the way to Cap Cana and La Romana.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'cejas-laminado-henna-visagismo-guia',
+    category: 'guias',
+    categoryLabel: 'Service Guides',
+    title: 'Brow Lamination, Henna, or Face Mapping: Choosing the Right Design for Your Face',
+    subtitle: 'Compare techniques, wear time, and published at-home rates across Punta Cana, Uvero Alto, Bávaro, Cap Cana, and La Romana for naturally balanced brows.',
+    readTime: '5 min read',
+    dateLabel: 'Dec 2026 · Maison Amatista',
+    image: 'assets/house-brows.jpg',
+    imageAlt: 'Editorial close-up portrait of softly feathered laminated eyebrows in warm morning daylight',
+    imagePosition: 'center 22%',
+    house: 'brows',
+    houseLabel: 'Brows',
+    featured: false,
+    houseFeatured: true,
+    recommendation: { kind: 'service', id: 'brows-lamination-hybrid' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Thoughtful brow design balances your entire expression without looking harsh or drawn-on. The right protocol depends on whether you want to lift unruly hairs, softly fill sparse gaps without daily pencil, or simply keep a symmetrical natural arch through precision face mapping.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Before removing a single hair, Alexa maps key landmarks using your eye bone structure, nose bridge, and natural growth pattern—preserving your real fullness and avoiding overly thin or forced arches.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-brows-compare-en',
+        caption: 'Table · Amatista Brows Service Menu Comparison (from Uvero Alto)',
+        headers: ['Service', 'Duration', 'Best For', 'Rate'],
+        rows: [
+          ['Precision Brow Mapping & Shaping', '30 min', 'Clean, symmetrical natural shape without tint', 'US$25'],
+          ['Brow Shaping & Natural Henna Tint', '45 min', 'Soft shaded fullness over sparse areas', 'US$38'],
+          ['Brow Lamination & Keratin Nourish', '50 min', 'Feathered, lifted styling for fine or unruly hairs', 'US$52'],
+          ['Full Brow Ritual (Lamination + Hybrid Tint)', '60 min', 'Maximum definition, volume, and lasting color', 'US$65'],
+          ['Eye Frame Duo (Brow Design + Lash Lift)', '75 min', 'Refreshing brows & natural lashes in one visit', 'US$68'],
+        ],
+      },
+      {
+        type: 'steps',
+        title: 'What Happens During Your At-Home Brow Visit',
+        items: [
+          {
+            step: '01',
+            title: 'Cleansing & custom face mapping',
+            text: 'We gently remove sunscreen or makeup residue and draft exact symmetry markers tailored to your natural arch.',
+          },
+          {
+            step: '02',
+            title: 'Hair-safe treatment tailored to your goals',
+            text: 'Natural henna, long-wear hybrid tint, or keratin lamination is timed carefully to protect every hair follicle.',
+          },
+          {
+            step: '03',
+            title: 'Gentle shaping & soothing finish',
+            text: 'We refine the outline with tweezers or hypoallergenic soft wax and seal with a calming balm plus simple aftercare rules.',
+          },
+        ],
+      },
+      {
+        type: 'dosDonts',
+        dosTitle: 'Recommended',
+        dos: [
+          {
+            title: 'Let brows grow for 2 to 3 weeks prior',
+            text: 'Having full natural hair gives Alexa the canvas needed to build a balanced arch and conceal gaps harmoniously.',
+          },
+          {
+            title: 'Bundle with Lash Lift or social glam',
+            text: 'Combine brow styling with a keratin lash lift or event makeup in one visit to save travel time and fees from Uvero Alto.',
+          },
+        ],
+        dontsTitle: 'Avoid before your appointment',
+        donts: [
+          {
+            title: 'Retinol, exfoliating acids, or peels 5 days prior',
+            text: 'Active resurfacing ingredients sensitize the skin and increase redness during waxing or lamination.',
+          },
+          {
+            title: 'Trimming brow hairs at home the same day',
+            text: 'Uneven trims interrupt the upward drape of lamination and soften the feathered effect.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'The most flattering brows never look painted on—they frame your expression effortlessly and save you time every morning.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'cejas-cuidado-clima-tropical-playa-punta-cana',
+    category: 'cuidados',
+    categoryLabel: 'Tropical Care',
+    title: 'How to Make Brow Lamination & Henna Last Longer in Punta Cana’s Climate',
+    subtitle: 'First 24–48 hour dry rules, protecting tint from ocean salt, pool chlorine, and sunscreen oils, and realistic touch-up intervals for humid weather.',
+    readTime: '4 min read',
+    dateLabel: 'Dec 2026 · Maison Amatista',
+    image: 'assets/house-brows.jpg',
+    imageAlt: 'Close-up of naturally shaped brows and hydrated skin in soft Caribbean daylight',
+    imagePosition: 'center 25%',
+    house: 'brows',
+    houseLabel: 'Brows',
+    featured: false,
+    houseFeatured: false,
+    recommendation: { kind: 'service', id: 'brows-henna' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Caribbean humidity, ocean salt, pool chlorine, and oil-rich sunscreens fade henna skin stain faster and loosen brow lamination hold if you skip simple first-48-hour care.',
+      },
+      {
+        type: 'checklist',
+        title: 'Sun, Beach & Humidity Protection Checklist',
+        items: [
+          { label: 'First 24 hours (lamination & henna)', text: 'Keep brows completely dry: avoid direct shower water, steam, sauna, swimming, and heavy sweating.' },
+          { label: 'Apply sunscreen carefully', text: 'Smooth SPF around the brow perimeter instead of rubbing thick creams or mineral oils across fresh henna stain.' },
+          { label: 'Nightly brushing & light nourishment', text: 'From day two onward, comb upward with a clean spoolie and use a tiny drop of nourishing serum or light oil after lamination.' },
+          { label: 'Gentle oil-free cleansing', text: 'Stick to mild gel cleansers—bi-phase oil removers lift both henna skin stain and hybrid tint prematurely.' },
+        ],
+      },
+      {
+        type: 'table',
+        id: 'tbl-brows-aftercare-en',
+        caption: 'Table · Expected Wear Time & Touch-Up Schedule in Warm Climates',
+        headers: ['Treatment', 'Expected Wear', 'Suggested Touch-Up', 'Key Care Rule'],
+        rows: [
+          ['Precision Brow Mapping', '2 to 3 weeks', 'Every 2–3 weeks', 'Avoid tweezing outside the mapped arch'],
+          ['Natural Henna Tint', '5–10 days skin · 3–4 wks hair', 'Every 3–4 weeks', 'Skip scrubs & oil-based cleansers'],
+          ['Keratin Lamination', '5 to 7 weeks', 'Every 6–8 weeks', 'Brush daily & hydrate tips lightly'],
+          ['Lamination + Hybrid Tint', '5–7 wks lift · 4–6 wks hair', 'Every 6 weeks', 'Skip beach/sauna for initial 48h'],
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'Honoring the first 24 dry hours and gentle cleansing is the difference between brows lasting a week or a full effortless month.',
         author: 'Alexa · Maison Amatista',
       },
     ],
