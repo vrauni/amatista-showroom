@@ -1,59 +1,710 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://vrauni.github.io/amatista-showroom/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://vrauni.github.io/amatista-showroom/assets/hero-editorial.jpg</image:loc>
-      <image:title>Maison Amatista · By Alexa — Showroom Virtual de Pelucas HD Lace en Punta Cana y República Dominicana</image:title>
-      <image:caption>Peluca Imperial Body Wave 13x6 HD 100% cabello humano virgen disponible en showroom virtual y visitas privadas en Punta Cana, Bávaro, Friusa, Verón, Higüey y La Romana.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://vrauni.github.io/amatista-showroom/assets/prod-bodywave.jpg</image:loc>
-      <image:title>Peluca Imperial Body Wave 13x6 HD — 100% Cabello Humano Virgen</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://vrauni.github.io/amatista-showroom/assets/prod-straight.jpg</image:loc>
-      <image:title>Peluca Seda Lacia Bone Straight 13x4 HD</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://vrauni.github.io/amatista-showroom/assets/prod-balayage.jpg</image:loc>
-      <image:title>Peluca Miel Champagne Balayage HD Lace</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://vrauni.github.io/amatista-showroom/assets/prod-bob.jpg</image:loc>
-      <image:title>Peluca Bob Parisina 5x5 Glueless</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://vrauni.github.io/amatista-showroom/assets/prod-deepwave.jpg</image:loc>
-      <image:title>Peluca Rizos Amatista Deep Wave HD Lace</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://vrauni.github.io/amatista-showroom/assets/prod-bundles.jpg</image:loc>
-      <image:title>Set 3 Bundles y Frontal HD 13x4 100% Cabello Humano Virgen</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://vrauni.github.io/amatista-showroom/assets/prod-clipins.jpg</image:loc>
-      <image:title>Extensiones Clip-In Sedosas Base Encaje 100% Cabello Humano Remy</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://vrauni.github.io/amatista-showroom/assets/journal-cover.jpg</image:loc>
-      <image:title>El Diario de Alexa — Guía Real de Cabello Humano Virgen vs. Remy</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://vrauni.github.io/amatista-showroom/assets/journal-lace.jpg</image:loc>
-      <image:title>El Diario de Alexa — Encajes HD, Suizo y Francés</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://vrauni.github.io/amatista-showroom/assets/journal-sizing.jpg</image:loc>
-      <image:title>El Diario de Alexa — Cómo Medir Talla, Densidad y Subtono de Piel</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://vrauni.github.io/amatista-showroom/assets/brand-bag.jpg</image:loc>
-      <image:title>Empaque Oficial Maison Amatista — Bolsa Boutique Negra, Oro y Lila</image:title>
-    </image:image>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/hero-editorial.jpg</image:loc><image:title>Maison Amatista · By Alexa</image:title></image:image>
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-massage.jpg</image:loc><image:title>Amatista Massage</image:title></image:image>
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-lashes.jpg</image:loc><image:title>Amatista Lashes</image:title></image:image>
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-nails.jpg</image:loc><image:title>Amatista Nails</image:title></image:image>
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-makeup.jpg</image:loc><image:title>Amatista Makeup</image:title></image:image>
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-cosmetics.jpg</image:loc><image:title>Amatista Cosmetics</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/hero-editorial.jpg</image:loc><image:title>Maison Amatista · By Alexa — Private beauty and wellness in Punta Cana and East DR</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/masajes-punta-cana/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/masajes-punta-cana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/punta-cana-mobile-massage/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/masajes-punta-cana/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-massage.jpg</image:loc><image:title>Masajes terapéuticos privados a domicilio en Punta Cana</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/punta-cana-mobile-massage/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/masajes-punta-cana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/punta-cana-mobile-massage/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/masajes-punta-cana/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-massage.jpg</image:loc><image:title>Private mobile massage in Punta Cana &amp; East DR</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/pestanas-punta-cana/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/pestanas-punta-cana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/punta-cana-lashes/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/pestanas-punta-cana/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-lashes.jpg</image:loc><image:title>Extensiones de pestañas de seda y lifting a domicilio</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/punta-cana-lashes/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/pestanas-punta-cana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/punta-cana-lashes/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/pestanas-punta-cana/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-lashes.jpg</image:loc><image:title>Silk lash extensions &amp; keratin lift at your door</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/unas-a-domicilio-punta-cana/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/unas-a-domicilio-punta-cana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/punta-cana-mobile-nails/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/unas-a-domicilio-punta-cana/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-nails.jpg</image:loc><image:title>Manicura rusa, Soft Gel y pedicura spa en tu hogar</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/punta-cana-mobile-nails/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/unas-a-domicilio-punta-cana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/punta-cana-mobile-nails/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/unas-a-domicilio-punta-cana/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-nails.jpg</image:loc><image:title>Russian manicure, Soft Gel &amp; spa pedicure at home</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/maquillaje-punta-cana/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/maquillaje-punta-cana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/punta-cana-makeup-artist/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/maquillaje-punta-cana/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-makeup.jpg</image:loc><image:title>Maquillaje social, de novias y automaquillaje en el Caribe</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/punta-cana-makeup-artist/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/maquillaje-punta-cana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/punta-cana-makeup-artist/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/maquillaje-punta-cana/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-makeup.jpg</image:loc><image:title>Tropical-proof bridal &amp; event makeup in Punta Cana</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/pelucas-hd-lace-rd/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/pelucas-hd-lace-rd/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/human-hair-wigs-dominican-republic/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/pelucas-hd-lace-rd/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/hero-editorial.jpg</image:loc><image:title>Pelucas HD Lace y extensiones 100% cabello humano virgen</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/human-hair-wigs-dominican-republic/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/pelucas-hd-lace-rd/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/human-hair-wigs-dominican-republic/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/pelucas-hd-lace-rd/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/hero-editorial.jpg</image:loc><image:title>HD Lace wigs &amp; 100% virgin human hair in DR</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/cosmetica/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/cosmetica/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/cosmetics/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/cosmetica/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-cosmetics.jpg</image:loc><image:title>Botica editorial para cabello, piel y labios</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/cosmetics/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/cosmetica/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/cosmetics/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/cosmetica/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-cosmetics.jpg</image:loc><image:title>Editorial apothecary for hair, skin &amp; lips</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/masajes-uvero-alto-macao/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/masajes-uvero-alto-macao/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/uvero-alto-in-villa-massage/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/masajes-uvero-alto-macao/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-massage.jpg</image:loc><image:title>Masajes y belleza a domicilio en Uvero Alto y Macao</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/uvero-alto-in-villa-massage/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/masajes-uvero-alto-macao/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/uvero-alto-in-villa-massage/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/masajes-uvero-alto-macao/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-massage.jpg</image:loc><image:title>Private massage &amp; beauty in Uvero Alto &amp; Macao</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/masajes-belleza-bavaro-punta-cana/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/masajes-belleza-bavaro-punta-cana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/bavaro-punta-cana-mobile-spa/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/masajes-belleza-bavaro-punta-cana/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/massage-stones.jpg</image:loc><image:title>Spa y belleza privada en Bávaro, Los Corales y Punta Cana</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/bavaro-punta-cana-mobile-spa/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/masajes-belleza-bavaro-punta-cana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/bavaro-punta-cana-mobile-spa/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/masajes-belleza-bavaro-punta-cana/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/massage-stones.jpg</image:loc><image:title>Mobile spa &amp; beauty across Bávaro &amp; Punta Cana</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/spa-privado-cap-cana/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/spa-privado-cap-cana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/cap-cana-private-villa-spa/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/spa-privado-cap-cana/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-makeup.jpg</image:loc><image:title>Spa privado y belleza de autor en Cap Cana y Punta Cana</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/cap-cana-private-villa-spa/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/spa-privado-cap-cana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/cap-cana-private-villa-spa/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/spa-privado-cap-cana/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-makeup.jpg</image:loc><image:title>Private villa spa &amp; bridal beauty in Cap Cana</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/masajes-belleza-la-romana-bayahibe/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/masajes-belleza-la-romana-bayahibe/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/casa-de-campo-la-romana-mobile-spa/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/masajes-belleza-la-romana-bayahibe/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/massage-stones.jpg</image:loc><image:title>Spa y belleza privada en Casa de Campo, La Romana y Bayahíbe</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/casa-de-campo-la-romana-mobile-spa/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/masajes-belleza-la-romana-bayahibe/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/casa-de-campo-la-romana-mobile-spa/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/masajes-belleza-la-romana-bayahibe/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/massage-stones.jpg</image:loc><image:title>In-villa spa &amp; beauty in Casa de Campo, La Romana &amp; Bayahíbe</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/sobre-alexa/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/sobre-alexa/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/about-alexa/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/sobre-alexa/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-makeup.jpg</image:loc><image:title>Alexa — Maison Amatista</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/about-alexa/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/sobre-alexa/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/about-alexa/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/sobre-alexa/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-makeup.jpg</image:loc><image:title>Alexa — Maison Amatista</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/journal-cover.jpg</image:loc><image:title>El Diario de Alexa</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/guia-fibras-calidad-cabello/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/guia-fibras-calidad-cabello/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/guia-fibras-calidad-cabello/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/guia-fibras-calidad-cabello/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/journal-cover.jpg</image:loc><image:title>Peluca ondulada de cabello humano sobre soporte de lino junto a peine dorado y cristales de amatista en el salón</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/gorros-y-encajes-hd/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/gorros-y-encajes-hd/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/gorros-y-encajes-hd/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/gorros-y-encajes-hd/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/journal-lace.jpg</image:loc><image:title>Retrato editorial de mujer luciendo ondas espresso con línea frontal HD Lace transparente y baby hairs naturales</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/talla-densidad-rostro-subtono/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/talla-densidad-rostro-subtono/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/talla-densidad-rostro-subtono/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/talla-densidad-rostro-subtono/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/journal-sizing.jpg</image:loc><image:title>Cinta métrica champán, mechones de prueba en tonos miel y espresso atados con lazo lila, tijeras doradas y cristales de amatista sobre mármol claro</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/personalizacion-fijacion-autenticidad/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/personalizacion-fijacion-autenticidad/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/personalizacion-fijacion-autenticidad/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/personalizacion-fijacion-autenticidad/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/journal-custom.jpg</image:loc><image:title>Retrato editorial de mujer luciendo peluca Bone Straight negro azabache con raya central pulida y encaje fundido invisible</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/ritual-diario-mantenimiento/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/ritual-diario-mantenimiento/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/ritual-diario-mantenimiento/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/ritual-diario-mantenimiento/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/journal-ritual.jpg</image:loc><image:title>Bolsa de satén champán, elixir botánico sin sulfatos, peine ancho y cristales amatista sobre mármol claro</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/pelucas-medicas-protesis-craneales/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/pelucas-medicas-protesis-craneales/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/pelucas-medicas-protesis-craneales/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/pelucas-medicas-protesis-craneales/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/journal-empathy.jpg</image:loc><image:title>Retrato editorial de mujer luciendo un bob chocolate liviano de cabello natural junto a la luz suave de ventana y cortinas lila</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/masajes-elegir-ritual-presion/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/masajes-elegir-ritual-presion/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/masajes-elegir-ritual-presion/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/masajes-elegir-ritual-presion/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-massage.jpg</image:loc><image:title>Ambiente privado de spa en casa con aceites botánicos tibios, toallas de lino marfil y luz suave de velas</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/masaje-nocturno-preparacion-hogar/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/masaje-nocturno-preparacion-hogar/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/masaje-nocturno-preparacion-hogar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/masaje-nocturno-preparacion-hogar/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/massage-stones.jpg</image:loc><image:title>Piedras de basalto tibias alineadas junto a aceite botánico aromático y toalla enrollada sobre lino neutro</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/masaje-seguridad-contraindicaciones/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/masaje-seguridad-contraindicaciones/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/masaje-seguridad-contraindicaciones/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/masaje-seguridad-contraindicaciones/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-massage.jpg</image:loc><image:title>Espacio luminoso y sereno de masaje terapéutico a domicilio preparado con lino limpio</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/pestanas-clasicas-hibridas-volumen-lifting/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/pestanas-clasicas-hibridas-volumen-lifting/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/pestanas-clasicas-hibridas-volumen-lifting/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/pestanas-clasicas-hibridas-volumen-lifting/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-lashes.jpg</image:loc><image:title>Retrato editorial destacando pestañas de seda suaves e híbridas de acabado natural</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/pestanas-retencion-clima-tropical-higiene/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/pestanas-retencion-clima-tropical-higiene/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/pestanas-retencion-clima-tropical-higiene/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/pestanas-retencion-clima-tropical-higiene/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-lashes.jpg</image:loc><image:title>Mirada definida con extensiones de pestañas de seda limpias y separadas en luz natural</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/unas-manicura-rusa-soft-gel-acrilico/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/unas-manicura-rusa-soft-gel-acrilico/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/unas-manicura-rusa-soft-gel-acrilico/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/unas-manicura-rusa-soft-gel-acrilico/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-nails.jpg</image:loc><image:title>Manos cuidadas luciendo manicura Soft Gel en tono nude rosado de brillo espejo</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/unas-cuidado-playa-sol-retiro-seguro/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/unas-cuidado-playa-sol-retiro-seguro/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/unas-cuidado-playa-sol-retiro-seguro/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/unas-cuidado-playa-sol-retiro-seguro/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-nails.jpg</image:loc><image:title>Detalle de uñas cortas bien esculpidas con acabado brillante y cutícula hidratada</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/pedicura-spa-higiene-esterilizacion/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/pedicura-spa-higiene-esterilizacion/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/pedicura-spa-higiene-esterilizacion/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/pedicura-spa-higiene-esterilizacion/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-nails.jpg</image:loc><image:title>Presentación impecable de uñas y cuidado spa profesional a domicilio</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/cosmetica-guia-cuidado-encaje-cabello/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/cosmetica-guia-cuidado-encaje-cabello/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/cosmetica-guia-cuidado-encaje-cabello/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/cosmetica-guia-cuidado-encaje-cabello/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/cosmetics-serum.jpg</image:loc><image:title>Frasco gotero de sérum capilar ámbar y seda sobre superficie de mármol claro con detalles dorados</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/cosmetica-ritual-piel-labios-sinergia/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/cosmetica-ritual-piel-labios-sinergia/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/cosmetica-ritual-piel-labios-sinergia/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/cosmetica-ritual-piel-labios-sinergia/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/cosmetics-gloss.jpg</image:loc><image:title>Lip gloss nacarado en tonos perla, rosa empolvado y miel dorada sobre piedra clara</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/maquillaje-clima-tropical-punta-cana-novias-eventos/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/maquillaje-clima-tropical-punta-cana-novias-eventos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/maquillaje-clima-tropical-punta-cana-novias-eventos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/maquillaje-clima-tropical-punta-cana-novias-eventos/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-makeup.jpg</image:loc><image:title>Retrato editorial de maquillaje luminoso resistente a la humedad tropical junto a brochas oro rosa y sérum</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/maquillaje-social-quinceanera-automaquillaje-guia/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/maquillaje-social-quinceanera-automaquillaje-guia/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/maquillaje-social-quinceanera-automaquillaje-guia/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/maquillaje-social-quinceanera-automaquillaje-guia/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-makeup.jpg</image:loc><image:title>Preparación editorial de maquillaje profesional en tocador de mármol marfil con luz natural</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/precios-masajes-punta-cana-resort-vs-domicilio/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/precios-masajes-punta-cana-resort-vs-domicilio/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/precios-masajes-punta-cana-resort-vs-domicilio/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/precios-masajes-punta-cana-resort-vs-domicilio/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-massage.jpg</image:loc><image:title>Ambiente sereno de spa privado a domicilio con camilla vestida de lino limpio y aceites botánicos</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/spa-privado-villas-casa-de-campo-la-romana-bayahibe/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/spa-privado-villas-casa-de-campo-la-romana-bayahibe/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/spa-privado-villas-casa-de-campo-la-romana-bayahibe/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/spa-privado-villas-casa-de-campo-la-romana-bayahibe/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/massage-stones.jpg</image:loc><image:title>Piedras de basalto tibias y aceites botánicos preparados para un ritual privado en villa</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/masaje-pareja-nocturno-airbnb-villa-punta-cana/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/masaje-pareja-nocturno-airbnb-villa-punta-cana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/masaje-pareja-nocturno-airbnb-villa-punta-cana/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/masaje-pareja-nocturno-airbnb-villa-punta-cana/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/massage-stones.jpg</image:loc><image:title>Piedras calientes y toallas de spa dispuestas para un ritual de masaje en pareja al atardecer</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/es/diario/guia-spa-privado-uvero-alto-cap-cana/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/guia-spa-privado-uvero-alto-cap-cana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/guia-spa-privado-uvero-alto-cap-cana/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/guia-spa-privado-uvero-alto-cap-cana/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-massage.jpg</image:loc><image:title>Espacio de masaje profesional con lino blanco y luz cálida en villa privada del este dominicano</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/journal-cover.jpg</image:loc><image:title>Alexa&apos;s Journal</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/guia-fibras-calidad-cabello/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/guia-fibras-calidad-cabello/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/guia-fibras-calidad-cabello/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/guia-fibras-calidad-cabello/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/journal-cover.jpg</image:loc><image:title>Wavy human hair wig resting on a linen stand beside a golden comb and amethyst crystals inside the salon</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/gorros-y-encajes-hd/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/gorros-y-encajes-hd/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/gorros-y-encajes-hd/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/gorros-y-encajes-hd/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/journal-lace.jpg</image:loc><image:title>Editorial beauty portrait showcasing glossy espresso waves with an invisible HD Lace hairline and natural baby hairs</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/talla-densidad-rostro-subtono/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/talla-densidad-rostro-subtono/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/talla-densidad-rostro-subtono/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/talla-densidad-rostro-subtono/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/journal-sizing.jpg</image:loc><image:title>Champagne tailor measuring tape alongside honey balayage and espresso hair swatches tied in blush-lilac ribbon, brass shears, and amethyst crystals on white marble</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/personalizacion-fijacion-autenticidad/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/personalizacion-fijacion-autenticidad/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/personalizacion-fijacion-autenticidad/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/personalizacion-fijacion-autenticidad/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/journal-custom.jpg</image:loc><image:title>Editorial portrait featuring jet-black Bone Straight human hair wig with a sleek middle part and melted invisible HD lace</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/ritual-diario-mantenimiento/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/ritual-diario-mantenimiento/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/ritual-diario-mantenimiento/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/ritual-diario-mantenimiento/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/journal-ritual.jpg</image:loc><image:title>Champagne satin storage bag, botanical sulfate-free elixir, wide-tooth comb, and amethyst crystals on light marble</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/pelucas-medicas-protesis-craneales/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/pelucas-medicas-protesis-craneales/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/pelucas-medicas-protesis-craneales/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/pelucas-medicas-protesis-craneales/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/journal-empathy.jpg</image:loc><image:title>Editorial portrait featuring a soft, lightweight chocolate human-hair bob illuminated by gentle window light and sheer lilac curtains</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/masajes-elegir-ritual-presion/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/masajes-elegir-ritual-presion/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/masajes-elegir-ritual-presion/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/masajes-elegir-ritual-presion/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-massage.jpg</image:loc><image:title>Private at-home spa sanctuary with warmed botanical oils, crisp ivory linen, and soft candlelight</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/masaje-nocturno-preparacion-hogar/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/masaje-nocturno-preparacion-hogar/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/masaje-nocturno-preparacion-hogar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/masaje-nocturno-preparacion-hogar/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/massage-stones.jpg</image:loc><image:title>Smooth warmed basalt stones arranged beside aromatic botanical oil and rolled linen towel</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/masaje-seguridad-contraindicaciones/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/masaje-seguridad-contraindicaciones/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/masaje-seguridad-contraindicaciones/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/masaje-seguridad-contraindicaciones/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-massage.jpg</image:loc><image:title>Bright, serene at-home therapeutic massage setup with crisp clean linens</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/pestanas-clasicas-hibridas-volumen-lifting/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/pestanas-clasicas-hibridas-volumen-lifting/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/pestanas-clasicas-hibridas-volumen-lifting/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/pestanas-clasicas-hibridas-volumen-lifting/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-lashes.jpg</image:loc><image:title>Editorial close-up showcasing featherlight silk and hybrid lash extensions with a natural finish</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/pestanas-retencion-clima-tropical-higiene/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/pestanas-retencion-clima-tropical-higiene/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/pestanas-retencion-clima-tropical-higiene/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/pestanas-retencion-clima-tropical-higiene/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-lashes.jpg</image:loc><image:title>Defined eyes with clean, separated silk lash extensions in soft natural daylight</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/unas-manicura-rusa-soft-gel-acrilico/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/unas-manicura-rusa-soft-gel-acrilico/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/unas-manicura-rusa-soft-gel-acrilico/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/unas-manicura-rusa-soft-gel-acrilico/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-nails.jpg</image:loc><image:title>Polished hands wearing mirror-shine rosy nude Soft Gel manicure</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/unas-cuidado-playa-sol-retiro-seguro/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/unas-cuidado-playa-sol-retiro-seguro/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/unas-cuidado-playa-sol-retiro-seguro/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/unas-cuidado-playa-sol-retiro-seguro/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-nails.jpg</image:loc><image:title>Close-up of short glossy sculpted nails with nourished cuticles</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/pedicura-spa-higiene-esterilizacion/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/pedicura-spa-higiene-esterilizacion/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/pedicura-spa-higiene-esterilizacion/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/pedicura-spa-higiene-esterilizacion/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-nails.jpg</image:loc><image:title>Immaculate professional manicure and spa pedicure presentation at home</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/cosmetica-guia-cuidado-encaje-cabello/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/cosmetica-guia-cuidado-encaje-cabello/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/cosmetica-guia-cuidado-encaje-cabello/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/cosmetica-guia-cuidado-encaje-cabello/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/cosmetics-serum.jpg</image:loc><image:title>Amber dropper bottle of silk hair serum resting on light marble beside golden accents</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/cosmetica-ritual-piel-labios-sinergia/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/cosmetica-ritual-piel-labios-sinergia/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/cosmetica-ritual-piel-labios-sinergia/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/cosmetica-ritual-piel-labios-sinergia/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/cosmetics-gloss.jpg</image:loc><image:title>Pearl sheen lip gloss shades in pearl, dusty rose, and golden honey on pale stone</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/maquillaje-clima-tropical-punta-cana-novias-eventos/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/maquillaje-clima-tropical-punta-cana-novias-eventos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/maquillaje-clima-tropical-punta-cana-novias-eventos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/maquillaje-clima-tropical-punta-cana-novias-eventos/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-makeup.jpg</image:loc><image:title>Editorial portrait of luminous humidity-resistant makeup beside rose-gold brushes and glass serum bottle</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/maquillaje-social-quinceanera-automaquillaje-guia/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/maquillaje-social-quinceanera-automaquillaje-guia/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/maquillaje-social-quinceanera-automaquillaje-guia/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/maquillaje-social-quinceanera-automaquillaje-guia/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-makeup.jpg</image:loc><image:title>Editorial makeup brushes, serum dropper, and natural window light on an ivory marble vanity</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/precios-masajes-punta-cana-resort-vs-domicilio/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/precios-masajes-punta-cana-resort-vs-domicilio/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/precios-masajes-punta-cana-resort-vs-domicilio/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/precios-masajes-punta-cana-resort-vs-domicilio/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-massage.jpg</image:loc><image:title>Calm private in-villa massage table draped in crisp linen with warmed botanical oils</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/spa-privado-villas-casa-de-campo-la-romana-bayahibe/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/spa-privado-villas-casa-de-campo-la-romana-bayahibe/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/spa-privado-villas-casa-de-campo-la-romana-bayahibe/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/spa-privado-villas-casa-de-campo-la-romana-bayahibe/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/massage-stones.jpg</image:loc><image:title>Heated basalt stones and botanical massage oil prepared for a private villa spa session</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/masaje-pareja-nocturno-airbnb-villa-punta-cana/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/masaje-pareja-nocturno-airbnb-villa-punta-cana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/masaje-pareja-nocturno-airbnb-villa-punta-cana/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/masaje-pareja-nocturno-airbnb-villa-punta-cana/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/massage-stones.jpg</image:loc><image:title>Warm basalt stones and folded spa linens arranged for an evening couples massage ritual</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vrauni.github.io/amatista-showroom/en/journal/guia-spa-privado-uvero-alto-cap-cana/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es-DO" href="https://vrauni.github.io/amatista-showroom/es/diario/guia-spa-privado-uvero-alto-cap-cana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://vrauni.github.io/amatista-showroom/en/journal/guia-spa-privado-uvero-alto-cap-cana/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vrauni.github.io/amatista-showroom/es/diario/guia-spa-privado-uvero-alto-cap-cana/" />
+    <image:image><image:loc>https://vrauni.github.io/amatista-showroom/assets/house-massage.jpg</image:loc><image:title>Sunlit private villa massage setup with clean white linens in eastern Dominican Republic</image:title></image:image>
   </url>
 </urlset>

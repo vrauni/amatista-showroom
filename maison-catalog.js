@@ -54,9 +54,26 @@
       image: 'assets/house-nails.jpg',
     },
     {
+      id: 'makeup',
+      route: '#/makeup',
+      roman: 'IV',
+      name: { es: 'Maquillaje', en: 'Makeup' },
+      label: { es: 'Maquillaje Social & Novias', en: 'Bridal & Event Makeup' },
+      subtitle: {
+        es: 'Maquillaje social, novias, quinceañeras y automaquillaje de larga duración tropical.',
+        en: 'Humidity-proof bridal, social, editorial makeup & private lessons at your door.',
+      },
+      policy: {
+        es: 'A domicilio · Depósito 30%',
+        en: 'At-home · 30% deposit',
+      },
+      cta: { es: 'Ver Maquillaje', en: 'Explore Makeup' },
+      image: 'assets/house-makeup.jpg',
+    },
+    {
       id: 'hair',
       route: '#/hair',
-      roman: 'IV',
+      roman: 'V',
       name: { es: 'Pelucas', en: 'Hair' },
       label: { es: 'Pelucas y Extensiones HD', en: 'HD Lace Wigs & Extensions' },
       subtitle: {
@@ -73,7 +90,7 @@
     {
       id: 'cosmetics',
       route: '#/cosmetics',
-      roman: 'V',
+      roman: 'VI',
       name: { es: 'Cosmética', en: 'Cosmetics' },
       label: { es: 'Cosmética Esencial', en: 'Essential Cosmetics' },
       subtitle: {
@@ -310,6 +327,114 @@
       prepAndCleanMin: 15,
       intakeForm: 'nails',
       image: 'assets/house-nails.jpg',
+      featuredOrder: 5,
+    },
+  ];
+
+  const MAKEUP_SERVICES = [
+    {
+      id: 'makeup-social',
+      house: 'makeup',
+      kind: 'service',
+      active: true,
+      name: { es: 'Maquillaje Social / Evento', en: 'Social & Event Glam' },
+      tag: { es: 'Larga Duración', en: 'Humidity-Proof' },
+      description: {
+        es: 'Preparación hidratante, piel luminosa resistente al calor del Caribe y sellado profesional para cenas, fiestas y graduaciones.',
+        en: 'Hydrating skin prep, luminous tropical-proof complexion, and long-wear finish for dinners, galas, and celebrations.',
+      },
+      paymentPolicy: 'deposit_30',
+      depositPercent: 30,
+      durationMin: 75,
+      durationOptions: [{ min: 75, priceUsd: 75 }],
+      priceUsd: 75,
+      prepAndCleanMin: 15,
+      intakeForm: 'makeup',
+      image: 'assets/house-makeup.jpg',
+      featuredOrder: 1,
+    },
+    {
+      id: 'makeup-bridal',
+      house: 'makeup',
+      kind: 'service',
+      active: true,
+      name: { es: 'Maquillaje de Novia (Incluye Prueba)', en: 'Bridal Makeup (Trial Included)' },
+      tag: { es: 'Firma Novias', en: 'Bridal Signature' },
+      description: {
+        es: 'Diseño personalizado para bodas de destino en Punta Cana, Cap Cana y Casa de Campo: incluye prueba previa, piel resistente a humedad y kit de retoque.',
+        en: 'Bespoke destination-wedding look for Punta Cana, Cap Cana & Casa de Campo: includes prior trial, sweat-resistant layering, and touch-up kit.',
+      },
+      paymentPolicy: 'deposit_30',
+      depositPercent: 30,
+      durationMin: 120,
+      durationOptions: [{ min: 120, priceUsd: 185 }],
+      priceUsd: 185,
+      prepAndCleanMin: 15,
+      intakeForm: 'makeup',
+      image: 'assets/house-makeup.jpg',
+      featuredOrder: 2,
+    },
+    {
+      id: 'makeup-bridal-party',
+      house: 'makeup',
+      kind: 'service',
+      active: true,
+      name: { es: 'Madrinas & Invitadas de Boda', en: 'Bridal Party & Wedding Guests' },
+      tag: { es: 'Bodas & Grupos', en: 'Wedding Party' },
+      description: {
+        es: 'Maquillaje armonizado para madres de novia, damas e invitadas directamente en tu villa o habitación.',
+        en: 'Harmonized glam for mothers of the bride, bridesmaids, and guests directly in your villa or suite.',
+      },
+      paymentPolicy: 'deposit_30',
+      depositPercent: 30,
+      durationMin: 75,
+      durationOptions: [{ min: 75, priceUsd: 85 }],
+      priceUsd: 85,
+      prepAndCleanMin: 15,
+      intakeForm: 'makeup',
+      image: 'assets/house-makeup.jpg',
+      featuredOrder: 3,
+    },
+    {
+      id: 'makeup-editorial',
+      house: 'makeup',
+      kind: 'service',
+      active: true,
+      name: { es: 'Editorial, Quinceañera & Sesión de Fotos', en: 'Editorial, Quinceañera & Photoshoot' },
+      tag: { es: 'Cámara & Flash', en: 'Camera-Ready' },
+      description: {
+        es: 'Acabado fotogénico sin efecto flashback para quinceañeras, sesiones en playa, maternidad y producciones de marca.',
+        en: 'Flashback-free photogenic finish tailored for quinceañeras, beach shoots, maternity sessions, and brand editorials.',
+      },
+      paymentPolicy: 'deposit_30',
+      depositPercent: 30,
+      durationMin: 90,
+      durationOptions: [{ min: 90, priceUsd: 95 }],
+      priceUsd: 95,
+      prepAndCleanMin: 15,
+      intakeForm: 'makeup',
+      image: 'assets/house-makeup.jpg',
+      featuredOrder: 4,
+    },
+    {
+      id: 'makeup-self-lesson',
+      house: 'makeup',
+      kind: 'service',
+      active: true,
+      name: { es: 'Clase Privada de Automaquillaje', en: 'Private Self-Makeup Lesson' },
+      tag: { es: '1 a 1 en Casa', en: '1-on-1 Lesson' },
+      description: {
+        es: 'Sesión práctica personalizada para dominar tu rutina diaria, preparar tu piel en clima húmedo y sacar provecho a tu propio neceser.',
+        en: 'Hands-on private coaching to master everyday skin prep in humid weather and get the most from your own makeup kit.',
+      },
+      paymentPolicy: 'deposit_30',
+      depositPercent: 30,
+      durationMin: 120,
+      durationOptions: [{ min: 120, priceUsd: 110 }],
+      priceUsd: 110,
+      prepAndCleanMin: 15,
+      intakeForm: 'makeup',
+      image: 'assets/house-makeup.jpg',
       featuredOrder: 5,
     },
   ];
@@ -607,7 +732,7 @@
   }
 
   function getAllServices() {
-    return [...LASH_SERVICES, ...NAIL_SERVICES, ...MASSAGE_SERVICES, HAIR_FITTING_SERVICE];
+    return [...LASH_SERVICES, ...NAIL_SERVICES, ...MAKEUP_SERVICES, ...MASSAGE_SERVICES, HAIR_FITTING_SERVICE];
   }
 
   function getServiceById(id) {
@@ -634,6 +759,7 @@
     SERVICE_ZONES,
     LASH_SERVICES,
     NAIL_SERVICES,
+    MAKEUP_SERVICES,
     MASSAGE_SERVICES,
     HAIR_FITTING_SERVICE,
     COSMETICS_PRODUCTS,

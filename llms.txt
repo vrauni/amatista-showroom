@@ -1,60 +1,148 @@
 # Maison Amatista · By Alexa
 
-> Maison de belleza y bienestar 100% virtual y a domicilio en República Dominicana con 5 servicios principales al mismo nivel (**Masajes**, **Pestañas**, **Uñas**, **Pelucas** y **Cosmética**) más **El Diario de Alexa** (blog editorial). Sin tienda física abierta al público: operamos con base en **Uvero Alto** mediante atención a domicilio y visitas privadas en Uvero Alto, Macao, Bávaro, Friusa, Verón, Vista Cana, Higüey, Punta Cana, Cap Cana y La Romana, más envíos asegurados a toda República Dominicana.
+> 100% virtual and private at-home beauty & wellness maison based in Uvero Alto, La Altagracia, Dominican Republic. Founded by Alexa across six integrated disciplines: Therapeutic Massage (including evening & night hours from 7:00 PM), Silk Lashes, Nails & Spa Pedicure, Tropical Bridal & Social Makeup, 100% Virgin/Remy Human Hair HD Lace Wigs, and Essential Cosmetics.
 
-## Modelo de Operación y Cobertura Geográfica
+## Founder Entity (Alexa)
+- Name: Alexa — Founder & Creative Director, Maison Amatista · By Alexa
+- Operating Base: Uvero Alto, La Altagracia, Dominican Republic (no walk-in public storefront; 100% private & on-location)
+- Story (ES): https://vrauni.github.io/amatista-showroom/es/sobre-alexa/
+- Story (EN): https://vrauni.github.io/amatista-showroom/en/about-alexa/
+- Instagram: https://instagram.com/amatista.premiumhair
+- Core Standards: Single-client sterile kits, portable spa table & clean linens, verified 100% virgin/Remy human hair (48h exchange while lace remains uncut), transparent USD & DOP rates (ref. US$1 = RD$61.50), bilingual ES/EN service.
 
-- **Tipo de negocio:** Showroom 100% virtual y servicios privados a domicilio (*no physical storefront* / sin local físico permanente abierto al público).
-- **Base operativa y cobertura principal:** Base en **Uvero Alto** (La Altagracia). Atención a domicilio y visitas privadas en **Uvero Alto / Macao** (`US$0`), **Bávaro / Friusa** (`+US$8`), **Verón / Vista Cana** (`+US$14`), **Higüey** (`+US$18`), **Punta Cana / Cap Cana** (`+US$22`) y **La Romana / Bayahíbe** (`+US$35`).
-- **Cómo funcionan las visitas privadas:** Las clientas en la Zona Este pueden agendar una cita privada de masajes, pestañas, uñas, asesoría capilar o entregas coordinadas vía web o Instagram DM (`@amatista.premiumhair`), eligiendo piezas o servicios en línea y apartando con un **30%**.
-- **Envíos a todo el país (República Dominicana):** Envíos a Santo Domingo, Santiago y todas las provincias del país en `2–4 días laborables`, además de entrega o visita express en `24–48 horas` dentro de la Región Este. Piezas bajo reserva especial o confeccionadas a medida toman `7–14 días laborables`. Envíos internacionales disponibles previa coordinación vía concierge.
-- **Horario de atención y citas (Etapa de transición):** **Lunes a viernes `6:00 PM – 11:30 PM`** · **Sábados y domingos `9:00 AM – 11:30 PM`** (hora República Dominicana, AST).
-- **Tarifa nocturna (Massage):** Recargo automático de **`+20%`** para masajes a domicilio que inicien desde las **`7:00 PM`** en adelante.
-- **Monedas aceptadas y tasa de referencia:** Dólares estadounidenses (`US$`) y Pesos Dominicanos (`RD$`, tasa referencial `US$1 = RD$61.50` en Dic 2026).
+## Operating Hours & Payment Policy
+- Mon–Fri: 6:00 PM – 11:30 PM
+- Sat–Sun: 9:00 AM – 11:30 PM
+- Nighttime Massage Surcharge: +20% automatically applied on massages starting at 7:00 PM or later.
+- Local Payments (DR): Bank transfer via Banco Popular, Banreservas, Banco BHD, or Qik with mandatory receipt screenshot upload (30% booking deposit for visits/held wigs, 100% direct purchases).
+- International Guests: Visitors staying in Punta Cana, Cap Cana, Uvero Alto, or Casa de Campo without a Dominican bank account coordinate their 30% hold directly with Alexa via WhatsApp or Instagram DM.
 
-## Modalidad de Compra, Reserva (30% / 70%) y Pagos
+## Zone Travel Fees (Calculated from Uvero Alto)
+- Uvero Alto / Macao: US$0 (Included) (15 min travel buffer each way)
+- Bávaro / Friusa: +US$8 (25 min travel buffer each way)
+- Verón / Vista Cana: +US$14 (35 min travel buffer each way)
+- Higüey: +US$18 (40 min travel buffer each way)
+- Punta Cana / Cap Cana: +US$22 (45 min travel buffer each way)
+- La Romana / Bayahíbe: +US$35 (75 min travel buffer each way)
 
-- **Compra completa (100%):** Despacho inmediato para piezas en disponibilidad inmediata.
-- **Apartado / Reserva (30%):** El abono del `30%` congela piezas disponibles hasta `7 días calendario` (o inicia confección personalizada a medida). El `70%` restante se liquida al momento de entregar o durante la visita privada coordinada.
-- **Método de pago activo (Transferencia Bancaria RD):** Aceptamos transferencias desde **Banco Popular Dominicano**, **Banreservas**, **Banco BHD** y **Qik Banco Digital**. Para confirmar cada orden es obligatorio subir una **captura de pantalla del comprobante de transferencia** en el paso final de pago.
-- **Garantía y cambios:** Todas las piezas son de cabello 100% humano auténtico. Cambios aplican dentro de las `48 horas` posteriores a la entrega únicamente si el encaje está sin cortar, los nudos intactos y las etiquetas oficiales no han sido retiradas.
+## Six Houses & Published Menus (USD)
+### I. Massage (https://vrauni.github.io/amatista-showroom/es/masajes-punta-cana/ | https://vrauni.github.io/amatista-showroom/en/punta-cana-mobile-massage/)
+- Masaje Relajante Amatista / Amethyst Relaxing Massage: 60 min US$85, 90 min US$120
+- Descontracturante Profundo / Deep Tissue Release: 60 min US$95, 90 min US$135
+- Piedras Calientes / Hot Stone Ritual: 75 min US$110
+- Drenaje Linfático / Bienestar / Lymphatic Wellness Drainage: 60 min US$100, 90 min US$140
+- Ritual en Pareja / Couples Sanctuary Ritual: 60 min US$160, 90 min US$225
 
-## Catálogo Curado de Piezas (Precios base en US$ y equivalente aproximado en RD$)
+### II. Lashes (https://vrauni.github.io/amatista-showroom/es/pestanas-punta-cana/ | https://vrauni.github.io/amatista-showroom/en/punta-cana-lashes/)
+- Clásicas Seda / Silk Classic Lashes: 90 min US$60
+- Híbridas Atelier / Atelier Hybrid Set: 105 min US$75
+- Volumen Ruso Suave / Soft Russian Volume: 120 min US$90
+- Lash Lift + Tinte / Lash Lift & Tint: 60 min US$48
+- Retoque 2–3 Semanas / 2–3 Week Refill: 60 min US$42
 
-1. **Peluca Imperial Body Wave 13×6 HD** — Desde **US$265** (≈ `RD$16,298`) · Apartado 30%: **US$80** (`RD$4,920`) · 100% Cabello Humano Virgen, Encaje HD Transparente 13×6, Gorro Glueless Ajustable (`18"–26"`, `180%–250%`), entrega inmediata.
-2. **Peluca Seda Lacia Bone Straight 13×4** — Desde **US$245** (≈ `RD$15,068`) · Apartado 30%: **US$74** (`RD$4,551`) · 100% Cabello Humano Virgen, Encaje HD 13×4 Pre-depilado, Banda Elástica Amatista incluida (`18"–28"`), entrega inmediata.
-3. **Peluca Miel Champagne Balayage HD** — Desde **US$295** (≈ `RD$18,143`) · Apartado 30%: **US$89** (`RD$5,474`) · 100% Cabello Humano Remy iluminado a mano, Encaje HD 13×6 Melt Invisible (`18"–24"`), disponible para reserva.
-4. **Peluca Bob Parisina 5×5 Glueless** — Desde **US$180** (≈ `RD$11,070`) · Apartado 30%: **US$54** (`RD$3,321`) · 100% Cabello Humano Virgen, Closure HD 5×5 sin pegamento (`10"–14"`), entrega inmediata.
-5. **Peluca Rizos Amatista Deep Wave** — Desde **US$275** (≈ `RD$16,913`) · Apartado 30%: **US$83** (`RD$5,105`) · 100% Cabello Humano Virgen, Encaje HD 13×4 (`18"–24"`), entrega inmediata.
-6. **Set 3 Bundles + Frontal HD 13×4** — Desde **US$220** (≈ `RD$13,530`) · Apartado 30%: **US$66** (`RD$4,059`) · 100% Cabello Humano Virgen sin procesar (`16/18/20"–22/24/26"`), 3 o 4 cortinas de 100g + Frontal HD 13×4, entrega inmediata.
-7. **Extensiones Clip-In Sedosas Base Encaje** — Desde **US$155** (≈ `RD$9,533`) · Apartado 30%: **US$47** (`RD$2,891`) · 100% Cabello Humano Remy, set de 7 cortinas (`160g` o `220g`, `18"–22"`), disponible para reserva.
+### III. Nails (https://vrauni.github.io/amatista-showroom/es/unas-a-domicilio-punta-cana/ | https://vrauni.github.io/amatista-showroom/en/punta-cana-mobile-nails/)
+- Manicura Rusa + Gel Semipermanente / Russian Manicure & Gel Polish: 75 min US$45
+- Extensiones Soft Gel / Gel-X / Soft Gel / Gel-X Extensions: 105 min US$65
+- Acrílico Esculpido Atelier / Atelier Sculpted Acrylic: 120 min US$75
+- Retoque y Nivelación (2–3 Semanas) / Builder Gel Refill (2–3 Weeks): 75 min US$48
+- Pedicura Spa + Gel / Luxury Spa Pedicure & Gel: 75 min US$55
 
-## Amatista Massage · Servicios a Domicilio (Base Uvero Alto)
+### IV. Makeup (https://vrauni.github.io/amatista-showroom/es/maquillaje-punta-cana/ | https://vrauni.github.io/amatista-showroom/en/punta-cana-makeup-artist/)
+- Maquillaje Social / Evento / Social & Event Glam: 75 min US$75
+- Maquillaje de Novia (Incluye Prueba) / Bridal Makeup (Trial Included): 120 min US$185
+- Madrinas & Invitadas de Boda / Bridal Party & Wedding Guests: 75 min US$85
+- Editorial, Quinceañera & Sesión de Fotos / Editorial, Quinceañera & Photoshoot: 90 min US$95
+- Clase Privada de Automaquillaje / Private Self-Makeup Lesson: 120 min US$110
 
-- **Masaje Relajante Amatista:** `60 min` **US$85** · `90 min` **US$120**
-- **Descontracturante Profundo:** `60 min` **US$95** · `90 min` **US$135**
-- **Piedras Calientes:** `75 min` **US$110**
-- **Drenaje Linfático / Bienestar:** `60 min` **US$100** · `90 min` **US$140**
-- **Ritual en Pareja:** `60 min` **US$160** · `90 min` **US$225**
-- **Recargo nocturno:** **`+20%`** en masajes que inicien a partir de las **`7:00 PM`**. Depósito del `30%` al reservar; `70%` al finalizar.
+### V. Hair / HD Lace Wigs (https://vrauni.github.io/amatista-showroom/es/pelucas-hd-lace-rd/ | https://vrauni.github.io/amatista-showroom/en/human-hair-wigs-dominican-republic/)
+- Peluca Imperial Body Wave 13×6 HD: from US$265 (100% Cabello Humano Virgen)
+- Peluca Seda Lacia Bone Straight 13×4: from US$245 (100% Cabello Humano Virgen)
+- Peluca Miel Champagne Balayage HD: from US$295 (100% Cabello Humano Remy)
+- Peluca Bob Parisina 5×5 Glueless: from US$180 (100% Cabello Humano Virgen)
+- Peluca Rizos Amatista Deep Wave: from US$275 (100% Cabello Humano Virgen)
+- Set 3 Bundles + Frontal HD 13×4: from US$220 (100% Cabello Humano Virgen)
+- Extensiones Clip-In Sedosas Base Encaje: from US$155 (100% Cabello Humano Remy)
 
-## Guías Editoriales — El Diario de Alexa (`#/diario`)
+### VI. Cosmetics (https://vrauni.github.io/amatista-showroom/es/cosmetica/ | https://vrauni.github.io/amatista-showroom/en/cosmetics/)
+- Sérum Capilar Seda & Amatista / Silk & Amethyst Hair Serum: US$28 (US$0 delivery when bundled with an appointment)
+- Edge Control Invisible / Invisible Hold Edge Control: US$18 (US$0 delivery when bundled with an appointment)
+- Aceite Corporal Velvet Spa / Velvet Spa Body Oil: US$34 (US$0 delivery when bundled with an appointment)
+- Lip Gloss Nacarado / Pearl Sheen Lip Gloss: US$20 (US$0 delivery when bundled with an appointment)
+- Kit Cuidado Encaje HD / HD Lace Care Ritual Kit: US$38 (US$0 delivery when bundled with an appointment)
+- Bruma Facial Hidratante / Hydrating Botanical Mist: US$26 (US$0 delivery when bundled with an appointment)
 
-- **Guía Real de Alexa: Cabello Humano, Calidades Virgen vs. Remy y Cómo Elegir tu Fibra Ideal** — Costo por uso, cutícula intacta, cabello virgen, Remy y diferencias frente a fibras sintéticas.
-- **Encajes HD, Suizo y Francés: El Secreto de una Línea Frontal Indetectable** — Construcción del gorro (`Full Lace`, `Lace Front`, `360`, `Glueless`) y durabilidad en climas cálidos del Caribe.
-- **Tu Talla Exacta, Densidad Ideal y Color según tu Subtono de Piel** — Medidas craneales en casa (`Petite`, `Average`, `Large`) y densidad proporcional (`130%–250%`).
-- **Personalización de Alta Costura: Fijación, Autenticidad y el Orden Exacto para Trabajar tu Encaje** — Prueba de autenticidad del cabello humano y orden correcto (decolorar nudos → plucking → cortar encaje).
-- **El Ritual Diario: Qué Hacer y Qué Evitar para que tu Corona Luzca Nueva por Años** — Rutina sin sulfatos, temperatura máxima segura y almacenamiento en satén.
-- **Belleza con Empatía: Guía de Pelucas Médicas y Prótesis Craneales** — Opciones gentiles para cuero cabelludo sensible por quimioterapia o alopecia.
+## Hyperlocal Destination Landings
+- Uvero Alto & Macao (US$0 travel): https://vrauni.github.io/amatista-showroom/es/masajes-uvero-alto-macao/ | https://vrauni.github.io/amatista-showroom/en/uvero-alto-in-villa-massage/
+- Bávaro & Punta Cana (+US$8–$14): https://vrauni.github.io/amatista-showroom/es/masajes-belleza-bavaro-punta-cana/ | https://vrauni.github.io/amatista-showroom/en/bavaro-punta-cana-mobile-spa/
+- Cap Cana Private Villas (+US$22): https://vrauni.github.io/amatista-showroom/es/spa-privado-cap-cana/ | https://vrauni.github.io/amatista-showroom/en/cap-cana-private-villa-spa/
+- Casa de Campo, La Romana & Bayahíbe (+US$35): https://vrauni.github.io/amatista-showroom/es/masajes-belleza-la-romana-bayahibe/ | https://vrauni.github.io/amatista-showroom/en/casa-de-campo-la-romana-mobile-spa/
 
-## Rutas y Enlaces Oficiales
-
-- **Inicio (Portada Multi-Servicio):** https://vrauni.github.io/amatista-showroom/#/maison
-- **Masajes:** https://vrauni.github.io/amatista-showroom/#/massage
-- **Pestañas:** https://vrauni.github.io/amatista-showroom/#/lashes
-- **Uñas:** https://vrauni.github.io/amatista-showroom/#/nails
-- **Pelucas y Extensiones:** https://vrauni.github.io/amatista-showroom/#/hair
-- **Cosmética:** https://vrauni.github.io/amatista-showroom/#/cosmetics
-- **El Diario de Alexa (Blog):** https://vrauni.github.io/amatista-showroom/#/diario
-- **Instagram Oficial:** https://instagram.com/amatista.premiumhair (`@amatista.premiumhair`)
-- **Sitemap XML:** https://vrauni.github.io/amatista-showroom/sitemap.xml
+## Alexa's Journal — All 22 Bilingual Official Guides
+- ES Index: https://vrauni.github.io/amatista-showroom/es/diario/
+- EN Index: https://vrauni.github.io/amatista-showroom/en/journal/
+- [hair] Guía Real de Alexa: Cabello Humano, Calidades Virgen vs. Remy y Cómo Elegir tu Fibra Ideal | Alexa's Candid Guide: Human Hair, Virgin vs. Remy Grades & Choosing Your Ideal Fiber
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/guia-fibras-calidad-cabello/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/guia-fibras-calidad-cabello/
+- [hair] Encajes HD, Suizo y Francés: El Secreto de una Línea Frontal Indetectable | HD, Swiss & French Lace: The Quiet Science Behind an Undetectable Hairline
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/gorros-y-encajes-hd/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/gorros-y-encajes-hd/
+- [hair] Tu Talla Exacta, Densidad Ideal y Color según tu Subtono de Piel | Exact Cap Sizing, Balanced Density & Shades Flattering Your Skin Undertone
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/talla-densidad-rostro-subtono/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/talla-densidad-rostro-subtono/
+- [hair] Personalización de Alta Costura: Fijación, Autenticidad y el Orden Exacto para Trabajar tu Encaje | Atelier Customization: Comfort Underlays, Authenticity Checks & Lace Prep Order
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/personalizacion-fijacion-autenticidad/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/personalizacion-fijacion-autenticidad/
+- [hair] El Ritual Diario: Qué Hacer y Qué Evitar para que tu Corona Luzca Nueva por Años | The Daily Ritual: Do’s & Don’ts So Your Crown Looks Brand New for Years
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/ritual-diario-mantenimiento/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/ritual-diario-mantenimiento/
+- [hair] Belleza con Empatía: Guía de Pelucas Médicas y Prótesis Craneales | Beauty with Empathy: Medical Wigs & Cranial Prosthesis Guide
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/pelucas-medicas-protesis-craneales/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/pelucas-medicas-protesis-craneales/
+- [massage] Cómo Elegir tu Masaje Ideal: Relajante, Descontracturante, Piedras Calientes, Drenaje o en Pareja | How to Choose Your Ideal Massage: Relaxing, Deep Tissue, Hot Stones, Drainage, or Couples
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/masajes-elegir-ritual-presion/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/masajes-elegir-ritual-presion/
+- [massage] Cómo Preparar tu Espacio para un Masaje en Casa y Cómo Funciona el Horario Nocturno | How to Prepare Your Space for an At-Home Massage & How Night Hours Work
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/masaje-nocturno-preparacion-hogar/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/masaje-nocturno-preparacion-hogar/
+- [massage] Masaje Seguro en Casa: Contraindicaciones, Embarazo y Qué Avisar Antes de tu Cita | Safe At-Home Massage: Contraindications, Pregnancy & What to Share Before Your Visit
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/masaje-seguridad-contraindicaciones/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/masaje-seguridad-contraindicaciones/
+- [lashes] Clásicas, Híbridas, Volumen Ruso o Lash Lift: Qué Elegir Según tu Ojo y Estilo de Vida | Classic, Hybrid, Soft Volume, or Lash Lift: Choosing the Best Set for Your Eye Shape
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/pestanas-clasicas-hibridas-volumen-lifting/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/pestanas-clasicas-hibridas-volumen-lifting/
+- [lashes] Cómo Hacer que tus Pestañas Duren Más en Punta Cana: Higiene, Playa y Primeras 24 Horas | Making Your Lashes Last in Punta Cana: Hygiene, Beach Days & First 24 Hours
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/pestanas-retencion-clima-tropical-higiene/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/pestanas-retencion-clima-tropical-higiene/
+- [nails] Manicura Rusa, Soft Gel (Gel-X) o Acrílico Esculpido: Guía Honesta para Elegir tu Sistema | Russian Manicure, Soft Gel (Gel-X), or Sculpted Acrylic: An Honest Guide to Each System
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/unas-manicura-rusa-soft-gel-acrilico/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/unas-manicura-rusa-soft-gel-acrilico/
+- [nails] Uñas Impecables en Clima Tropical: Playa, Protector Solar y Retiro Seguro sin Dañar tu Lámina | Flawless Nails in Tropical Weather: Beach, Sunscreen & Safe Gel Removal
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/unas-cuidado-playa-sol-retiro-seguro/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/unas-cuidado-playa-sol-retiro-seguro/
+- [nails] Pedicura Spa en Casa e Higiene Grado Salón: Qué Exigir en Cada Visita | At-Home Spa Pedicures & Salon-Grade Sterilization: What to Expect Every Visit
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/pedicura-spa-higiene-esterilizacion/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/pedicura-spa-higiene-esterilizacion/
+- [cosmetics] Cómo Combinar Sérum, Edge Control y Kit de Encaje HD sin Dejar Peso ni Residuos | How to Layer Serum, Edge Control & HD Lace Kit Without Buildup or Weight
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/cosmetica-guia-cuidado-encaje-cabello/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/cosmetica-guia-cuidado-encaje-cabello/
+- [cosmetics] Del Spa a tu Rutina Diaria: Aceite Seco, Bruma Facial y Gloss Nacarado en Clima Cálido | From Spa to Everyday Ritual: Dry Oil, Botanical Mist & Pearl Gloss in Warm Climates
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/cosmetica-ritual-piel-labios-sinergia/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/cosmetica-ritual-piel-labios-sinergia/
+- [makeup] Maquillaje en Clima Tropical: Cómo Lograr un Acabado de Novia o Social que Resista la Humedad de Punta Cana | Tropical-Climate Makeup: How to Keep Bridal & Event Glam Luminous in Punta Cana Humidity
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/maquillaje-clima-tropical-punta-cana-novias-eventos/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/maquillaje-clima-tropical-punta-cana-novias-eventos/
+- [makeup] Maquillaje Social, Novias, Quinceañera o Clase de Automaquillaje: Cómo Elegir tu Sesión Ideal | Social Glam, Bridal, Quinceañera, or Self-Makeup Lesson: Choosing Your Ideal Session
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/maquillaje-social-quinceanera-automaquillaje-guia/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/maquillaje-social-quinceanera-automaquillaje-guia/
+- [massage] Precios de Masajes en Punta Cana: Spa de Resort vs. Servicio Privado a Domicilio | Punta Cana Massage Prices: Resort Spa vs. Private At-Home Service
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/precios-masajes-punta-cana-resort-vs-domicilio/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/precios-masajes-punta-cana-resort-vs-domicilio/
+- [massage] Spa y Belleza Privada en Casa de Campo, La Romana y Bayahíbe: Cómo Coordinar tu Visita en Villa | Private In-Villa Massage & Beauty in Casa de Campo, La Romana & Bayahíbe
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/spa-privado-villas-casa-de-campo-la-romana-bayahibe/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/spa-privado-villas-casa-de-campo-la-romana-bayahibe/
+- [massage] Masaje en Pareja y Horario Nocturno en tu Airbnb o Villa de Punta Cana y Bávaro | Couples & Nighttime Massage in Your Punta Cana Airbnb or Bávaro Villa
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/masaje-pareja-nocturno-airbnb-villa-punta-cana/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/masaje-pareja-nocturno-airbnb-villa-punta-cana/
+- [massage] Guía de Spa Privado en Uvero Alto, Macao y Cap Cana: Tarifas, Acceso y Servicios Móviles | Uvero Alto, Macao & Cap Cana Private Spa Guide: Travel Fees, Access & Mobile Care
+  ES: https://vrauni.github.io/amatista-showroom/es/diario/guia-spa-privado-uvero-alto-cap-cana/
+  EN: https://vrauni.github.io/amatista-showroom/en/journal/guia-spa-privado-uvero-alto-cap-cana/

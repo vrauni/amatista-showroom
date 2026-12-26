@@ -15,8 +15,12 @@ const JOURNAL_ARTICLES = [
     image: 'assets/journal-cover.jpg',
     imageAlt: 'Peluca ondulada de cabello humano sobre soporte de lino junto a peine dorado y cristales de amatista en el salón',
     imagePosition: 'center center',
+    house: 'hair',
+    houseLabel: 'Pelucas',
     featured: true,
+    houseFeatured: true,
     recommendedProductId: 'imperial-bodywave',
+    recommendation: { kind: 'hair', id: 'imperial-bodywave' },
     blocks: [
       {
         type: 'paragraph',
@@ -141,7 +145,10 @@ const JOURNAL_ARTICLES = [
     image: 'assets/journal-lace.jpg',
     imageAlt: 'Retrato editorial de mujer luciendo ondas espresso con línea frontal HD Lace transparente y baby hairs naturales',
     imagePosition: 'center 22%',
+    house: 'hair',
+    houseLabel: 'Pelucas',
     recommendedProductId: 'bob-parisina',
+    recommendation: { kind: 'hair', id: 'bob-parisina' },
     blocks: [
       {
         type: 'paragraph',
@@ -273,7 +280,10 @@ const JOURNAL_ARTICLES = [
     image: 'assets/journal-sizing.jpg',
     imageAlt: 'Cinta métrica champán, mechones de prueba en tonos miel y espresso atados con lazo lila, tijeras doradas y cristales de amatista sobre mármol claro',
     imagePosition: 'center center',
+    house: 'hair',
+    houseLabel: 'Pelucas',
     recommendedProductId: 'miel-balayage',
+    recommendation: { kind: 'hair', id: 'miel-balayage' },
     blocks: [
       {
         type: 'paragraph',
@@ -433,7 +443,10 @@ const JOURNAL_ARTICLES = [
     image: 'assets/journal-custom.jpg',
     imageAlt: 'Retrato editorial de mujer luciendo peluca Bone Straight negro azabache con raya central pulida y encaje fundido invisible',
     imagePosition: 'center 22%',
+    house: 'hair',
+    houseLabel: 'Pelucas',
     recommendedProductId: 'seda-straight',
+    recommendation: { kind: 'hair', id: 'seda-straight' },
     blocks: [
       {
         type: 'paragraph',
@@ -497,7 +510,10 @@ const JOURNAL_ARTICLES = [
     image: 'assets/journal-ritual.jpg',
     imageAlt: 'Bolsa de satén champán, elixir botánico sin sulfatos, peine ancho y cristales amatista sobre mármol claro',
     imagePosition: 'center center',
+    house: 'hair',
+    houseLabel: 'Pelucas',
     recommendedProductId: 'rizos-amatista',
+    recommendation: { kind: 'hair', id: 'rizos-amatista' },
     blocks: [
       {
         type: 'paragraph',
@@ -570,7 +586,10 @@ const JOURNAL_ARTICLES = [
     image: 'assets/journal-empathy.jpg',
     imageAlt: 'Retrato editorial de mujer luciendo un bob chocolate liviano de cabello natural junto a la luz suave de ventana y cortinas lila',
     imagePosition: 'center 26%',
+    house: 'hair',
+    houseLabel: 'Pelucas',
     recommendedProductId: 'bob-parisina',
+    recommendation: { kind: 'hair', id: 'bob-parisina' },
     blocks: [
       {
         type: 'paragraph',
@@ -621,6 +640,1242 @@ const JOURNAL_ARTICLES = [
       },
     ],
   },
+  {
+    id: 'masajes-elegir-ritual-presion',
+    house: 'massage',
+    houseLabel: 'Masajes',
+    category: 'guias',
+    categoryLabel: 'Guías de Spa',
+    title: 'Cómo Elegir tu Masaje Ideal: Relajante, Descontracturante, Piedras Calientes, Drenaje o en Pareja',
+    subtitle: 'Compara presión, duración y beneficios reales para reservar el ritual exacto que tu cuerpo necesita sin salir de casa.',
+    readTime: '6 min de lectura',
+    dateLabel: 'Dic 2026 · Maison Amatista',
+    image: 'assets/house-massage.jpg',
+    imageAlt: 'Ambiente privado de spa en casa con aceites botánicos tibios, toallas de lino marfil y luz suave de velas',
+    imagePosition: 'center 25%',
+    houseFeatured: true,
+    recommendation: { kind: 'service', id: 'massage-relax' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Reservar un masaje a domicilio debería sentirse tan sencillo como elegir el descanso que te mereces después de una semana intensa o un vuelo largo a Punta Cana. El error más común es pedir «uno relajante» cuando el cuello lleva semanas cargado, o elegir presión fuerte esperando un drenaje suave que libere pesadez.',
+      },
+      {
+        type: 'paragraph',
+        text: 'En Amatista Massage trabajamos cinco rituales pensados para responder a necesidades físicas distintas. Aquí te dejo mi guía directa para acertar con tu primera reserva, tanto en presión como en duración.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-masajes-comparativa',
+        caption: 'Tabla 1 · Comparativa de rituales a domicilio Amatista Massage',
+        headers: [
+          'Ritual',
+          'Presión habitual',
+          'Duración',
+          'Enfoque principal',
+          'Perfil ideal',
+        ],
+        rows: [
+          [
+            'Masaje Relajante Amatista',
+            'Suave a media',
+            '60 o 90 min',
+            'Calmar el sistema nervioso y mejorar el descanso',
+            'Estrés diario, insomnio o primer masaje en casa',
+          ],
+          [
+            'Descontracturante Profundo',
+            'Media a firme',
+            '60 o 90 min',
+            'Espalda alta, cuello, hombros y nudos musculares',
+            'Tensión acumulada, postura de oficina o entrenamiento',
+          ],
+          [
+            'Piedras Calientes',
+            'Media envolvente',
+            '75 min',
+            'Calor terapéutico de basalto y aromaterapia lavanda-sándalo',
+            'Sensación de frío muscular, rigidez y desconexión profunda',
+          ],
+          [
+            'Drenaje Linfático / Bienestar',
+            'Muy suave y rítmica',
+            '60 o 90 min',
+            'Retención de líquidos, circulación y ligereza corporal',
+            'Piernas cansadas, vuelos recientes o hinchazón por calor',
+          ],
+          [
+            'Ritual en Pareja',
+            'Personalizable',
+            '60 o 90 min',
+            'Sesión secuencial privada para dos en casa o villa',
+            'Aniversarios, descanso de fin de semana o escapada en Zona Este',
+          ],
+        ],
+      },
+      {
+        type: 'heading',
+        text: '¿60, 75 o 90 minutos? Cómo elegir tu duración',
+      },
+      {
+        type: 'paragraph',
+        text: 'Una sesión de 60 minutos trabaja muy bien el cuerpo completo cuando no hay un foco muy crónico, o permite concentrarse en espalda, cuello y piernas. Si llevas tensión acumulada en hombros y además deseas bajar el ritmo mental, 90 minutos cambia por completo la experiencia: hay tiempo para soltar cada zona sin apuro. Las Piedras Calientes duran 75 minutos porque el calor necesita pausas medidas para penetrar el tejido con seguridad.',
+      },
+      {
+        type: 'checklist',
+        title: 'Qué lleva Alexa a tu domicilio en cada sesión',
+        items: [
+          {
+            label: 'Camilla profesional acolchada y desinfectada',
+            text: 'Estructura estable con soporte facial ergonómico, lista para instalarse en una habitación ventilada o sala tranquila.',
+          },
+          {
+            label: 'Lino de spa limpio y exclusivo por cita',
+            text: 'Sábanas suaves y toallas frescas renovadas para cada visita.',
+          },
+          {
+            label: 'Aceites botánicos tibios y aromaterapia',
+            text: 'Fórmulas satinadas de absorción cómoda con notas de lavanda y sándalo que dejan la piel nutrida sin sensación pesada.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'El mejor masaje no es el que duele más, sino el que devuelve tu respiración a un ritmo tranquilo desde los primeros diez minutos.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'masaje-nocturno-preparacion-hogar',
+    house: 'massage',
+    houseLabel: 'Masajes',
+    category: 'rituales',
+    categoryLabel: 'Rituales en Casa',
+    title: 'Cómo Preparar tu Espacio para un Masaje en Casa y Cómo Funciona el Horario Nocturno',
+    subtitle: 'Pasos simples para convertir tu habitación o villa en cabina privada, además de zonas desde Uvero Alto y tarifa nocturna (+20%).',
+    readTime: '5 min de lectura',
+    dateLabel: 'Dic 2026 · Maison Amatista',
+    image: 'assets/massage-stones.jpg',
+    imageAlt: 'Piedras de basalto tibias alineadas junto a aceite botánico aromático y toalla enrollada sobre lino neutro',
+    imagePosition: 'center center',
+    recommendation: { kind: 'service', id: 'massage-stones' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'La ventaja de recibir tu masaje en casa es que, al terminar, no tienes que manejar ni volver al tráfico: pasas directo de la camilla a tu cama o a un vaso de agua tibia. Para que ese efecto sea total, basta con preparar tres detalles sencillos antes de que llegue Alexa.',
+      },
+      {
+        type: 'steps',
+        title: 'Tu habitación lista en 3 pasos',
+        items: [
+          {
+            step: '01',
+            title: 'Despeja un área de aproximadamente 2 × 2.5 metros',
+            text: 'Es el espacio ideal para desplegar la camilla y moverse cómodamente alrededor. Mantén el aire acondicionado o ventilador en temperatura suave (ni frío intenso ni calor sofocante).',
+          },
+          {
+            step: '02',
+            title: 'Baja la luz y silencia notificaciones',
+            text: 'Cortinas cerradas o una lámpara cálida ayudan a que tu mente suelte alerta desde el minuto uno. Si deseas música de fondo, una lista instrumental tranquila hace maravillas.',
+          },
+          {
+            step: '03',
+            title: 'Ten un vaso de agua y facilita el acceso',
+            text: 'Hidratarte antes y después apoya la recuperación muscular. Si resides en residencial o villa cerrada (Bávaro, Cap Cana, Vista Cana o Cocotal), comparte las notas de garita y parqueo al reservar.',
+          },
+        ],
+      },
+      {
+        type: 'heading',
+        text: 'Horarios, traslados desde Uvero Alto y tarifa nocturna (+20%)',
+      },
+      {
+        type: 'paragraph',
+        text: 'Atendemos de lunes a viernes de 6:00 PM a 11:30 PM y sábados y domingos de 9:00 AM a 11:30 PM. En masajes que inician a partir de las 7:00 PM se aplica automáticamente un recargo del +20% por horario nocturno, visible en el resumen antes de pagar tu depósito del 30%. El traslado se calcula desde nuestra base en Uvero Alto (Uvero Alto/Macao incluido US$0, Bávaro/Friusa +US$8, Verón/Vista Cana +US$14, Higüey +US$18, Punta Cana/Cap Cana +US$22 y La Romana/Bayahíbe +US$35), bloqueando también el tiempo de ida y vuelta en la agenda.',
+      },
+      {
+        type: 'dosDonts',
+        dosTitle: 'Lo que SÍ te recomiendo',
+        dos: [
+          {
+            title: 'Darte una ducha tibia previa',
+            text: 'Relaja los poros, limpia cremas espesas o protector solar y permite que los aceites botánicos se absorban mejor.',
+          },
+          {
+            title: 'Avisar tu intensidad ideal desde el inicio',
+            text: 'Si prefieres presión suave, media o firme —o si una zona te molesta—, decírmelo en tiempo real asegura una sesión impecable.',
+          },
+          {
+            title: 'Guardar 20 minutos libres después',
+            text: 'Levantarte despacio, beber agua y evitar pantallas intensas prolonga el descanso nocturno.',
+          },
+        ],
+        dontsTitle: 'Qué evitar antes o después',
+        donts: [
+          {
+            title: 'Comer muy pesado justo antes',
+            text: 'Deja pasar al menos 60 a 90 minutos tras una comida abundante para recostarte boca abajo con total comodidad.',
+          },
+          {
+            title: 'Programar ejercicio intenso inmediatamente después',
+            text: 'Tu musculatura queda relajada; el entrenamiento fuerte conviene dejarlo para el día siguiente.',
+          },
+          {
+            title: 'Olvidar indicar notas de acceso en villas',
+            text: 'Confirmar acceso de seguridad evita retrasos y protege tu tiempo completo en camilla.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'Cuando el silencio es tuyo y el lino ya está listo, la noche entera cambia de ritmo.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'masaje-seguridad-contraindicaciones',
+    house: 'massage',
+    houseLabel: 'Masajes',
+    category: 'cuidados',
+    categoryLabel: 'Cuidados & Bienestar',
+    title: 'Masaje Seguro en Casa: Contraindicaciones, Embarazo y Qué Avisar Antes de tu Cita',
+    subtitle: 'Una sesión de bienestar responsable empieza escuchando a tu cuerpo. Revisa cuándo adaptar presión, evitar calor o posponer tu cita.',
+    readTime: '5 min de lectura',
+    dateLabel: 'Dic 2026 · Maison Amatista',
+    image: 'assets/house-massage.jpg',
+    imageAlt: 'Espacio luminoso y sereno de masaje terapéutico a domicilio preparado con lino limpio',
+    imagePosition: 'center 45%',
+    recommendation: { kind: 'service', id: 'massage-lymphatic' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Aunque el masaje es una de las herramientas más nobles para soltar estrés y fatiga muscular, existen situaciones médicas y etapas específicas donde debemos adaptar la técnica, reducir la temperatura o posponer la visita hasta recibir el visto bueno de tu médico.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-masaje-seguridad',
+        caption: 'Tabla 2 · Guía rápida de seguridad antes de reservar',
+        headers: [
+          'Situación',
+          'Recomendación',
+          'Qué ritual conviene o evitar',
+          'Nota para tu reserva',
+        ],
+        rows: [
+          [
+            'Fiebre o infección activa',
+            'Posponer cita',
+            'Evitar todo tipo de masaje hasta recuperarte',
+            'Reprogramamos con calma al mejorar',
+          ],
+          [
+            'Lesión aguda, hematoma o cirugía reciente',
+            'Consultar médico / evitar zona',
+            'Evitar presión profunda y piedras calientes en el área',
+            'Anota fecha aproximada y zona exacta',
+          ],
+          [
+            'Embarazo',
+            'Adaptación especializada',
+            'Evitar presión abdominal y calor intenso; preferir técnicas muy suaves con aprobación médica',
+            'Indica semanas de embarazo en tus notas',
+          ],
+          [
+            'Varices marcadas o inflamación venosa',
+            'Evitar presión directa',
+            'Omitir maniobras profundas sobre la zona sensible',
+            'Señálalo para trabajar suavemente alrededor',
+          ],
+          [
+            'Quemaduras solares recientes (playa)',
+            'Esperar a que ceda el enrojecimiento',
+            'Evitar aceites calientes, fricción y piedras de basalto',
+            'En clima tropical, avisa antes de tu visita',
+          ],
+        ],
+      },
+      {
+        type: 'checklist',
+        title: 'Qué compartir en las notas de bienestar al agendar',
+        items: [
+          {
+            label: 'Zonas de enfoque y áreas sensibles',
+            text: 'Por ejemplo: «tensión en trapecios y cuello», «evitar pie derecho» o «prefiero no trabajar cuero cabelludo».',
+          },
+          {
+            label: 'Alergias cutáneas o sensibilidad aromática',
+            text: 'Si tu piel reacciona a fragancias o aceites esenciales, puedo usar una base neutra mucho más suave.',
+          },
+          {
+            label: 'Condiciones de salud relevantes',
+            text: 'Presión arterial no controlada, embarazo, problemas circulatorios o cirugías recientes se comparten en confidencialidad para cuidar tu seguridad.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'Cuidar de ti con rigor es parte del lujo: cuando sabemos qué evitar, el descanso es verdaderamente reparador.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'pestanas-clasicas-hibridas-volumen-lifting',
+    house: 'lashes',
+    houseLabel: 'Pestañas',
+    category: 'guias',
+    categoryLabel: 'Guías de Mirada',
+    title: 'Clásicas, Híbridas, Volumen Ruso o Lash Lift: Qué Elegir Según tu Ojo y Estilo de Vida',
+    subtitle: 'Una guía visual y práctica para decidir entre fibras de seda o lifting con queratina sin sobrecargar tus pestañas naturales.',
+    readTime: '6 min de lectura',
+    dateLabel: 'Dic 2026 · Maison Amatista',
+    image: 'assets/house-lashes.jpg',
+    imageAlt: 'Retrato editorial destacando pestañas de seda suaves e híbridas de acabado natural',
+    imagePosition: 'center 24%',
+    houseFeatured: true,
+    recommendation: { kind: 'service', id: 'lashes-hybrid' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Un buen set de pestañas no debe verse pesado ni obligarte a cambiar tu esencia. La clave está en elegir el diseño que respete el grosor de tu pestaña natural, armonice con la forma de tu ojo y se adapte a tu rutina real (oficina, playa, gimnasio o eventos).',
+      },
+      {
+        type: 'table',
+        id: 'tbl-pestanas-estilos',
+        caption: 'Tabla 3 · Comparativa de servicios Amatista Lashes',
+        headers: [
+          'Servicio',
+          'Técnica',
+          'Efecto visual',
+          'Duración cita',
+          'Retoque sugerido',
+        ],
+        rows: [
+          [
+            'Clásicas Seda',
+            '1 extensión por 1 pestaña natural',
+            'Elegancia limpia tipo rímel perfecto',
+            '90 min',
+            'Cada 2–3 semanas',
+          ],
+          [
+            'Híbridas Atelier',
+            'Mezcla de clásicas + abanicos suaves',
+            'Textura editorial con densidad equilibrada',
+            '105 min',
+            'Cada 2–3 semanas',
+          ],
+          [
+            'Volumen Ruso Suave',
+            'Abanicos ligeros hechos a mano',
+            'Marco expresivo, esponjoso y liviano',
+            '120 min',
+            'Cada 2–3 semanas',
+          ],
+          [
+            'Lash Lift + Tinte',
+            'Curvatura y queratina sobre tu pestaña',
+            'Mirada despierta 100% tuya sin extensiones',
+            '60 min',
+            'Cada 6–8 semanas',
+          ],
+          [
+            'Retoque 2–3 Semanas',
+            'Higiene profunda + reposición',
+            'Simetría y frescura del set vigente',
+            '60 min',
+            'Según ciclo natural',
+          ],
+        ],
+      },
+      {
+        type: 'heading',
+        text: 'Armonía con la forma de tu ojo',
+      },
+      {
+        type: 'checklist',
+        title: 'Diseños que favorecen sin exagerar',
+        items: [
+          {
+            label: 'Ojos almendrados',
+            text: 'Prácticamente cualquier mapa favorece; el estilo Cat Eye suave alarga la mirada con mucha elegancia.',
+          },
+          {
+            label: 'Ojos redondos o grandes',
+            text: 'Un diseño abierto ligeramente más largo hacia el centro-exterior equilibra y estiliza sin «abrir» de más.',
+          },
+          {
+            label: 'Ojos encapuchados o pequeños',
+            text: 'Las curvas más definidas (como C+ o D suave) despejan el párpado móvil y levantan visualmente la mirada.',
+          },
+          {
+            label: 'Si tienes ojos sensibles o usas poco maquillaje',
+            text: 'Las Clásicas Seda o el Lash Lift + Tinte ofrecen un acabado impecable y ultraligero desde el primer día.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'Cuando la curvatura y el largo respetan tu pestaña natural, nadie pregunta dónde te pusiste extensiones: solo dicen que te ves descansada.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'pestanas-retencion-clima-tropical-higiene',
+    house: 'lashes',
+    houseLabel: 'Pestañas',
+    category: 'cuidados',
+    categoryLabel: 'Cuidados & Retención',
+    title: 'Cómo Hacer que tus Pestañas Duren Más en Punta Cana: Higiene, Playa y Primeras 24 Horas',
+    subtitle: 'La humedad, el salitre y los aceites faciales afectan el adhesivo. Sigue esta rutina sencilla para conservar tu set lleno y sano.',
+    readTime: '5 min de lectura',
+    dateLabel: 'Dic 2026 · Maison Amatista',
+    image: 'assets/house-lashes.jpg',
+    imageAlt: 'Mirada definida con extensiones de pestañas de seda limpias y separadas en luz natural',
+    imagePosition: 'center 48%',
+    recommendation: { kind: 'service', id: 'lashes-refill' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Vivir o vacacionar en el Caribe tiene sus reglas para la retención de pestañas. El sudor, la brisa salina, los protectores solares y las cremas ricas en aceite pueden debilitar el adhesivo si no se limpian con cuidado. Paradójicamente, el error número uno es evitar lavarlas por miedo a que se caigan.',
+      },
+      {
+        type: 'steps',
+        title: 'Baño de pestañas diario en 30 segundos',
+        items: [
+          {
+            step: '01',
+            title: 'Aplica espuma limpiadora libre de aceites',
+            text: 'Con los ojos cerrados, deposita una pequeña nube sobre el párpado y desliza suavemente con brocha blanda en dirección al crecimiento.',
+          },
+          {
+            step: '02',
+            title: 'Enjuaga con agua fresca sin presión',
+            text: 'Evita el chorro directo de la ducha; usa tus manos o agua tibia-fresca para retirar todo rastro de sal, sudor o maquillaje.',
+          },
+          {
+            step: '03',
+            title: 'Seca a toquecitos y cepilla al secar',
+            text: 'Presiona sin frotar con papel suave o paño sin pelusa. Cuando estén completamente secas, péinalas una vez hacia arriba con tu cepillito limpio.',
+          },
+        ],
+      },
+      {
+        type: 'dosDonts',
+        dosTitle: 'Lo que protege tu retención',
+        dos: [
+          {
+            title: 'Lavar tras playa o piscina',
+            text: 'El agua salada y el cloro dejan residuos secos que endurecen la base; un enjuague suave con agua limpia al volver marca toda la diferencia.',
+          },
+          {
+            title: 'Dormir boca arriba o en funda de satén',
+            text: 'Reduce la fricción mecánica en los extremos exteriores, que suelen ser los primeros en perder densidad.',
+          },
+          {
+            title: 'Agendar tu retoque entre 2 y 3 semanas',
+            text: 'Llevar al menos un 40%–50% del set permite trabajar un mantenimiento rápido y conservar la salud de tu pestaña natural.',
+          },
+        ],
+        dontsTitle: 'Hábitos que acortan la vida del set',
+        donts: [
+          {
+            title: 'Desmaquillantes bifásicos o aceites en la zona ocular',
+            text: 'Los aceites y mantecas ablandan el punto de unión del adhesivo y provocan desprendimiento prematuro.',
+          },
+          {
+            title: 'Vapor intenso en las primeras 24 horas',
+            text: 'Evita saunas, duchas muy calientes o contacto prolongado con humedad extrema justo después de la aplicación.',
+          },
+          {
+            title: 'Tirar, frotar o arrancar extensiones',
+            text: 'Siempre retíralas de forma profesional para no debilitar tu folículo natural.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'Unas pestañas limpias cada noche no solo se ven más esponjosas: literalmente duran más semanas sobre tu mirada.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'unas-manicura-rusa-soft-gel-acrilico',
+    house: 'nails',
+    houseLabel: 'Uñas',
+    category: 'guias',
+    categoryLabel: 'Guías de Uñas',
+    title: 'Manicura Rusa, Soft Gel (Gel-X) o Acrílico Esculpido: Guía Honesta para Elegir tu Sistema',
+    subtitle: 'Resistencia, flexibilidad, tiempo en cita y forma ideal para que tus manos luzcan impecables con tu ritmo diario.',
+    readTime: '6 min de lectura',
+    dateLabel: 'Dic 2026 · Maison Amatista',
+    image: 'assets/house-nails.jpg',
+    imageAlt: 'Manos cuidadas luciendo manicura Soft Gel en tono nude rosado de brillo espejo',
+    imagePosition: 'center 28%',
+    houseFeatured: true,
+    recommendation: { kind: 'service', id: 'nails-soft-gel' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'No todas las uñas buscan lo mismo: una clienta que teclea todo el día necesita un largo cómodo y una base flexible; quien viaja tres semanas busca sellado firme y cero levantamientos. Antes de elegir solo por una foto, conviene conocer cómo trabaja cada sistema sobre tu uña natural.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-unas-sistemas',
+        caption: 'Tabla 4 · Comparativa de sistemas Amatista Nails',
+        headers: [
+          'Sistema',
+          'Sensación y estructura',
+          'Duración aprox.',
+          'Tiempo cita',
+          'Ideal para',
+        ],
+        rows: [
+          [
+            'Manicura Rusa + Gel',
+            'Sobre tu largo natural, cutícula limpia en seco y nivelación ligera',
+            '2–3 semanas',
+            '75 min',
+            'Look pulido minimalista y crecimiento limpio cerca de cutícula',
+          ],
+          [
+            'Soft Gel / Gel-X',
+            'Extensión ultraligera de gel completo, flexible y cómoda',
+            '3–4 semanas',
+            '105 min',
+            'Largos cortos o medios de aspecto fino sin sensación rígida',
+          ],
+          [
+            'Acrílico Esculpido',
+            'Estructura muy firme y resistente al impacto',
+            '3–4 semanas (con retoque)',
+            '120 min',
+            'Largos mayores, uñas que se quiebran fácil o mayor exigencia física',
+          ],
+          [
+            'Retoque y Nivelación',
+            'Reequilibra el ápice y renueva el color del crecimiento',
+            '2–3 semanas extra',
+            '75 min',
+            'Cuidar tu uña natural prolongando la inversión anterior',
+          ],
+        ],
+      },
+      {
+        type: 'heading',
+        text: 'Formas que favorecen según tu mano',
+      },
+      {
+        type: 'checklist',
+        title: 'Elige la silueta más armoniosa para tu día a día',
+        items: [
+          {
+            label: 'Almendra corta o media',
+            text: 'Estiliza los dedos y soporta muy bien los golpes cotidianos al no tener esquinas pronunciadas.',
+          },
+          {
+            label: 'Cuadrada corta (Square / Squoval)',
+            text: 'Clásica, editorial y ultra práctica en tonos lechosos, nude o francés delicado.',
+          },
+          {
+            label: 'Ballerina / Coffin',
+            text: 'Elegante y protagonista en extensiones medianas o largas; ideal si prefieres estructura más marcada en acrílico o Soft Gel.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'La verdadera manicura de lujo empieza en una cutícula respetada y un sellado impecable que se ve limpio incluso a la segunda semana.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'unas-cuidado-playa-sol-retiro-seguro',
+    house: 'nails',
+    houseLabel: 'Uñas',
+    category: 'cuidados',
+    categoryLabel: 'Cuidados & Duración',
+    title: 'Uñas Impecables en Clima Tropical: Playa, Protector Solar y Retiro Seguro sin Dañar tu Lámina',
+    subtitle: 'Cómo evitar amarillamiento, levantamientos prematuros y el daño silencioso de arrancar el gel en casa.',
+    readTime: '5 min de lectura',
+    dateLabel: 'Dic 2026 · Maison Amatista',
+    image: 'assets/house-nails.jpg',
+    imageAlt: 'Detalle de uñas cortas bien esculpidas con acabado brillante y cutícula hidratada',
+    imagePosition: 'center 52%',
+    recommendation: { kind: 'service', id: 'nails-russian-gel' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'En zonas cálidas como Punta Cana y Bávaro, el calor, el mar, el cloro y los protectores solares con color o filtros químicos pueden opacar o teñir ligeramente tonos muy claros como el blanco lechoso o el rosa pálido. A esto se suma el hábito más dañino para la uña natural: despegar el gel a mano.',
+      },
+      {
+        type: 'steps',
+        title: 'Tu mantenimiento ideal entre citas',
+        items: [
+          {
+            step: '01',
+            title: 'Hidrata la cutícula a diario',
+            text: 'Una gota de aceite para cutícula cada noche mantiene flexible la piel alrededor y evita padrastros o grietas por resequedad.',
+          },
+          {
+            step: '02',
+            title: 'Enjuaga tus manos tras aplicar protector solar',
+            text: 'Muchos protectores solares y autobronceadores contienen pigmentos que pueden manchar el top coat de colores pastel si quedan acumulados horas.',
+          },
+          {
+            step: '03',
+            title: 'Respeta tu ventana de retoque o retiro',
+            text: 'Al pasar de las 3–4 semanas el peso se desplaza hacia la punta y aumenta el riesgo de palanca o quiebre en la lámina natural.',
+          },
+        ],
+      },
+      {
+        type: 'dosDonts',
+        dosTitle: 'Sí debes hacer',
+        dos: [
+          {
+            title: 'Usar guantes al limpiar con químicos',
+            text: 'Los detergentes y desengrasantes resecan el borde libre y restan brillo al sellado.',
+          },
+          {
+            title: 'Solicitar retiro profesional o con remojo controlado',
+            text: 'Protege la queratina superficial de tu uña para que siga fuerte entre cambios de sistema.',
+          },
+          {
+            title: 'Avisar al agendar si traes gel o acrílico previo',
+            text: 'Así reservamos el tiempo necesario en la agenda para retirarlo con calma.',
+          },
+        ],
+        dontsTitle: 'Evita siempre',
+        donts: [
+          {
+            title: 'Arrancar o pelar el gel o Soft Gel con los dientes o uñas',
+            text: 'Cada tirón se lleva capas reales de tu lámina natural, dejándola delgada y sensible durante meses.',
+          },
+          {
+            title: 'Usar tus uñas como herramientas',
+            text: 'Abrir latas o raspar etiquetas fractura la punta y provoca levantamientos invisibles donde entra humedad.',
+          },
+          {
+            title: 'Ignorar una uña levantada con humedad atrapada',
+            text: 'Si se desprende una esquina, protégela seca y agenda reparación pronto para cuidar la salud de tu uña.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'Una uña sana por debajo es el secreto de que cualquier color se vea caro y dure semanas intacto.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'pedicura-spa-higiene-esterilizacion',
+    house: 'nails',
+    houseLabel: 'Uñas',
+    category: 'rituales',
+    categoryLabel: 'Rituales & Higiene',
+    title: 'Pedicura Spa en Casa e Higiene Grado Salón: Qué Exigir en Cada Visita',
+    subtitle: 'Cómo cuidamos cada instrumento esterilizado en tus servicios a domicilio y qué rutina mantiene tus pies suaves todo el año.',
+    readTime: '4 min de lectura',
+    dateLabel: 'Dic 2026 · Maison Amatista',
+    image: 'assets/house-nails.jpg',
+    imageAlt: 'Presentación impecable de uñas y cuidado spa profesional a domicilio',
+    imagePosition: 'center 18%',
+    recommendation: { kind: 'service', id: 'nails-spa-pedi' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Un servicio de uñas o pedicura spa en casa ofrece comodidad total, pero la confianza nace de la higiene. Cuando abrimos un kit frente a ti, cada herramienta metálica y cada insumo desechable debe contar una historia clara de limpieza y respeto por tu piel.',
+      },
+      {
+        type: 'checklist',
+        title: 'Estándares de higiene que cuidamos en cada cita',
+        items: [
+          {
+            label: 'Instrumentos metálicos desinfectados y esterilizados',
+            text: 'Alicates, empujadores y fresas pasan por limpieza rigurosa y esterilización antes de guardarse sellados para tu visita.',
+          },
+          {
+            label: 'Insumos desechables de un solo uso',
+            text: 'Limas de cartón, bloques pulidores y palitos de naranjo no se reutilizan entre clientas.',
+          },
+          {
+            label: 'Cuidado gentil de talones y cutícula',
+            text: 'Exfoliación progresiva e hidratación profunda sin cortes agresivos que provoquen irritación o efecto rebote de resequedad.',
+          },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'En el clima cálido de La Altagracia, usar sandalias abiertas y caminar sobre arena reseca rápidamente los talones. Entre citas, aplicar una crema hidratante nutritiva por la noche y secar muy bien entre los dedos después de la playa o piscina mantiene la pedicura impecable y la piel aterciopelada.',
+      },
+      {
+        type: 'quote',
+        text: 'El lujo verdadero también se nota en lo que casi no se ve: silencio, orden e higiene impecable desde que abrimos el maletín.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'cosmetica-guia-cuidado-encaje-cabello',
+    house: 'cosmetics',
+    houseLabel: 'Cosmética',
+    category: 'guias',
+    categoryLabel: 'Botica Capilar',
+    title: 'Cómo Combinar Sérum, Edge Control y Kit de Encaje HD sin Dejar Peso ni Residuos',
+    subtitle: 'El orden exacto y la cantidad precisa para lograr brillo espejo en cabello humano y una línea frontal limpia todo el día.',
+    readTime: '5 min de lectura',
+    dateLabel: 'Dic 2026 · Maison Amatista',
+    image: 'assets/cosmetics-serum.jpg',
+    imageAlt: 'Frasco gotero de sérum capilar ámbar y seda sobre superficie de mármol claro con detalles dorados',
+    imagePosition: 'center center',
+    houseFeatured: true,
+    recommendation: { kind: 'cosmetic', id: 'cosmetics-serum' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Incluso la mejor peluca HD Lace pierde movimiento si se satura de producto. El cabello humano de una pieza no recibe aceites naturales del cuero cabelludo, así que sí agradece hidratación ligera —pero en capas mínimas y en el orden correcto.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-cosmetica-capilar',
+        caption: 'Tabla 5 · Dosificación exacta de nuestra Botica Capilar',
+        headers: [
+          'Esencial',
+          'Textura / Acabado',
+          'Cuándo aplicar',
+          'Cantidad ideal',
+        ],
+        rows: [
+          [
+            'Sérum Capilar Seda & Amatista',
+            'Elixir seco de argán y seda',
+            'De medios a puntas tras lavar o al finalizar el peinado',
+            '1 a 2 gotas (nunca en el encaje)',
+          ],
+          [
+            'Edge Control Invisible',
+            'Fijación flexible sin escamas blancas',
+            'Solo en contornos y baby hairs con peine fino',
+            'Capa muy delgada',
+          ],
+          [
+            'Kit Cuidado Encaje HD',
+            'Melt band + peine + espuma suave',
+            'Durante el asentado frontal glueless',
+            '1–2 pumps de espuma, banda 10 min',
+          ],
+        ],
+      },
+      {
+        type: 'steps',
+        title: 'Orden de aplicación sin acumulación',
+        items: [
+          {
+            step: '01',
+            title: 'Primero asienta la línea frontal',
+            text: 'Aplica una capa ligera de espuma sobre el borde del encaje HD y fija con la banda elástica satinada (melt band) durante unos 10 minutos mientras te maquillas.',
+          },
+          {
+            step: '02',
+            title: 'Peina los baby hairs con Edge Control',
+            text: 'Retira la banda cuando esté completamente seca y define contornos con una cantidad mínima de Edge Control Invisible para evitar residuos opacos.',
+          },
+          {
+            step: '03',
+            title: 'Sella las puntas al final',
+            text: 'Calienta 1 o 2 gotas del Sérum Capilar Seda & Amatista en tus palmas y pásalas únicamente de medios a puntas para lograr brillo espejo y soltura.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'En cabello virgen y encaje HD, menos producto siempre se traduce en más movimiento, más frescura y más años de vida.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'cosmetica-ritual-piel-labios-sinergia',
+    house: 'cosmetics',
+    houseLabel: 'Cosmética',
+    category: 'cuidados',
+    categoryLabel: 'Piel, Spa & Labios',
+    title: 'Del Spa a tu Rutina Diaria: Aceite Seco, Bruma Facial y Gloss Nacarado en Clima Cálido',
+    subtitle: 'Fórmulas ligeras que respetan la humedad del Caribe y cómo recibirlas con envío US$0 el día de tu cita a domicilio.',
+    readTime: '4 min de lectura',
+    dateLabel: 'Dic 2026 · Maison Amatista',
+    image: 'assets/cosmetics-gloss.jpg',
+    imageAlt: 'Lip gloss nacarado en tonos perla, rosa empolvado y miel dorada sobre piedra clara',
+    imagePosition: 'center center',
+    recommendation: { kind: 'cosmetic', id: 'cosmetics-body-oil' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'El clima tropical pide texturas inteligentes: hidratación que deje la piel luminosa al instante, pero sin sensación pegajosa bajo el sol. Nuestra línea de cuerpo y rostro nace precisamente para prolongar esa calma de cabina en tu rutina de cada mañana o antes de dormir.',
+      },
+      {
+        type: 'checklist',
+        title: 'Tres gestos que elevan tu ritual diario',
+        items: [
+          {
+            label: 'Bruma Facial Hidratante (antes del sérum o maquillaje)',
+            text: 'Un rocío ultrafino con niacinamida suave que refresca la piel al instante después del sol o en espacios con aire acondicionado.',
+          },
+          {
+            label: 'Aceite Corporal Velvet Spa (sobre piel ligeramente húmeda)',
+            text: 'Al salir de la ducha, unas gotas de aceite seco en Lavanda & Sándalo o Vainilla Dorada sellan la hidratación con acabado satinado.',
+          },
+          {
+            label: 'Lip Gloss Nacarado (Perla, Rosa Empolvado o Miel Dorada)',
+            text: 'Brillo cómodo no pegajoso ideal para llevar en la cartera y complementar cualquier maquillaje minimalista.',
+          },
+        ],
+      },
+      {
+        type: 'dosDonts',
+        dosTitle: 'Aprovecha la sinergia Maison Amatista',
+        dos: [
+          {
+            title: 'Suma tus cosméticos a tu cita de Masajes, Pestañas o Uñas',
+            text: 'Cuando tienes una cita en tu Bolsa, Alexa lleva tus productos directamente el día de tu sesión con envío US$0.',
+          },
+          {
+            title: 'Guarda tus frascos lejos del sol directo',
+            text: 'Conservar aceites y gloss en un lugar fresco protege sus aromas botánicos y su textura original.',
+          },
+        ],
+        dontsTitle: 'Detalles a evitar',
+        donts: [
+          {
+            title: 'Aplicar aceite corporal antes de un set de pestañas en el rostro',
+            text: 'Déjalo siempre para brazos, escote y piernas, evitando la cercanía de los ojos.',
+          },
+          {
+            title: 'Exceder la dosis de aceite seco',
+            text: 'Aplicarlo con la piel todavía ligeramente húmeda duplica su suavidad con la mitad del producto.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'Los pequeños gestos diarios —una bruma fresca, un aroma sereno, un brillo cómodo— transforman la rutina en ritual.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'maquillaje-clima-tropical-punta-cana-novias-eventos',
+    category: 'cuidados',
+    categoryLabel: 'Maquillaje Tropical',
+    title: 'Maquillaje en Clima Tropical: Cómo Lograr un Acabado de Novia o Social que Resista la Humedad de Punta Cana',
+    subtitle: 'Preparación de piel, para qué sirve el primer y cómo sellar tu maquillaje con spray fijador para bodas y eventos en Cap Cana, Bávaro y Casa de Campo.',
+    readTime: '6 min de lectura',
+    dateLabel: 'Dic 2026 · Maison Amatista',
+    image: 'assets/house-makeup.jpg',
+    imageAlt: 'Retrato editorial de maquillaje luminoso resistente a la humedad tropical junto a brochas oro rosa y sérum',
+    imagePosition: 'center 22%',
+    house: 'makeup',
+    houseLabel: 'Maquillaje',
+    featured: false,
+    houseFeatured: true,
+    recommendation: { kind: 'service', id: 'makeup-bridal' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Si vas a asistir a una boda frente al mar en Cap Cana, celebrar tu propia ceremonia en Uvero Alto o salir a una cena especial en Punta Cana o Casa de Campo, la humedad del Caribe y el viento salino ponen a prueba cualquier base pesada. El secreto de un maquillaje social o de novia impecable no es acumular más polvo, sino construir capas ligeras que se fundan con tu piel.',
+      },
+      {
+        type: 'heading',
+        text: '¿Para qué sirve el primer de maquillaje en el Caribe?',
+      },
+      {
+        type: 'paragraph',
+        text: 'Muchas clientas nos preguntan para qué sirve el primer de maquillaje cuando ya usan crema hidratante. La hidratación nutre la piel, mientras que el primer crea una película fina de agarre y control: suaviza poros, evita que la base se separe en la zona T con el sudor y reduce la oxidación por calor. En climas húmedos combinamos un primer matificante solo en nariz y frente con uno hidratante ligero en mejillas.',
+      },
+      {
+        type: 'heading',
+        text: '¿Cómo se llama el spray para sellar el maquillaje y cuál elegir?',
+      },
+      {
+        type: 'paragraph',
+        text: 'El producto para sellar se conoce como spray fijador o setting spray. A diferencia de una bruma facial refrescante, el setting spray contiene polímeros ligeros que enlazan las capas de crema y polvo en una sola película flexible resistente al sudor y a las lágrimas. En bodas de destino aplicamos dos micro-brumas: una después de los productos en crema y otra al concluir el sellado final.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-makeup-tropical',
+        caption: 'Tabla · Protocolo de capas para maquillaje resistente a humedad tropical',
+        headers: ['Paso', 'Qué usar en clima húmedo', 'Qué evitar', 'Beneficio real'],
+        rows: [
+          ['1. Preparación', 'Limpieza suave, tónico ligero e hidratante en gel', 'Aceites densos o cremas oclusivas antes de la base', 'Evita que la base resbale en 2 horas'],
+          ['2. Primer', 'Primer de agarre en zona T y ligero en mejillas', 'Siliconas gruesas en todo el rostro', 'Controla brillo sin acartonar'],
+          ['3. Base y sellado', 'Capas finas de larga duración y polvo translúcido fino', 'Polvos con sílice pesada frente a flash', 'Cero efecto flashback en fotos'],
+          ['4. Spray fijador', 'Setting spray en dos micro-capas a 25 cm', 'Empapar el rostro con gotas grandes', 'Mantiene piel fresca toda la noche'],
+        ],
+      },
+      {
+        type: 'checklist',
+        title: 'Checklist 48 horas antes de tu boda o evento',
+        items: [
+          {
+            label: 'Exfoliación suave (no el mismo día)',
+            text: 'Exfolia e hidrata 48 horas antes para lograr textura uniforme sin sensibilizar la piel.',
+          },
+          {
+            label: 'Protector solar compatible',
+            text: 'Para ceremonias de día en playa, avísanos si llevarás SPF para evitar reflejos blancos en cámara.',
+          },
+          {
+            label: 'Coordinación cabello + maquillaje',
+            text: 'Si deseas combinar ondas, peluca HD Lace o pestañas de seda el mismo día, reserva ambos bloques en tu villa.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'En el trópico el maquillaje que dura más siempre es el que respeta tu piel: capas finas, buen primer y sellado inteligente.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'maquillaje-social-quinceanera-automaquillaje-guia',
+    category: 'guias',
+    categoryLabel: 'Guías de Servicio',
+    title: 'Maquillaje Social, Novias, Quinceañera o Clase de Automaquillaje: Cómo Elegir tu Sesión Ideal',
+    subtitle: 'Compara tiempos, acabados y precios claros para eventos, graduaciones, sesiones en playa y clases 1 a 1 a domicilio en Punta Cana y La Altagracia.',
+    readTime: '5 min de lectura',
+    dateLabel: 'Dic 2026 · Maison Amatista',
+    image: 'assets/house-makeup.jpg',
+    imageAlt: 'Preparación editorial de maquillaje profesional en tocador de mármol marfil con luz natural',
+    imagePosition: 'center 25%',
+    house: 'makeup',
+    houseLabel: 'Maquillaje',
+    featured: false,
+    houseFeatured: false,
+    recommendation: { kind: 'service', id: 'makeup-social' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'No todos los eventos piden la misma técnica ni la misma duración frente al espejo. Un maquillaje para 15 años o una sesión fotográfica frente al mar necesita un diseño de luz distinto al de una cena corporativa, una graduación o un look de novia con prueba previa.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-makeup-services',
+        caption: 'Tabla · Comparativa de servicios de Amatista Makeup (base Uvero Alto)',
+        headers: ['Servicio', 'Duración', 'Ideal para', 'Tarifa ref.'],
+        rows: [
+          ['Maquillaje Social / Evento', '75 min', 'Cenas, fiestas, graduaciones, vestido negro o gala', 'US$75'],
+          ['Novia (Incluye Prueba)', '120 min', 'Bodas de destino en Punta Cana, Cap Cana y Casa de Campo', 'US$185'],
+          ['Madrinas e Invitadas', '75 min', 'Damas de honor, madres de novia y grupos en villa', 'US$85'],
+          ['Editorial / 15 Años / Fotos', '90 min', 'Quinceañera, sesiones de playa, maternidad y marca', 'US$95'],
+          ['Clase de Automaquillaje', '120 min', 'Aprender tu rutina 1 a 1 con tu propio neceser', 'US$110'],
+        ],
+      },
+      {
+        type: 'steps',
+        title: 'Cómo aprovechar mejor tu cita de maquillaje a domicilio',
+        items: [
+          {
+            step: '01',
+            title: 'Prepara un rincón con buena luz natural',
+            text: 'Una silla cómoda cerca de una ventana facilita acertar el subtono exacto de base y corrector.',
+          },
+          {
+            step: '02',
+            title: 'Ten el rostro limpio e hidratado con suavidad',
+            text: 'Evita aplicar aceites densos o cremas con color antes de la llegada de Alexa para optimizar la adherencia.',
+          },
+          {
+            step: '03',
+            title: 'Comparte referencias realistas',
+            text: 'Indica en la nota de reserva tu vestido, paleta de colores y si prefieres acabado mate satinado o glow suave.',
+          },
+        ],
+      },
+      {
+        type: 'dosDonts',
+        dosTitle: 'Sí recomendamos',
+        dos: [
+          {
+            title: 'Reservar con antelación para bodas y grupos',
+            text: 'Así bloqueamos el tiempo completo de preparación y traslado hacia tu villa o residencia.',
+          },
+          {
+            title: 'Traer tu propio neceser en la clase de automaquillaje',
+            text: 'Te enseñamos a aprovechar lo que ya tienes y a invertir solo en los productos clave que te falten.',
+          },
+        ],
+        dontsTitle: 'Evita el mismo día',
+        donts: [
+          {
+            title: 'Depilación facial o faciales agresivos el día del evento',
+            text: 'Pueden dejar enrojecimiento o impedir que la base se fije con uniformidad.',
+          },
+          {
+            title: 'Probar un ácido o retinol nuevo 24 horas antes',
+            text: 'Prioriza calma e hidratación simple la semana previa a tu celebración.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'El mejor maquillaje no te cambia el rostro: resalta la seguridad con la que llegas a tu noche especial.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'precios-masajes-punta-cana-resort-vs-domicilio',
+    category: 'guias',
+    categoryLabel: 'Precios & Zonas',
+    title: 'Precios de Masajes en Punta Cana: Spa de Resort vs. Servicio Privado a Domicilio',
+    subtitle: 'Guía transparente en US$ y RD$ sobre tarifas reales, traslado desde Uvero Alto y horario nocturno frente a los precios habituales de hoteles.',
+    readTime: '6 min de lectura',
+    dateLabel: 'Dic 2026 · Maison Amatista',
+    image: 'assets/house-massage.jpg',
+    imageAlt: 'Ambiente sereno de spa privado a domicilio con camilla vestida de lino limpio y aceites botánicos',
+    imagePosition: 'center center',
+    house: 'massage',
+    houseLabel: 'Masajes',
+    featured: false,
+    houseFeatured: false,
+    recommendation: { kind: 'service', id: 'massage-relax' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Al buscar precios de masajes en Punta Cana (o “punta cana massage prices”), muchos viajeros y residentes notan una diferencia enorme entre el menú de un spa de resort y una sesión privada en su villa o apartamento. En los hoteles todo incluido suelen añadirse cargos operativos de instalaciones, impuestos y propinas automáticas que elevan el costo final por persona.',
+      },
+      {
+        type: 'paragraph',
+        text: 'En Maison Amatista preferimos publicar cada cifra por adelantado en US$ y RD$ (tasa de referencia US$1 = RD$61.50). Alexa lleva camilla profesional, lino limpio y aceites tibios hasta tu espacio, calculando únicamente la tarifa exacta del servicio más el traslado transparente desde Uvero Alto.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-massage-prices',
+        caption: 'Tabla · Referencia de tarifas publicadas de masajes privados (US$)',
+        headers: ['Ritual', 'Duración', 'Tarifa base', 'Depósito 30%'],
+        rows: [
+          ['Masaje Relajante Amatista', '60 / 90 min', 'US$85 / US$120', 'US$26 / US$36'],
+          ['Descontracturante Profundo', '60 / 90 min', 'US$95 / US$135', 'US$29 / US$41'],
+          ['Piedras Calientes', '75 min', 'US$110', 'US$33'],
+          ['Drenaje Linfático', '60 / 90 min', 'US$100 / US$140', 'US$30 / US$42'],
+          ['Ritual en Pareja', '60 / 90 min', 'US$160 / US$225', 'US$48 / US$68'],
+        ],
+      },
+      {
+        type: 'checklist',
+        title: 'Traslado transparente desde nuestra base en Uvero Alto',
+        items: [
+          { label: 'Uvero Alto / Macao', text: 'US$0 (incluido en el precio base del servicio).' },
+          { label: 'Bávaro / Friusa', text: '+US$8 por visita (Los Corales, El Cortecito y áreas cercanas).' },
+          { label: 'Verón / Vista Cana y Higüey', text: '+US$14 en Verón / Vista Cana · +US$18 en Higüey.' },
+          { label: 'Punta Cana / Cap Cana', text: '+US$22 por visita (incluye Ciudad Las Canas y Punta Cana Village).' },
+          { label: 'La Romana / Bayahíbe / Casa de Campo', text: '+US$35 por visita privada con agenda previa.' },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Importante sobre horario nocturno: si tu masaje inicia a partir de las 7:00 PM (Lun–Vie 6:00 PM – 11:30 PM · Sáb–Dom 9:00 AM – 11:30 PM), el sistema suma automáticamente +20% de recargo nocturno antes de confirmar tu depósito. Sin sorpresas al finalizar la sesión.',
+      },
+      {
+        type: 'quote',
+        text: 'La tranquilidad empieza antes del primer minuto de masaje: cuando sabes exactamente cuánto cuesta, qué incluye y quién tocará tu puerta.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'spa-privado-villas-casa-de-campo-la-romana-bayahibe',
+    category: 'cuidados',
+    categoryLabel: 'Villas & Destinos',
+    title: 'Spa y Belleza Privada en Casa de Campo, La Romana y Bayahíbe: Cómo Coordinar tu Visita en Villa',
+    subtitle: 'Combina masajes, uñas, pestañas y maquillaje en tu propia villa sin salir hacia un salón ni pagar traslados por separado.',
+    readTime: '5 min de lectura',
+    dateLabel: 'Dic 2026 · Maison Amatista',
+    image: 'assets/massage-stones.jpg',
+    imageAlt: 'Piedras de basalto tibias y aceites botánicos preparados para un ritual privado en villa',
+    imagePosition: 'center center',
+    house: 'massage',
+    houseLabel: 'Masajes',
+    featured: false,
+    houseFeatured: false,
+    recommendation: { kind: 'service', id: 'massage-couples' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Si te hospedas en una villa privada en Casa de Campo, en una residencia en La Romana o frente a la playa en Bayahíbe, trasladarte hasta un salón puede consumir media tarde de tus vacaciones o tu fin de semana. Nuestro servicio móvil extiende su agenda desde Uvero Alto hasta La Romana y Bayahíbe con cita previa.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-la-romana-villa',
+        caption: 'Tabla · Resumen logístico para visitas en La Romana, Casa de Campo y Bayahíbe',
+        headers: ['Aspecto', 'Detalle operativo', 'Beneficio'],
+        rows: [
+          ['Traslado de zona', '+US$35 desde Uvero Alto', 'Un solo traslado aunque combines varios servicios'],
+          ['Buffer en agenda', '75 min ida y vuelta reservados', 'Puntualidad real sin citas apretadas'],
+          ['Servicios disponibles', 'Masajes, pestañas, uñas, maquillaje y entrega de pelucas', 'Todo coordinado con una sola firma'],
+          ['Pagos para turistas', 'Transferencia RD o coordinación por WhatsApp / IG DM', 'Confirmación directa en español o inglés'],
+        ],
+      },
+      {
+        type: 'steps',
+        title: 'Tres pasos para armar una tarde de spa en tu villa',
+        items: [
+          {
+            step: '01',
+            title: 'Verifica el acceso de visitantes en tu complejo',
+            text: 'En Casa de Campo o residenciales privados, basta con registrar los datos de Alexa en garita antes de la hora pautada.',
+          },
+          {
+            step: '02',
+            title: 'Elige una terraza sombreada o habitación fresca',
+            text: 'Para masajes necesitamos espacio para camilla; para uñas y maquillaje, una mesa y buena iluminación cercana.',
+          },
+          {
+            step: '03',
+            title: 'Agrupa cosmética o cuidado capilar sin envío',
+            text: 'Si agregas sérum, aceite corporal o gloss en tu Bolsa, Alexa los lleva durante tu cita con envío US$0.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'Cuando tu villa se convierte en tu spa privado, tus vacaciones recuperan su ritmo natural.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'masaje-pareja-nocturno-airbnb-villa-punta-cana',
+    category: 'cuidados',
+    categoryLabel: 'Rituales en Pareja',
+    title: 'Masaje en Pareja y Horario Nocturno en tu Airbnb o Villa de Punta Cana y Bávaro',
+    subtitle: 'Cómo vivir un ritual privado después de la playa o excursiones, incluyendo disponibilidad nocturna de 7:00 PM a 11:30 PM.',
+    readTime: '5 min de lectura',
+    dateLabel: 'Dic 2026 · Maison Amatista',
+    image: 'assets/massage-stones.jpg',
+    imageAlt: 'Piedras calientes y toallas de spa dispuestas para un ritual de masaje en pareja al atardecer',
+    imagePosition: 'center center',
+    house: 'massage',
+    houseLabel: 'Masajes',
+    featured: false,
+    houseFeatured: false,
+    recommendation: { kind: 'service', id: 'massage-couples' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Después de un día de excursión en lancha, golf o sol intenso en Bávaro, Los Corales, Cocotal o Punta Cana, lo último que apetece es vestirse y salir en tráfico para buscar un spa abierto. Por eso nuestro Ritual en Pareja está disponible directamente en tu Airbnb, apartamento o villa, incluso en turno nocturno.',
+      },
+      {
+        type: 'checklist',
+        title: '¿Cómo funciona el Ritual en Pareja a domicilio?',
+        items: [
+          {
+            label: 'Duración y tarifa transparente',
+            text: '60 min por US$160 o 90 min por US$225 (más traslado de zona desde Uvero Alto). Es una experiencia secuencial curada para disfrutar en privacidad.',
+          },
+          {
+            label: 'Horario vespertino y nocturno real',
+            text: 'Lun–Vie de 6:00 PM a 11:30 PM y Sáb–Dom de 9:00 AM a 11:30 PM. Los bloques que inician desde las 7:00 PM aplican +20% nocturno.',
+          },
+          {
+            label: 'Atmósfera inmediata',
+            text: 'Llevamos camilla profesional, lino limpio y aceites tibios lavanda-sándalo. Solo recomendamos ducha tibia previa y luces tenues.',
+          },
+        ],
+      },
+      {
+        type: 'dosDonts',
+        dosTitle: 'Para disfrutarlo al máximo',
+        dos: [
+          {
+            title: 'Reserva 24–48 horas antes en fin de semana',
+            text: 'Los bloques nocturnos de viernes y sábado son los primeros en llenarse en temporada alta.',
+          },
+          {
+            title: 'Indica presión y zonas de enfoque',
+            text: 'Puedes anotar en el formulario si cada uno prefiere presión suave, media o descontracturante firme.',
+          },
+        ],
+        dontsTitle: 'Evita antes de tu sesión',
+        donts: [
+          {
+            title: 'Cenas muy pesadas o exceso de alcohol',
+            text: 'Deja al menos 60 minutos después de comer y mantén buena hidratación con agua.',
+          },
+          {
+            title: 'Exposición solar con quemadura activa',
+            text: 'Si la piel está enrojecida por el sol, avísanos para adaptar la técnica y evitar fricción o piedras calientes.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'Cerrar el día sin prisas, en silencio y sin salir de tu propia villa es el recuerdo más simple y duradero de Punta Cana.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'guia-spa-privado-uvero-alto-cap-cana',
+    category: 'guias',
+    categoryLabel: 'Guía Local',
+    title: 'Guía de Spa Privado en Uvero Alto, Macao y Cap Cana: Tarifas, Acceso y Servicios Móviles',
+    subtitle: 'Traslado US$0 en nuestra base de Uvero Alto / Macao y atención privada a villas en Cap Cana, Ciudad Las Canas y Puntacana Resort & Club.',
+    readTime: '5 min de lectura',
+    dateLabel: 'Dic 2026 · Maison Amatista',
+    image: 'assets/house-massage.jpg',
+    imageAlt: 'Espacio de masaje profesional con lino blanco y luz cálida en villa privada del este dominicano',
+    imagePosition: 'center center',
+    house: 'massage',
+    houseLabel: 'Masajes',
+    featured: false,
+    houseFeatured: false,
+    recommendation: { kind: 'service', id: 'massage-deep' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Uvero Alto y Cap Cana representan los dos extremos de lujo más tranquilos de La Altagracia. Mientras los hoteles de Uvero Alto —cerca del corredor de Playa Macao, Breathless, Dreams Onyx, Excellence y Nickelodeon— ofrecen spas con listas de espera y tarifas elevadas, nuestra base operativa está justo en Uvero Alto, permitiéndote reservar con traslado US$0.',
+      },
+      {
+        type: 'paragraph',
+        text: 'En el extremo sur, Cap Cana, Ciudad Las Canas y Puntacana Resort & Club reúnen villas privadas y residencias donde los huéspedes buscan atención discreta, puntual y bilingüe sin salir del residencial.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-uvero-capcana',
+        caption: 'Tabla · Comparativa operativa Uvero Alto vs. Cap Cana',
+        headers: ['Zona', 'Traslado desde base', 'Buffer de agenda', 'Ventaja principal'],
+        rows: [
+          ['Uvero Alto / Macao', 'US$0 (incluido)', '15 min ida/vuelta', 'Nuestra base: máxima flexibilidad horaria'],
+          ['Bávaro / Friusa', '+US$8', '25 min ida/vuelta', 'Ideal para Los Corales, El Cortecito y residenciales'],
+          ['Verón / Vista Cana', '+US$14', '35 min ida/vuelta', 'Cobertura directa para villas y urbanizaciones'],
+          ['Cap Cana / Punta Cana', '+US$22', '45 min ida/vuelta', 'Atención discreta para villas y Puntacana Resort'],
+        ],
+      },
+      {
+        type: 'checklist',
+        title: '¿Qué puedes combinar en una misma reserva?',
+        items: [
+          { label: 'Bienestar terapéutico', text: 'Descontracturante profundo, relajante, piedras calientes o drenaje linfático (60–90 min).' },
+          { label: 'Arreglo completo para cenas o bodas', text: 'Pestañas de seda, manicura rusa o Soft Gel, maquillaje social o de novias.' },
+          { label: 'Nota para huéspedes de resort', text: 'En propiedades hoteleras, verifica primero si tu resort permite el ingreso de visitantes externos; en villas y Airbnb solo necesitas enviarnos la ubicación exacta y autorización de garita.' },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'Estar basados en Uvero Alto nos permite atender rápido el norte de Punta Cana y llegar con puntualidad planificada hasta Cap Cana y La Romana.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
 ];
 
 const JOURNAL_ARTICLES_EN = [
@@ -635,8 +1890,12 @@ const JOURNAL_ARTICLES_EN = [
     image: 'assets/journal-cover.jpg',
     imageAlt: 'Wavy human hair wig resting on a linen stand beside a golden comb and amethyst crystals inside the salon',
     imagePosition: 'center center',
+    house: 'hair',
+    houseLabel: 'Hair',
     featured: true,
+    houseFeatured: true,
     recommendedProductId: 'imperial-bodywave',
+    recommendation: { kind: 'hair', id: 'imperial-bodywave' },
     blocks: [
       {
         type: 'paragraph',
@@ -761,7 +2020,10 @@ const JOURNAL_ARTICLES_EN = [
     image: 'assets/journal-lace.jpg',
     imageAlt: 'Editorial beauty portrait showcasing glossy espresso waves with an invisible HD Lace hairline and natural baby hairs',
     imagePosition: 'center 22%',
+    house: 'hair',
+    houseLabel: 'Hair',
     recommendedProductId: 'bob-parisina',
+    recommendation: { kind: 'hair', id: 'bob-parisina' },
     blocks: [
       {
         type: 'paragraph',
@@ -893,7 +2155,10 @@ const JOURNAL_ARTICLES_EN = [
     image: 'assets/journal-sizing.jpg',
     imageAlt: 'Champagne tailor measuring tape alongside honey balayage and espresso hair swatches tied in blush-lilac ribbon, brass shears, and amethyst crystals on white marble',
     imagePosition: 'center center',
+    house: 'hair',
+    houseLabel: 'Hair',
     recommendedProductId: 'miel-balayage',
+    recommendation: { kind: 'hair', id: 'miel-balayage' },
     blocks: [
       {
         type: 'paragraph',
@@ -1053,7 +2318,10 @@ const JOURNAL_ARTICLES_EN = [
     image: 'assets/journal-custom.jpg',
     imageAlt: 'Editorial portrait featuring jet-black Bone Straight human hair wig with a sleek middle part and melted invisible HD lace',
     imagePosition: 'center 22%',
+    house: 'hair',
+    houseLabel: 'Hair',
     recommendedProductId: 'seda-straight',
+    recommendation: { kind: 'hair', id: 'seda-straight' },
     blocks: [
       {
         type: 'paragraph',
@@ -1117,7 +2385,10 @@ const JOURNAL_ARTICLES_EN = [
     image: 'assets/journal-ritual.jpg',
     imageAlt: 'Champagne satin storage bag, botanical sulfate-free elixir, wide-tooth comb, and amethyst crystals on light marble',
     imagePosition: 'center center',
+    house: 'hair',
+    houseLabel: 'Hair',
     recommendedProductId: 'rizos-amatista',
+    recommendation: { kind: 'hair', id: 'rizos-amatista' },
     blocks: [
       {
         type: 'paragraph',
@@ -1190,7 +2461,10 @@ const JOURNAL_ARTICLES_EN = [
     image: 'assets/journal-empathy.jpg',
     imageAlt: 'Editorial portrait featuring a soft, lightweight chocolate human-hair bob illuminated by gentle window light and sheer lilac curtains',
     imagePosition: 'center 26%',
+    house: 'hair',
+    houseLabel: 'Hair',
     recommendedProductId: 'bob-parisina',
+    recommendation: { kind: 'hair', id: 'bob-parisina' },
     blocks: [
       {
         type: 'paragraph',
@@ -1237,6 +2511,1242 @@ const JOURNAL_ARTICLES_EN = [
       {
         type: 'quote',
         text: 'In every season of life, you deserve to meet your reflection with calm, dignity, and quiet grace.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'masajes-elegir-ritual-presion',
+    house: 'massage',
+    houseLabel: 'Massage',
+    category: 'guias',
+    categoryLabel: 'Spa Guides',
+    title: 'How to Choose Your Ideal Massage: Relaxing, Deep Tissue, Hot Stones, Drainage, or Couples',
+    subtitle: 'Compare real pressure levels, durations, and wellness benefits so you book the exact at-home ritual your body needs.',
+    readTime: '6 min read',
+    dateLabel: 'Dec 2026 · Maison Amatista',
+    image: 'assets/house-massage.jpg',
+    imageAlt: 'Private at-home spa sanctuary with warmed botanical oils, crisp ivory linen, and soft candlelight',
+    imagePosition: 'center 25%',
+    houseFeatured: true,
+    recommendation: { kind: 'service', id: 'massage-relax' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Booking an at-home massage should feel as effortless as choosing the rest you deserve after a busy week or a long flight into Punta Cana. The most common mistake is booking a gentle relaxing flow when your neck has carried tension for weeks, or asking for heavy pressure when your body really needs rhythmic drainage and lightness.',
+      },
+      {
+        type: 'paragraph',
+        text: 'At Amatista Massage we offer five signature rituals designed for distinct physical needs. Here is my candid guide to matching pressure, focus, and duration right from your first visit.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-masajes-comparativa',
+        caption: 'Table 1 · Amatista Massage At-Home Ritual Comparison',
+        headers: [
+          'Ritual',
+          'Typical Pressure',
+          'Duration',
+          'Primary Focus',
+          'Best Suited For',
+        ],
+        rows: [
+          [
+            'Amethyst Relaxing Massage',
+            'Light to medium',
+            '60 or 90 min',
+            'Nervous-system calm & deeper rest',
+            'Daily stress, poor sleep, or a first at-home massage',
+          ],
+          [
+            'Deep Tissue Release',
+            'Medium to firm',
+            '60 or 90 min',
+            'Upper back, neck, shoulders & knots',
+            'Chronic tension, desk posture, or workout recovery',
+          ],
+          [
+            'Hot Stone Ritual',
+            'Enveloping medium',
+            '75 min',
+            'Heated basalt stones & lavender-sandalwood oil',
+            'Stiff muscles, chilly AC tension & deep reset',
+          ],
+          [
+            'Lymphatic Wellness Drainage',
+            'Very gentle & rhythmic',
+            '60 or 90 min',
+            'Fluid retention, circulation & body lightness',
+            'Tired legs, post-flight swelling, or tropical heat',
+          ],
+          [
+            'Couples Sanctuary Ritual',
+            'Customizable',
+            '60 or 90 min',
+            'Private sequential duo ritual in your home or villa',
+            'Anniversaries, weekend unwinds, or East-Zone stays',
+          ],
+        ],
+      },
+      {
+        type: 'heading',
+        text: '60, 75, or 90 Minutes? Picking the Right Length',
+      },
+      {
+        type: 'paragraph',
+        text: 'A 60-minute session covers the full body smoothly when tension is mild, or lets us concentrate deeply on back, neck, and legs. If you carry shoulder tightness and also want to slow your mind down completely, 90 minutes transforms the visit by giving every zone unhurried attention. Our Hot Stone Ritual runs 75 minutes so heated basalt glides steadily and safely across key meridians.',
+      },
+      {
+        type: 'checklist',
+        title: 'What Alexa brings directly to your door',
+        items: [
+          {
+            label: 'Cushioned, sanitized professional table',
+            text: 'Stable frame with ergonomic face cradle, ready for any quiet bedroom or breezy living space.',
+          },
+          {
+            label: 'Fresh, single-visit spa linen',
+            text: 'Crisp sheets and clean towels prepared exclusively for your appointment.',
+          },
+          {
+            label: 'Warmed botanical oils & aromatherapy',
+            text: 'Satin-finish botanical blends scented with soft lavender and sandalwood that absorb cleanly without heavy residue.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'The best massage is never the most painful one—it is the one that slows your breathing within the very first ten minutes.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'masaje-nocturno-preparacion-hogar',
+    house: 'massage',
+    houseLabel: 'Massage',
+    category: 'rituales',
+    categoryLabel: 'At-Home Rituals',
+    title: 'How to Prepare Your Space for an At-Home Massage & How Night Hours Work',
+    subtitle: 'Three simple steps to turn your bedroom or villa into a private suite, plus Uvero Alto travel fees and +20% night pricing.',
+    readTime: '5 min read',
+    dateLabel: 'Dec 2026 · Maison Amatista',
+    image: 'assets/massage-stones.jpg',
+    imageAlt: 'Smooth warmed basalt stones arranged beside aromatic botanical oil and rolled linen towel',
+    imagePosition: 'center center',
+    recommendation: { kind: 'service', id: 'massage-stones' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'The quiet luxury of an at-home massage is what happens afterward: zero driving, zero traffic—just stepping directly from the table into a calm evening or deep sleep. Three small details beforehand make the entire session feel seamless.',
+      },
+      {
+        type: 'steps',
+        title: 'Your room ready in 3 steps',
+        items: [
+          {
+            step: '01',
+            title: 'Clear roughly a 2 × 2.5 meter floor area',
+            text: 'This gives plenty of space to unfold the table and move smoothly around you. Keep A/C or fan at a gentle, comfortable temperature.',
+          },
+          {
+            step: '02',
+            title: 'Dim the lights and silence notifications',
+            text: 'Drawn curtains or a warm lamp signal your body to rest immediately. A calm instrumental playlist adds an effortless spa feel.',
+          },
+          {
+            step: '03',
+            title: 'Set out a glass of water & share gate notes',
+            text: 'Hydration supports muscle recovery. If you live inside a gated residence or villa (Bávaro, Cap Cana, Vista Cana, or Cocotal), include entry and parking notes when booking.',
+          },
+        ],
+      },
+      {
+        type: 'heading',
+        text: 'Hours, Travel from Uvero Alto & Night Rate (+20%)',
+      },
+      {
+        type: 'paragraph',
+        text: 'We operate Monday–Friday from 6:00 PM to 11:30 PM and Saturday–Sunday from 9:00 AM to 11:30 PM. Massages starting at 7:00 PM or later carry an automatic +20% night rate surcharge, clearly itemized before you pay your 30% deposit. Travel fees calculate from our Uvero Alto base (Uvero Alto/Macao included US$0, Bávaro/Friusa +US$8, Verón/Vista Cana +US$14, Higüey +US$18, Punta Cana/Cap Cana +US$22, and La Romana/Bayahíbe +US$35), automatically blocking travel buffers on the master calendar.',
+      },
+      {
+        type: 'dosDonts',
+        dosTitle: 'What I always recommend',
+        dos: [
+          {
+            title: 'Take a warm shower beforehand',
+            text: 'Rinses away thick sunscreen or lotions so warmed botanical oils glide smoothly and nourish skin.',
+          },
+          {
+            title: 'Speak up about pressure anytime',
+            text: 'Light, medium, or firm—or shifting focus to a sore shoulder—real-time feedback ensures a tailored session.',
+          },
+          {
+            title: 'Keep 20 unhurried minutes afterward',
+            text: 'Stand up slowly, sip water, and skip bright screens to extend deep nighttime calm.',
+          },
+        ],
+        dontsTitle: 'What to avoid right before or after',
+        donts: [
+          {
+            title: 'Eating a heavy meal right before',
+            text: 'Wait 60 to 90 minutes after a large meal so lying face-down feels completely comfortable.',
+          },
+          {
+            title: 'Scheduling intense workouts immediately after',
+            text: 'Let your relaxed muscles settle and save heavy training for the next morning.',
+          },
+          {
+            title: 'Skipping villa security notes',
+            text: 'Confirming gate access in advance prevents delays and protects your full session time.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'When the room is quiet and the linen is already waiting for you, the entire night shifts pace.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'masaje-seguridad-contraindicaciones',
+    house: 'massage',
+    houseLabel: 'Massage',
+    category: 'cuidados',
+    categoryLabel: 'Care & Wellness',
+    title: 'Safe At-Home Massage: Contraindications, Pregnancy & What to Share Before Your Visit',
+    subtitle: 'Thoughtful wellness starts by listening to your body. See when to soften pressure, skip heat, or reschedule calmly.',
+    readTime: '5 min read',
+    dateLabel: 'Dec 2026 · Maison Amatista',
+    image: 'assets/house-massage.jpg',
+    imageAlt: 'Bright, serene at-home therapeutic massage setup with crisp clean linens',
+    imagePosition: 'center 45%',
+    recommendation: { kind: 'service', id: 'massage-lymphatic' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Massage is one of the gentlest ways to release stress and muscular fatigue, yet certain health stages call for modifying pressure, skipping heat, or waiting for medical clearance before we begin.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-masaje-seguridad',
+        caption: 'Table 2 · Quick Safety Checklist Before Booking',
+        headers: [
+          'Situation',
+          'Recommendation',
+          'Ritual Guidance',
+          'Booking Note',
+        ],
+        rows: [
+          [
+            'Fever or active infection',
+            'Postpone visit',
+            'Skip all massage styles until fully recovered',
+            'We gladly reschedule once you feel well',
+          ],
+          [
+            'Acute injury, bruising, or recent surgery',
+            'Consult doctor / avoid area',
+            'Skip deep tissue and hot stones over the site',
+            'Share approximate date and exact area',
+          ],
+          [
+            'Pregnancy',
+            'Specialized adaptation',
+            'Avoid abdominal pressure & intense heat; very gentle care only with medical OK',
+            'Include gestational weeks in your notes',
+          ],
+          [
+            'Pronounced varicose veins',
+            'Avoid direct pressure',
+            'Skip firm strokes over sensitive vein areas',
+            'Note the zone so we work gently around it',
+          ],
+          [
+            'Fresh beach sunburn',
+            'Wait until redness calms',
+            'Avoid warm oils, friction, and basalt stones',
+            'Important in tropical sun—let us know ahead',
+          ],
+        ],
+      },
+      {
+        type: 'checklist',
+        title: 'Helpful wellness notes to include at booking',
+        items: [
+          {
+            label: 'Focus areas & sensitive zones',
+            text: 'For example: “neck and shoulders,” “skip right ankle,” or “no scalp work please.”',
+          },
+          {
+            label: 'Skin allergies or scent sensitivities',
+            text: 'If your skin reacts to fragrance or essential oils, we can use a softer neutral oil base.',
+          },
+          {
+            label: 'Relevant medical context',
+            text: 'Uncontrolled blood pressure, pregnancy, circulatory issues, or recent surgery are kept confidential so every stroke stays safe.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'Respecting your body’s boundaries is part of true luxury: knowing what to avoid is what makes rest genuinely restorative.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'pestanas-clasicas-hibridas-volumen-lifting',
+    house: 'lashes',
+    houseLabel: 'Lashes',
+    category: 'guias',
+    categoryLabel: 'Lash Guides',
+    title: 'Classic, Hybrid, Soft Volume, or Lash Lift: Choosing the Best Set for Your Eye Shape',
+    subtitle: 'A practical editorial guide to silk extensions and keratin lifts that flatter your eyes without weighing down natural lashes.',
+    readTime: '6 min read',
+    dateLabel: 'Dec 2026 · Maison Amatista',
+    image: 'assets/house-lashes.jpg',
+    imageAlt: 'Editorial close-up showcasing featherlight silk and hybrid lash extensions with a natural finish',
+    imagePosition: 'center 24%',
+    houseFeatured: true,
+    recommendation: { kind: 'service', id: 'lashes-hybrid' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'A truly refined lash set never feels heavy or masks your natural features. The secret is selecting a style that honors your natural lash strength, flatters your eye shape, and fits how you actually live—office, beach, gym, or evenings out.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-pestanas-estilos',
+        caption: 'Table 3 · Amatista Lashes Service Comparison',
+        headers: [
+          'Service',
+          'Technique',
+          'Visual Finish',
+          'Visit Time',
+          'Suggested Refill',
+        ],
+        rows: [
+          [
+            'Silk Classic Lashes',
+            '1 extension per 1 natural lash',
+            'Clean elegance, like effortless mascara',
+            '90 min',
+            'Every 2–3 weeks',
+          ],
+          [
+            'Atelier Hybrid Set',
+            'Blend of classics + soft fans',
+            'Textured editorial fullness with soft lift',
+            '105 min',
+            'Every 2–3 weeks',
+          ],
+          [
+            'Soft Russian Volume',
+            'Handcrafted airy volume fans',
+            'Plush, expressive yet weightless frame',
+            '120 min',
+            'Every 2–3 weeks',
+          ],
+          [
+            'Lash Lift & Tint',
+            'Keratin curl on your natural lashes',
+            'Awake, lifted gaze with zero extensions',
+            '60 min',
+            'Every 6–8 weeks',
+          ],
+          [
+            '2–3 Week Refill',
+            'Gentle lash bath + precision infill',
+            'Restored symmetry & retention',
+            '60 min',
+            'Per natural lash cycle',
+          ],
+        ],
+      },
+      {
+        type: 'heading',
+        text: 'Mapping Harmony for Your Eye Shape',
+      },
+      {
+        type: 'checklist',
+        title: 'Flattering designs without overdoing length',
+        items: [
+          {
+            label: 'Almond eyes',
+            text: 'Nearly every map flatters; a subtle Cat Eye softly elongates the outer corner with elegance.',
+          },
+          {
+            label: 'Round or prominent eyes',
+            text: 'A gentle open-to-outer sweep balances width and softens symmetry without opening too tall in the center.',
+          },
+          {
+            label: 'Hooded or smaller eyes',
+            text: 'Refined lifted curls (such as C+ or soft D) clear the mobile lid and visually brighten your gaze.',
+          },
+          {
+            label: 'Sensitive eyes or minimal makeup routines',
+            text: 'Silk Classic extensions or a Keratin Lash Lift & Tint look crisp and featherlight from morning to night.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'When curl and length respect your natural lashes, nobody asks where you got them done—they just ask if you came back from vacation.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'pestanas-retencion-clima-tropical-higiene',
+    house: 'lashes',
+    houseLabel: 'Lashes',
+    category: 'cuidados',
+    categoryLabel: 'Care & Retention',
+    title: 'Making Your Lashes Last in Punta Cana: Hygiene, Beach Days & First 24 Hours',
+    subtitle: 'Humidity, sea salt, and facial oils all test lash adhesive. Follow this easy routine to keep every fan fluffy and healthy.',
+    readTime: '5 min read',
+    dateLabel: 'Dec 2026 · Maison Amatista',
+    image: 'assets/house-lashes.jpg',
+    imageAlt: 'Defined eyes with clean, separated silk lash extensions in soft natural daylight',
+    imagePosition: 'center 48%',
+    recommendation: { kind: 'service', id: 'lashes-refill' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Living or vacationing in the Caribbean plays by different rules for lash retention. Sweat, salty breeze, SPF, and rich creams gradually weaken adhesive bonds if left sitting along the lash line. Surprisingly, the biggest retention mistake is skipping washes out of fear they will fall out.',
+      },
+      {
+        type: 'steps',
+        title: '30-second daily lash bath',
+        items: [
+          {
+            step: '01',
+            title: 'Apply an oil-free lash cleanser',
+            text: 'With eyes closed, sweep a soft cloud of foam downward with a clean lash brush from lid to tips.',
+          },
+          {
+            step: '02',
+            title: 'Rinse gently with cool water',
+            text: 'Skip harsh direct shower spray; cup fresh water in your hands to remove salt, sweat, and residue completely.',
+          },
+          {
+            step: '03',
+            title: 'Pat dry and brush once fully dry',
+            text: 'Blot gently without rubbing using a lint-free towel, then comb upward once dry with your clean spoolie.',
+          },
+        ],
+      },
+      {
+        type: 'dosDonts',
+        dosTitle: 'Habits that protect retention',
+        dos: [
+          {
+            title: 'Rinse after the beach or pool',
+            text: 'Sea salt and chlorine leave crusty residue that stiffens fans; a quick fresh-water rinse makes a dramatic difference.',
+          },
+          {
+            title: 'Sleep on your back or a satin pillowcase',
+            text: 'Cuts down mechanical friction along outer corners, which usually shed earliest.',
+          },
+          {
+            title: 'Book refills every 2 to 3 weeks',
+            text: 'Arriving with 40%–50% retention keeps maintenance quick and supports long-term natural lash health.',
+          },
+        ],
+        dontsTitle: 'Habits that shorten lash wear',
+        donts: [
+          {
+            title: 'Oil-based cleansers or bi-phase removers around eyes',
+            text: 'Oils and rich balms soften adhesive bonds and cause premature shedding.',
+          },
+          {
+            title: 'Heavy steam in the first 24 hours',
+            text: 'Skip saunas, piping-hot showers, and intense steam right after your appointment.',
+          },
+          {
+            title: 'Rubbing, tugging, or pulling extensions',
+            text: 'Always book a gentle professional removal to protect your natural follicles.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'Clean lashes every night do not just stay fluffier—they literally last weeks longer.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'unas-manicura-rusa-soft-gel-acrilico',
+    house: 'nails',
+    houseLabel: 'Nails',
+    category: 'guias',
+    categoryLabel: 'Nail Guides',
+    title: 'Russian Manicure, Soft Gel (Gel-X), or Sculpted Acrylic: An Honest Guide to Each System',
+    subtitle: 'Strength, flexibility, visit time, and flattering shapes so your hands stay polished through everyday life.',
+    readTime: '6 min read',
+    dateLabel: 'Dec 2026 · Maison Amatista',
+    image: 'assets/house-nails.jpg',
+    imageAlt: 'Polished hands wearing mirror-shine rosy nude Soft Gel manicure',
+    imagePosition: 'center 28%',
+    houseFeatured: true,
+    recommendation: { kind: 'service', id: 'nails-soft-gel' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Not every manicure serves the same routine: typing all day calls for a flexible, comfortable length, while three weeks of travel demands durable sealing with zero lifting. Knowing how each system performs on your natural nail helps you pick beyond a trend photo.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-unas-sistemas',
+        caption: 'Table 4 · Amatista Nails System Comparison',
+        headers: [
+          'System',
+          'Feel & Structure',
+          'Approx. Wear',
+          'Visit Time',
+          'Best For',
+        ],
+        rows: [
+          [
+            'Russian Manicure & Gel',
+            'On your natural length, dry cuticle prep & light builder coat',
+            '2–3 weeks',
+            '75 min',
+            'Minimalist clean finish & tight grow-out near the cuticle',
+          ],
+          [
+            'Soft Gel / Gel-X',
+            'Featherlight full-cover gel extension, flexible & comfy',
+            '3–4 weeks',
+            '105 min',
+            'Short to medium refined lengths without stiff weight',
+          ],
+          [
+            'Sculpted Acrylic',
+            'Ultra-firm architecture resistant to impact',
+            '3–4 weeks (with refill)',
+            '120 min',
+            'Longer lengths, brittle nails, or hands-on schedules',
+          ],
+          [
+            'Builder Gel Refill',
+            'Rebalances apex & refreshes color at grow-out',
+            '2–3 extra weeks',
+            '75 min',
+            'Protecting your natural nail while extending your set',
+          ],
+        ],
+      },
+      {
+        type: 'heading',
+        text: 'Choosing Your Most Flattering Nail Shape',
+      },
+      {
+        type: 'checklist',
+        title: 'Silhouettes that balance elegance & practicality',
+        items: [
+          {
+            label: 'Short or medium almond',
+            text: 'Visually elongates fingers and shrugs off everyday bumps thanks to soft tapered sides.',
+          },
+          {
+            label: 'Short square / squoval',
+            text: 'Timeless, editorial, and ultra-practical in milky whites, soft nudes, or micro-French tips.',
+          },
+          {
+            label: 'Ballerina / coffin',
+            text: 'Chic and statement-making on medium to longer extensions in sculpted acrylic or Soft Gel.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'True luxury nails begin with calm cuticle care and crisp sealing that still looks tailored in week two.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'unas-cuidado-playa-sol-retiro-seguro',
+    house: 'nails',
+    houseLabel: 'Nails',
+    category: 'cuidados',
+    categoryLabel: 'Care & Longevity',
+    title: 'Flawless Nails in Tropical Weather: Beach, Sunscreen & Safe Gel Removal',
+    subtitle: 'Prevent yellowing, premature lifting, and the hidden plate damage caused by peeling gel off at home.',
+    readTime: '5 min read',
+    dateLabel: 'Dec 2026 · Maison Amatista',
+    image: 'assets/house-nails.jpg',
+    imageAlt: 'Close-up of short glossy sculpted nails with nourished cuticles',
+    imagePosition: 'center 52%',
+    recommendation: { kind: 'service', id: 'nails-russian-gel' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Across Punta Cana and Bávaro, bright sun, saltwater, chlorine, and tinted or chemical sunscreens can subtly dull or yellow light shades like milky white and pale blush. Pair that with the single most damaging habit—peeling gel off by hand—and natural nails quickly feel thin and sore.',
+      },
+      {
+        type: 'steps',
+        title: 'Easy upkeep between appointments',
+        items: [
+          {
+            step: '01',
+            title: 'Hydrate cuticles every night',
+            text: 'One drop of cuticle oil before bed keeps surrounding skin supple and prevents dry hangnails.',
+          },
+          {
+            step: '02',
+            title: 'Rinse palms after applying SPF',
+            text: 'Certain sunscreens and self-tanners carry pigments that gradually stain pastel top coats if left sitting for hours.',
+          },
+          {
+            step: '03',
+            title: 'Stay inside your 2–3 week refill window',
+            text: 'Past week three or four, grown-out weight shifts forward and raises leverage risk or breaks.',
+          },
+        ],
+      },
+      {
+        type: 'dosDonts',
+        dosTitle: 'Always do',
+        dos: [
+          {
+            title: 'Wear gloves for household cleaning',
+            text: 'Detergents and degreasers dry out the free edge and dull mirror top coats.',
+          },
+          {
+            title: 'Choose gentle soak-off or pro removal',
+            text: 'Keeps the upper keratin layers of your natural nail intact between sets.',
+          },
+          {
+            title: 'Mention prior gel or acrylic when booking',
+            text: 'So we reserve unhurried soak-off time inside your appointment slot.',
+          },
+        ],
+        dontsTitle: 'Always skip',
+        donts: [
+          {
+            title: 'Peeling or picking off gel and Soft Gel',
+            text: 'Every peeled flake lifts real layers of natural nail plate that take months to grow back.',
+          },
+          {
+            title: 'Using nails as tools',
+            text: 'Popping cans or scraping stickers stresses the tip and invites hairline lifting.',
+          },
+          {
+            title: 'Ignoring a lifted edge trapping moisture',
+            text: 'Keep it clean and dry and schedule a quick repair to protect natural nail health.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'A healthy nail plate underneath is the real secret behind colors that look expensive for weeks.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'pedicura-spa-higiene-esterilizacion',
+    house: 'nails',
+    houseLabel: 'Nails',
+    category: 'rituales',
+    categoryLabel: 'Rituals & Hygiene',
+    title: 'At-Home Spa Pedicures & Salon-Grade Sterilization: What to Expect Every Visit',
+    subtitle: 'How we care for sanitized tools in every mobile nail visit and keep feet soft year-round in coastal weather.',
+    readTime: '4 min read',
+    dateLabel: 'Dec 2026 · Maison Amatista',
+    image: 'assets/house-nails.jpg',
+    imageAlt: 'Immaculate professional manicure and spa pedicure presentation at home',
+    imagePosition: 'center 18%',
+    recommendation: { kind: 'service', id: 'nails-spa-pedi' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'An at-home manicure or spa pedicure delivers unmatched ease, yet peace of mind begins with hygiene. When we open our kit beside you, every metal implement and single-use tool should reflect crisp salon-grade sanitation.',
+      },
+      {
+        type: 'checklist',
+        title: 'Hygiene standards we uphold at every visit',
+        items: [
+          {
+            label: 'Disinfected & sterilized metal implements',
+            text: 'Nippers, pushers, and bits are thoroughly cleaned, sterilized, and sealed fresh before arriving at your home.',
+          },
+          {
+            label: 'Single-use disposable files & buffers',
+            text: 'Cardboard files, buffers, and orangewood sticks are never reused between guests.',
+          },
+          {
+            label: 'Gentle heel & cuticle refinement',
+            text: 'Progressive exfoliation and rich moisture with zero aggressive cutting that triggers rough rebound dryness.',
+          },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Open sandals and beach sand across La Altagracia dry heels rapidly. Between spa pedicures, a nourishing evening cream and drying carefully between toes after swimming keep gel glossy and skin velvet-soft.',
+      },
+      {
+        type: 'quote',
+        text: 'Real luxury also shows in what rarely grabs headlines: calm order, quiet care, and spotless hygiene the moment we open our case.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'cosmetica-guia-cuidado-encaje-cabello',
+    house: 'cosmetics',
+    houseLabel: 'Cosmetics',
+    category: 'guias',
+    categoryLabel: 'Hair Apothecary',
+    title: 'How to Layer Serum, Edge Control & HD Lace Kit Without Buildup or Weight',
+    subtitle: 'The exact order and tiny amounts that give human hair mirror shine and keep HD lace melt spotless all day.',
+    readTime: '5 min read',
+    dateLabel: 'Dec 2026 · Maison Amatista',
+    image: 'assets/cosmetics-serum.jpg',
+    imageAlt: 'Amber dropper bottle of silk hair serum resting on light marble beside golden accents',
+    imagePosition: 'center center',
+    houseFeatured: true,
+    recommendation: { kind: 'cosmetic', id: 'cosmetics-serum' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Even the finest HD Lace wig loses bounce when overloaded with heavy products. Because wig hair receives zero natural scalp oils, it loves featherlight nourishment—applied strictly in minimal layers and the right sequence.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-cosmetica-capilar',
+        caption: 'Table 5 · Hair Apothecary Dosage Guide',
+        headers: [
+          'Essential',
+          'Texture / Finish',
+          'When to Apply',
+          'Ideal Amount',
+        ],
+        rows: [
+          [
+            'Silk & Amethyst Hair Serum',
+            'Dry argan-silk elixir',
+            'Mid-lengths to ends after washing or styling',
+            '1 to 2 drops (never on lace)',
+          ],
+          [
+            'Invisible Hold Edge Control',
+            'Flexible hold, zero white flakes',
+            'Edges & baby hairs only with fine brush',
+            'Whisper-thin layer',
+          ],
+          [
+            'HD Lace Care Ritual Kit',
+            'Melt band + comb + gentle mousse',
+            'During glueless hairline setting',
+            '1–2 pumps mousse, band 10 min',
+          ],
+        ],
+      },
+      {
+        type: 'steps',
+        title: 'Clean layering order',
+        items: [
+          {
+            step: '01',
+            title: 'Set the HD lace melt first',
+            text: 'Smooth a light layer of mousse across the hairline and secure the satin-elastic melt band for about 10 minutes while finishing makeup.',
+          },
+          {
+            step: '02',
+            title: 'Define baby hairs with Edge Control',
+            text: 'Once dry, lift the band and sculpt edges lightly with Invisible Hold Edge Control to avoid dull flaky buildup.',
+          },
+          {
+            step: '03',
+            title: 'Seal ends last',
+            text: 'Warm 1–2 drops of Silk & Amethyst Hair Serum between palms and glide only through mid-lengths and ends for effortless mirror shine.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'On virgin hair and HD lace, less product always translates into lighter movement, cleaner freshness, and extra years of wear.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'cosmetica-ritual-piel-labios-sinergia',
+    house: 'cosmetics',
+    houseLabel: 'Cosmetics',
+    category: 'cuidados',
+    categoryLabel: 'Skin, Spa & Lips',
+    title: 'From Spa to Everyday Ritual: Dry Oil, Botanical Mist & Pearl Gloss in Warm Climates',
+    subtitle: 'Featherlight textures crafted for Caribbean humidity—and how to bundle them with US$0 shipping on your appointment day.',
+    readTime: '4 min read',
+    dateLabel: 'Dec 2026 · Maison Amatista',
+    image: 'assets/cosmetics-gloss.jpg',
+    imageAlt: 'Pearl sheen lip gloss shades in pearl, dusty rose, and golden honey on pale stone',
+    imagePosition: 'center center',
+    recommendation: { kind: 'cosmetic', id: 'cosmetics-body-oil' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Warm tropical air calls for smart textures: hydration that leaves skin luminous immediately without sticky heaviness under the sun. Our body and face essentials bring the quiet calm of our spa rituals directly into your morning and evening routine.',
+      },
+      {
+        type: 'checklist',
+        title: 'Three simple gestures to elevate daily care',
+        items: [
+          {
+            label: 'Hydrating Botanical Mist (before serum or makeup)',
+            text: 'An ultrafine floral spray with gentle niacinamide that cools and refreshes skin after sunshine or dry A/C.',
+          },
+          {
+            label: 'Velvet Spa Body Oil (over lightly damp skin)',
+            text: 'Right after showering, a few drops of dry oil in Lavender & Sandalwood or Golden Vanilla lock in a soft satin sheen.',
+          },
+          {
+            label: 'Pearl Sheen Lip Gloss (Pearl, Dusty Rose, or Golden Honey)',
+            text: 'Cushiony, non-sticky shine designed to pair effortlessly with minimal makeup.',
+          },
+        ],
+      },
+      {
+        type: 'dosDonts',
+        dosTitle: 'Enjoy Maison Amatista synergy',
+        dos: [
+          {
+            title: 'Bundle essentials with your Massage, Lash, or Nail visit',
+            text: 'When you have an appointment in your Bag, Alexa brings your products on visit day with US$0 shipping.',
+          },
+          {
+            title: 'Store bottles away from direct sun',
+            text: 'Keeping oils and gloss in a cool drawer preserves botanical aroma and silky texture.',
+          },
+        ],
+        dontsTitle: 'Quick reminders to avoid',
+        donts: [
+          {
+            title: 'Applying body oil near your eyes before lashes',
+            text: 'Reserve dry oil for arms, collarbone, and legs, keeping the eye contour completely clean.',
+          },
+          {
+            title: 'Using too much oil at once',
+            text: 'Applying to slightly damp skin doubles satin softness using half the product.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'Small daily gestures—a cool mist, a serene scent, a cushiony gloss—turn ordinary routines into quiet rituals.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'maquillaje-clima-tropical-punta-cana-novias-eventos',
+    category: 'cuidados',
+    categoryLabel: 'Tropical Makeup',
+    title: 'Tropical-Climate Makeup: How to Keep Bridal & Event Glam Luminous in Punta Cana Humidity',
+    subtitle: 'Skin prep, what makeup primer actually does, and how to lock everything down with setting spray for weddings and events in Cap Cana, Bávaro, and Casa de Campo.',
+    readTime: '6 min read',
+    dateLabel: 'Dec 2026 · Maison Amatista',
+    image: 'assets/house-makeup.jpg',
+    imageAlt: 'Editorial portrait of luminous humidity-resistant makeup beside rose-gold brushes and glass serum bottle',
+    imagePosition: 'center 22%',
+    house: 'makeup',
+    houseLabel: 'Makeup',
+    featured: false,
+    houseFeatured: true,
+    recommendation: { kind: 'service', id: 'makeup-bridal' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Whether you are walking down the aisle on a Cap Cana beach, hosting a wedding weekend in Uvero Alto, or dressing for dinner in Punta Cana or Casa de Campo, Caribbean humidity and ocean breeze quickly test heavy foundations. Long-lasting tropical bridal or social makeup relies on breathable thin layers rather than caking on extra powder.',
+      },
+      {
+        type: 'heading',
+        text: 'What Does Makeup Primer Do in Humid Weather?',
+      },
+      {
+        type: 'paragraph',
+        text: 'Moisturizer nourishes the skin, while primer creates a thin gripping and smoothing veil between skincare and complexion products. It helps minimize separation around the T-zone, softens texture, and slows heat-triggered oxidation. In tropical weather we pair a gentle oil-control primer strictly on the nose and forehead with a lightweight hydrating primer on the cheeks.',
+      },
+      {
+        type: 'heading',
+        text: 'How Setting Spray Locks Makeup Without Heaviness',
+      },
+      {
+        type: 'paragraph',
+        text: 'Unlike a simple refreshing facial mist, setting spray uses featherlight polymers that knit cream and powder layers into one flexible, sweat-resistant film. For destination weddings we mist two ultra-fine layers: one right after cream products and a final seal after translucent powder.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-makeup-tropical-en',
+        caption: 'Table · Tropical humidity-proof layering protocol',
+        headers: ['Step', 'Use in Humid Weather', 'Avoid', 'Key Benefit'],
+        rows: [
+          ['1. Skin prep', 'Gentle cleanse, toner & lightweight gel moisturizer', 'Heavy occlusive oils right before foundation', 'Stops foundation from slipping'],
+          ['2. Primer', 'Gripping primer in T-zone, light veil on cheeks', 'Thick silicone layers across entire face', 'Controls shine without stiffness'],
+          ['3. Base & powder', 'Thin long-wear layers & finely milled translucent powder', 'Heavy silica powders under flash', 'Zero flashback in photos'],
+          ['4. Setting spray', 'Two fine mists from 25 cm (10 in)', 'Drenching skin in heavy droplets', 'Fresh, seamless wear all night'],
+        ],
+      },
+      {
+        type: 'checklist',
+        title: '48-Hour Wedding & Event Prep Checklist',
+        items: [
+          {
+            label: 'Gentle exfoliation 48h prior (not day-of)',
+            text: 'Smooth texture two days ahead so skin stays calm and evenly hydrated on event morning.',
+          },
+          {
+            label: 'Flash-friendly SPF notice',
+            text: 'For daytime beach ceremonies, let us know if you plan to wear SPF so we prevent white cast in photography.',
+          },
+          {
+            label: 'Coordinate hair + makeup together',
+            text: 'Bundle HD Lace wig prep, soft waves, or silk lashes with your bridal or guest makeup visit directly in your villa.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'In the tropics, the longest-lasting makeup is always the one that respects your skin: thin layers, smart primer, and balanced setting.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'maquillaje-social-quinceanera-automaquillaje-guia',
+    category: 'guias',
+    categoryLabel: 'Service Guides',
+    title: 'Social Glam, Bridal, Quinceañera, or Self-Makeup Lesson: Choosing Your Ideal Session',
+    subtitle: 'Compare duration, finishes, and published USD pricing for destination weddings, photoshoots, graduations, and 1-on-1 at-home lessons in Punta Cana.',
+    readTime: '5 min read',
+    dateLabel: 'Dec 2026 · Maison Amatista',
+    image: 'assets/house-makeup.jpg',
+    imageAlt: 'Editorial makeup brushes, serum dropper, and natural window light on an ivory marble vanity',
+    imagePosition: 'center 25%',
+    house: 'makeup',
+    houseLabel: 'Makeup',
+    featured: false,
+    houseFeatured: false,
+    recommendation: { kind: 'service', id: 'makeup-social' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Different occasions call for different lighting strategies and session times. Beach photography or a quinceañera shoot requires flash-tested dimension, whereas a rehearsal dinner, graduation, or destination wedding benefits from tailored longevity and prep.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-makeup-services-en',
+        caption: 'Table · Amatista Makeup published menu (Uvero Alto base)',
+        headers: ['Service', 'Duration', 'Best For', 'Ref. Rate'],
+        rows: [
+          ['Social & Event Glam', '75 min', 'Dinners, galas, graduations, evenings out', 'US$75'],
+          ['Bridal Makeup (Trial Included)', '120 min', 'Destination weddings in Punta Cana, Cap Cana & Casa de Campo', 'US$185'],
+          ['Bridal Party & Guests', '75 min', 'Bridesmaids, mothers of the bride & villa groups', 'US$85'],
+          ['Editorial / Quinceañera / Shoot', '90 min', 'Beach shoots, maternity, quinceañeras & brand work', 'US$95'],
+          ['Private Self-Makeup Lesson', '120 min', 'Hands-on 1-on-1 coaching with your own makeup bag', 'US$110'],
+        ],
+      },
+      {
+        type: 'steps',
+        title: 'How to Get the Best Result from an In-Villa Makeup Visit',
+        items: [
+          {
+            step: '01',
+            title: 'Set a chair near natural window light',
+            text: 'Daylight ensures seamless undertone matching across face, neck, and shoulders.',
+          },
+          {
+            step: '02',
+            title: 'Arrive with a clean, lightly hydrated face',
+            text: 'Skip heavy facial oils or tinted moisturizers before Alexa arrives for optimal grip.',
+          },
+          {
+            step: '03',
+            title: 'Share your dress palette and finish preference',
+            text: 'Note whether you prefer soft matte satin or luminous tropical glow inside your booking form.',
+          },
+        ],
+      },
+      {
+        type: 'dosDonts',
+        dosTitle: 'We Recommend',
+        dos: [
+          {
+            title: 'Book early for wedding weekends & groups',
+            text: 'That secures uninterrupted travel and prep blocks to your villa or resort residence.',
+          },
+          {
+            title: 'Bring your own everyday kit to a private lesson',
+            text: 'We show you how to use what you already own and only suggest essential upgrades.',
+          },
+        ],
+        dontsTitle: 'Skip on Event Day',
+        donts: [
+          {
+            title: 'Facial waxing or aggressive extractions day-of',
+            text: 'These can leave redness or disrupt smooth foundation adhesion.',
+          },
+          {
+            title: 'Introducing new acids or retinols 24h before',
+            text: 'Keep skincare calm and hydrating during the week leading up to your event.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'Great makeup never hides who you are—it highlights the calm confidence you carry into a memorable evening.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'precios-masajes-punta-cana-resort-vs-domicilio',
+    category: 'guias',
+    categoryLabel: 'Pricing & Zones',
+    title: 'Punta Cana Massage Prices: Resort Spa vs. Private At-Home Service',
+    subtitle: 'Transparent USD & DOP rate breakdown including Uvero Alto base travel fees and evening/night massage hours compared with typical resort menus.',
+    readTime: '6 min read',
+    dateLabel: 'Dec 2026 · Maison Amatista',
+    image: 'assets/house-massage.jpg',
+    imageAlt: 'Calm private in-villa massage table draped in crisp linen with warmed botanical oils',
+    imagePosition: 'center center',
+    house: 'massage',
+    houseLabel: 'Massage',
+    featured: false,
+    houseFeatured: false,
+    recommendation: { kind: 'service', id: 'massage-relax' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Travelers researching Punta Cana massage prices quickly spot a wide gap between all-inclusive resort spas and private mobile massage in their villa or Airbnb. Resort spa menus commonly layer facility overhead, taxes, and automatic service charges on top of the headline price.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Maison Amatista publishes every rate upfront in both USD and DOP (ref. US$1 = RD$61.50). Alexa brings a portable spa table, fresh linens, and warmed botanical oils right to your door—just your selected ritual plus the clear travel fee from Uvero Alto.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-massage-prices-en',
+        caption: 'Table · Published private massage rates (USD)',
+        headers: ['Ritual', 'Duration', 'Base Rate', '30% Deposit'],
+        rows: [
+          ['Amethyst Relaxing Massage', '60 / 90 min', 'US$85 / US$120', 'US$26 / US$36'],
+          ['Deep Tissue Release', '60 / 90 min', 'US$95 / US$135', 'US$29 / US$41'],
+          ['Hot Stone Ritual', '75 min', 'US$110', 'US$33'],
+          ['Lymphatic Wellness Drainage', '60 / 90 min', 'US$100 / US$140', 'US$30 / US$42'],
+          ['Couples Sanctuary Ritual', '60 / 90 min', 'US$160 / US$225', 'US$48 / US$68'],
+        ],
+      },
+      {
+        type: 'checklist',
+        title: 'Clear Zone Travel Fees from Our Uvero Alto Base',
+        items: [
+          { label: 'Uvero Alto / Macao', text: 'US$0 (included in the base service price).' },
+          { label: 'Bávaro / Friusa', text: '+US$8 per visit (including Los Corales & El Cortecito).' },
+          { label: 'Verón / Vista Cana & Higüey', text: '+US$14 Verón / Vista Cana · +US$18 Higüey.' },
+          { label: 'Punta Cana / Cap Cana', text: '+US$22 per visit (Ciudad Las Canas & Punta Cana Village).' },
+          { label: 'La Romana / Bayahíbe / Casa de Campo', text: '+US$35 per private scheduled visit.' },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Nighttime massage hours: appointments beginning at 7:00 PM or later (Mon–Fri 6:00 PM – 11:30 PM · Sat–Sun 9:00 AM – 11:30 PM) automatically calculate a +20% night surcharge before you confirm your 30% hold. Zero hidden add-ons at the door.',
+      },
+      {
+        type: 'quote',
+        text: 'Relaxation begins before the first minute on the table—when pricing, arrival time, and privacy are crystal clear.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'spa-privado-villas-casa-de-campo-la-romana-bayahibe',
+    category: 'cuidados',
+    categoryLabel: 'Villas & Destinations',
+    title: 'Private In-Villa Massage & Beauty in Casa de Campo, La Romana & Bayahíbe',
+    subtitle: 'Bundle massage, nails, lashes, and makeup inside your private villa without leaving the estate or paying separate transfers.',
+    readTime: '5 min read',
+    dateLabel: 'Dec 2026 · Maison Amatista',
+    image: 'assets/massage-stones.jpg',
+    imageAlt: 'Heated basalt stones and botanical massage oil prepared for a private villa spa session',
+    imagePosition: 'center center',
+    house: 'massage',
+    houseLabel: 'Massage',
+    featured: false,
+    houseFeatured: false,
+    recommendation: { kind: 'service', id: 'massage-couples' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'If you are staying at a private villa in Casa de Campo, a residence in La Romana, or along the beach in Bayahíbe, driving out to a salon can take half an afternoon. Maison Amatista brings mobile wellness and beauty straight to your villa by advance appointment.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-la-romana-villa-en',
+        caption: 'Table · Logistics overview for La Romana, Casa de Campo & Bayahíbe',
+        headers: ['Detail', 'How It Works', 'Benefit'],
+        rows: [
+          ['Zone travel fee', '+US$35 from Uvero Alto', 'Transparent flat transfer per scheduled visit'],
+          ['Calendar buffer', '75 min travel blocked each way', 'Punctual arrival without rushed back-to-backs'],
+          ['Available services', 'Massage, lashes, nails, makeup & wig delivery', 'One trusted specialist across 6 disciplines'],
+          ['International guests', 'DR transfer or WhatsApp / IG DM concierge', 'Bilingual ES/EN booking coordination'],
+        ],
+      },
+      {
+        type: 'steps',
+        title: 'Three Steps to Arrange an In-Villa Spa Afternoon',
+        items: [
+          {
+            step: '01',
+            title: 'Pre-register visitor gate access',
+            text: 'For Casa de Campo or gated estates, simply leave Alexa’s visitor details with security ahead of your appointment time.',
+          },
+          {
+            step: '02',
+            title: 'Pick a shaded terrace or cool room',
+            text: 'Massage uses open space for a portable table; nails and makeup pair best with a small table and daylight.',
+          },
+          {
+            step: '03',
+            title: 'Add cosmetics with US$0 delivery',
+            text: 'Serum, body oil, or pearl lip gloss added to your Bag arrive with Alexa on session day at zero shipping cost.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'When your villa becomes your private spa, vacation finally moves at the pace it was meant to.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'masaje-pareja-nocturno-airbnb-villa-punta-cana',
+    category: 'cuidados',
+    categoryLabel: 'Couples Rituals',
+    title: 'Couples & Nighttime Massage in Your Punta Cana Airbnb or Bávaro Villa',
+    subtitle: 'Enjoy a quiet restorative ritual after beach days or excursions, with real evening & night availability from 7:00 PM to 11:30 PM.',
+    readTime: '5 min read',
+    dateLabel: 'Dec 2026 · Maison Amatista',
+    image: 'assets/massage-stones.jpg',
+    imageAlt: 'Warm basalt stones and folded spa linens arranged for an evening couples massage ritual',
+    imagePosition: 'center center',
+    house: 'massage',
+    houseLabel: 'Massage',
+    featured: false,
+    houseFeatured: false,
+    recommendation: { kind: 'service', id: 'massage-couples' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'After a full day on a catamaran, golf course, or beach in Bávaro, Los Corales, Cocotal, or Punta Cana, dressing up and sitting in traffic for a spa slot is the last thing you want. Our Couples Sanctuary Ritual comes directly to your Airbnb, condo, or villa—including evening and night hours.',
+      },
+      {
+        type: 'checklist',
+        title: 'How the At-Home Couples Ritual Works',
+        items: [
+          {
+            label: 'Transparent duration & rate',
+            text: '60 min for US$160 or 90 min for US$225 (plus transparent zone travel fee from Uvero Alto). Structured as a curated sequential duo experience in full privacy.',
+          },
+          {
+            label: 'Evening & late-night slots',
+            text: 'Mon–Fri 6:00 PM – 11:30 PM and Sat–Sun 9:00 AM – 11:30 PM. Slots starting at 7:00 PM+ automatically apply the +20% night rate.',
+          },
+          {
+            label: 'Complete setup brought to you',
+            text: 'We carry a professional spa table, crisp linen, and warmed lavender-sandalwood botanical oils. Just take a warm shower beforehand and dim the lights.',
+          },
+        ],
+      },
+      {
+        type: 'dosDonts',
+        dosTitle: 'Best Practices',
+        dos: [
+          {
+            title: 'Reserve 24–48h ahead for weekends',
+            text: 'Friday and Saturday night slots fill earliest during peak Punta Cana travel weeks.',
+          },
+          {
+            title: 'Share pressure preferences in advance',
+            text: 'Note whether each guest prefers soft, medium, or firm deep-tissue pressure in the booking notes.',
+          },
+        ],
+        dontsTitle: 'Avoid Right Before Your Session',
+        donts: [
+          {
+            title: 'Heavy meals or alcohol right beforehand',
+            text: 'Give yourself about 60 minutes after dinner and drink plenty of water.',
+          },
+          {
+            title: 'Active sunburn with hot stones',
+            text: 'Let us know if skin is sun-sensitive so we adjust oil glides and skip heat.',
+          },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'Ending a sunny Punta Cana day in total quiet inside your own villa is one of the simplest luxuries of any trip.',
+        author: 'Alexa · Maison Amatista',
+      },
+    ],
+  },
+  {
+    id: 'guia-spa-privado-uvero-alto-cap-cana',
+    category: 'guias',
+    categoryLabel: 'Local Guide',
+    title: 'Uvero Alto, Macao & Cap Cana Private Spa Guide: Travel Fees, Access & Mobile Care',
+    subtitle: 'US$0 travel fee from our Uvero Alto / Macao base and discreet in-villa visits across Cap Cana, Ciudad Las Canas, and Puntacana Resort & Club.',
+    readTime: '5 min read',
+    dateLabel: 'Dec 2026 · Maison Amatista',
+    image: 'assets/house-massage.jpg',
+    imageAlt: 'Sunlit private villa massage setup with clean white linens in eastern Dominican Republic',
+    imagePosition: 'center center',
+    house: 'massage',
+    houseLabel: 'Massage',
+    featured: false,
+    houseFeatured: false,
+    recommendation: { kind: 'service', id: 'massage-deep' },
+    blocks: [
+      {
+        type: 'paragraph',
+        text: 'Uvero Alto and Cap Cana anchor the quietest coastal corridors in La Altagracia. While resorts along Uvero Alto and Playa Macao—near Breathless, Dreams Onyx, Excellence, and Nickelodeon—carry high spa markups, our operating base sits right in Uvero Alto, giving local residents and villa guests US$0 travel.',
+      },
+      {
+        type: 'paragraph',
+        text: 'To the south, Cap Cana, Ciudad Las Canas, and Puntacana Resort & Club offer serene private villas where travelers prefer discreet, punctual, bilingual care without leaving the community.',
+      },
+      {
+        type: 'table',
+        id: 'tbl-uvero-capcana-en',
+        caption: 'Table · Uvero Alto vs. Cap Cana mobile service overview',
+        headers: ['Zone', 'Travel from Base', 'Buffer Blocked', 'Key Advantage'],
+        rows: [
+          ['Uvero Alto / Macao', 'US$0 (included)', '15 min each way', 'Our home base: maximum slot flexibility'],
+          ['Bávaro / Friusa', '+US$8', '25 min each way', 'Fast access to Los Corales, El Cortecito & condos'],
+          ['Verón / Vista Cana', '+US$14', '35 min each way', 'Direct coverage for villas and residential communities'],
+          ['Cap Cana / Punta Cana', '+US$22', '45 min each way', 'Discreet in-villa care including Puntacana Resort'],
+        ],
+      },
+      {
+        type: 'checklist',
+        title: 'What You Can Coordinate in One Visit',
+        items: [
+          { label: 'Therapeutic wellness', text: 'Deep tissue, relaxing amethyst massage, hot stone ritual, or lymphatic drainage (60–90 min).' },
+          { label: 'Full event & wedding prep', text: 'Silk lash extensions, Russian manicure or Soft Gel, social glam, or bridal makeup.' },
+          { label: 'Resort visitor note', text: 'Staying inside a hotel? Please confirm first whether your resort permits outside visitor entry. Private villas and Airbnbs simply share gate access and exact location.' },
+        ],
+      },
+      {
+        type: 'quote',
+        text: 'Operating from Uvero Alto keeps northern Punta Cana US$0 travel while delivering scheduled punctuality all the way to Cap Cana and La Romana.',
         author: 'Alexa · Maison Amatista',
       },
     ],

@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /scripts/
+Disallow: /CHECKLIST.md
 
 # Search & AI Answer Engine Crawlers (GEO)
 User-agent: OAI-SearchBot

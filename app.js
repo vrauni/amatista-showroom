@@ -343,7 +343,13 @@ function getLocalizedBagItemDisplay(item) {
       image:
         item.image ||
         svc?.image ||
-        (item.house === 'nails' ? 'assets/house-nails.jpg' : item.house === 'lashes' ? 'assets/house-lashes.jpg' : 'assets/house-massage.jpg'),
+        (item.house === 'nails'
+          ? 'assets/house-nails.jpg'
+          : item.house === 'lashes'
+            ? 'assets/house-lashes.jpg'
+            : item.house === 'makeup'
+              ? 'assets/house-makeup.jpg'
+              : 'assets/house-massage.jpg'),
     };
   }
 
@@ -1708,6 +1714,8 @@ const state = {
   selectedDurations: {},
   selectedSwatches: {},
   journalCategory: 'all',
+  journalHouse: 'all',
+  articleReaderScope: 'all',
   activeArticleId: null,
   activeAppointmentRecord: null,
   activeReceiptRecord: null,
@@ -4100,8 +4108,10 @@ function renderOrdersHistory() {
 }
 
 /* ==========================================================================
-   Capítulo IV — El Diario de Alexa (Editorial Blog & Lector de Lujo)
+   Capítulo IV — El Diario de Alexa (Blog Oficial Multi-Área & Lector Editorial)
    ========================================================================== */
+const JOURNAL_HOUSES = ['massage', 'lashes', 'nails', 'makeup', 'hair', 'cosmetics'];
+
 function getJournalArticles() {
   if (state.lang === 'en' && typeof JOURNAL_ARTICLES_EN !== 'undefined' && Array.isArray(JOURNAL_ARTICLES_EN)) {
     return JOURNAL_ARTICLES_EN;
@@ -4109,14 +4119,63 @@ function getJournalArticles() {
   return typeof JOURNAL_ARTICLES !== 'undefined' && Array.isArray(JOURNAL_ARTICLES) ? JOURNAL_ARTICLES : [];
 }
 
+function getJournalHouseLabel(houseId) {
+  const keyMap = {
+    massage: 'journal.houseMassage',
+    lashes: 'journal.houseLashes',
+    nails: 'journal.houseNails',
+    makeup: 'journal.houseMakeup',
+    hair: 'journal.houseHair',
+    cosmetics: 'journal.houseCosmetics',
+  };
+  return keyMap[houseId] ? t(keyMap[houseId]) : '';
+}
+
+function getJournalArticlesForHouse(houseId = 'all') {
+  const articles = getJournalArticles();
+  if (!houseId || houseId === 'all') return articles;
+  return articles.filter((a) => (a.house || 'hair') === houseId);
+}
+
+function renderJournalCardHtml(art, { scope = 'all', showHouseBadge = true } = {}) {
+  const houseId = art.house || 'hair';
+  const houseLabel = art.houseLabel || getJournalHouseLabel(houseId);
+  const badgeHtml = showHouseBadge
+    ? `<span class="journal-house-pill" data-house-badge="${escapeHtml(houseId)}">${escapeHtml(houseLabel)}</span>`
+    : '';
+  const metaParts = [badgeHtml, `<span>${escapeHtml(art.categoryLabel)}</span>`, `<span aria-hidden="true">·</span>`, `<span>${escapeHtml(art.readTime)}</span>`].filter(Boolean);
+
+  return `
+      <article class="journal-card" data-article-house="${escapeHtml(houseId)}">
+        <div class="journal-card__media" data-open-article="${escapeHtml(art.id)}" data-article-scope="${escapeHtml(scope)}" role="button" tabindex="0" aria-label="${escapeHtml(t('journal.readAriaPrefix', { title: art.title }))}">
+          <img src="${escapeHtml(art.image)}" alt="${escapeHtml(art.imageAlt)}" loading="lazy" decoding="async" width="1080" height="806" style="object-position:${escapeHtml(art.imagePosition || 'center center')}">
+        </div>
+        <div class="journal-card__body">
+          <div class="journal-card__meta">${metaParts.join(' ')}</div>
+          <h3 class="journal-card__title">${escapeHtml(art.title)}</h3>
+          <p class="journal-card__excerpt">${escapeHtml(art.subtitle)}</p>
+          <div class="journal-card__footer">
+            <span class="journal-card__by">${escapeHtml(t('journal.byAlexa'))} · ${escapeHtml((art.dateLabel || '').split(' · ')[0])}</span>
+            <button type="button" class="editorial-action" data-open-article="${escapeHtml(art.id)}" data-article-scope="${escapeHtml(scope)}" aria-label="${escapeHtml(t('journal.readAriaPrefix', { title: art.title }))}">
+              <span>${escapeHtml(t('journal.readGuide'))}</span>
+              <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+}
+
 function updateJournalCounts() {
   const articles = getJournalArticles();
   const counts = {
     all: articles.length,
-    guias: articles.filter((a) => a.category === 'guias').length,
-    encaje: articles.filter((a) => a.category === 'encaje').length,
-    personalizacion: articles.filter((a) => a.category === 'personalizacion').length,
-    cuidados: articles.filter((a) => a.category === 'cuidados').length,
+    massage: articles.filter((a) => a.house === 'massage').length,
+    lashes: articles.filter((a) => a.house === 'lashes').length,
+    nails: articles.filter((a) => a.house === 'nails').length,
+    makeup: articles.filter((a) => a.house === 'makeup').length,
+    hair: articles.filter((a) => (a.house || 'hair') === 'hair').length,
+    cosmetics: articles.filter((a) => a.house === 'cosmetics').length,
   };
   Object.entries(counts).forEach(([key, count]) => {
     const el = document.querySelector(`[data-jcount-for="${key}"]`);
@@ -4125,8 +4184,8 @@ function updateJournalCounts() {
 }
 
 function syncJournalFilterButtons() {
-  document.querySelectorAll('#journal-tabs .silk-tab').forEach((btn) => {
-    btn.setAttribute('aria-pressed', String(btn.dataset.journalCat === state.journalCategory));
+  document.querySelectorAll('#journal-tabs [data-journal-house]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.journalHouse === state.journalHouse));
   });
 }
 
@@ -4135,28 +4194,35 @@ function renderJournal() {
   const gridEl = document.getElementById('journal-grid');
   if (!featuredEl || !gridEl) return;
 
-  const articles = getJournalArticles();
-  if (articles.length === 0) {
+  const activeHouse = JOURNAL_HOUSES.includes(state.journalHouse) ? state.journalHouse : 'all';
+  const filtered = getJournalArticlesForHouse(activeHouse);
+  if (filtered.length === 0) {
     featuredEl.innerHTML = '';
     gridEl.innerHTML = '';
+    gridEl.dataset.count = '0';
     return;
   }
 
-  let gridArticles = articles;
+  let gridArticles = filtered;
+  const showHouseBadge = activeHouse === 'all';
 
-  gridEl.dataset.count = String(gridArticles.length);
+  if (filtered.length >= 3) {
+    const cover =
+      activeHouse === 'all'
+        ? filtered.find((a) => a.featured) || filtered[0]
+        : filtered.find((a) => a.houseFeatured) || filtered[0];
+    gridArticles = filtered.filter((a) => a.id !== cover.id);
+    const coverHouseId = cover.house || 'hair';
+    const coverHouseLabel = cover.houseLabel || getJournalHouseLabel(coverHouseId);
 
-  if (state.journalCategory === 'all') {
-    const cover = articles.find((a) => a.featured) || articles[0];
-    gridArticles = articles.filter((a) => a.id !== cover.id);
-    gridEl.dataset.count = String(gridArticles.length);
     featuredEl.innerHTML = `
-      <article class="journal-feature">
-        <div class="journal-feature__media" data-open-article="${escapeHtml(cover.id)}" role="button" tabindex="0" aria-label="${escapeHtml(t('journal.readAriaPrefix', { title: cover.title }))}">
+      <article class="journal-feature" data-article-house="${escapeHtml(coverHouseId)}">
+        <div class="journal-feature__media" data-open-article="${escapeHtml(cover.id)}" data-article-scope="${escapeHtml(activeHouse)}" role="button" tabindex="0" aria-label="${escapeHtml(t('journal.readAriaPrefix', { title: cover.title }))}">
           <img src="${escapeHtml(cover.image)}" alt="${escapeHtml(cover.imageAlt)}" loading="lazy" decoding="async" width="1080" height="806" style="object-position:${escapeHtml(cover.imagePosition || 'center center')}">
         </div>
         <div class="journal-feature__body">
           <div class="journal-feature__meta">
+            <span class="journal-house-pill" data-house-badge="${escapeHtml(coverHouseId)}">${escapeHtml(coverHouseLabel)}</span>
             <span>${escapeHtml(t('journal.coverTag'))}</span>
             <span aria-hidden="true">·</span>
             <span>${escapeHtml(cover.categoryLabel)}</span>
@@ -4170,7 +4236,7 @@ function renderJournal() {
             <span style="font-size:0.78rem; color:var(--ink-muted);">${escapeHtml(cover.dateLabel)}</span>
           </div>
           <div>
-            <button type="button" class="royal-plaque royal-plaque--gold" data-open-article="${escapeHtml(cover.id)}">
+            <button type="button" class="royal-plaque royal-plaque--gold" data-open-article="${escapeHtml(cover.id)}" data-article-scope="${escapeHtml(activeHouse)}">
               <span>${escapeHtml(t('journal.readFull'))}</span>
               <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
             </button>
@@ -4180,33 +4246,49 @@ function renderJournal() {
     `;
   } else {
     featuredEl.innerHTML = '';
-    gridArticles = articles.filter((a) => a.category === state.journalCategory);
-    gridEl.dataset.count = String(gridArticles.length);
   }
 
+  gridEl.dataset.count = String(gridArticles.length);
   gridEl.innerHTML = gridArticles
-    .map(
-      (art) => `
-      <article class="journal-card">
-        <div class="journal-card__media" data-open-article="${escapeHtml(art.id)}" role="button" tabindex="0" aria-label="${escapeHtml(t('journal.readAriaPrefix', { title: art.title }))}">
-          <img src="${escapeHtml(art.image)}" alt="${escapeHtml(art.imageAlt)}" loading="lazy" decoding="async" width="1080" height="806" style="object-position:${escapeHtml(art.imagePosition || 'center center')}">
-        </div>
-        <div class="journal-card__body">
-          <div class="journal-card__meta">${escapeHtml(art.categoryLabel)} · ${escapeHtml(art.readTime)}</div>
-          <h3 class="journal-card__title">${escapeHtml(art.title)}</h3>
-          <p class="journal-card__excerpt">${escapeHtml(art.subtitle)}</p>
-          <div class="journal-card__footer">
-            <span class="journal-card__by">${escapeHtml(t('journal.byAlexa'))} · ${escapeHtml((art.dateLabel || '').split(' · ')[0])}</span>
-            <button type="button" class="editorial-action" data-open-article="${escapeHtml(art.id)}">
-              <span>${escapeHtml(t('journal.readGuide'))}</span>
-              <span class="editorial-action__diamond" aria-hidden="true">◇</span>
-            </button>
-          </div>
-        </div>
-      </article>
-    `
-    )
+    .map((art) => renderJournalCardHtml(art, { scope: activeHouse, showHouseBadge }))
     .join('');
+}
+
+function renderHouseJournalSection(houseId) {
+  const gridEl = document.getElementById(`house-journal-grid-${houseId}`);
+  const footerEl = document.getElementById(`house-journal-footer-${houseId}`);
+  if (!gridEl) return;
+
+  const totalAll = getJournalArticles().length;
+  const houseArticles = getJournalArticlesForHouse(houseId);
+  const preview = houseArticles.slice(0, 3);
+
+  gridEl.dataset.count = String(preview.length);
+  gridEl.innerHTML = preview
+    .map((art) => renderJournalCardHtml(art, { scope: houseId, showHouseBadge: false }))
+    .join('');
+
+  if (footerEl) {
+    const houseLabel = getJournalHouseLabel(houseId);
+    const hasMore = houseArticles.length > preview.length;
+    const moreBtnHtml = hasMore
+      ? `<button type="button" class="royal-plaque royal-plaque--sm" data-open-journal-house="${escapeHtml(houseId)}">
+          <span>${escapeHtml(t('journal.exploreHouseCta', { count: houseArticles.length, house: houseLabel }))}</span>
+          <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
+        </button>`
+      : '';
+    footerEl.innerHTML = `
+      ${moreBtnHtml}
+      <button type="button" class="editorial-action" data-open-journal-house="all">
+        <span>${escapeHtml(t('journal.exploreAllCta', { count: totalAll }))}</span>
+        <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+      </button>
+    `;
+  }
+}
+
+function renderAllHouseJournals() {
+  JOURNAL_HOUSES.forEach((houseId) => renderHouseJournalSection(houseId));
 }
 
 function renderArticleBlocks(blocks = []) {
@@ -4356,6 +4438,89 @@ function updateReaderProgress() {
   fill.style.width = `${pct.toFixed(1)}%`;
 }
 
+function renderArticleRecommendationBridge(art) {
+  const rec = art?.recommendation || (art?.recommendedProductId ? { kind: 'hair', id: art.recommendedProductId } : null);
+  if (!rec || !rec.id) return '';
+
+  if (rec.kind === 'service') {
+    const svc = window.MaisonCatalog?.getServiceById?.(rec.id);
+    if (!svc) return '';
+    const svcName = window.MaisonCatalog.getLocalized(svc.name, state.lang);
+    const svcTag = window.MaisonCatalog.getLocalized(svc.tag, state.lang);
+    const firstOpt = Array.isArray(svc.durationOptions) && svc.durationOptions[0]
+      ? svc.durationOptions[0]
+      : { min: svc.durationMin || 60, priceUsd: svc.priceUsd || 0 };
+    const price = Number(firstOpt.priceUsd) || Number(svc.priceUsd) || 0;
+    const duration = Number(firstOpt.min) || Number(svc.durationMin) || 60;
+    return `
+      <aside class="reader-bridge" data-article-house="${escapeHtml(svc.house || art.house || 'massage')}" aria-label="${escapeHtml(t('journal.recommendedServiceTag'))}">
+        <div class="reader-bridge__info">
+          <img class="reader-bridge__img" src="${escapeHtml(svc.image)}" alt="${escapeHtml(svcName)}" loading="lazy" width="72" height="96">
+          <div>
+            <span class="lookbook-plate__cat" style="margin-bottom:0.2rem;">${escapeHtml(t('journal.recommendedServiceTag'))}</span>
+            <h3 style="font-size:1.25rem; margin:0 0 0.25rem; color:var(--amethyst-imperial);">${escapeHtml(svcName)}</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--ink-secondary);">
+              ${escapeHtml(svcTag)} · ${duration} ${escapeHtml(t('bag.durationUnit'))} · ${escapeHtml(t('journal.fromLabel'))} <strong>${escapeHtml(formatPrice(price))}</strong> (${escapeHtml(t('journal.depositLabel'))} ${escapeHtml(formatPrice(calcDeposit(price)))})
+            </p>
+          </div>
+        </div>
+        <button type="button" class="royal-plaque royal-plaque--sm" data-reader-service="${escapeHtml(svc.id)}">
+          <span>${escapeHtml(t('journal.bookServiceCta'))}</span>
+          <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
+        </button>
+      </aside>
+    `;
+  }
+
+  if (rec.kind === 'cosmetic') {
+    const prod = window.MaisonCatalog?.getCosmeticById?.(rec.id);
+    if (!prod) return '';
+    const prodName = window.MaisonCatalog.getLocalized(prod.name, state.lang);
+    const prodTag = window.MaisonCatalog.getLocalized(prod.tag, state.lang);
+    return `
+      <aside class="reader-bridge" data-article-house="cosmetics" aria-label="${escapeHtml(t('journal.recommendedCosmeticTag'))}">
+        <div class="reader-bridge__info">
+          <img class="reader-bridge__img" src="${escapeHtml(prod.image)}" alt="${escapeHtml(prodName)}" loading="lazy" width="72" height="96">
+          <div>
+            <span class="lookbook-plate__cat" style="margin-bottom:0.2rem;">${escapeHtml(t('journal.recommendedCosmeticTag'))}</span>
+            <h3 style="font-size:1.25rem; margin:0 0 0.25rem; color:var(--amethyst-imperial);">${escapeHtml(prodName)}</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--ink-secondary);">
+              ${escapeHtml(prodTag)} · ${escapeHtml(t('journal.cosmeticFullLabel'))} · <strong>${escapeHtml(formatPrice(prod.priceUsd))}</strong>
+            </p>
+          </div>
+        </div>
+        <button type="button" class="royal-plaque royal-plaque--sm" data-reader-cosmetic="${escapeHtml(prod.id)}">
+          <span>${escapeHtml(t('journal.addCosmeticCta'))}</span>
+          <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
+        </button>
+      </aside>
+    `;
+  }
+
+  const recBase = PRODUCTS.find((p) => p.id === rec.id);
+  const recProduct = getLocalizedProduct(recBase);
+  if (!recProduct) return '';
+  const recMinPrice = getProductMinPrice(recProduct);
+  return `
+    <aside class="reader-bridge" data-article-house="hair" aria-label="${escapeHtml(t('aria.recommendedPiece'))}">
+      <div class="reader-bridge__info">
+        <img class="reader-bridge__img" src="${escapeHtml(recProduct.image)}" alt="${escapeHtml(recProduct.alt)}" loading="lazy" width="72" height="96">
+        <div>
+          <span class="lookbook-plate__cat" style="margin-bottom:0.2rem;">${escapeHtml(t('journal.recommendedTag'))}</span>
+          <h3 style="font-size:1.25rem; margin:0 0 0.25rem; color:var(--amethyst-imperial);">${escapeHtml(recProduct.name)}</h3>
+          <p style="margin:0; font-size:0.86rem; color:var(--ink-secondary);">
+            ${escapeHtml(recProduct.laceSpec)} · ${escapeHtml(t('journal.fromLabel'))} <strong>${escapeHtml(formatPrice(recMinPrice))}</strong> (${escapeHtml(t('journal.depositLabel'))} ${escapeHtml(formatPrice(calcDeposit(recMinPrice)))})
+          </p>
+        </div>
+      </div>
+      <button type="button" class="royal-plaque royal-plaque--sm" data-reader-product="${escapeHtml(recProduct.id)}">
+        <span>${escapeHtml(t('journal.tryInShowroom'))}</span>
+        <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
+      </button>
+    </aside>
+  `;
+}
+
 function openArticle(articleId, options = false) {
   const opts = typeof options === 'boolean' ? { preserveScroll: options, focusTitle: false } : options || {};
   const articles = getJournalArticles();
@@ -4364,10 +4529,15 @@ function openArticle(articleId, options = false) {
 
   state.activeArticleId = articleId;
   const art = articles[idx];
-  const nextArt = articles[(idx + 1) % articles.length];
-  const recBase = art.recommendedProductId ? PRODUCTS.find((p) => p.id === art.recommendedProductId) : null;
-  const recProduct = getLocalizedProduct(recBase);
-  const recMinPrice = recProduct ? getProductMinPrice(recProduct) : 0;
+  const scope = opts.scope || state.articleReaderScope || 'all';
+  state.articleReaderScope = scope;
+
+  const scopedArticles = getJournalArticlesForHouse(scope);
+  const navPool = scopedArticles.length > 0 ? scopedArticles : articles;
+  const scopedIdx = Math.max(0, navPool.findIndex((a) => a.id === articleId));
+  const nextArt = navPool[(scopedIdx + 1) % navPool.length];
+  const artHouseId = art.house || 'hair';
+  const artHouseLabel = art.houseLabel || getJournalHouseLabel(artHouseId);
 
   const catEl = document.getElementById('reader-category');
   const headerTitleEl = document.getElementById('reader-header-title');
@@ -4380,6 +4550,12 @@ function openArticle(articleId, options = false) {
   if (opts.preserveScroll && activeEl && bodyEl.contains(activeEl)) {
     if (activeEl.dataset.readerProduct) {
       restoreSelector = `[data-reader-product="${CSS.escape(activeEl.dataset.readerProduct)}"]`;
+    } else if (activeEl.dataset.readerService) {
+      restoreSelector = `[data-reader-service="${CSS.escape(activeEl.dataset.readerService)}"]`;
+    } else if (activeEl.dataset.readerCosmetic) {
+      restoreSelector = `[data-reader-cosmetic="${CSS.escape(activeEl.dataset.readerCosmetic)}"]`;
+    } else if (activeEl.dataset.readerGoJournal) {
+      restoreSelector = `[data-reader-go-journal="${CSS.escape(activeEl.dataset.readerGoJournal)}"]`;
     } else if (activeEl.dataset.openArticle) {
       restoreSelector = `[data-open-article="${CSS.escape(activeEl.dataset.openArticle)}"]`;
     } else if (activeEl.hasAttribute('data-reader-close-bottom')) {
@@ -4389,11 +4565,25 @@ function openArticle(articleId, options = false) {
 
   const prevScrollTop = opts.preserveScroll ? bodyEl.scrollTop : 0;
 
-  if (catEl) catEl.textContent = t('journal.readerEyebrowPrefix', { cat: art.categoryLabel });
+  if (catEl) {
+    catEl.textContent = t('journal.readerEyebrowPrefix', { cat: `${artHouseLabel} · ${art.categoryLabel}` });
+  }
   if (headerTitleEl) headerTitleEl.textContent = art.dateLabel || t('journal.readerFallbackTitle');
 
+  const outsideDiario = state.activeHouse !== 'diario';
+  const closeBtnLabel = outsideDiario ? t('journal.backToSection') : t('journal.backToJournal');
+  const goJournalHtml = outsideDiario
+    ? `<button type="button" class="editorial-action" data-reader-go-journal="${escapeHtml(artHouseId)}">
+        <span>${escapeHtml(t('journal.viewAllJournalShort'))}</span>
+        <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+      </button>`
+    : '';
+  const nextBtnLabel = nextArt
+    ? `${t('journal.nextLabel')} ${scope === 'all' ? `${nextArt.houseLabel || getJournalHouseLabel(nextArt.house || 'hair')} · ` : ''}${nextArt.categoryLabel}`
+    : '';
+
   bodyEl.innerHTML = `
-    <article class="reader-article">
+    <article class="reader-article" data-article-house="${escapeHtml(artHouseId)}">
       <header>
         <h2 id="reader-title" class="reader-title" tabindex="-1">${escapeHtml(art.title)}</h2>
         <p class="reader-subtitle">${escapeHtml(art.subtitle)}</p>
@@ -4411,38 +4601,18 @@ function openArticle(articleId, options = false) {
         ${renderArticleBlocks(art.blocks)}
       </div>
 
-      ${
-        recProduct
-          ? `
-        <aside class="reader-bridge" aria-label="${escapeHtml(t('aria.recommendedPiece'))}">
-          <div class="reader-bridge__info">
-            <img class="reader-bridge__img" src="${escapeHtml(recProduct.image)}" alt="${escapeHtml(recProduct.alt)}" loading="lazy" width="72" height="96">
-            <div>
-              <span class="lookbook-plate__cat" style="margin-bottom:0.2rem;">${escapeHtml(t('journal.recommendedTag'))}</span>
-              <h3 style="font-size:1.25rem; margin:0 0 0.25rem; color:var(--amethyst-imperial);">${escapeHtml(recProduct.name)}</h3>
-              <p style="margin:0; font-size:0.86rem; color:var(--ink-secondary);">
-                ${escapeHtml(recProduct.laceSpec)} · ${escapeHtml(t('journal.fromLabel'))} <strong>${escapeHtml(formatPrice(recMinPrice))}</strong> (${escapeHtml(t('journal.depositLabel'))} ${escapeHtml(formatPrice(calcDeposit(recMinPrice)))})
-              </p>
-            </div>
-          </div>
-          <button type="button" class="royal-plaque royal-plaque--sm" data-reader-product="${escapeHtml(recProduct.id)}">
-            <span>${escapeHtml(t('journal.tryInShowroom'))}</span>
-            <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
-          </button>
-        </aside>
-      `
-          : ''
-      }
+      ${renderArticleRecommendationBridge(art)}
 
       <nav class="reader-footer-nav" aria-label="${escapeHtml(t('aria.articleNav'))}">
         <button type="button" class="editorial-action" data-reader-close-bottom>
-          <span>${escapeHtml(t('journal.backToJournal'))}</span>
+          <span>${escapeHtml(closeBtnLabel)}</span>
         </button>
+        ${goJournalHtml}
         ${
           nextArt && nextArt.id !== art.id
             ? `
-          <button type="button" class="editorial-action" data-open-article="${escapeHtml(nextArt.id)}">
-            <span>${escapeHtml(t('journal.nextLabel'))} ${escapeHtml(nextArt.categoryLabel)}</span>
+          <button type="button" class="editorial-action" data-open-article="${escapeHtml(nextArt.id)}" data-article-scope="${escapeHtml(scope)}">
+            <span>${escapeHtml(nextBtnLabel)}</span>
             <span class="editorial-action__diamond" aria-hidden="true">◇</span>
           </button>
         `
@@ -4556,6 +4726,7 @@ function reRenderDynamicViews() {
   renderMaisonHub();
   renderLashesHouse();
   renderNailsHouse();
+  renderMakeupHouse();
   renderMassageHouse();
   renderCosmeticsHouse();
   renderBag();
@@ -4563,7 +4734,9 @@ function reRenderDynamicViews() {
   renderConciergeDateSlots();
   syncConciergeSelectionStates();
   updateJournalCounts();
+  syncJournalFilterButtons();
   renderJournal();
+  renderAllHouseJournals();
   updateHeroPlacardPrice();
   updateRateNotes();
   updateConciergeLinks();
@@ -4725,7 +4898,7 @@ function initScrollNavigation() {
 /* ==========================================================================
    Maison Amatista — Enrutador SPA Multi-Servicio + Diario
    ========================================================================== */
-const VALID_HOUSES = ['maison', 'massage', 'lashes', 'nails', 'hair', 'cosmetics', 'diario'];
+const VALID_HOUSES = ['maison', 'massage', 'lashes', 'nails', 'makeup', 'hair', 'cosmetics', 'alexa', 'diario'];
 const SECTION_HOUSE_MAP = {
   'como-funciona': 'maison',
   cobertura: 'maison',
@@ -4734,27 +4907,43 @@ const SECTION_HOUSE_MAP = {
   experiencia: 'hair',
   empaque: 'hair',
   cuidados: 'hair',
+  'diario-massage': 'massage',
+  'diario-lashes': 'lashes',
+  'diario-nails': 'nails',
+  'diario-makeup': 'makeup',
+  'diario-hair': 'hair',
+  'diario-cosmetics': 'cosmetics',
+  'sobre-alexa': 'alexa',
   diario: 'diario',
 };
 
 function resolveHouseFromHash(hash = window.location.hash) {
   const raw = String(hash || '').replace(/^#/, '');
   if (!raw || raw === '/' || raw === '/maison') {
-    return { house: 'maison', scrollToId: null };
+    return { house: 'maison', scrollToId: null, journalHouse: null };
   }
   if (raw.startsWith('/')) {
-    const seg = raw.slice(1).split(/[/?]/)[0].toLowerCase();
+    const parts = raw.slice(1).split('?')[0].split('/').filter(Boolean);
+    const seg = (parts[0] || '').toLowerCase();
+    const subSeg = (parts[1] || '').toLowerCase();
+    if (seg === 'diario') {
+      return {
+        house: 'diario',
+        scrollToId: null,
+        journalHouse: JOURNAL_HOUSES.includes(subSeg) ? subSeg : 'all',
+      };
+    }
     if (VALID_HOUSES.includes(seg)) {
-      return { house: seg, scrollToId: null };
+      return { house: seg, scrollToId: null, journalHouse: null };
     }
   }
   if (raw === 'diario') {
-    return { house: 'diario', scrollToId: null };
+    return { house: 'diario', scrollToId: null, journalHouse: 'all' };
   }
   if (Object.hasOwn(SECTION_HOUSE_MAP, raw)) {
-    return { house: SECTION_HOUSE_MAP[raw], scrollToId: raw };
+    return { house: SECTION_HOUSE_MAP[raw], scrollToId: raw, journalHouse: null };
   }
-  return { house: 'maison', scrollToId: null };
+  return { house: 'maison', scrollToId: null, journalHouse: null };
 }
 
 function syncHouseNavCurrent(targetHouse) {
@@ -4769,13 +4958,22 @@ function syncHouseNavCurrent(targetHouse) {
   activeTab?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' });
 }
 
-async function navigateToHouse(houseId, { scrollToId = null, updateHash = true, focusHeading = true } = {}) {
+async function navigateToHouse(houseId, { scrollToId = null, journalHouse = null, updateHash = true, focusHeading = true } = {}) {
   const target = VALID_HOUSES.includes(houseId) ? houseId : 'maison';
   const changedHouse = state.activeHouse !== target;
+  const resolvedJournalHouse =
+    target === 'diario' && journalHouse
+      ? JOURNAL_HOUSES.includes(journalHouse) ? journalHouse : 'all'
+      : null;
 
   const applyView = () => {
     state.activeHouse = target;
     document.documentElement.dataset.house = target;
+    if (resolvedJournalHouse) {
+      state.journalHouse = resolvedJournalHouse;
+      syncJournalFilterButtons();
+      renderJournal();
+    }
     document.querySelectorAll('.maison-view').forEach((view) => {
       view.hidden = view.dataset.view !== target;
     });
@@ -4800,10 +4998,13 @@ async function navigateToHouse(houseId, { scrollToId = null, updateHash = true, 
   }
 
   if (updateHash) {
-    const desiredHash = scrollToId ? `#${scrollToId}` : `#/${target}`;
+    let desiredHash = scrollToId ? `#${scrollToId}` : `#/${target}`;
+    if (target === 'diario' && !scrollToId && state.journalHouse !== 'all') {
+      desiredHash = `#/diario/${state.journalHouse}`;
+    }
     if (window.location.hash !== desiredHash) {
       try {
-        window.history.pushState({ house: target, scrollToId }, '', desiredHash);
+        window.history.pushState({ house: target, scrollToId, journalHouse: state.journalHouse }, '', desiredHash);
       } catch {
         window.location.hash = desiredHash;
       }
@@ -4925,6 +5126,7 @@ function renderServiceCardsInto(containerId, services, ctaKey) {
 function getHouseLabel(house) {
   if (house === 'lashes') return 'Lashes';
   if (house === 'nails') return 'Nails';
+  if (house === 'makeup') return state.lang === 'en' ? 'Makeup' : 'Maquillaje';
   if (house === 'massage') return 'Massage';
   if (house === 'cosmetics') return 'Cosmetics';
   return 'Hair';
@@ -4940,6 +5142,12 @@ function renderNailsHouse() {
   const catalog = window.MaisonCatalog;
   if (!catalog) return;
   renderServiceCardsInto('nails-services-grid', catalog.NAIL_SERVICES, 'houses.nailsBookBtn');
+}
+
+function renderMakeupHouse() {
+  const catalog = window.MaisonCatalog;
+  if (!catalog) return;
+  renderServiceCardsInto('makeup-services-grid', catalog.MAKEUP_SERVICES, 'houses.makeupBookBtn');
 }
 
 function renderMassageHouse() {
@@ -5242,6 +5450,11 @@ function renderServiceBookingModal() {
         <label for="booking-intake-notes">${escapeHtml(t('booking.intakeNailsLabel'))}</label>
         <input id="booking-intake-notes" type="text" class="atelier-input" value="${notesVal}" placeholder="${escapeHtml(t('booking.intakeNailsPlaceholder'))}">
       `;
+    } else if (service.intakeForm === 'makeup') {
+      intakeEl.innerHTML = `
+        <label for="booking-intake-notes">${escapeHtml(t('booking.intakeMakeupLabel'))}</label>
+        <input id="booking-intake-notes" type="text" class="atelier-input" value="${notesVal}" placeholder="${escapeHtml(t('booking.intakeMakeupPlaceholder'))}">
+      `;
     } else {
       intakeEl.innerHTML = `
         <label for="booking-intake-notes">${escapeHtml(t('booking.intakeHairLabel'))}</label>
@@ -5276,7 +5489,7 @@ function renderServiceBookingModal() {
   document.getElementById('booking-deposit-price').textContent = formatPrice(deposit);
 }
 
-function openServiceBookingModal(serviceId = 'massage-relax', durationMin = null) {
+function openServiceBookingModal(serviceId = 'massage-relax', durationMin = null, zoneId = null) {
   const catalog = window.MaisonCatalog;
   if (!catalog) return;
   const svc = catalog.getServiceById(serviceId) || catalog.MASSAGE_SERVICES[0];
@@ -5287,6 +5500,9 @@ function openServiceBookingModal(serviceId = 'massage-relax', durationMin = null
 
   state.booking.serviceId = svc.id;
   state.booking.durationMin = opts.some((o) => o.min === desiredDur) ? desiredDur : opts[0].min;
+  if (zoneId) {
+    state.booking.zoneId = catalog.getZoneById(zoneId).id;
+  }
   state.booking.startMin = null;
   if (!state.booking.dateIso || window.MaisonBooking?.isClosedDate?.(state.booking.dateIso)) {
     state.booking.dateIso = getUpcomingOpenDates(5)[0]?.iso || '';
@@ -5436,23 +5652,37 @@ document.addEventListener('DOMContentLoaded', () => {
   initRoyalDatePickers();
   initScrollNavigation();
   updateCategoryCounts();
-  applyLanguage(state.lang, false);
+  const urlParams = new URLSearchParams(window.location.search);
+  const paramLang = urlParams.get('lang');
+  const hasDeepLink = ['lang', 'book', 'product', 'addCosmetic', 'article'].some((k) => urlParams.has(k));
+  if (paramLang === 'es' || paramLang === 'en') {
+    state.lang = paramLang;
+    applyLanguage(state.lang, true);
+  } else {
+    applyLanguage(state.lang, false);
+  }
   applyCurrencyPrimary(state.currencyPrimary, false);
 
   const initialRoute = resolveHouseFromHash(window.location.hash);
   navigateToHouse(initialRoute.house, {
     scrollToId: initialRoute.scrollToId,
+    journalHouse: initialRoute.journalHouse || null,
     updateHash: false,
     focusHeading: false,
   });
 
   const handleHistoryRoute = () => {
     const parsed = resolveHouseFromHash(window.location.hash);
-    if (parsed.house === state.activeHouse && !parsed.scrollToId) return;
+    const sameDiarioFilter =
+      parsed.house === 'diario' && (parsed.journalHouse || 'all') === state.journalHouse;
+    if (parsed.house === state.activeHouse && !parsed.scrollToId && (parsed.house !== 'diario' || sameDiarioFilter)) {
+      return;
+    }
     navigateToHouse(parsed.house, {
       scrollToId: parsed.scrollToId,
+      journalHouse: parsed.journalHouse || null,
       updateHash: false,
-      focusHeading: true,
+      focusHeading: parsed.house !== state.activeHouse,
     });
   };
   window.addEventListener('hashchange', handleHistoryRoute);
@@ -5471,6 +5701,17 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    const journalHouseBtn = e.target.closest('[data-open-journal-house]');
+    if (journalHouseBtn) {
+      e.preventDefault();
+      const targetJournalHouse = journalHouseBtn.dataset.openJournalHouse || 'all';
+      const salonDialog = document.getElementById('salon-menu-dialog');
+      if (salonDialog?.open) closeTopLayer(salonDialog);
+      document.getElementById('atelier-prefs-popover')?.hidePopover?.();
+      navigateToHouse('diario', { journalHouse: targetJournalHouse, updateHash: true, focusHeading: true });
+      return;
+    }
+
     const houseLink = e.target.closest('[data-house-link]');
     if (houseLink) {
       e.preventDefault();
@@ -5478,7 +5719,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const salonDialog = document.getElementById('salon-menu-dialog');
       if (salonDialog?.open) closeTopLayer(salonDialog);
       document.getElementById('atelier-prefs-popover')?.hidePopover?.();
-      navigateToHouse(targetHouse, { updateHash: true, focusHeading: true });
+      navigateToHouse(targetHouse, {
+        journalHouse: targetHouse === 'diario' ? 'all' : null,
+        updateHash: true,
+        focusHeading: true,
+      });
       return;
     }
 
@@ -5503,6 +5748,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (salonDialog?.open) closeTopLayer(salonDialog);
         navigateToHouse(SECTION_HOUSE_MAP[rawId], {
           scrollToId: rawId === 'diario' ? null : rawId,
+          journalHouse: rawId === 'diario' ? 'all' : null,
           updateHash: true,
           focusHeading: rawId === 'diario',
         });
@@ -5522,10 +5768,35 @@ document.addEventListener('DOMContentLoaded', () => {
   [salonMenuDialog, productDialog, bagDialog, checkoutDialog, ordersDialog, articleDialog, serviceBookingDialog].forEach(wireDialogBehavior);
   window.AmatistaKuromiGame?.init();
 
+  if (hasDeepLink) {
+    const paramBook = urlParams.get('book');
+    const paramDur = urlParams.get('dur');
+    const paramZone = urlParams.get('zone');
+    const paramProduct = urlParams.get('product');
+    const paramCosmetic = urlParams.get('addCosmetic');
+    const paramArticle = urlParams.get('article');
+
+    if (paramBook) {
+      openServiceBookingModal(paramBook, paramDur ? Number(paramDur) : null, paramZone || null);
+    } else if (paramProduct) {
+      openQuickView(paramProduct);
+    } else if (paramCosmetic) {
+      addCosmeticToBag(paramCosmetic);
+    } else if (paramArticle) {
+      openArticle(paramArticle);
+    }
+
+    try {
+      window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+    } catch {
+      // ignore replaceState errors
+    }
+  }
+
   // Acciones del Maison Hub, Dock móvil y vistas de las 5 casas + Diario
   document.getElementById('hub-open-booking-btn')?.addEventListener('click', () => openServiceBookingModal('massage-relax'));
   document.getElementById('hub-open-journal-btn')?.addEventListener('click', () => {
-    navigateToHouse('diario', { updateHash: true, focusHeading: true });
+    navigateToHouse('diario', { journalHouse: 'all', updateHash: true, focusHeading: true });
   });
   document.getElementById('dock-open-booking-btn')?.addEventListener('click', () => openServiceBookingModal('massage-relax'));
 
@@ -5677,33 +5948,44 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('orders-close-btn')?.addEventListener('click', () => closeTopLayer(ordersDialog));
   document.getElementById('reader-close-btn')?.addEventListener('click', () => closeTopLayer(articleDialog));
 
-  // El Diario de Alexa (Filtros, tarjetas y lector editorial)
+  // El Diario de Alexa (Filtros por área, tarjetas en #/diario y en cada casa, lector editorial)
   document.getElementById('journal-tabs')?.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-journal-cat]');
+    const btn = e.target.closest('[data-journal-house]');
     if (!btn) return;
-    state.journalCategory = btn.dataset.journalCat;
+    const nextHouse = btn.dataset.journalHouse || 'all';
+    state.journalHouse = nextHouse;
     syncJournalFilterButtons();
     renderJournal();
+    if (state.activeHouse === 'diario') {
+      const nextHash = nextHouse === 'all' ? '#/diario' : `#/diario/${nextHouse}`;
+      if (window.location.hash !== nextHash) {
+        try {
+          window.history.replaceState({ house: 'diario', journalHouse: nextHouse }, '', nextHash);
+        } catch {
+          window.location.hash = nextHash;
+        }
+      }
+    }
   });
 
   const handleJournalTrigger = (e) => {
     const trigger = e.target.closest('[data-open-article]');
     if (!trigger) return;
-    openArticle(trigger.dataset.openArticle);
+    const scope = trigger.dataset.articleScope || (state.activeHouse === 'diario' ? state.journalHouse : state.activeHouse);
+    openArticle(trigger.dataset.openArticle, { preserveScroll: false, focusTitle: true, scope });
   };
   const handleJournalKeydown = (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const trigger = e.target.closest('[data-open-article]');
-    if (!trigger) return;
+    if (!trigger || trigger.matches('button, a')) return;
     e.preventDefault();
-    openArticle(trigger.dataset.openArticle);
+    const scope = trigger.dataset.articleScope || (state.activeHouse === 'diario' ? state.journalHouse : state.activeHouse);
+    openArticle(trigger.dataset.openArticle, { preserveScroll: false, focusTitle: true, scope });
   };
 
-  ['journal-featured', 'journal-grid'].forEach((id) => {
-    const container = document.getElementById(id);
-    container?.addEventListener('click', handleJournalTrigger);
-    container?.addEventListener('keydown', handleJournalKeydown);
-  });
+  const maisonMain = document.getElementById('maison-main');
+  maisonMain?.addEventListener('click', handleJournalTrigger);
+  maisonMain?.addEventListener('keydown', handleJournalKeydown);
 
   const readerBody = document.getElementById('reader-body');
   readerBody?.addEventListener('scroll', updateReaderProgress, { passive: true });
@@ -5716,9 +5998,34 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    const svcBtn = e.target.closest('[data-reader-service]');
+    if (svcBtn) {
+      const svcId = svcBtn.dataset.readerService;
+      await closeTopLayer(articleDialog);
+      openServiceBookingModal(svcId);
+      return;
+    }
+
+    const cosBtn = e.target.closest('[data-reader-cosmetic]');
+    if (cosBtn) {
+      const cosId = cosBtn.dataset.readerCosmetic;
+      await closeTopLayer(articleDialog);
+      addCosmeticToBag(cosId);
+      return;
+    }
+
+    const goJournalBtn = e.target.closest('[data-reader-go-journal]');
+    if (goJournalBtn) {
+      const targetJournalHouse = goJournalBtn.dataset.readerGoJournal || 'all';
+      await closeTopLayer(articleDialog);
+      navigateToHouse('diario', { journalHouse: targetJournalHouse, updateHash: true, focusHeading: true });
+      return;
+    }
+
     const nextBtn = e.target.closest('[data-open-article]');
     if (nextBtn) {
-      openArticle(nextBtn.dataset.openArticle, { preserveScroll: false, focusTitle: true });
+      const nextScope = nextBtn.dataset.articleScope || state.articleReaderScope || 'all';
+      openArticle(nextBtn.dataset.openArticle, { preserveScroll: false, focusTitle: true, scope: nextScope });
       return;
     }
 
