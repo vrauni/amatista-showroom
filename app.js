@@ -1777,6 +1777,173 @@ function showToast(message) {
 }
 
 /* ==========================================================================
+   Helpers de Animaciones, Skeletons Semánticos y Carga Progresiva de Imágenes
+   ========================================================================== */
+const _skeletonLastStatus = new WeakMap();
+const _MEDIA_FRAME_SELECTOR = [
+  '.hub-service-card__media',
+  '.hub-boutique-card__media',
+  '.service-card__media',
+  '.cosmetic-card__media',
+  '.lookbook-plate__media',
+  '.journal-card__media',
+  '.journal-feature__media',
+  '.house-hero__media',
+  '.alexa-editorial-band__media',
+  '.qv-gallery__main',
+  '.reader-hero',
+  '.seo-hero__media',
+].join(',');
+
+function setContainerSkeletonState(container, statusEl, isLoading, message = '') {
+  if (!container) return;
+  if (isLoading) {
+    container.classList.add('skeleton');
+    container.setAttribute('aria-busy', 'true');
+    container.setAttribute('inert', '');
+    container.setAttribute('aria-hidden', 'true');
+    if (statusEl && message) {
+      window.setTimeout(() => {
+        if (!container.hasAttribute('aria-busy')) return;
+        const prev = _skeletonLastStatus.get(statusEl) || '';
+        const next = message === prev ? `${message}\u00A0` : message;
+        _skeletonLastStatus.set(statusEl, next);
+        statusEl.textContent = next;
+      }, 100);
+    }
+  } else {
+    container.classList.remove('skeleton');
+    container.removeAttribute('aria-busy');
+    container.removeAttribute('inert');
+    container.removeAttribute('aria-hidden');
+    if (statusEl) {
+      statusEl.textContent = '';
+    }
+  }
+}
+
+function hydrateProgressiveMedia(root = document) {
+  if (!root || !root.querySelectorAll) return;
+  const frames = root.matches?.(_MEDIA_FRAME_SELECTOR)
+    ? [root, ...root.querySelectorAll(_MEDIA_FRAME_SELECTOR)]
+    : [...root.querySelectorAll(_MEDIA_FRAME_SELECTOR)];
+
+  frames.forEach((frame) => {
+    const img = frame.querySelector('img');
+    if (!img) return;
+    if (img.dataset.mediaBound === '1' && frame.dataset.mediaState === 'loaded') return;
+
+    const markLoaded = () => {
+      if (frame.dataset.mediaState === 'loaded') return;
+      frame.dataset.mediaState = 'loaded';
+    };
+
+    if (img.complete && img.naturalWidth > 0) {
+      markLoaded();
+      return;
+    }
+
+    frame.dataset.mediaState = 'loading';
+    if (img.dataset.mediaBound === '1') return;
+    img.dataset.mediaBound = '1';
+
+    const finish = () => {
+      if (typeof img.decode === 'function' && img.naturalWidth > 0) {
+        img.decode().catch(() => {}).finally(markLoaded);
+      } else {
+        markLoaded();
+      }
+    };
+
+    img.addEventListener('load', finish, { once: true });
+    img.addEventListener('error', markLoaded, { once: true });
+    window.setTimeout(markLoaded, 2500);
+  });
+}
+
+function stampStagger(container, selector) {
+  if (!container) return;
+  if (!window.matchMedia?.('(prefers-reduced-motion: no-preference)')?.matches) return;
+  const items = [...container.querySelectorAll(selector)];
+  items.forEach((el, idx) => {
+    el.style.setProperty('--stagger-i', String(Math.min(idx, 9)));
+    el.classList.remove('motion-stagger-item');
+    // Restart animation cleanly for newly filtered grids
+    void el.offsetWidth;
+    el.classList.add('motion-stagger-item');
+  });
+}
+
+function runGridTransition(updateFn) {
+  const canVt =
+    typeof document.startViewTransition === 'function' &&
+    window.matchMedia?.('(prefers-reduced-motion: no-preference)')?.matches;
+  if (!canVt) {
+    updateFn();
+    return;
+  }
+  try {
+    document.startViewTransition({ update: updateFn, types: ['grid'] });
+  } catch {
+    updateFn();
+  }
+}
+
+let _lastRenderedBagCount = null;
+function triggerBagBadgePop(nextCount) {
+  const prev = _lastRenderedBagCount;
+  _lastRenderedBagCount = nextCount;
+  if (prev === null || nextCount <= prev) return;
+  if (!window.matchMedia?.('(prefers-reduced-motion: no-preference)')?.matches) return;
+  const badge = document.getElementById('bag-count');
+  if (!badge) return;
+  badge.classList.remove('is-badge-pop');
+  void badge.offsetWidth;
+  badge.classList.add('is-badge-pop');
+}
+
+let _scrollRevealObserver = null;
+function observeScrollReveals(root = document) {
+  if (typeof CSS !== 'undefined' && CSS.supports?.('(animation-timeline: view()) and (animation-range: entry)')) {
+    return;
+  }
+  if (!window.matchMedia?.('(prefers-reduced-motion: no-preference)')?.matches) return;
+  if (!('IntersectionObserver' in window)) return;
+
+  if (!_scrollRevealObserver) {
+    _scrollRevealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
+    );
+  }
+
+  root.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+    if (el.classList.contains('is-revealed')) return;
+    el.classList.add('is-reveal-pending');
+    _scrollRevealObserver.observe(el);
+  });
+}
+
+let _lastPulsedSlotKey = '';
+function pulseBookingSelectionBar(key) {
+  if (!key || key === _lastPulsedSlotKey) return;
+  _lastPulsedSlotKey = key;
+  const bar = document.getElementById('booking-selection-bar');
+  if (!bar) return;
+  if (!window.matchMedia?.('(prefers-reduced-motion: no-preference)')?.matches) return;
+  bar.classList.remove('is-slot-pulse');
+  void bar.offsetWidth;
+  bar.classList.add('is-slot-pulse');
+}
+
+/* ==========================================================================
    Capítulo II — Catálogo Editorial (.lookbook-grid)
    ========================================================================== */
 const CATEGORY_LABEL_KEYS = {
@@ -1996,6 +2163,7 @@ function renderCatalog() {
       ? t('catalog.statusSingular')
       : t('catalog.statusPlural', { count: items.length });
 
+  setContainerSkeletonState(grid, document.getElementById('maison-loading-status'), false);
   if (items.length === 0) {
     grid.innerHTML = `
       <div class="empty-catalog">
@@ -2093,6 +2261,8 @@ function renderCatalog() {
       `;
       })
       .join('') + atelierCardHtml;
+  hydrateProgressiveMedia(grid);
+  stampStagger(grid, '.lookbook-plate');
 }
 
 /* ==========================================================================
@@ -2246,7 +2416,9 @@ function openQuickView(productId, initialMode = 'compra') {
     shadeIndex: 0,
   };
   renderQuickView();
-  openTopLayer(document.getElementById('product-dialog'));
+  const qvDlg = document.getElementById('product-dialog');
+  hydrateProgressiveMedia(qvDlg);
+  openTopLayer(qvDlg);
 }
 
 function addCurrentQuickViewToBag() {
@@ -2472,6 +2644,7 @@ function renderBag() {
   const bagCountEl = document.getElementById('bag-count');
   const bagSubEl = document.getElementById('bag-subtitle');
   if (bagCountEl) bagCountEl.textContent = String(totals.itemCount);
+  triggerBagBadgePop(totals.itemCount);
   if (bagSubEl) {
     bagSubEl.textContent =
       totals.itemCount === 1
@@ -4204,6 +4377,7 @@ function renderJournal() {
 
   const activeHouse = JOURNAL_HOUSES.includes(state.journalHouse) ? state.journalHouse : 'all';
   const filtered = getJournalArticlesForHouse(activeHouse);
+  setContainerSkeletonState(gridEl, document.getElementById('maison-loading-status'), false);
   if (filtered.length === 0) {
     featuredEl.innerHTML = '';
     gridEl.innerHTML = '';
@@ -4260,6 +4434,9 @@ function renderJournal() {
   gridEl.innerHTML = gridArticles
     .map((art) => renderJournalCardHtml(art, { scope: activeHouse, showHouseBadge }))
     .join('');
+  hydrateProgressiveMedia(featuredEl);
+  hydrateProgressiveMedia(gridEl);
+  stampStagger(gridEl, '.journal-card');
 }
 
 function renderHouseJournalSection(houseId) {
@@ -4297,6 +4474,7 @@ function renderHouseJournalSection(houseId) {
 
 function renderAllHouseJournals() {
   JOURNAL_HOUSES.forEach((houseId) => renderHouseJournalSection(houseId));
+  document.querySelectorAll('.house-journal-grid').forEach((g) => hydrateProgressiveMedia(g));
 }
 
 function renderArticleBlocks(blocks = []) {
@@ -4630,6 +4808,7 @@ function openArticle(articleId, options = false) {
     </article>
   `;
 
+  hydrateProgressiveMedia(bodyEl);
   dialog.setAttribute('aria-labelledby', 'reader-title');
   if (!dialog.open) {
     openTopLayer(dialog);
@@ -4901,26 +5080,7 @@ function initScrollNavigation() {
   }
 
   // Respaldo de revelado suave para navegadores sin animation-timeline: view()
-  if (
-    !CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
-    window.matchMedia?.('(prefers-reduced-motion: no-preference)')?.matches &&
-    'IntersectionObserver' in window
-  ) {
-    const revealTargets = [...document.querySelectorAll('.reveal-on-scroll')];
-    revealTargets.forEach((el) => el.classList.add('is-reveal-pending'));
-    const revealObserver = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed');
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
-    );
-    revealTargets.forEach((el) => revealObserver.observe(el));
-  }
+  observeScrollReveals(document);
 }
 
 /* ==========================================================================
@@ -5076,18 +5236,31 @@ async function navigateToHouse(houseId, { scrollToId = null, journalHouse = null
     syncHouseNavCurrent(target);
   };
 
+  const direction =
+    state.activeHouse === 'maison' && target !== 'maison'
+      ? 'forward'
+      : target === 'maison' && state.activeHouse !== 'maison'
+        ? 'back'
+        : 'lateral';
+
   const canTransition =
     updateHash &&
     changedHouse &&
     typeof document.startViewTransition === 'function' &&
     window.matchMedia?.('(prefers-reduced-motion: no-preference)')?.matches;
 
+  let activeVt = null;
   if (canTransition) {
     try {
-      const vt = document.startViewTransition(applyView);
-      await vt.updateCallbackDone;
+      activeVt = document.startViewTransition({ update: applyView, types: [direction] });
+      await activeVt.updateCallbackDone;
     } catch {
-      applyView();
+      try {
+        activeVt = document.startViewTransition(applyView);
+        await activeVt.updateCallbackDone;
+      } catch {
+        applyView();
+      }
     }
   } else {
     applyView();
@@ -5121,11 +5294,22 @@ async function navigateToHouse(houseId, { scrollToId = null, journalHouse = null
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
-  if (focusHeading && changedHouse && !scrollToId) {
-    requestAnimationFrame(() => {
-      const activeH1 = document.querySelector(`.maison-view[data-view="${target}"] h1[tabindex="-1"]`);
+  const runPostViewHooks = () => {
+    const activeView = document.querySelector(`.maison-view[data-view="${target}"]`);
+    if (activeView) {
+      observeScrollReveals(activeView);
+      hydrateProgressiveMedia(activeView);
+    }
+    if (focusHeading && changedHouse && !scrollToId) {
+      const activeH1 = activeView?.querySelector('h1[tabindex="-1"]');
       activeH1?.focus({ preventScroll: true });
-    });
+    }
+  };
+
+  if (activeVt?.finished) {
+    activeVt.finished.finally(() => requestAnimationFrame(runPostViewHooks));
+  } else {
+    requestAnimationFrame(runPostViewHooks);
   }
 }
 
@@ -5139,6 +5323,7 @@ function renderMaisonHub() {
   const servicesGrid = document.getElementById('maison-services-grid');
   if (servicesGrid) {
     const servicesHouses = catalog.HOUSES.filter((h) => h.pillar === 'services');
+    setContainerSkeletonState(servicesGrid, document.getElementById('maison-loading-status'), false);
     servicesGrid.innerHTML = servicesHouses
       .map((h) => {
         const name = catalog.getLocalized(h.name, state.lang);
@@ -5161,10 +5346,13 @@ function renderMaisonHub() {
         `;
       })
       .join('');
+    hydrateProgressiveMedia(servicesGrid);
+    stampStagger(servicesGrid, '.hub-service-card');
   }
 
   const boutiqueGrid = document.getElementById('maison-boutique-grid');
   if (boutiqueGrid) {
+    setContainerSkeletonState(boutiqueGrid, document.getElementById('maison-loading-status'), false);
     const boutiqueHouses = catalog.HOUSES.filter((h) => h.pillar === 'boutique');
     boutiqueGrid.innerHTML = boutiqueHouses
       .map((h) => {
@@ -5189,6 +5377,8 @@ function renderMaisonHub() {
         `;
       })
       .join('');
+    hydrateProgressiveMedia(boutiqueGrid);
+    stampStagger(boutiqueGrid, '.hub-boutique-card');
   }
 
   // Fallback compatibility if legacy #maison-doors-grid exists
@@ -5277,6 +5467,8 @@ function renderServiceCardsInto(containerId, services, ctaKey) {
       `;
     })
     .join('');
+  hydrateProgressiveMedia(grid);
+  stampStagger(grid, '.service-card');
 }
 
 function getHouseLabel(house) {
@@ -5382,6 +5574,8 @@ function renderCosmeticsHouse() {
       `;
     })
     .join('');
+  hydrateProgressiveMedia(grid);
+  stampStagger(grid, '.cosmetic-card');
 }
 
 function addCosmeticToBag(productId) {
@@ -5617,6 +5811,11 @@ function renderServiceBookingModal() {
           return `<button type="button" class="slot-btn${nightClass}" data-booking-slot="${s.startMin}" aria-pressed="${isSelected}"${s.available ? '' : ' disabled'}><span>${escapeHtml(s.label)}</span>${tagHtml}</button>`;
         })
         .join('');
+      const slotSig = `${state.booking.dateIso}|${activePeriod.id}|${service.id}`;
+      if (window.__lastSlotSig !== slotSig) {
+        window.__lastSlotSig = slotSig;
+        stampStagger(slotsGrid, '.slot-btn');
+      }
     }
   }
 
@@ -5628,8 +5827,10 @@ function renderServiceBookingModal() {
       const dateLabel = dateMatch ? dateMatch.label : state.booking.dateIso;
       selectionBar.classList.add('is-selected');
       selectionBar.innerHTML = `<span aria-hidden="true">✓</span><span>${escapeHtml(t('booking.selectedSlotSummary', { date: dateLabel, start: startLabel, end: endLabel }))}</span>`;
+      pulseBookingSelectionBar(`${state.booking.dateIso}|${state.booking.startMin}`);
     } else {
-      selectionBar.classList.remove('is-selected');
+      _lastPulsedSlotKey = '';
+      selectionBar.classList.remove('is-selected', 'is-slot-pulse');
       selectionBar.innerHTML = `<span aria-hidden="true">◇</span><span>${escapeHtml(t('booking.pickSlotHint'))}</span>`;
     }
   }
@@ -5903,6 +6104,7 @@ document.addEventListener('DOMContentLoaded', () => {
   applyCurrencyPrimary(state.currencyPrimary, false);
 
   const initialRoute = resolveHouseFromHash(window.location.hash);
+  hydrateProgressiveMedia(document);
   navigateToHouse(initialRoute.house, {
     scrollToId: initialRoute.scrollToId,
     journalHouse: initialRoute.journalHouse || null,
@@ -6133,7 +6335,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const tabBtn = e.target.closest('[data-cosmetics-cat]');
     if (!tabBtn) return;
     state.cosmeticsFilter = tabBtn.dataset.cosmeticsCat;
-    renderCosmeticsHouse();
+    runGridTransition(() => renderCosmeticsHouse());
   });
 
   document.getElementById('cosmetics-grid')?.addEventListener('click', (e) => {
@@ -6216,8 +6418,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!btn) return;
     const nextHouse = btn.dataset.journalHouse || 'all';
     state.journalHouse = nextHouse;
-    syncJournalFilterButtons();
-    renderJournal();
+    runGridTransition(() => {
+      syncJournalFilterButtons();
+      renderJournal();
+    });
     if (state.activeHouse === 'diario') {
       const nextHash = nextHouse === 'all' ? '#/diario' : `#/diario/${nextHouse}`;
       if (window.location.hash !== nextHash) {
@@ -6318,22 +6522,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const btn = e.target.closest('[data-category]');
     if (!btn || btn.disabled) return;
     state.category = btn.dataset.category;
-    reconcileFiltersAfterCategoryChange();
-    renderCatalog();
+    runGridTransition(() => {
+      reconcileFiltersAfterCategoryChange();
+      renderCatalog();
+    });
   });
 
   document.getElementById('ready-only-toggle')?.addEventListener('click', (e) => {
     const btn = e.currentTarget;
     if (btn.disabled) return;
     state.onlyReady = !state.onlyReady;
-    renderCatalog();
+    runGridTransition(() => renderCatalog());
   });
 
   document.getElementById('texture-pills')?.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-texture]');
     if (!btn || btn.disabled) return;
     state.texture = btn.dataset.texture;
-    renderCatalog();
+    runGridTransition(() => renderCatalog());
   });
 
   document.getElementById('catalog-search')?.addEventListener('input', (e) => {
@@ -6378,7 +6584,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('catalog-sort')?.addEventListener('change', (e) => {
     state.sort = e.target.value;
-    renderCatalog();
+    runGridTransition(() => renderCatalog());
   });
 
   // Apertura del Probador Privado y Puente Atelier
@@ -6823,6 +7029,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const handleReceiptFileSelection = async (file) => {
     if (!file) return;
+    const dropzone = document.getElementById('chk-proof-dropzone');
+    const statusEl = document.getElementById('maison-loading-status');
+    setContainerSkeletonState(dropzone, statusEl, true, t('loading.compressingProof'));
     try {
       const processed = await compressReceiptImage(file);
       state.checkoutProof = processed;
@@ -6838,6 +7047,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const fileInput = document.getElementById('chk-receipt-file');
       if (fileInput) fileInput.value = '';
+    } finally {
+      setContainerSkeletonState(dropzone, statusEl, false);
     }
   };
 

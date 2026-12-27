@@ -431,6 +431,7 @@
   </nav>
 
   <main id="maison-main">
+    <p id="maison-loading-status" class="visually-hidden" role="status"></p>
     <!-- Vista 0: Portada Editorial Calma de Maison Amatista (#/maison) -->
     <div id="view-maison" class="maison-view" data-view="maison">
       <section class="maison-hub">
@@ -469,12 +470,18 @@
               <h2 id="hub-servicios-title" class="hub-chapter__title" data-i18n="houses.servicesChapTitle">Servicios en tu espacio</h2>
               <p class="hub-chapter__lead" data-i18n="houses.servicesChapLead">Alexa llega a tu hogar o villa desde Uvero Alto con kits estériles, agenda puntual y tarifas transparentes.</p>
             </div>
-            <div id="maison-services-grid" class="hub-services-grid"></div>
+            <div id="maison-services-grid" class="hub-services-grid skeleton" aria-busy="true" inert aria-hidden="true">
+              <article class="hub-service-card"><div class="hub-service-card__media"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="896" height="1200"></div><div class="hub-service-card__body"><div class="hub-service-card__head"><h3 class="hub-service-card__title">Masajes</h3><span class="hub-service-card__price">Desde US$85</span></div><p class="hub-service-card__note">Terapéuticos, pareja y horario nocturno.</p><span class="hub-service-card__link">Explorar →</span></div></article>
+              <article class="hub-service-card"><div class="hub-service-card__media"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="896" height="1200"></div><div class="hub-service-card__body"><div class="hub-service-card__head"><h3 class="hub-service-card__title">Pestañas</h3><span class="hub-service-card__price">Desde US$48</span></div><p class="hub-service-card__note">Extensiones de seda y lifting natural.</p><span class="hub-service-card__link">Explorar →</span></div></article>
+              <article class="hub-service-card"><div class="hub-service-card__media"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="896" height="1200"></div><div class="hub-service-card__body"><div class="hub-service-card__head"><h3 class="hub-service-card__title">Cejas</h3><span class="hub-service-card__price">Desde US$25</span></div><p class="hub-service-card__note">Diseño con visagismo, henna y laminado.</p><span class="hub-service-card__link">Explorar →</span></div></article>
+              <article class="hub-service-card"><div class="hub-service-card__media"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="896" height="1200"></div><div class="hub-service-card__body"><div class="hub-service-card__head"><h3 class="hub-service-card__title">Uñas</h3><span class="hub-service-card__price">Desde US$45</span></div><p class="hub-service-card__note">Manicura rusa, Soft Gel y pedicura spa.</p><span class="hub-service-card__link">Explorar →</span></div></article>
+              <article class="hub-service-card"><div class="hub-service-card__media"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="896" height="1200"></div><div class="hub-service-card__body"><div class="hub-service-card__head"><h3 class="hub-service-card__title">Maquillaje</h3><span class="hub-service-card__price">Desde US$75</span></div><p class="hub-service-card__note">Social, novias y eventos en el Caribe.</p><span class="hub-service-card__link">Explorar →</span></div></article>
+            </div>
           </section>
 
           <!-- Capítulo 02: La Boutique Amatista -->
           <section id="hub-boutique" class="hub-chapter" aria-labelledby="hub-boutique-title" tabindex="-1">
-            <div class="hub-chapter__head">
+            <div class="hub-chapter__head reveal-on-scroll">
               <span class="royal-eyebrow">
                 <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
                 <span data-i18n="houses.boutiqueChapEyebrow">02 · Showroom &amp; Botica · Envíos RD</span>
@@ -482,12 +489,15 @@
               <h2 id="hub-boutique-title" class="hub-chapter__title" data-i18n="houses.boutiqueChapTitle">La Boutique Amatista</h2>
               <p class="hub-chapter__lead" data-i18n="houses.boutiqueChapLead">Piezas y esenciales de autor con envío a toda República Dominicana o entrega US$0 el día de tu cita.</p>
             </div>
-            <div id="maison-boutique-grid" class="hub-boutique-grid"></div>
+            <div id="maison-boutique-grid" class="hub-boutique-grid skeleton" aria-busy="true" inert aria-hidden="true">
+              <article class="hub-boutique-card"><div class="hub-boutique-card__media"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="896" height="1200"></div><div class="hub-boutique-card__body"><span class="hub-boutique-card__meta">Compra 100% o aparta 30%</span><h3 class="hub-boutique-card__title">Pelucas &amp; Extensiones</h3><p class="hub-boutique-card__note">Cabello 100% humano virgen y encaje HD invisible con envío a toda RD.</p><span class="hub-boutique-card__link">Ver Pelucas →</span></div></article>
+              <article class="hub-boutique-card"><div class="hub-boutique-card__media"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="896" height="1200"></div><div class="hub-boutique-card__body"><span class="hub-boutique-card__meta">Compra 100% · Envío o cita</span><h3 class="hub-boutique-card__title">Cosmética Esencial</h3><p class="hub-boutique-card__note">Cuidados botánicos para sellar tu peinado y prolongar cada ritual.</p><span class="hub-boutique-card__link">Ver Cosmética →</span></div></article>
+            </div>
           </section>
 
           <!-- Capítulo 03: Cómo Reservar (3 pasos aireados sin cajas pesadas) -->
           <section id="como-funciona" class="hub-chapter maison-howto" aria-labelledby="maison-howto-title" tabindex="-1">
-            <div class="maison-howto__head">
+            <div class="maison-howto__head reveal-on-scroll">
               <span class="royal-eyebrow" style="justify-content:center;">
                 <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
                 <span data-i18n="houses.howEyebrow">Fácil y rápido</span>
@@ -495,17 +505,17 @@
               <h2 id="maison-howto-title" class="maison-howto__title" data-i18n="houses.howTitle">Cómo reservar o comprar en 3 pasos</h2>
             </div>
             <div class="maison-howto__grid">
-              <article class="maison-howto__step">
+              <article class="maison-howto__step reveal-on-scroll">
                 <span class="maison-howto__num" aria-hidden="true">01</span>
                 <h3 data-i18n="houses.how1Title">Elige tu servicio o pieza</h3>
                 <p data-i18n="houses.how1Desc">Explora masajes, pestañas, cejas, uñas, maquillaje, pelucas o cosmética y agrégalos a tu Bolsa.</p>
               </article>
-              <article class="maison-howto__step">
+              <article class="maison-howto__step reveal-on-scroll">
                 <span class="maison-howto__num" aria-hidden="true">02</span>
                 <h3 data-i18n="houses.how2Title">Transfiere a tu banco</h3>
                 <p data-i18n="houses.how2Desc">Paga con Popular, Banreservas, BHD o Qik (30% reserva en citas o 100% en productos).</p>
               </article>
-              <article class="maison-howto__step">
+              <article class="maison-howto__step reveal-on-scroll">
                 <span class="maison-howto__num" aria-hidden="true">03</span>
                 <h3 data-i18n="houses.how3Title">Sube tu comprobante</h3>
                 <p data-i18n="houses.how3Desc">Adjunta la captura de pantalla de la transferencia para confirmar tu orden al instante.</p>
@@ -514,7 +524,7 @@
           </section>
 
           <!-- Capítulo 04: Editorial "La Historia de Alexa" -->
-          <aside class="hub-chapter alexa-editorial-band" aria-labelledby="alexa-hub-title">
+          <aside class="hub-chapter alexa-editorial-band reveal-on-scroll" aria-labelledby="alexa-hub-title">
             <div class="alexa-editorial-band__media">
               <div class="royal-frame">
                 <div class="royal-frame__inner">
@@ -558,19 +568,19 @@
           </div>
 
           <div class="coverage-grid">
-            <article class="coverage-card">
+            <article class="coverage-card reveal-on-scroll">
               <span class="coverage-card__eyebrow" data-i18n="coverage.card1Eyebrow">Base Operativa · Uvero Alto</span>
               <h3 data-i18n="coverage.card1Title">Tarifas claras por zona y horario</h3>
               <p data-i18n="coverage.card1Desc">Uvero Alto / Macao incluido (US$0), Bávaro / Friusa +US$20, Verón / Vista Cana +US$25, Higüey +US$30, Punta Cana / Cap Cana +US$40 y La Romana / Bayahíbe +US$65. Lun–Vie 6 PM–11:30 PM · Sáb–Dom 9 AM–11:30 PM.</p>
             </article>
 
-            <article class="coverage-card">
+            <article class="coverage-card reveal-on-scroll">
               <span class="coverage-card__eyebrow" data-i18n="coverage.card2Eyebrow">Pagos Simples y Seguros</span>
               <h3 data-i18n="coverage.card2Title">Transferencia Bancaria RD y Concierge Internacional</h3>
               <p data-i18n="coverage.card2Desc">Clientes en RD pagan con Banco Popular, Banreservas, Banco BHD o Qik subiendo la captura del comprobante. Visitantes extranjeros en Punta Cana, Cap Cana, Uvero Alto o Casa de Campo pueden coordinar su reserva del 30% directamente con Alexa por WhatsApp o Instagram DM.</p>
             </article>
 
-            <article class="coverage-card">
+            <article class="coverage-card reveal-on-scroll">
               <span class="coverage-card__eyebrow" data-i18n="coverage.card3Eyebrow">Envíos a Todo el País</span>
               <h3 data-i18n="coverage.card3Title">Entregas en Toda República Dominicana</h3>
               <p data-i18n="coverage.card3Desc">Entrega en 24–48 h en la Zona Este y envíos en 2–4 días laborables a Santo Domingo, Santiago y cada provincia. Productos gratis en envío junto con tu cita.</p>
@@ -847,7 +857,11 @@
           </div>
         </div>
 
-        <div id="product-grid" class="lookbook-grid"></div>
+        <div id="product-grid" class="lookbook-grid skeleton" aria-busy="true" inert aria-hidden="true">
+          <article class="lookbook-plate"><div class="lookbook-plate__media"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="960" height="1200"><span class="lookbook-plate__tag">En stock</span></div><span class="lookbook-plate__cat">Pelucas HD Lace</span><h3 class="lookbook-plate__title">Imperial Body Wave</h3><p class="lookbook-plate__specs">Encaje HD 13x6 · 100% Cabello Humano</p><div class="lookbook-plate__footer"><div class="lookbook-plate__price-row"><span class="lookbook-plate__price">US$285</span><span class="lookbook-plate__deposit">Aparta 30%</span></div></div></article>
+          <article class="lookbook-plate"><div class="lookbook-plate__media"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="960" height="1200"><span class="lookbook-plate__tag">En stock</span></div><span class="lookbook-plate__cat">Bob Atelier</span><h3 class="lookbook-plate__title">Velvet Straight Bob</h3><p class="lookbook-plate__specs">Encaje HD 13x4 · 100% Cabello Humano</p><div class="lookbook-plate__footer"><div class="lookbook-plate__price-row"><span class="lookbook-plate__price">US$210</span><span class="lookbook-plate__deposit">Aparta 30%</span></div></div></article>
+          <article class="lookbook-plate"><div class="lookbook-plate__media"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="960" height="1200"><span class="lookbook-plate__tag">Por encargo</span></div><span class="lookbook-plate__cat">Extensiones</span><h3 class="lookbook-plate__title">Silk Lace Clip-Ins</h3><p class="lookbook-plate__specs">7 piezas · Remi 100% Cabello Humano</p><div class="lookbook-plate__footer"><div class="lookbook-plate__price-row"><span class="lookbook-plate__price">US$195</span><span class="lookbook-plate__deposit">Aparta 30%</span></div></div></article>
+        </div>
       </div>
     </section>
 
@@ -1646,22 +1660,22 @@
               <h2 data-i18n="alexa.pillarsTitle">Los 4 principios que no negociamos</h2>
             </div>
             <div class="alexa-pillars-grid">
-              <article class="alexa-pillar-card">
+              <article class="alexa-pillar-card reveal-on-scroll">
                 <span class="alexa-pillar-card__num" aria-hidden="true">01</span>
                 <h3 data-i18n="alexa.pillar1Title">Siete disciplinas bajo una misma firma</h3>
                 <p data-i18n="alexa.pillar1Desc">Masajes terapéuticos (incluso nocturnos desde las 7:00 PM), pestañas de seda, diseño y laminado de cejas, manicura rusa y Soft Gel, maquillaje social y de novias, pelucas HD Lace 100% cabello humano y cosmética esencial.</p>
               </article>
-              <article class="alexa-pillar-card">
+              <article class="alexa-pillar-card reveal-on-scroll">
                 <span class="alexa-pillar-card__num" aria-hidden="true">02</span>
                 <h3 data-i18n="alexa.pillar2Title">Higiene grado salón y autenticidad</h3>
                 <p data-i18n="alexa.pillar2Desc">Instrumentos esterilizados para cada visita, lino limpio en camilla profesional y cabello humano virgen o Remy verificado con cambios en pelucas dentro de 48 h con encaje intacto.</p>
               </article>
-              <article class="alexa-pillar-card">
+              <article class="alexa-pillar-card reveal-on-scroll">
                 <span class="alexa-pillar-card__num" aria-hidden="true">03</span>
                 <h3 data-i18n="alexa.pillar3Title">100% a domicilio desde Uvero Alto</h3>
                 <p data-i18n="alexa.pillar3Desc">Uvero Alto y Macao con traslado US$0, además de cobertura estructurada hacia Bávaro, Friusa, Verón, Vista Cana, Higüey, Punta Cana, Cap Cana, Casa de Campo, Bayahíbe y La Romana.</p>
               </article>
-              <article class="alexa-pillar-card">
+              <article class="alexa-pillar-card reveal-on-scroll">
                 <span class="alexa-pillar-card__num" aria-hidden="true">04</span>
                 <h3 data-i18n="alexa.pillar4Title">Transparencia total y atención bilingüe</h3>
                 <p data-i18n="alexa.pillar4Desc">Precios publicados en US$ y RD$ (ref. 61.50), tarifa nocturna clara (+20% en masajes desde las 7:00 PM), reserva del 30% por transferencia RD y coordinación directa en español o inglés.</p>
@@ -1747,7 +1761,11 @@
           </div>
 
           <div id="journal-featured"></div>
-          <div id="journal-grid" class="journal-grid"></div>
+          <div id="journal-grid" class="journal-grid skeleton" aria-busy="true" inert aria-hidden="true">
+            <article class="journal-card"><div class="journal-card__media"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1080" height="806"></div><div class="journal-card__body"><div class="journal-card__meta"><span class="journal-house-pill">Masajes</span><span>5 min</span></div><h3 class="journal-card__title">Guía editorial de bienestar en villa</h3><p class="journal-card__excerpt">Consejos prácticos de Alexa para preparar tu espacio y elegir cada ritual.</p><div class="journal-card__footer"><span class="lookbook-plate__cat">Leer artículo</span></div></div></article>
+            <article class="journal-card"><div class="journal-card__media"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1080" height="806"></div><div class="journal-card__body"><div class="journal-card__meta"><span class="journal-house-pill">Cejas</span><span>4 min</span></div><h3 class="journal-card__title">Cómo cuidar tu laminado en el Caribe</h3><p class="journal-card__excerpt">Rutina sencilla frente a la humedad, playa y protector solar.</p><div class="journal-card__footer"><span class="lookbook-plate__cat">Leer artículo</span></div></div></article>
+            <article class="journal-card"><div class="journal-card__media"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1080" height="806"></div><div class="journal-card__body"><div class="journal-card__meta"><span class="journal-house-pill">Pelucas</span><span>6 min</span></div><h3 class="journal-card__title">Mantenimiento de encaje HD sin pegamento</h3><p class="journal-card__excerpt">Pasos esenciales para preservar la línea natural y suavidad de la fibra.</p><div class="journal-card__footer"><span class="lookbook-plate__cat">Leer artículo</span></div></div></article>
+          </div>
         </div>
       </section>
     </div>

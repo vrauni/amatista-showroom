@@ -11499,3 +11499,704 @@ dialog.modal-dialog--booking {
 .reader-footer-nav {
   justify-content: space-between;
 }
+
+/* ==========================================================================
+   Modern Motion, Directional View Transitions & Semantic Skeleton System
+   ========================================================================== */
+
+/* 1. Cross-Document & Directional Same-Document View Transitions */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .maison-header,
+  .seo-header {
+    view-transition-name: maison-header;
+  }
+
+  .maison-house-bar {
+    view-transition-name: maison-house-bar;
+  }
+
+  @keyframes maison-vt-fade-out {
+    to {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+
+  @keyframes maison-vt-fade-in {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+
+  @keyframes maison-vt-out-left {
+    to {
+      opacity: 0;
+      translate: -14px 0;
+    }
+  }
+
+  @keyframes maison-vt-in-right {
+    from {
+      opacity: 0;
+      translate: 14px 0;
+    }
+  }
+
+  @keyframes maison-vt-out-right {
+    to {
+      opacity: 0;
+      translate: 14px 0;
+    }
+  }
+
+  @keyframes maison-vt-in-left {
+    from {
+      opacity: 0;
+      translate: -14px 0;
+    }
+  }
+
+  ::view-transition-group(maison-header),
+  ::view-transition-group(maison-house-bar) {
+    animation-duration: 0.22s;
+  }
+
+  ::view-transition-old(root) {
+    animation: maison-vt-fade-out 0.18s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: maison-vt-fade-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  :active-view-transition-type(forward)::view-transition-old(root) {
+    animation: maison-vt-out-left 0.18s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+
+  :active-view-transition-type(forward)::view-transition-new(root) {
+    animation: maison-vt-in-right 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  :active-view-transition-type(back)::view-transition-old(root) {
+    animation: maison-vt-out-right 0.18s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+
+  :active-view-transition-type(back)::view-transition-new(root) {
+    animation: maison-vt-in-left 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  :active-view-transition-type(lateral)::view-transition-old(root) {
+    animation: maison-vt-fade-out 0.16s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+
+  :active-view-transition-type(lateral)::view-transition-new(root) {
+    animation: maison-vt-fade-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  :active-view-transition-type(grid)::view-transition-old(root),
+  :active-view-transition-type(grid)::view-transition-new(root) {
+    animation-duration: 0.2s;
+  }
+}
+
+/* 2. Semantic Skeleton System (.skeleton[aria-busy="true"]) */
+.skeleton[aria-busy="true"] {
+  --skeleton-tone: color-mix(in oklab, var(--bg-pearl) 86%, var(--amethyst-imperial) 14%);
+  --skeleton-highlight: color-mix(in oklab, #FFFFFF 82%, var(--gold-shimmer) 18%);
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .skeleton[aria-busy="true"] {
+    --skeleton-tone: GrayText;
+    --skeleton-highlight: GrayText;
+  }
+
+  .skeleton[aria-busy="true"] :is(p, h2, h3, li, a, input, button, img, video, canvas, .hub-service-card__link, .hub-service-card__price, .hub-boutique-card__link, .hub-boutique-card__meta, .hub-boutique-card__price, .journal-card__meta, .lookbook-plate__cat, .lookbook-plate__price, .lookbook-plate__deposit, .lookbook-plate__tag, .journal-house-pill) {
+    forced-color-adjust: none;
+  }
+}
+
+.skeleton[aria-busy="true"] :is(
+  p,
+  h2,
+  h3,
+  span.hub-service-card__link,
+  span.hub-service-card__price,
+  span.hub-boutique-card__link,
+  span.hub-boutique-card__meta,
+  span.lookbook-plate__cat,
+  span.lookbook-plate__deposit,
+  a:where(:not(:is(p, li, h1, h2, h3) a))
+) {
+  --bar-height: 1.25cap;
+  --bar-radius: calc(var(--bar-height) / 4);
+  --bar-gap: calc(1lh - var(--bar-height));
+  display: block;
+  min-block-size: calc(var(--lines, 1) * 1lh);
+  line-clamp: var(--lines, 1);
+  overflow: hidden;
+  user-select: none;
+  color: transparent;
+  text-decoration: none;
+  border-color: transparent;
+  background-color: var(--skeleton-tone);
+  clip-path: var(--bars);
+}
+
+.skeleton[aria-busy="true"] :is(h2, h3) {
+  --lines: 1;
+  --bars: shape(
+    from var(--bar-radius) calc(var(--bar-gap) / 2),
+    hline to calc(82% - var(--bar-radius)),
+    arc to 82% calc(var(--bar-gap) / 2 + var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+    vline to calc(var(--bar-gap) / 2 + var(--bar-height) - var(--bar-radius)),
+    arc to calc(82% - var(--bar-radius)) calc(var(--bar-gap) / 2 + var(--bar-height)) of var(--bar-radius) var(--bar-radius) cw,
+    hline to var(--bar-radius),
+    arc to 0 calc(var(--bar-gap) / 2 + var(--bar-height) - var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+    vline to calc(var(--bar-gap) / 2 + var(--bar-radius)),
+    arc to var(--bar-radius) calc(var(--bar-gap) / 2) of var(--bar-radius) var(--bar-radius) cw,
+    close
+  );
+}
+
+.skeleton[aria-busy="true"] p {
+  --lines: 2;
+  --bars: shape(
+    from var(--bar-radius) calc(var(--bar-gap) / 2),
+    hline to calc(100% - var(--bar-radius)),
+    arc to 100% calc(var(--bar-gap) / 2 + var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+    vline to calc(var(--bar-gap) / 2 + var(--bar-height) - var(--bar-radius)),
+    arc to calc(100% - var(--bar-radius)) calc(var(--bar-gap) / 2 + var(--bar-height)) of var(--bar-radius) var(--bar-radius) cw,
+    hline to var(--bar-radius),
+    arc to 0 calc(var(--bar-gap) / 2 + var(--bar-height) - var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+    vline to calc(var(--bar-gap) / 2 + var(--bar-radius)),
+    arc to var(--bar-radius) calc(var(--bar-gap) / 2) of var(--bar-radius) var(--bar-radius) cw,
+    close,
+    move to var(--bar-radius) calc(var(--bar-height) + var(--bar-gap) * 1.5),
+    hline to calc(74% - var(--bar-radius)),
+    arc to 74% calc(var(--bar-height) + var(--bar-gap) * 1.5 + var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+    vline to calc(var(--bar-height) * 2 + var(--bar-gap) * 1.5 - var(--bar-radius)),
+    arc to calc(74% - var(--bar-radius)) calc(var(--bar-height) * 2 + var(--bar-gap) * 1.5) of var(--bar-radius) var(--bar-radius) cw,
+    hline to var(--bar-radius),
+    arc to 0 calc(var(--bar-height) * 2 + var(--bar-gap) * 1.5 - var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+    vline to calc(var(--bar-height) + var(--bar-gap) * 1.5 + var(--bar-radius)),
+    arc to var(--bar-radius) calc(var(--bar-height) + var(--bar-gap) * 1.5) of var(--bar-radius) var(--bar-radius) cw,
+    close
+  );
+}
+
+.skeleton[aria-busy="true"] :is(
+  span.hub-service-card__link,
+  span.hub-service-card__price,
+  span.hub-boutique-card__link,
+  span.hub-boutique-card__meta,
+  span.lookbook-plate__cat,
+  span.lookbook-plate__deposit,
+  a:where(:not(:is(p, li, h1, h2, h3) a))
+) {
+  --lines: 1;
+  --bars: shape(
+    from var(--bar-radius) calc(var(--bar-gap) / 2),
+    hline to calc(46% - var(--bar-radius)),
+    arc to 46% calc(var(--bar-gap) / 2 + var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+    vline to calc(var(--bar-gap) / 2 + var(--bar-height) - var(--bar-radius)),
+    arc to calc(46% - var(--bar-radius)) calc(var(--bar-gap) / 2 + var(--bar-height)) of var(--bar-radius) var(--bar-radius) cw,
+    hline to var(--bar-radius),
+    arc to 0 calc(var(--bar-gap) / 2 + var(--bar-height) - var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
+    vline to calc(var(--bar-gap) / 2 + var(--bar-radius)),
+    arc to var(--bar-radius) calc(var(--bar-gap) / 2) of var(--bar-radius) var(--bar-radius) cw,
+    close
+  );
+}
+
+.skeleton[aria-busy="true"] span.hub-service-card__price {
+  min-inline-size: 4.5rem;
+}
+
+.skeleton[aria-busy="true"] span.hub-service-card__link,
+.skeleton[aria-busy="true"] span.hub-boutique-card__link {
+  min-inline-size: 6.5rem;
+}
+
+.skeleton[aria-busy="true"] :is(p, h2, h3) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@supports not (clip-path: shape(from 0 0, close)) {
+  .skeleton[aria-busy="true"] :is(
+    p,
+    h2,
+    h3,
+    span.hub-service-card__link,
+    span.hub-service-card__price,
+    span.hub-boutique-card__link,
+    span.hub-boutique-card__meta,
+    span.lookbook-plate__cat,
+    span.lookbook-plate__deposit,
+    a:where(:not(:is(p, li, h1, h2, h3) a))
+  ) {
+    border-radius: var(--bar-radius);
+  }
+}
+
+@supports not (line-clamp: 1) {
+  .skeleton[aria-busy="true"] :is(
+    p,
+    h2,
+    h3,
+    span.hub-service-card__link,
+    span.hub-service-card__price,
+    span.hub-boutique-card__link,
+    span.hub-boutique-card__meta,
+    span.lookbook-plate__cat,
+    span.lookbook-plate__deposit,
+    a:where(:not(:is(p, li, h1, h2, h3) a))
+  ) {
+    max-block-size: calc(var(--lines, 1) * 1lh);
+  }
+}
+
+.skeleton[aria-busy="true"] :is(img, video, canvas) {
+  background-color: var(--skeleton-tone);
+  object-position: -9999px 0;
+  color: transparent;
+}
+
+.skeleton[aria-busy="true"] :is(button, input, .lookbook-plate__tag, .journal-house-pill, .lookbook-plate__price, .journal-card__meta) {
+  color: transparent;
+  border-color: transparent;
+  caret-color: transparent;
+  background-image: none;
+  user-select: none;
+  background-color: var(--skeleton-tone);
+}
+
+.skeleton[aria-busy="true"] input::placeholder {
+  color: transparent;
+}
+
+.skeleton[aria-busy="true"] :is(button, .journal-card__meta) > * {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes maison-skeleton-shimmer {
+    from {
+      background-position: 140% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+
+  .skeleton[aria-busy="true"] :is(
+    p,
+    h2,
+    h3,
+    img,
+    video,
+    canvas,
+    button,
+    input,
+    span.hub-service-card__link,
+    span.hub-service-card__price,
+    span.hub-boutique-card__link,
+    span.hub-boutique-card__meta,
+    span.lookbook-plate__cat,
+    span.lookbook-plate__deposit,
+    .lookbook-plate__tag,
+    .lookbook-plate__price,
+    .journal-house-pill,
+    .journal-card__meta
+  ) {
+    background-image: linear-gradient(
+      110deg,
+      transparent 28%,
+      var(--skeleton-highlight) 50%,
+      transparent 72%
+    );
+    background-size: 220% 100%;
+    background-attachment: fixed;
+    animation: maison-skeleton-shimmer 1.8s linear infinite;
+  }
+}
+
+/* Dropzone proof compression busy state */
+#chk-proof-dropzone.skeleton[aria-busy="true"] {
+  --skeleton-tone: color-mix(in oklab, var(--bg-pearl) 84%, var(--amethyst-imperial) 16%);
+  --skeleton-highlight: color-mix(in oklab, #FFFFFF 80%, var(--gold-shimmer) 20%);
+  position: relative;
+  overflow: hidden;
+  border-style: dashed;
+  border-color: rgba(197, 155, 94, 0.55);
+}
+
+/* 3. Progressive Image Shimmer Skeleton ([data-media-state]) */
+:is(
+  .hub-service-card__media,
+  .hub-boutique-card__media,
+  .service-card__media,
+  .cosmetic-card__media,
+  .lookbook-plate__media,
+  .journal-card__media,
+  .journal-feature__media,
+  .house-hero__media,
+  .alexa-editorial-band__media,
+  .qv-gallery__main,
+  .reader-hero,
+  .seo-hero__media
+)[data-media-state="loading"] {
+  --skeleton-tone: color-mix(in oklab, var(--bg-pearl) 88%, var(--amethyst-imperial) 12%);
+  --skeleton-highlight: color-mix(in oklab, #FFFFFF 84%, var(--gold-shimmer) 16%);
+  background-color: var(--skeleton-tone);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+    .hub-service-card__media,
+    .hub-boutique-card__media,
+    .service-card__media,
+    .cosmetic-card__media,
+    .lookbook-plate__media,
+    .journal-card__media,
+    .journal-feature__media,
+    .house-hero__media,
+    .alexa-editorial-band__media,
+    .qv-gallery__main,
+    .reader-hero,
+    .seo-hero__media
+  )[data-media-state="loading"] {
+    background-image: linear-gradient(
+      110deg,
+      transparent 28%,
+      var(--skeleton-highlight) 50%,
+      transparent 72%
+    );
+    background-size: 220% 100%;
+    background-attachment: fixed;
+    animation: maison-skeleton-shimmer 1.8s linear infinite;
+  }
+}
+
+:is(
+  .hub-service-card__media,
+  .hub-boutique-card__media,
+  .service-card__media,
+  .cosmetic-card__media,
+  .lookbook-plate__media,
+  .journal-card__media,
+  .journal-feature__media,
+  .house-hero__media,
+  .alexa-editorial-band__media,
+  .qv-gallery__main,
+  .reader-hero,
+  .seo-hero__media
+)[data-media-state="loading"] img {
+  opacity: 0;
+}
+
+:is(
+  .hub-service-card__media,
+  .hub-boutique-card__media,
+  .service-card__media,
+  .cosmetic-card__media,
+  .lookbook-plate__media,
+  .journal-card__media,
+  .journal-feature__media,
+  .house-hero__media,
+  .alexa-editorial-band__media,
+  .qv-gallery__main,
+  .reader-hero,
+  .seo-hero__media
+) img {
+  transition: opacity 0.42s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:is(
+  .hub-service-card__media,
+  .hub-boutique-card__media,
+  .service-card__media,
+  .cosmetic-card__media,
+  .lookbook-plate__media,
+  .journal-card__media,
+  .journal-feature__media,
+  .house-hero__media,
+  .alexa-editorial-band__media,
+  .qv-gallery__main,
+  .reader-hero,
+  .seo-hero__media
+)[data-media-state="loaded"] img {
+  opacity: 1;
+}
+
+/* 4. Expanded Scroll-Driven Reveals & Gentle Parallax Depth */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes royal-parallax-glide {
+      from {
+        transform: scale(1.06) translateY(-3%);
+      }
+      to {
+        transform: scale(1.06) translateY(3%);
+      }
+    }
+
+    @keyframes royal-card-reveal {
+      from {
+        opacity: 0.22;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .reveal-on-scroll:not(.section-header) {
+      animation: royal-card-reveal auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+
+    .alexa-editorial-band__media img,
+    .house-hero__media img {
+      animation: royal-parallax-glide auto linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+/* 5. Smooth Footer SEO Accordion (::details-content + interpolate-size) */
+@supports (interpolate-size: allow-keywords) {
+  .footer-seo-disclosure::details-content {
+    interpolate-size: allow-keywords;
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .footer-seo-disclosure[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .footer-seo-disclosure::details-content {
+      transition:
+        block-size 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease,
+        content-visibility 0.32s;
+      transition-behavior: allow-discrete;
+    }
+  }
+}
+
+/* 6. Gentle Hub Hero Choreography (LCP H1 stays immediately opaque) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes maison-hero-glide {
+    from {
+      transform: translateY(8px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes maison-hero-fade {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .maison-hub__hero .royal-eyebrow {
+    animation: maison-hero-fade 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .maison-hub__title {
+    animation: maison-hero-glide 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .maison-hub__lead {
+    animation: maison-hero-fade 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+  }
+
+  .maison-hub__hero-actions {
+    animation: maison-hero-fade 0.54s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  }
+
+  .maison-hub__whisper {
+    animation: maison-hero-fade 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+  }
+}
+
+/* 7. Stagger Entrance, Tactile Cards & Luxury Micro-Interactions */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes card-stagger-in {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  .motion-stagger-item {
+    animation: card-stagger-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(min(var(--stagger-i, 0), 7) * 42ms);
+  }
+
+  .slot-btn.motion-stagger-item {
+    animation-duration: 0.24s;
+    animation-delay: calc(min(var(--stagger-i, 0), 9) * 20ms);
+  }
+
+  @keyframes bag-badge-pop {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.26);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .is-badge-pop {
+    display: inline-block;
+    animation: bag-badge-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes slot-summary-pulse {
+    0% {
+      transform: scale(0.99);
+      background-color: color-mix(in oklab, var(--amethyst-imperial) 18%, #FFFFFF 82%);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .booking-selection-bar.is-slot-pulse {
+    animation: slot-summary-pulse 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .booking-inline-error,
+  .booking-stat--night {
+    transition: opacity 0.22s ease, translate 0.22s cubic-bezier(0.22, 1, 0.36, 1), display 0.22s ease;
+    transition-behavior: allow-discrete;
+  }
+
+  @starting-style {
+    .booking-inline-error:not([hidden]),
+    .booking-stat--night:not([hidden]) {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+}
+
+.hub-service-card__link span,
+.hub-boutique-card__link span,
+.seo-crosslink-card {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.hub-service-card__link span,
+.hub-boutique-card__link span {
+  display: inline-block;
+}
+
+.hub-service-card:hover .hub-service-card__link span,
+.hub-boutique-card:hover .hub-boutique-card__link span {
+  transform: translateX(4px);
+}
+
+.service-card,
+.cosmetic-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.25s ease;
+}
+
+.service-card:hover,
+.cosmetic-card:hover {
+  transform: translateY(-3px);
+}
+
+.service-card:hover .service-card__media img,
+.cosmetic-card:hover .cosmetic-card__media img {
+  transform: scale(1.035);
+}
+
+.house-cta-btn,
+.booking-submit-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .house-cta-btn::after,
+  .booking-submit-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 25%, rgba(230, 204, 166, 0.26) 50%, transparent 75%);
+    transform: translateX(-115%);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .house-cta-btn:hover::after,
+  .booking-submit-btn:hover::after {
+    transform: translateX(115%);
+  }
+}
+
+:is(.royal-plaque, .house-cta-btn, .booking-submit-btn, .slot-btn, .booking-date-tile, .booking-period-btn, .duration-pill):active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.house-tab::after {
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.house-tab[aria-current="page"]::after,
+.house-tab[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+
+.maison-nav-popover__link {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, color 0.18s ease;
+}
+
+.maison-nav-popover__link:hover,
+.maison-nav-popover__link:focus-visible {
+  transform: translateX(3px);
+}
+
+.toast {
+  transform: translateY(10px) scale(0.97);
+  transition: opacity 0.26s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toast.is-visible {
+  transform: translateY(0) scale(1);
+}
+

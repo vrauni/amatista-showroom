@@ -483,23 +483,60 @@ function renderLayout({
   <script>
   (() => {
     const nav = document.querySelector('.seo-header__nav');
-    if (!nav) return;
-    const hasAnchor = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('position-area', 'block-end');
-    const pos = (pop, btn) => {
-      if (hasAnchor || !btn) return;
-      const r = btn.getBoundingClientRect();
-      const pr = pop.getBoundingClientRect();
-      pop.style.top = Math.round(r.bottom + 8) + 'px';
-      pop.style.left = Math.round(Math.max(12, Math.min(r.left, window.innerWidth - pr.width - 12))) + 'px';
-    };
-    nav.querySelectorAll('.maison-nav-popover').forEach((pop) => {
-      const btn = nav.querySelector('[popovertarget="' + pop.id + '"]');
-      pop.addEventListener('toggle', (e) => {
-        const open = e.newState === 'open';
-        if (btn) btn.setAttribute('aria-expanded', String(open));
-        if (open) requestAnimationFrame(() => pos(pop, btn));
+    if (nav) {
+      const hasAnchor = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('position-area', 'block-end');
+      const pos = (pop, btn) => {
+        if (hasAnchor || !btn) return;
+        const r = btn.getBoundingClientRect();
+        const pr = pop.getBoundingClientRect();
+        pop.style.top = Math.round(r.bottom + 8) + 'px';
+        pop.style.left = Math.round(Math.max(12, Math.min(r.left, window.innerWidth - pr.width - 12))) + 'px';
+      };
+      nav.querySelectorAll('.maison-nav-popover').forEach((pop) => {
+        const btn = nav.querySelector('[popovertarget="' + pop.id + '"]');
+        pop.addEventListener('toggle', (e) => {
+          const open = e.newState === 'open';
+          if (btn) btn.setAttribute('aria-expanded', String(open));
+          if (open) requestAnimationFrame(() => pos(pop, btn));
+        });
       });
+    }
+
+    const mediaSel = '.seo-hero__media,.service-card__media,.cosmetic-card__media,.journal-card__media,.hub-service-card__media,.hub-boutique-card__media,.alexa-editorial-band__media';
+    document.querySelectorAll(mediaSel).forEach((frame) => {
+      const img = frame.querySelector('img');
+      if (!img) return;
+      const done = () => { frame.dataset.mediaState = 'loaded'; };
+      if (img.complete && img.naturalWidth > 0) { done(); return; }
+      frame.dataset.mediaState = 'loading';
+      const finish = () => {
+        if (typeof img.decode === 'function' && img.naturalWidth > 0) {
+          img.decode().catch(() => {}).finally(done);
+        } else { done(); }
+      };
+      img.addEventListener('load', finish, { once: true });
+      img.addEventListener('error', done, { once: true });
+      setTimeout(done, 2500);
     });
+
+    if (
+      typeof CSS !== 'undefined' &&
+      !CSS.supports?.('(animation-timeline: view()) and (animation-range: entry)') &&
+      window.matchMedia?.('(prefers-reduced-motion: no-preference)')?.matches &&
+      'IntersectionObserver' in window
+    ) {
+      const els = [...document.querySelectorAll('.reveal-on-scroll')];
+      els.forEach((el) => el.classList.add('is-reveal-pending'));
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add('is-revealed');
+            obs.unobserve(en.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+      els.forEach((el) => io.observe(el));
+    }
   })();
   </script>
 </body>
@@ -526,7 +563,7 @@ function renderFaqSection(faqs, heading) {
   return `
     <section class="section section--orchid">
       <div class="container">
-        <div class="faq-shell">
+        <div class="faq-shell reveal-on-scroll">
           <h2 class="faq-shell__title">${escHtml(heading)}</h2>
           ${faqs
             .map(
@@ -749,7 +786,7 @@ let generatedCount = 0;
           </section>
 
           <section id="como-funciona" class="hub-chapter maison-howto" aria-labelledby="en-howto-title">
-            <div class="maison-howto__head">
+            <div class="maison-howto__head reveal-on-scroll">
               <span class="royal-eyebrow" style="justify-content:center;">
                 <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
                 <span>Simple &amp; transparent</span>
@@ -757,17 +794,17 @@ let generatedCount = 0;
               <h2 id="en-howto-title" class="maison-howto__title">How to book or shop in 3 steps</h2>
             </div>
             <div class="maison-howto__grid">
-              <article class="maison-howto__step">
+              <article class="maison-howto__step reveal-on-scroll">
                 <span class="maison-howto__num" aria-hidden="true">01</span>
                 <h3>Choose your service or piece</h3>
                 <p>Explore massage, lashes, brows, nails, makeup, wigs, or cosmetics and add them to your Bag.</p>
               </article>
-              <article class="maison-howto__step">
+              <article class="maison-howto__step reveal-on-scroll">
                 <span class="maison-howto__num" aria-hidden="true">02</span>
                 <h3>Transfer or coordinate hold</h3>
                 <p>Pay via DR bank (30% hold for bookings, 100% for products) or coordinate via WhatsApp/IG DM from abroad.</p>
               </article>
-              <article class="maison-howto__step">
+              <article class="maison-howto__step reveal-on-scroll">
                 <span class="maison-howto__num" aria-hidden="true">03</span>
                 <h3>Upload your receipt</h3>
                 <p>Attach your transfer screenshot inside checkout to lock in your date or dispatch instantly.</p>
@@ -775,7 +812,7 @@ let generatedCount = 0;
             </div>
           </section>
 
-          <aside class="hub-chapter alexa-editorial-band" aria-labelledby="en-alexa-hub-title">
+          <aside class="hub-chapter alexa-editorial-band reveal-on-scroll" aria-labelledby="en-alexa-hub-title">
             <div class="alexa-editorial-band__media">
               <div class="royal-frame">
                 <div class="royal-frame__inner">

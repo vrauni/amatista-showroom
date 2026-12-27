@@ -1023,6 +1023,10 @@ const I18N_UI = {
       conflictToast: 'Ese horario acaba de ocuparse. Elige otra hora disponible.',
       sundayError: 'No hay disponibilidad para esta fecha. Elige otro día.',
     },
+    loading: {
+      sections: 'Cargando experiencias y catálogo…',
+      compressingProof: 'Optimizando comprobante…',
+    },
   },
   en: {
     meta: {
@@ -2043,6 +2047,10 @@ const I18N_UI = {
       addedToast: 'Booking added to Bag: {service} · {date} {time}',
       conflictToast: 'That slot was just reserved. Please choose another open time.',
       sundayError: 'No availability for this date. Please pick another day.',
+    },
+    loading: {
+      sections: 'Loading experiences and catalog…',
+      compressingProof: 'Optimizing receipt…',
     },
   },
 };
