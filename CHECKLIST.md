@@ -12,7 +12,7 @@
 - [ ] **Validar catálogo, precios y duraciones con Alexa:**
   - [ ] `MAKEUP_SERVICES` (5 servicios nuevos: US\$75–US\$185), `MASSAGE_SERVICES`, `LASH_SERVICES`, `NAIL_SERVICES` y `COSMETICS_PRODUCTS` en `maison-catalog.js`.
   - [ ] Catálogo de pelucas `PRODUCTS` en `app.js` y tasa de referencia `dopRate: 61.5` (actualizar si varía el dólar).
-  - [ ] Tarifas de traslado desde Uvero Alto (`SERVICE_ZONES` en `maison-catalog.js`: US\$0 / +US\$8 / +US\$14 / +US\$18 / +US\$22 / +US\$35) y recargo nocturno `+20%` desde las 7:00 PM en masajes.
+  - [x] Tarifas de traslado desde Uvero Alto (`SERVICE_ZONES` en `maison-catalog.js`: US\$0 / +US\$20 / +US\$25 / +US\$30 / +US\$40 / +US\$65, calibradas para Lexus GS 350 F Sport 2013) y recargo nocturno `+20%` desde las 7:00 PM en masajes.
 - [ ] **Revisar `La Historia de Alexa`** en `i18n.js` (`alexa.*`): confirmar redacción y añadir solo datos reales verificables que Alexa quiera destacar (años de experiencia reales, formaciones o certificaciones comprobables si aplica).
 - [ ] **Confirmar fase de horarios** en `booking-engine.js` (`SCHEDULE_CONFIG.activePhase`): actualmente `'transition'` (Lun–Vie 6:00 PM–11:30 PM, Sáb–Dom 9:00 AM–11:30 PM). Cambiar a `'fulltime'` cuando Alexa pase a dedicación completa.
 

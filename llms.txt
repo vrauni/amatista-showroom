@@ -19,11 +19,11 @@
 
 ## Zone Travel Fees (Calculated from Uvero Alto)
 - Uvero Alto / Macao: US$0 (Included) (15 min travel buffer each way)
-- Bávaro / Friusa: +US$8 (25 min travel buffer each way)
-- Verón / Vista Cana: +US$14 (35 min travel buffer each way)
-- Higüey: +US$18 (40 min travel buffer each way)
-- Punta Cana / Cap Cana: +US$22 (45 min travel buffer each way)
-- La Romana / Bayahíbe: +US$35 (75 min travel buffer each way)
+- Bávaro / Friusa: +US$20 (25 min travel buffer each way)
+- Verón / Vista Cana: +US$25 (35 min travel buffer each way)
+- Higüey: +US$30 (40 min travel buffer each way)
+- Punta Cana / Cap Cana: +US$40 (45 min travel buffer each way)
+- La Romana / Bayahíbe: +US$65 (75 min travel buffer each way)
 
 ## Seven Houses & Published Menus (USD)
 ### I. Massage (https://vrauni.github.io/amatista-showroom/es/masajes-punta-cana/ | https://vrauni.github.io/amatista-showroom/en/punta-cana-mobile-massage/)
@@ -80,9 +80,9 @@
 
 ## Hyperlocal Destination Landings
 - Uvero Alto & Macao (US$0 travel): https://vrauni.github.io/amatista-showroom/es/masajes-uvero-alto-macao/ | https://vrauni.github.io/amatista-showroom/en/uvero-alto-in-villa-massage/
-- Bávaro & Punta Cana (+US$8–$14): https://vrauni.github.io/amatista-showroom/es/masajes-belleza-bavaro-punta-cana/ | https://vrauni.github.io/amatista-showroom/en/bavaro-punta-cana-mobile-spa/
-- Cap Cana Private Villas (+US$22): https://vrauni.github.io/amatista-showroom/es/spa-privado-cap-cana/ | https://vrauni.github.io/amatista-showroom/en/cap-cana-private-villa-spa/
-- Casa de Campo, La Romana & Bayahíbe (+US$35): https://vrauni.github.io/amatista-showroom/es/masajes-belleza-la-romana-bayahibe/ | https://vrauni.github.io/amatista-showroom/en/casa-de-campo-la-romana-mobile-spa/
+- Bávaro & Punta Cana (+US$20–$25): https://vrauni.github.io/amatista-showroom/es/masajes-belleza-bavaro-punta-cana/ | https://vrauni.github.io/amatista-showroom/en/bavaro-punta-cana-mobile-spa/
+- Cap Cana Private Villas (+US$40): https://vrauni.github.io/amatista-showroom/es/spa-privado-cap-cana/ | https://vrauni.github.io/amatista-showroom/en/cap-cana-private-villa-spa/
+- Casa de Campo, La Romana & Bayahíbe (+US$65): https://vrauni.github.io/amatista-showroom/es/masajes-belleza-la-romana-bayahibe/ | https://vrauni.github.io/amatista-showroom/en/casa-de-campo-la-romana-mobile-spa/
 
 ## Alexa's Journal — All 24 Bilingual Official Guides
 - ES Index: https://vrauni.github.io/amatista-showroom/es/diario/

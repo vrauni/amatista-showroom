@@ -806,9 +806,9 @@ let generatedCount = 0;
           </div>
           <div class="seo-crosslinks">
             <a href="${rootRel}en/uvero-alto-in-villa-massage/" class="seo-crosslink-card"><strong>Uvero Alto &amp; Macao</strong><span>US$0 travel fee · Near Breathless, Dreams Onyx, Excellence &amp; Nickelodeon corridor.</span></a>
-            <a href="${rootRel}en/bavaro-punta-cana-mobile-spa/" class="seo-crosslink-card"><strong>Bávaro &amp; Punta Cana</strong><span>+US$8–$22 · Los Corales, El Cortecito, Cocotal, Vista Cana &amp; condos.</span></a>
-            <a href="${rootRel}en/cap-cana-private-villa-spa/" class="seo-crosslink-card"><strong>Cap Cana Private Villas</strong><span>+US$22 travel · Discreet in-villa spa, lashes, nails &amp; bridal makeup.</span></a>
-            <a href="${rootRel}en/casa-de-campo-la-romana-mobile-spa/" class="seo-crosslink-card"><strong>Casa de Campo, La Romana &amp; Bayahíbe</strong><span>+US$35 travel · Bundle massage &amp; glam in one scheduled villa visit.</span></a>
+            <a href="${rootRel}en/bavaro-punta-cana-mobile-spa/" class="seo-crosslink-card"><strong>Bávaro &amp; Punta Cana</strong><span>+US$20–$40 · Los Corales, El Cortecito, Cocotal, Vista Cana &amp; condos.</span></a>
+            <a href="${rootRel}en/cap-cana-private-villa-spa/" class="seo-crosslink-card"><strong>Cap Cana Private Villas</strong><span>+US$40 travel · Discreet in-villa spa, lashes, nails &amp; bridal makeup.</span></a>
+            <a href="${rootRel}en/casa-de-campo-la-romana-mobile-spa/" class="seo-crosslink-card"><strong>Casa de Campo, La Romana &amp; Bayahíbe</strong><span>+US$65 travel · Bundle massage &amp; glam in one scheduled villa visit.</span></a>
           </div>
         </div>
       </section>
@@ -984,7 +984,7 @@ const SERVICE_PAGES = [
       lead: 'Flashback-free luminous skin, smart primer layering, and long-wear setting spray tailored for destination weddings, beach shoots, and celebrations.',
       cta: 'Book Makeup (30% Hold)',
       faqs: [
-        { q: 'Do you travel to Cap Cana and Casa de Campo for destination weddings?', a: 'Yes. We serve Uvero Alto (US$0 travel), Bávaro, Punta Cana, Cap Cana (+US$22), and Casa de Campo / La Romana / Bayahíbe (+US$35).' },
+        { q: 'Do you travel to Cap Cana and Casa de Campo for destination weddings?', a: 'Yes. We serve Uvero Alto (US$0 travel), Bávaro, Punta Cana, Cap Cana (+US$40), and Casa de Campo / La Romana / Bayahíbe (+US$65).' },
         { q: 'Can I book makeup together with hair or lashes?', a: 'Yes—you can reserve makeup alongside silk lashes or HD Lace wig prep on the same master calendar.' },
       ],
     },
@@ -1244,16 +1244,16 @@ const DESTINATION_PAGES = [
     image: 'assets/massage-stones.jpg',
     es: {
       title: 'Masajes, Uñas y Pestañas a Domicilio en Bávaro, Los Corales y Punta Cana | Maison Amatista',
-      desc: 'Servicio privado en tu apartamento, Airbnb o villa en Bávaro, Friusa, Los Corales, El Cortecito, Cocotal y Vista Cana. Traslado claro desde +US$8.',
-      badge: 'Traslado +US$8 (Bávaro) · +US$14 (Vista Cana)',
+      desc: 'Servicio privado en tu apartamento, Airbnb o villa en Bávaro, Friusa, Los Corales, El Cortecito, Cocotal y Vista Cana. Traslado claro desde +US$20.',
+      badge: 'Traslado +US$20 (Bávaro) · +US$25 (Vista Cana)',
       h1: 'Spa y belleza privada en Bávaro, Los Corales y Punta Cana',
       lead: 'Llevamos masajes terapéuticos (incluyendo horario nocturno desde 7:00 PM), pestañas de seda, cejas, uñas y maquillaje directamente a tu residencia en Bávaro, Friusa, El Cortecito, Cocotal o Vista Cana.',
       note: 'Reserva tu visita después de un día de playa sin lidiar con tráfico ni sobreprecios de hotel.',
     },
     en: {
       title: 'Bávaro & Punta Cana Mobile Spa & Beauty (Airbnb & Villa) | Maison Amatista',
-      desc: 'In-villa & condo mobile massage, couples rituals, silk lashes, brows, nails & event makeup across Bávaro, Los Corales, El Cortecito, Cocotal & Vista Cana. Travel from +US$8.',
-      badge: '+US$8 (Bávaro) · +US$14 (Vista Cana)',
+      desc: 'In-villa & condo mobile massage, couples rituals, silk lashes, brows, nails & event makeup across Bávaro, Los Corales, El Cortecito, Cocotal & Vista Cana. Travel from +US$20.',
+      badge: '+US$20 (Bávaro) · +US$25 (Vista Cana)',
       h1: 'Mobile spa & beauty across Bávaro & Punta Cana',
       lead: 'Skip salon traffic and hotel markups. Alexa brings therapeutic massage (including evening/night slots), lashes, brows, nails, and humidity-proof makeup straight to your Airbnb, condo, or villa.',
       note: 'Perfect for Los Corales, El Cortecito, Cocotal Golf & Country Club, White Sands, and Vista Cana guests.',
@@ -1266,16 +1266,16 @@ const DESTINATION_PAGES = [
     image: 'assets/house-makeup.jpg',
     es: {
       title: 'Spa Privado y Maquillaje de Novias en Villas de Cap Cana | Maison Amatista',
-      desc: 'Masajes terapéuticos, maquillaje de novias y social, pestañas, cejas y uñas a domicilio en villas de Cap Cana, Ciudad Las Canas y Puntacana Resort & Club (+US$22 traslado).',
-      badge: 'Traslado +US$22 · Villas Privadas',
+      desc: 'Masajes terapéuticos, maquillaje de novias y social, pestañas, cejas y uñas a domicilio en villas de Cap Cana, Ciudad Las Canas y Puntacana Resort & Club (+US$40 traslado).',
+      badge: 'Traslado +US$40 · Villas Privadas',
       h1: 'Spa privado y belleza de autor en Cap Cana y Punta Cana',
       lead: 'Atención discreta, puntual y bilingüe en villas de Cap Cana, Ciudad Las Canas, Punta Cana Village y Puntacana Resort & Club. Ideal para bodas de destino, cenas y descanso en pareja.',
       note: 'Pre-registra el acceso de Alexa en la garita de tu residencial para un ingreso ágil a la hora reservada.',
     },
     en: {
       title: 'Cap Cana Private Villa Spa, Massage & Bridal Makeup | Maison Amatista',
-      desc: 'Discreet in-villa mobile massage, couples spa, bridal & guest makeup, silk lashes, brows & nails across Cap Cana, Ciudad Las Canas & Puntacana Resort (+US$22 flat travel).',
-      badge: '+US$22 Flat Travel · Private Villas',
+      desc: 'Discreet in-villa mobile massage, couples spa, bridal & guest makeup, silk lashes, brows & nails across Cap Cana, Ciudad Las Canas & Puntacana Resort (+US$40 flat travel).',
+      badge: '+US$40 Flat Travel · Private Villas',
       h1: 'Private villa spa & bridal beauty in Cap Cana',
       lead: 'Calm, punctual, bilingual care delivered directly to Cap Cana estates, Punta Cana Village, and Puntacana Resort & Club—from deep-tissue recovery to tropical-proof wedding glam.',
       note: 'Simply register Alexa with gated security ahead of your scheduled time for seamless villa arrival.',
@@ -1288,16 +1288,16 @@ const DESTINATION_PAGES = [
     image: 'assets/massage-stones.jpg',
     es: {
       title: 'Masajes y Belleza en Casa de Campo, La Romana y Bayahíbe | Maison Amatista',
-      desc: 'Servicio privado a domicilio en villas de Casa de Campo, La Romana y Bayahíbe: masajes, rituales en pareja, pestañas, cejas, uñas y maquillaje en una sola visita (+US$35 traslado).',
-      badge: 'Traslado +US$35 · Casa de Campo & Bayahíbe',
+      desc: 'Servicio privado a domicilio en villas de Casa de Campo, La Romana y Bayahíbe: masajes, rituales en pareja, pestañas, cejas, uñas y maquillaje en una sola visita (+US$65 traslado).',
+      badge: 'Traslado +US$65 · Casa de Campo & Bayahíbe',
       h1: 'Spa y belleza privada en Casa de Campo, La Romana y Bayahíbe',
       lead: 'Combina masaje en villa, manicura rusa, pestañas de seda o maquillaje de evento sin salir de tu residencia en Casa de Campo, La Romana o Bayahíbe.',
       note: 'Bloqueamos 75 minutos de traslado ida y vuelta desde Uvero Alto para garantizar puntualidad absoluta.',
     },
     en: {
       title: 'Casa de Campo, La Romana & Bayahíbe Mobile Spa & Beauty | Maison Amatista',
-      desc: 'In-villa mobile massage, couples rituals, bridal makeup, lashes, brows & nails in Casa de Campo, La Romana & Bayahíbe. Flat +US$35 travel with 75-min calendar buffer.',
-      badge: '+US$35 Flat Travel · Casa de Campo & Bayahíbe',
+      desc: 'In-villa mobile massage, couples rituals, bridal makeup, lashes, brows & nails in Casa de Campo, La Romana & Bayahíbe. Flat +US$65 travel with 75-min calendar buffer.',
+      badge: '+US$65 Flat Travel · Casa de Campo & Bayahíbe',
       h1: 'In-villa spa & beauty in Casa de Campo, La Romana & Bayahíbe',
       lead: 'Enjoy therapeutic massage, couples rituals, Russian manicure, lashes, and event glam directly inside your villa—coordinated cleanly with one trusted specialist.',
       note: 'We reserve a full 75-minute travel buffer each way from Uvero Alto so your appointment starts right on time.',
@@ -1736,9 +1736,9 @@ ${catalog.COSMETICS_PRODUCTS.map((p) => `- ${p.name.es} / ${p.name.en}: US$${p.p
 
 ## Hyperlocal Destination Landings
 - Uvero Alto & Macao (US$0 travel): ${SITE_BASE_URL}/es/masajes-uvero-alto-macao/ | ${SITE_BASE_URL}/en/uvero-alto-in-villa-massage/
-- Bávaro & Punta Cana (+US$8–$14): ${SITE_BASE_URL}/es/masajes-belleza-bavaro-punta-cana/ | ${SITE_BASE_URL}/en/bavaro-punta-cana-mobile-spa/
-- Cap Cana Private Villas (+US$22): ${SITE_BASE_URL}/es/spa-privado-cap-cana/ | ${SITE_BASE_URL}/en/cap-cana-private-villa-spa/
-- Casa de Campo, La Romana & Bayahíbe (+US$35): ${SITE_BASE_URL}/es/masajes-belleza-la-romana-bayahibe/ | ${SITE_BASE_URL}/en/casa-de-campo-la-romana-mobile-spa/
+- Bávaro & Punta Cana (+US$20–$25): ${SITE_BASE_URL}/es/masajes-belleza-bavaro-punta-cana/ | ${SITE_BASE_URL}/en/bavaro-punta-cana-mobile-spa/
+- Cap Cana Private Villas (+US$40): ${SITE_BASE_URL}/es/spa-privado-cap-cana/ | ${SITE_BASE_URL}/en/cap-cana-private-villa-spa/
+- Casa de Campo, La Romana & Bayahíbe (+US$65): ${SITE_BASE_URL}/es/masajes-belleza-la-romana-bayahibe/ | ${SITE_BASE_URL}/en/casa-de-campo-la-romana-mobile-spa/
 
 ## Alexa's Journal — All 24 Bilingual Official Guides
 - ES Index: ${SITE_BASE_URL}/es/diario/

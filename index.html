@@ -561,7 +561,7 @@
             <article class="coverage-card">
               <span class="coverage-card__eyebrow" data-i18n="coverage.card1Eyebrow">Base Operativa · Uvero Alto</span>
               <h3 data-i18n="coverage.card1Title">Tarifas claras por zona y horario</h3>
-              <p data-i18n="coverage.card1Desc">Uvero Alto / Macao incluido (US$0), Bávaro / Friusa +US$8, Verón / Vista Cana +US$14, Higüey +US$18, Punta Cana / Cap Cana +US$22 y La Romana / Bayahíbe +US$35. Lun–Vie 6 PM–11:30 PM · Sáb–Dom 9 AM–11:30 PM.</p>
+              <p data-i18n="coverage.card1Desc">Uvero Alto / Macao incluido (US$0), Bávaro / Friusa +US$20, Verón / Vista Cana +US$25, Higüey +US$30, Punta Cana / Cap Cana +US$40 y La Romana / Bayahíbe +US$65. Lun–Vie 6 PM–11:30 PM · Sáb–Dom 9 AM–11:30 PM.</p>
             </article>
 
             <article class="coverage-card">
@@ -604,7 +604,7 @@
             <details class="faq-item">
               <summary><span data-i18n="coverage.q4">¿Cuánto cuesta el traslado a domicilio según mi zona?</span></summary>
               <div class="faq-item__body">
-                <p data-i18n="coverage.a4">El traslado se calcula desde Uvero Alto: Uvero Alto / Macao US$0 (incluido), Bávaro / Friusa +US$8, Verón / Vista Cana +US$14, Higüey +US$18, Punta Cana / Cap Cana +US$22 y La Romana / Bayahíbe +US$35. Para envíos de pelucas y cosmética despachamos a toda RD en 2–4 días laborables.</p>
+                <p data-i18n="coverage.a4">El traslado se calcula desde Uvero Alto: Uvero Alto / Macao US$0 (incluido), Bávaro / Friusa +US$20, Verón / Vista Cana +US$25, Higüey +US$30, Punta Cana / Cap Cana +US$40 y La Romana / Bayahíbe +US$65. Para envíos de pelucas y cosmética despachamos a toda RD en 2–4 días laborables.</p>
               </div>
             </details>
 
@@ -1683,11 +1683,11 @@
                 </thead>
                 <tbody>
                   <tr><th scope="row">Uvero Alto / Macao</th><td>US$0 (Incluido)</td><td>15 min ida/vuelta</td></tr>
-                  <tr><th scope="row">Bávaro / Friusa</th><td>+US$8</td><td>25 min ida/vuelta</td></tr>
-                  <tr><th scope="row">Verón / Vista Cana</th><td>+US$14</td><td>35 min ida/vuelta</td></tr>
-                  <tr><th scope="row">Higüey</th><td>+US$18</td><td>40 min ida/vuelta</td></tr>
-                  <tr><th scope="row">Punta Cana / Cap Cana</th><td>+US$22</td><td>45 min ida/vuelta</td></tr>
-                  <tr><th scope="row">La Romana / Bayahíbe / Casa de Campo</th><td>+US$35</td><td>75 min ida/vuelta</td></tr>
+                  <tr><th scope="row">Bávaro / Friusa</th><td>+US$20</td><td>25 min ida/vuelta</td></tr>
+                  <tr><th scope="row">Verón / Vista Cana</th><td>+US$25</td><td>35 min ida/vuelta</td></tr>
+                  <tr><th scope="row">Higüey</th><td>+US$30</td><td>40 min ida/vuelta</td></tr>
+                  <tr><th scope="row">Punta Cana / Cap Cana</th><td>+US$40</td><td>45 min ida/vuelta</td></tr>
+                  <tr><th scope="row">La Romana / Bayahíbe / Casa de Campo</th><td>+US$65</td><td>75 min ida/vuelta</td></tr>
                 </tbody>
               </table>
             </div>
@@ -2695,100 +2695,111 @@
   </dialog>
 
   <!-- Modal Agenda Maestra 100% a Domicilio (#service-booking-dialog) -->
-  <dialog id="service-booking-dialog" class="modal-dialog modal-dialog--atelier" aria-labelledby="booking-dialog-title">
-    <div class="dialog-shell">
-      <div class="dialog-header dialog-header--atelier">
-        <div class="atelier-breadcrumb">
-          <span class="atelier-breadcrumb__house" data-i18n="booking.housePrefix">Agenda Maestra</span>
-          <span class="atelier-breadcrumb__sep" aria-hidden="true">/</span>
-          <span id="booking-house-crumb" class="atelier-breadcrumb__cat">Amatista</span>
+  <dialog id="service-booking-dialog" class="modal-dialog modal-dialog--atelier modal-dialog--booking" closedby="any" aria-labelledby="booking-dialog-title">
+    <form id="service-booking-form" class="dialog-shell booking-shell" novalidate>
+      <header class="booking-header">
+        <div class="booking-header__meta">
+          <div class="atelier-breadcrumb booking-header__crumbs">
+            <span class="atelier-breadcrumb__house" data-i18n="booking.housePrefix">Agenda Maestra</span>
+            <span class="atelier-breadcrumb__sep" aria-hidden="true">/</span>
+            <span id="booking-house-crumb" class="atelier-breadcrumb__cat">Amatista</span>
+            <span class="booking-header__pill" data-i18n="booking.eyebrow">100% a Domicilio · Base Uvero Alto</span>
+          </div>
+          <h1 id="booking-dialog-title" class="booking-header__title" data-i18n="booking.title">Reserva tu cita con Alexa</h1>
         </div>
         <button id="booking-close-btn" type="button" class="jewel-close" aria-label="Cerrar agenda" data-i18n-aria="aria.closeCheckout">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>
-      </div>
+      </header>
 
-      <form id="service-booking-form" class="dialog-body dialog-body--atelier" novalidate>
-        <div class="booking-heading">
-          <span class="royal-eyebrow" data-i18n="booking.eyebrow">100% a Domicilio · Base Uvero Alto</span>
-          <h2 id="booking-dialog-title" data-i18n="booking.title">Reserva tu cita con Alexa</h2>
-        </div>
-
+      <div class="booking-body">
         <div class="booking-grid">
-          <div class="booking-col">
-            <div class="field">
-              <label for="booking-service-select" data-i18n="booking.serviceLabel">Servicio</label>
-              <select id="booking-service-select" class="atelier-input"></select>
+          <section class="booking-panel booking-panel--details" aria-label="Servicio y ubicación">
+            <span class="booking-step-kicker" data-i18n="booking.step1Label">01 · Servicio y lugar</span>
+
+            <div class="booking-field">
+              <label for="booking-service-select" class="booking-label" data-i18n="booking.serviceLabel">Servicio</label>
+              <select id="booking-service-select" name="service" class="booking-control booking-control--select"></select>
             </div>
 
-            <div id="booking-duration-wrap" class="field" hidden>
-              <span class="qv-label" data-i18n="booking.durationLabel">Duración</span>
-              <div id="booking-duration-chips" class="qv-chip-grid" role="group"></div>
+            <div id="booking-duration-wrap" class="booking-field booking-field--inline" hidden>
+              <span class="booking-label" data-i18n="booking.durationLabel">Duración</span>
+              <div id="booking-duration-chips" class="booking-seg-group" role="group"></div>
             </div>
 
-            <div class="field">
-              <span class="qv-label" data-i18n="booking.zoneLabel">Zona de servicio (desde Uvero Alto)</span>
-              <span class="hint" data-i18n="booking.zoneHint">El traslado se calcula desde Uvero Alto y se bloquea automáticamente antes y después.</span>
-              <div id="booking-zone-chips" class="city-chips booking-zone-chips"></div>
+            <div class="booking-field">
+              <label for="booking-zone-select" class="booking-label" data-i18n="booking.zoneLabel">Zona de servicio (desde Uvero Alto)</label>
+              <select id="booking-zone-select" name="zone" class="booking-control booking-control--select" aria-describedby="booking-buffer-note"></select>
               <p id="booking-buffer-note" class="booking-buffer-note"></p>
             </div>
 
-            <div class="field">
-              <label for="booking-date-input" data-i18n="booking.dateLabel">Fecha disponible (Lun–Dom)</label>
-              <div id="booking-quick-dates" class="date-slot-row"></div>
-              <input id="booking-date-input" type="date" class="atelier-input" required>
-              <p id="booking-date-error" class="booking-inline-error" aria-live="polite" hidden></p>
-            </div>
-          </div>
-
-          <div class="booking-col">
-            <div class="field">
-              <span class="qv-label" data-i18n="booking.slotsLabel">Horarios libres</span>
-              <p id="booking-schedule-note" class="booking-schedule-note"></p>
-              <div id="booking-slots-grid" class="booking-slots-grid" role="group"></div>
-              <p id="booking-slot-error" class="booking-inline-error" aria-live="polite" hidden></p>
-            </div>
-
-            <div class="field">
-              <label for="booking-address" data-i18n="booking.addressLabel">Dirección exacta / villa / residencial</label>
-              <textarea id="booking-address" class="atelier-input" rows="2" autocomplete="street-address" required minlength="6" placeholder="Ej. Uvero Alto, o Bávaro / Friusa (incluir parqueo o acceso)" data-i18n-placeholder="booking.addressPlaceholder"></textarea>
+            <div class="booking-field">
+              <label for="booking-address" class="booking-label" data-i18n="booking.addressLabel">Dirección exacta / villa / residencial</label>
+              <textarea id="booking-address" name="address" class="booking-control booking-control--addr" rows="1" autocomplete="street-address" required minlength="6" placeholder="Ej. Uvero Alto, o Bávaro / Friusa (incluir parqueo o acceso)" data-i18n-placeholder="booking.addressPlaceholder" aria-describedby="booking-address-error"></textarea>
               <p id="booking-address-error" class="booking-inline-error" aria-live="polite" hidden></p>
             </div>
 
-            <div id="booking-intake-fields" class="field"></div>
+            <div id="booking-intake-fields" class="booking-field"></div>
+          </section>
 
-            <div class="atelier-summary-card booking-summary-card">
-              <div class="atelier-summary-row">
-                <span data-i18n="booking.totalLabel">Tarifa del servicio</span>
-                <strong id="booking-service-price">US$0</strong>
-              </div>
-              <div id="booking-night-row" class="atelier-summary-row" hidden>
-                <span data-i18n="booking.nightSurchargeLabel">Recargo horario nocturno (+20%)</span>
-                <span id="booking-night-price">+US$0</span>
-              </div>
-              <div class="atelier-summary-row">
-                <span id="booking-travel-label">Traslado</span>
-                <span id="booking-travel-price">US$0</span>
-              </div>
-              <div class="atelier-summary-row">
-                <span data-i18n="booking.balanceLabel">Saldo restante al finalizar (70%)</span>
-                <span id="booking-balance-price">US$0</span>
-              </div>
-              <div class="atelier-summary-row atelier-summary-row--main">
-                <span data-i18n="booking.depositLabel">Depósito hoy (30%)</span>
-                <span id="booking-deposit-price" class="qv-summary-due">US$0</span>
-              </div>
+          <section class="booking-panel booking-panel--schedule" aria-label="Fecha y horario">
+            <div class="booking-panel__top">
+              <span class="booking-step-kicker" data-i18n="booking.step2Label">02 · Fecha y horario</span>
+              <label class="booking-date-picker-pill">
+                <span data-i18n="booking.otherDateLabel">Otra fecha</span>
+                <input id="booking-date-input" name="date" type="date" required aria-describedby="booking-date-error">
+              </label>
             </div>
 
-            <button id="booking-submit-btn" type="submit" class="atelier-primary-btn">
-              <span data-i18n="booking.addBtn">Agregar Cita a Mi Bolsa</span>
-            </button>
+            <div id="booking-quick-dates" class="booking-dates-strip" role="group" aria-label="Fecha disponible (Lun–Dom)" data-i18n-aria="booking.dateLabel"></div>
+            <p id="booking-date-error" class="booking-inline-error" aria-live="polite" hidden></p>
+
+            <div class="booking-schedule-bar">
+              <p id="booking-schedule-note" class="booking-schedule-note"></p>
+              <div id="booking-period-tabs" class="booking-period-tabs" role="group" aria-label="Franja horaria del día" data-i18n-aria="booking.periodGroupAria"></div>
+            </div>
+
+            <div id="booking-slots-grid" class="booking-slots-grid" role="group" aria-label="Horarios libres" data-i18n-aria="booking.slotsLabel"></div>
+
+            <div id="booking-selection-bar" class="booking-selection-bar" aria-live="polite"></div>
+            <p id="booking-slot-error" class="booking-inline-error" aria-live="polite" hidden></p>
+          </section>
+        </div>
+      </div>
+
+      <footer class="booking-footer">
+        <div class="booking-footer__breakdown">
+          <div class="booking-stat">
+            <span data-i18n="booking.totalShortLabel">Servicio</span>
+            <strong id="booking-service-price">US$0</strong>
+          </div>
+          <div id="booking-night-row" class="booking-stat booking-stat--night" hidden>
+            <span data-i18n="booking.nightShortLabel">Nocturno +20%</span>
+            <strong id="booking-night-price">+US$0</strong>
+          </div>
+          <div class="booking-stat">
+            <span id="booking-travel-label">Traslado</span>
+            <strong id="booking-travel-price">US$0</strong>
+          </div>
+          <div class="booking-stat">
+            <span data-i18n="booking.balanceShortLabel">Saldo 70%</span>
+            <strong id="booking-balance-price">US$0</strong>
           </div>
         </div>
-      </form>
-    </div>
+
+        <div class="booking-footer__cta">
+          <div class="booking-deposit-box">
+            <span data-i18n="booking.depositLabel">Depósito hoy (30%)</span>
+            <strong id="booking-deposit-price" class="booking-footer__due">US$0</strong>
+          </div>
+          <button id="booking-submit-btn" type="submit" class="booking-submit-btn">
+            <span data-i18n="booking.addBtn">Agregar Cita a Mi Bolsa</span>
+          </button>
+        </div>
+      </footer>
+    </form>
   </dialog>
 
   <!-- Notificación Toast -->

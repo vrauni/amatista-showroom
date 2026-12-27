@@ -767,6 +767,9 @@ function getUpcomingOpenDates(count = 5) {
     results.push({
       iso,
       label: `${daysArr[cursor.getDay()]} ${dd} ${monthsArr[cursor.getMonth()]}`,
+      dayShort: daysArr[cursor.getDay()],
+      dayNum: dd,
+      monthShort: monthsArr[cursor.getMonth()],
     });
   }
   return results;
@@ -1750,6 +1753,7 @@ const state = {
     zoneId: 'uvero-alto',
     dateIso: '',
     startMin: null,
+    slotPeriod: '',
     address: '',
     intakePressure: 'medium',
     intakeNotes: '',
@@ -5436,6 +5440,8 @@ function clearBookingErrors() {
       el.textContent = '';
     }
   });
+  document.getElementById('booking-date-input')?.removeAttribute('aria-invalid');
+  document.getElementById('booking-address')?.removeAttribute('aria-invalid');
 }
 
 function renderServiceBookingModal() {
@@ -5456,10 +5462,19 @@ function renderServiceBookingModal() {
 
   const selectEl = document.getElementById('booking-service-select');
   if (selectEl) {
-    selectEl.innerHTML = allServices
-      .map((s) => {
-        const labelPrefix = getHouseLabel(s.house);
-        return `<option value="${escapeHtml(s.id)}"${s.id === service.id ? ' selected' : ''}>${labelPrefix} — ${escapeHtml(catalog.getLocalized(s.name, state.lang))}</option>`;
+    const houseOrder = ['massage', 'lashes', 'brows', 'nails', 'makeup', 'hair'];
+    selectEl.innerHTML = houseOrder
+      .map((hid) => {
+        const list = allServices.filter((s) => s.house === hid);
+        if (!list.length) return '';
+        const grpLabel = escapeHtml(getHouseLabel(hid));
+        const optionsHtml = list
+          .map(
+            (s) =>
+              `<option value="${escapeHtml(s.id)}"${s.id === service.id ? ' selected' : ''}>${escapeHtml(catalog.getLocalized(s.name, state.lang))} — ${escapeHtml(formatUsd(s.priceUsd))}</option>`
+          )
+          .join('');
+        return `<optgroup label="${grpLabel}">${optionsHtml}</optgroup>`;
       })
       .join('');
   }
@@ -5473,7 +5488,7 @@ function renderServiceBookingModal() {
       durChips.innerHTML = opts
         .map(
           (o) =>
-            `<button type="button" class="duration-pill" data-booking-dur="${o.min}" aria-pressed="${o.min === option.min}">${o.min} ${escapeHtml(t('bag.durationUnit'))} · ${escapeHtml(formatUsd(o.priceUsd))}</button>`
+            `<button type="button" class="booking-seg-btn" data-booking-dur="${o.min}" aria-pressed="${o.min === option.min}">${o.min} ${escapeHtml(t('bag.durationUnit'))} · ${escapeHtml(formatUsd(o.priceUsd))}</button>`
         )
         .join('');
     } else {
@@ -5481,11 +5496,11 @@ function renderServiceBookingModal() {
     }
   }
 
-  const zoneChips = document.getElementById('booking-zone-chips');
-  if (zoneChips) {
-    zoneChips.innerHTML = catalog.SERVICE_ZONES.map((z) => {
-      const feeText = z.travelFeeUsd > 0 ? `+${formatUsd(z.travelFeeUsd)}` : t('booking.zoneIncluded');
-      return `<button type="button" class="city-chip" data-booking-zone="${escapeHtml(z.id)}" aria-pressed="${z.id === zone.id}">${escapeHtml(z.label)} (${escapeHtml(feeText)})</button>`;
+  const zoneSelect = document.getElementById('booking-zone-select');
+  if (zoneSelect) {
+    zoneSelect.innerHTML = catalog.SERVICE_ZONES.map((z) => {
+      const feeText = z.travelFeeUsd > 0 ? `+${formatUsd(z.travelFeeUsd)}` : `${t('booking.zoneIncluded')} · US$0`;
+      return `<option value="${escapeHtml(z.id)}"${z.id === zone.id ? ' selected' : ''}>${escapeHtml(z.label)} (${escapeHtml(feeText)})</option>`;
     }).join('');
   }
 
@@ -5508,7 +5523,7 @@ function renderServiceBookingModal() {
     quickDatesEl.innerHTML = quickDates
       .map(
         (d) =>
-          `<button type="button" class="slot-tile" data-booking-date="${escapeHtml(d.iso)}" aria-pressed="${d.iso === state.booking.dateIso}">${escapeHtml(d.label)}</button>`
+          `<button type="button" class="booking-date-tile" data-booking-date="${escapeHtml(d.iso)}" aria-pressed="${d.iso === state.booking.dateIso}" aria-label="${escapeHtml(d.label)}"><span class="booking-date-tile__dow">${escapeHtml(d.dayShort || '')}</span><strong class="booking-date-tile__num">${escapeHtml(d.dayNum || '')}</strong><span class="booking-date-tile__mon">${escapeHtml(d.monthShort || '')}</span></button>`
       )
       .join('');
   }
@@ -5529,7 +5544,9 @@ function renderServiceBookingModal() {
     scheduleNote.textContent = `${baseNote}${nightNote}`;
   }
 
+  const periodTabsEl = document.getElementById('booking-period-tabs');
   const slotsGrid = document.getElementById('booking-slots-grid');
+  const selectionBar = document.getElementById('booking-selection-bar');
   if (slotsGrid) {
     const slots = booking.getAvailableSlots({
       dateIso: state.booking.dateIso,
@@ -5542,38 +5559,78 @@ function renderServiceBookingModal() {
 
     if (slots.length === 0) {
       state.booking.startMin = null;
+      state.booking.slotPeriod = '';
+      if (periodTabsEl) periodTabsEl.innerHTML = '';
       slotsGrid.innerHTML = `<p class="hint" style="grid-column:1 / -1; margin:0;">${escapeHtml(t('booking.noSlots'))}</p>`;
     } else {
       const stillValid = slots.some((s) => s.startMin === state.booking.startMin && s.available);
       if (!stillValid) state.booking.startMin = null;
 
-      const daySlots = slots.filter((s) => !s.isNight);
-      const nightSlots = slots.filter((s) => s.isNight);
-      const renderSlotBtn = (s) => {
-        const isSelected = s.available && s.startMin === state.booking.startMin;
-        const nightClass = s.isNight ? ' slot-btn--night' : '';
-        const tagHtml = !s.available
-          ? `<span class="slot-btn__tag">${escapeHtml(t('booking.slotsBusy'))}</span>`
-          : s.nightApplies
-            ? `<span class="slot-btn__tag">${escapeHtml(t('booking.nightTagShort'))}</span>`
-            : '';
-        return `<button type="button" class="slot-btn${nightClass}" data-booking-slot="${s.startMin}" aria-pressed="${isSelected}"${s.available ? '' : ' disabled'}><span>${escapeHtml(s.label)}</span>${tagHtml}</button>`;
-      };
+      const periodDefs = [
+        {
+          id: 'morning',
+          label: t('booking.periodMorning'),
+          items: slots.filter((s) => s.startMin < 12 * 60),
+        },
+        {
+          id: 'afternoon',
+          label: t('booking.periodAfternoon'),
+          items: slots.filter((s) => s.startMin >= 12 * 60 && s.startMin < 19 * 60),
+        },
+        {
+          id: 'night',
+          label: service.house === 'massage' ? `🌙 ${t('booking.periodNightMassage')}` : `🌙 ${t('booking.periodNight')}`,
+          items: slots.filter((s) => s.startMin >= 19 * 60),
+        },
+      ].filter((p) => p.items.length > 0);
 
-      const parts = [];
-      if (daySlots.length > 0) {
-        parts.push(`<div class="booking-slots-heading">${escapeHtml(t('booking.slotsDayHeading'))}</div>`);
-        parts.push(...daySlots.map(renderSlotBtn));
+      if (typeof state.booking.startMin === 'number') {
+        const matchPeriod = periodDefs.find((p) => p.items.some((s) => s.startMin === state.booking.startMin));
+        if (matchPeriod && !state.booking.slotPeriod) {
+          state.booking.slotPeriod = matchPeriod.id;
+        }
       }
-      if (nightSlots.length > 0) {
-        const nightHeadingKey =
-          service.house === 'massage' ? 'booking.slotsNightMassageHeading' : 'booking.slotsNightHeading';
-        parts.push(
-          `<div class="booking-slots-heading booking-slots-heading--night">🌙 ${escapeHtml(t(nightHeadingKey))}</div>`
-        );
-        parts.push(...nightSlots.map(renderSlotBtn));
+      if (!periodDefs.some((p) => p.id === state.booking.slotPeriod)) {
+        const firstOpen = periodDefs.find((p) => p.items.some((s) => s.available));
+        state.booking.slotPeriod = (firstOpen || periodDefs[0]).id;
       }
-      slotsGrid.innerHTML = parts.join('');
+
+      if (periodTabsEl) {
+        periodTabsEl.innerHTML = periodDefs
+          .map((p) => {
+            const openCount = p.items.filter((s) => s.available).length;
+            return `<button type="button" class="booking-period-btn" data-booking-period="${p.id}" aria-pressed="${p.id === state.booking.slotPeriod}"><span>${escapeHtml(p.label)}</span><span class="booking-period-count">${openCount}</span></button>`;
+          })
+          .join('');
+      }
+
+      const activePeriod = periodDefs.find((p) => p.id === state.booking.slotPeriod) || periodDefs[0];
+      slotsGrid.innerHTML = activePeriod.items
+        .map((s) => {
+          const isSelected = s.available && s.startMin === state.booking.startMin;
+          const nightClass = s.isNight ? ' slot-btn--night' : '';
+          const tagHtml = !s.available
+            ? `<span class="slot-btn__tag">${escapeHtml(t('booking.slotsBusy'))}</span>`
+            : s.nightApplies
+              ? `<span class="slot-btn__tag">${escapeHtml(t('booking.nightTagShort'))}</span>`
+              : '';
+          return `<button type="button" class="slot-btn${nightClass}" data-booking-slot="${s.startMin}" aria-pressed="${isSelected}"${s.available ? '' : ' disabled'}><span>${escapeHtml(s.label)}</span>${tagHtml}</button>`;
+        })
+        .join('');
+    }
+  }
+
+  if (selectionBar) {
+    if (typeof state.booking.startMin === 'number') {
+      const startLabel = booking.formatMinutes(state.booking.startMin);
+      const endLabel = booking.formatMinutes(state.booking.startMin + option.min);
+      const dateMatch = quickDates.find((d) => d.iso === state.booking.dateIso);
+      const dateLabel = dateMatch ? dateMatch.label : state.booking.dateIso;
+      selectionBar.classList.add('is-selected');
+      selectionBar.innerHTML = `<span aria-hidden="true">✓</span><span>${escapeHtml(t('booking.selectedSlotSummary', { date: dateLabel, start: startLabel, end: endLabel }))}</span>`;
+    } else {
+      selectionBar.classList.remove('is-selected');
+      selectionBar.innerHTML = `<span aria-hidden="true">◇</span><span>${escapeHtml(t('booking.pickSlotHint'))}</span>`;
     }
   }
 
@@ -5587,42 +5644,44 @@ function renderServiceBookingModal() {
     const notesVal = escapeHtml(state.booking.intakeNotes || '');
     if (service.intakeForm === 'massage') {
       intakeEl.innerHTML = `
-        <span class="qv-label">${escapeHtml(t('booking.intakePressureLabel'))}</span>
-        <div class="service-card__durations" style="margin-bottom:0.55rem;" role="group">
-          ${['soft', 'medium', 'firm']
-            .map(
-              (p) =>
-                `<button type="button" class="duration-pill" data-booking-pressure="${p}" aria-pressed="${state.booking.intakePressure === p}">${escapeHtml(t(`booking.pressure${p.charAt(0).toUpperCase()}${p.slice(1)}`))}</button>`
-            )
-            .join('')}
+        <div class="booking-pressure-row">
+          <span class="booking-label">${escapeHtml(t('booking.intakePressureLabel'))}</span>
+          <div class="booking-seg-group" role="group">
+            ${['soft', 'medium', 'firm']
+              .map(
+                (p) =>
+                  `<button type="button" class="booking-seg-btn" data-booking-pressure="${p}" aria-pressed="${state.booking.intakePressure === p}">${escapeHtml(t(`booking.pressure${p.charAt(0).toUpperCase()}${p.slice(1)}`))}</button>`
+              )
+              .join('')}
+          </div>
         </div>
-        <label for="booking-intake-notes">${escapeHtml(t('booking.intakeMassageLabel'))}</label>
-        <input id="booking-intake-notes" type="text" class="atelier-input" value="${notesVal}" placeholder="${escapeHtml(t('booking.intakeMassagePlaceholder'))}">
+        <label for="booking-intake-notes" class="booking-label">${escapeHtml(t('booking.intakeMassageLabel'))}</label>
+        <input id="booking-intake-notes" name="intakeNotes" type="text" class="booking-control" value="${notesVal}" placeholder="${escapeHtml(t('booking.intakeMassagePlaceholder'))}">
       `;
     } else if (service.intakeForm === 'lashes') {
       intakeEl.innerHTML = `
-        <label for="booking-intake-notes">${escapeHtml(t('booking.intakeLashesLabel'))}</label>
-        <input id="booking-intake-notes" type="text" class="atelier-input" value="${notesVal}" placeholder="${escapeHtml(t('booking.intakeLashesPlaceholder'))}">
+        <label for="booking-intake-notes" class="booking-label">${escapeHtml(t('booking.intakeLashesLabel'))}</label>
+        <input id="booking-intake-notes" name="intakeNotes" type="text" class="booking-control" value="${notesVal}" placeholder="${escapeHtml(t('booking.intakeLashesPlaceholder'))}">
       `;
     } else if (service.intakeForm === 'brows') {
       intakeEl.innerHTML = `
-        <label for="booking-intake-notes">${escapeHtml(t('booking.intakeBrowsLabel'))}</label>
-        <input id="booking-intake-notes" type="text" class="atelier-input" value="${notesVal}" placeholder="${escapeHtml(t('booking.intakeBrowsPlaceholder'))}">
+        <label for="booking-intake-notes" class="booking-label">${escapeHtml(t('booking.intakeBrowsLabel'))}</label>
+        <input id="booking-intake-notes" name="intakeNotes" type="text" class="booking-control" value="${notesVal}" placeholder="${escapeHtml(t('booking.intakeBrowsPlaceholder'))}">
       `;
     } else if (service.intakeForm === 'nails') {
       intakeEl.innerHTML = `
-        <label for="booking-intake-notes">${escapeHtml(t('booking.intakeNailsLabel'))}</label>
-        <input id="booking-intake-notes" type="text" class="atelier-input" value="${notesVal}" placeholder="${escapeHtml(t('booking.intakeNailsPlaceholder'))}">
+        <label for="booking-intake-notes" class="booking-label">${escapeHtml(t('booking.intakeNailsLabel'))}</label>
+        <input id="booking-intake-notes" name="intakeNotes" type="text" class="booking-control" value="${notesVal}" placeholder="${escapeHtml(t('booking.intakeNailsPlaceholder'))}">
       `;
     } else if (service.intakeForm === 'makeup') {
       intakeEl.innerHTML = `
-        <label for="booking-intake-notes">${escapeHtml(t('booking.intakeMakeupLabel'))}</label>
-        <input id="booking-intake-notes" type="text" class="atelier-input" value="${notesVal}" placeholder="${escapeHtml(t('booking.intakeMakeupPlaceholder'))}">
+        <label for="booking-intake-notes" class="booking-label">${escapeHtml(t('booking.intakeMakeupLabel'))}</label>
+        <input id="booking-intake-notes" name="intakeNotes" type="text" class="booking-control" value="${notesVal}" placeholder="${escapeHtml(t('booking.intakeMakeupPlaceholder'))}">
       `;
     } else {
       intakeEl.innerHTML = `
-        <label for="booking-intake-notes">${escapeHtml(t('booking.intakeHairLabel'))}</label>
-        <input id="booking-intake-notes" type="text" class="atelier-input" value="${notesVal}" placeholder="${escapeHtml(t('booking.intakeHairPlaceholder'))}">
+        <label for="booking-intake-notes" class="booking-label">${escapeHtml(t('booking.intakeHairLabel'))}</label>
+        <input id="booking-intake-notes" name="intakeNotes" type="text" class="booking-control" value="${notesVal}" placeholder="${escapeHtml(t('booking.intakeHairPlaceholder'))}">
       `;
     }
   }
@@ -5645,7 +5704,11 @@ function renderServiceBookingModal() {
     nightRow.hidden = nightSurchargeUsd <= 0;
     nightPriceEl.textContent = `+${formatPrice(nightSurchargeUsd)}`;
   }
-  document.getElementById('booking-travel-label').textContent = t('booking.travelLabel', { zone: zone.label });
+  const travelLabelEl = document.getElementById('booking-travel-label');
+  if (travelLabelEl) {
+    travelLabelEl.textContent = t('booking.travelShortLabel');
+    travelLabelEl.title = t('booking.travelLabel', { zone: zone.label });
+  }
   document.getElementById('booking-travel-price').textContent =
     travelFee > 0 ? formatPrice(travelFee) : t('bag.travelIncluded');
   const balanceDop = calcDopBalance(combinedTotal, deposit);
@@ -5668,6 +5731,7 @@ function openServiceBookingModal(serviceId = 'massage-relax', durationMin = null
     state.booking.zoneId = catalog.getZoneById(zoneId).id;
   }
   state.booking.startMin = null;
+  state.booking.slotPeriod = '';
   if (!state.booking.dateIso || window.MaisonBooking?.isClosedDate?.(state.booking.dateIso)) {
     state.booking.dateIso = getUpcomingOpenDates(5)[0]?.iso || '';
   }
@@ -5704,12 +5768,15 @@ async function handleServiceBookingSubmit(event) {
   if (notesInput) state.booking.intakeNotes = notesInput.value.trim();
 
   let valid = true;
+  let firstInvalidFocus = null;
   if (!dateIso || booking.isClosedDate(dateIso)) {
     const err = document.getElementById('booking-date-error');
     if (err) {
       err.textContent = t('booking.noSlots');
       err.hidden = false;
     }
+    dateInput?.setAttribute('aria-invalid', 'true');
+    firstInvalidFocus = firstInvalidFocus || dateInput;
     valid = false;
   }
 
@@ -5731,6 +5798,7 @@ async function handleServiceBookingSubmit(event) {
       err.hidden = false;
     }
     renderServiceBookingModal();
+    firstInvalidFocus = firstInvalidFocus || document.querySelector('#booking-slots-grid .slot-btn:not(:disabled)');
     valid = false;
   }
 
@@ -5740,8 +5808,14 @@ async function handleServiceBookingSubmit(event) {
       err.textContent = t('booking.addressError');
       err.hidden = false;
     }
-    if (valid) addrInput?.focus();
+    addrInput?.setAttribute('aria-invalid', 'true');
+    firstInvalidFocus = firstInvalidFocus || addrInput;
     valid = false;
+  }
+
+  if (!valid) {
+    firstInvalidFocus?.focus();
+    return;
   }
 
   if (!valid) return;
@@ -5975,9 +6049,15 @@ document.addEventListener('DOMContentLoaded', () => {
     clearBookingErrors();
     renderServiceBookingModal();
   });
+  document.getElementById('booking-zone-select')?.addEventListener('change', (e) => {
+    state.booking.zoneId = e.target.value;
+    clearBookingErrors();
+    renderServiceBookingModal();
+  });
   document.getElementById('booking-date-input')?.addEventListener('change', (e) => {
     state.booking.dateIso = e.target.value;
     state.booking.startMin = null;
+    state.booking.slotPeriod = '';
     clearBookingErrors();
     renderServiceBookingModal();
   });
@@ -6002,7 +6082,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (dateBtn) {
       state.booking.dateIso = dateBtn.dataset.bookingDate;
       state.booking.startMin = null;
+      state.booking.slotPeriod = '';
       clearBookingErrors();
+      renderServiceBookingModal();
+      return;
+    }
+    const periodBtn = e.target.closest('[data-booking-period]');
+    if (periodBtn) {
+      state.booking.slotPeriod = periodBtn.dataset.bookingPeriod;
       renderServiceBookingModal();
       return;
     }
@@ -6020,7 +6107,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
   serviceBookingDialog?.addEventListener('input', (e) => {
-    if (e.target.id === 'booking-address') state.booking.address = e.target.value;
+    if (e.target.id === 'booking-address') {
+      state.booking.address = e.target.value;
+      if (e.target.value.trim().length >= 6) {
+        e.target.removeAttribute('aria-invalid');
+        const err = document.getElementById('booking-address-error');
+        if (err) {
+          err.hidden = true;
+          err.textContent = '';
+        }
+      }
+    }
     if (e.target.id === 'booking-intake-notes') state.booking.intakeNotes = e.target.value;
   });
 

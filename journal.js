@@ -792,7 +792,7 @@ const JOURNAL_ARTICLES = [
       },
       {
         type: 'paragraph',
-        text: 'Atendemos de lunes a viernes de 6:00 PM a 11:30 PM y sábados y domingos de 9:00 AM a 11:30 PM. En masajes que inician a partir de las 7:00 PM se aplica automáticamente un recargo del +20% por horario nocturno, visible en el resumen antes de pagar tu depósito del 30%. El traslado se calcula desde nuestra base en Uvero Alto (Uvero Alto/Macao incluido US$0, Bávaro/Friusa +US$8, Verón/Vista Cana +US$14, Higüey +US$18, Punta Cana/Cap Cana +US$22 y La Romana/Bayahíbe +US$35), bloqueando también el tiempo de ida y vuelta en la agenda.',
+        text: 'Atendemos de lunes a viernes de 6:00 PM a 11:30 PM y sábados y domingos de 9:00 AM a 11:30 PM. En masajes que inician a partir de las 7:00 PM se aplica automáticamente un recargo del +20% por horario nocturno, visible en el resumen antes de pagar tu depósito del 30%. El traslado se calcula desde nuestra base en Uvero Alto (Uvero Alto/Macao incluido US$0, Bávaro/Friusa +US$20, Verón/Vista Cana +US$25, Higüey +US$30, Punta Cana/Cap Cana +US$40 y La Romana/Bayahíbe +US$65), bloqueando también el tiempo de ida y vuelta en la agenda.',
       },
       {
         type: 'dosDonts',
@@ -1674,10 +1674,10 @@ const JOURNAL_ARTICLES = [
         title: 'Traslado transparente desde nuestra base en Uvero Alto',
         items: [
           { label: 'Uvero Alto / Macao', text: 'US$0 (incluido en el precio base del servicio).' },
-          { label: 'Bávaro / Friusa', text: '+US$8 por visita (Los Corales, El Cortecito y áreas cercanas).' },
-          { label: 'Verón / Vista Cana y Higüey', text: '+US$14 en Verón / Vista Cana · +US$18 en Higüey.' },
-          { label: 'Punta Cana / Cap Cana', text: '+US$22 por visita (incluye Ciudad Las Canas y Punta Cana Village).' },
-          { label: 'La Romana / Bayahíbe / Casa de Campo', text: '+US$35 por visita privada con agenda previa.' },
+          { label: 'Bávaro / Friusa', text: '+US$20 por visita (Los Corales, El Cortecito y áreas cercanas).' },
+          { label: 'Verón / Vista Cana y Higüey', text: '+US$25 en Verón / Vista Cana · +US$30 en Higüey.' },
+          { label: 'Punta Cana / Cap Cana', text: '+US$40 por visita (incluye Ciudad Las Canas y Punta Cana Village).' },
+          { label: 'La Romana / Bayahíbe / Casa de Campo', text: '+US$65 por visita privada con agenda previa.' },
         ],
       },
       {
@@ -1718,7 +1718,7 @@ const JOURNAL_ARTICLES = [
         caption: 'Tabla · Resumen logístico para visitas en La Romana, Casa de Campo y Bayahíbe',
         headers: ['Aspecto', 'Detalle operativo', 'Beneficio'],
         rows: [
-          ['Traslado de zona', '+US$35 desde Uvero Alto', 'Un solo traslado aunque combines varios servicios'],
+          ['Traslado de zona', '+US$65 desde Uvero Alto', 'Un solo traslado aunque combines varios servicios'],
           ['Buffer en agenda', '75 min ida y vuelta reservados', 'Puntualidad real sin citas apretadas'],
           ['Servicios disponibles', 'Masajes, pestañas, uñas, maquillaje y entrega de pelucas', 'Todo coordinado con una sola firma'],
           ['Pagos para turistas', 'Transferencia RD o coordinación por WhatsApp / IG DM', 'Confirmación directa en español o inglés'],
@@ -1855,9 +1855,9 @@ const JOURNAL_ARTICLES = [
         headers: ['Zona', 'Traslado desde base', 'Buffer de agenda', 'Ventaja principal'],
         rows: [
           ['Uvero Alto / Macao', 'US$0 (incluido)', '15 min ida/vuelta', 'Nuestra base: máxima flexibilidad horaria'],
-          ['Bávaro / Friusa', '+US$8', '25 min ida/vuelta', 'Ideal para Los Corales, El Cortecito y residenciales'],
-          ['Verón / Vista Cana', '+US$14', '35 min ida/vuelta', 'Cobertura directa para villas y urbanizaciones'],
-          ['Cap Cana / Punta Cana', '+US$22', '45 min ida/vuelta', 'Atención discreta para villas y Puntacana Resort'],
+          ['Bávaro / Friusa', '+US$20', '25 min ida/vuelta', 'Ideal para Los Corales, El Cortecito y residenciales'],
+          ['Verón / Vista Cana', '+US$25', '35 min ida/vuelta', 'Cobertura directa para villas y urbanizaciones'],
+          ['Cap Cana / Punta Cana', '+US$40', '45 min ida/vuelta', 'Atención discreta para villas y Puntacana Resort'],
         ],
       },
       {
@@ -2808,7 +2808,7 @@ const JOURNAL_ARTICLES_EN = [
       },
       {
         type: 'paragraph',
-        text: 'We operate Monday–Friday from 6:00 PM to 11:30 PM and Saturday–Sunday from 9:00 AM to 11:30 PM. Massages starting at 7:00 PM or later carry an automatic +20% night rate surcharge, clearly itemized before you pay your 30% deposit. Travel fees calculate from our Uvero Alto base (Uvero Alto/Macao included US$0, Bávaro/Friusa +US$8, Verón/Vista Cana +US$14, Higüey +US$18, Punta Cana/Cap Cana +US$22, and La Romana/Bayahíbe +US$35), automatically blocking travel buffers on the master calendar.',
+        text: 'We operate Monday–Friday from 6:00 PM to 11:30 PM and Saturday–Sunday from 9:00 AM to 11:30 PM. Massages starting at 7:00 PM or later carry an automatic +20% night rate surcharge, clearly itemized before you pay your 30% deposit. Travel fees calculate from our Uvero Alto base (Uvero Alto/Macao included US$0, Bávaro/Friusa +US$20, Verón/Vista Cana +US$25, Higüey +US$30, Punta Cana/Cap Cana +US$40, and La Romana/Bayahíbe +US$65), automatically blocking travel buffers on the master calendar.',
       },
       {
         type: 'dosDonts',
@@ -3690,10 +3690,10 @@ const JOURNAL_ARTICLES_EN = [
         title: 'Clear Zone Travel Fees from Our Uvero Alto Base',
         items: [
           { label: 'Uvero Alto / Macao', text: 'US$0 (included in the base service price).' },
-          { label: 'Bávaro / Friusa', text: '+US$8 per visit (including Los Corales & El Cortecito).' },
-          { label: 'Verón / Vista Cana & Higüey', text: '+US$14 Verón / Vista Cana · +US$18 Higüey.' },
-          { label: 'Punta Cana / Cap Cana', text: '+US$22 per visit (Ciudad Las Canas & Punta Cana Village).' },
-          { label: 'La Romana / Bayahíbe / Casa de Campo', text: '+US$35 per private scheduled visit.' },
+          { label: 'Bávaro / Friusa', text: '+US$20 per visit (including Los Corales & El Cortecito).' },
+          { label: 'Verón / Vista Cana & Higüey', text: '+US$25 Verón / Vista Cana · +US$30 Higüey.' },
+          { label: 'Punta Cana / Cap Cana', text: '+US$40 per visit (Ciudad Las Canas & Punta Cana Village).' },
+          { label: 'La Romana / Bayahíbe / Casa de Campo', text: '+US$65 per private scheduled visit.' },
         ],
       },
       {
@@ -3734,7 +3734,7 @@ const JOURNAL_ARTICLES_EN = [
         caption: 'Table · Logistics overview for La Romana, Casa de Campo & Bayahíbe',
         headers: ['Detail', 'How It Works', 'Benefit'],
         rows: [
-          ['Zone travel fee', '+US$35 from Uvero Alto', 'Transparent flat transfer per scheduled visit'],
+          ['Zone travel fee', '+US$65 from Uvero Alto', 'Transparent flat transfer per scheduled visit'],
           ['Calendar buffer', '75 min travel blocked each way', 'Punctual arrival without rushed back-to-backs'],
           ['Available services', 'Massage, lashes, nails, makeup & wig delivery', 'One trusted specialist across 6 disciplines'],
           ['International guests', 'DR transfer or WhatsApp / IG DM concierge', 'Bilingual ES/EN booking coordination'],
@@ -3871,9 +3871,9 @@ const JOURNAL_ARTICLES_EN = [
         headers: ['Zone', 'Travel from Base', 'Buffer Blocked', 'Key Advantage'],
         rows: [
           ['Uvero Alto / Macao', 'US$0 (included)', '15 min each way', 'Our home base: maximum slot flexibility'],
-          ['Bávaro / Friusa', '+US$8', '25 min each way', 'Fast access to Los Corales, El Cortecito & condos'],
-          ['Verón / Vista Cana', '+US$14', '35 min each way', 'Direct coverage for villas and residential communities'],
-          ['Cap Cana / Punta Cana', '+US$22', '45 min each way', 'Discreet in-villa care including Puntacana Resort'],
+          ['Bávaro / Friusa', '+US$20', '25 min each way', 'Fast access to Los Corales, El Cortecito & condos'],
+          ['Verón / Vista Cana', '+US$25', '35 min each way', 'Direct coverage for villas and residential communities'],
+          ['Cap Cana / Punta Cana', '+US$40', '45 min each way', 'Discreet in-villa care including Puntacana Resort'],
         ],
       },
       {

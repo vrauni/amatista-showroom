@@ -167,11 +167,11 @@
 
   const SERVICE_ZONES = [
     { id: 'uvero-alto', label: 'Uvero Alto / Macao', travelMin: 15, travelFeeUsd: 0 },
-    { id: 'bavaro-friusa', label: 'Bávaro / Friusa', travelMin: 25, travelFeeUsd: 8 },
-    { id: 'veron-vistacana', label: 'Verón / Vista Cana', travelMin: 35, travelFeeUsd: 14 },
-    { id: 'higuey', label: 'Higüey', travelMin: 40, travelFeeUsd: 18 },
-    { id: 'punta-cana-cap-cana', label: 'Punta Cana / Cap Cana', travelMin: 45, travelFeeUsd: 22 },
-    { id: 'la-romana', label: 'La Romana / Bayahíbe', travelMin: 75, travelFeeUsd: 35 },
+    { id: 'bavaro-friusa', label: 'Bávaro / Friusa', travelMin: 25, travelFeeUsd: 20 },
+    { id: 'veron-vistacana', label: 'Verón / Vista Cana', travelMin: 35, travelFeeUsd: 25 },
+    { id: 'higuey', label: 'Higüey', travelMin: 40, travelFeeUsd: 30 },
+    { id: 'punta-cana-cap-cana', label: 'Punta Cana / Cap Cana', travelMin: 45, travelFeeUsd: 40 },
+    { id: 'la-romana', label: 'La Romana / Bayahíbe', travelMin: 75, travelFeeUsd: 65 },
   ];
 
   const LASH_SERVICES = [
