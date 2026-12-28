@@ -126,16 +126,16 @@
       name: { es: 'Pelucas', en: 'Hair' },
       label: { es: 'Pelucas y Extensiones HD', en: 'HD Lace Wigs & Extensions' },
       shortNote: {
-        es: 'Pelucas HD Lace 100% cabello humano virgen',
-        en: '100% virgin human hair HD Lace wigs',
+        es: 'Bajo pedido curado y piezas selectas HD Lace',
+        en: 'Curated pre-order & select HD Lace pieces',
       },
       subtitle: {
-        es: 'Pelucas HD Lace y extensiones 100% cabello humano virgen.',
-        en: 'HD Lace wigs & 100% virgin human hair extensions.',
+        es: 'Pelucas HD Lace y extensiones 100% cabello humano virgen bajo pedido curado y piezas selectas.',
+        en: 'HD Lace wigs & 100% virgin human hair extensions — curated pre-order & select pieces.',
       },
       policy: {
-        es: 'Compra 100% o reserva 30%',
-        en: 'Full purchase or 30% hold',
+        es: 'Bajo pedido · Apartado 30%',
+        en: 'Pre-order · 30% hold',
       },
       cta: { es: 'Ver Pelucas', en: 'Explore Hair' },
       image: 'assets/hero-editorial.jpg',
@@ -149,16 +149,16 @@
       name: { es: 'Cosmética', en: 'Cosmetics' },
       label: { es: 'Cosmética Esencial', en: 'Essential Cosmetics' },
       shortNote: {
-        es: 'Sérum, spa corporal y gloss · US$0 con tu cita',
-        en: 'Hair serum, spa oil & gloss · US$0 with visits',
+        es: 'Upsell de cita · Entrega US$0 junto a tu visita',
+        en: 'Visit add-on · US$0 delivery with appointments',
       },
       subtitle: {
-        es: 'Cuidado capilar, corporal y labial de autor.',
-        en: 'Signature hair, body & lip care essentials.',
+        es: 'Cuidado capilar, corporal y labial de autor como complemento de tu visita o envío RD.',
+        en: 'Signature hair, body & lip care essentials to add to your visit or ship nationwide.',
       },
       policy: {
-        es: 'Compra 100% · Envío o cita',
-        en: '100% purchase · Ship or bundle',
+        es: 'Compra 100% · US$0 con cita',
+        en: '100% purchase · US$0 w/ visit',
       },
       cta: { es: 'Ver Cosmética', en: 'Explore Cosmetics' },
       image: 'assets/house-cosmetics.jpg',
@@ -166,12 +166,12 @@
   ];
 
   const SERVICE_ZONES = [
-    { id: 'uvero-alto', label: 'Uvero Alto / Macao', travelMin: 15, travelFeeUsd: 0 },
-    { id: 'bavaro-friusa', label: 'Bávaro / Friusa', travelMin: 25, travelFeeUsd: 20 },
-    { id: 'veron-vistacana', label: 'Verón / Vista Cana', travelMin: 35, travelFeeUsd: 25 },
-    { id: 'higuey', label: 'Higüey', travelMin: 40, travelFeeUsd: 30 },
-    { id: 'punta-cana-cap-cana', label: 'Punta Cana / Cap Cana', travelMin: 45, travelFeeUsd: 40 },
-    { id: 'la-romana', label: 'La Romana / Bayahíbe', travelMin: 75, travelFeeUsd: 65 },
+    { id: 'uvero-alto', label: 'Uvero Alto / Macao', travelMin: 15, travelFeeUsd: 0, minOrderUsd: 50, depositPercent: 30 },
+    { id: 'bavaro-friusa', label: 'Bávaro / Friusa', travelMin: 25, travelFeeUsd: 20, minOrderUsd: 80, depositPercent: 30 },
+    { id: 'veron-vistacana', label: 'Verón / Vista Cana', travelMin: 35, travelFeeUsd: 25, minOrderUsd: 80, depositPercent: 30 },
+    { id: 'higuey', label: 'Higüey', travelMin: 40, travelFeeUsd: 30, minOrderUsd: 100, depositPercent: 30 },
+    { id: 'punta-cana-cap-cana', label: 'Punta Cana / Cap Cana', travelMin: 45, travelFeeUsd: 40, minOrderUsd: 150, depositPercent: 50 },
+    { id: 'la-romana', label: 'La Romana / Bayahíbe', travelMin: 75, travelFeeUsd: 65, minOrderUsd: 250, depositPercent: 50 },
   ];
 
   const LASH_SERVICES = [
@@ -892,6 +892,197 @@
     },
   ];
 
+  const VILLA_PACKAGES = [
+    {
+      id: 'villa-couples-simultaneous',
+      house: 'villas',
+      kind: 'service',
+      isPackage: true,
+      active: true,
+      specialistsNeeded: 2,
+      name: { es: 'Pareja Simultánea en Villa', en: 'Simultaneous Villa Couples Ritual' },
+      tag: { es: 'Firma Parejas', en: 'Couples Signature' },
+      guestsLabel: { es: '2 personas · 2 terapeutas', en: '2 guests · 2 therapists' },
+      description: {
+        es: 'Dos terapeutas en paralelo con camillas de spa, aromaterapia, velas y aceites tibios en la privacidad de tu villa o suite.',
+        en: 'Two therapists simultaneously with portable spa tables, aromatherapy, candles, and warmed oils in your villa or suite.',
+      },
+      paymentPolicy: 'deposit_50',
+      depositPercent: 50,
+      durationMin: 60,
+      durationOptions: [
+        { min: 60, priceUsd: 210, label: { es: '60 min · 2 terapeutas', en: '60 min · 2 therapists' } },
+        { min: 90, priceUsd: 290, label: { es: '90 min · 2 terapeutas', en: '90 min · 2 therapists' } },
+      ],
+      priceUsd: 210,
+      prepAndCleanMin: 20,
+      intakeForm: 'massage',
+      image: 'assets/massage-stones.jpg',
+      featuredOrder: 1,
+    },
+    {
+      id: 'villa-spa-girls-trip',
+      house: 'villas',
+      kind: 'service',
+      isPackage: true,
+      active: true,
+      specialistsNeeded: 2,
+      name: { es: 'Villa Spa Day · Girls Trip', en: 'Villa Spa Day · Girls Trip' },
+      tag: { es: 'Grupos 3–6', en: 'Groups 3–6' },
+      guestsLabel: { es: '3 a 6 personas · Spa & Belleza', en: '3–6 guests · Spa & Beauty' },
+      description: {
+        es: 'Experiencia privada para amigas y escapadas: masajes relajantes, manicura/cejas y montaje de spa en tu terraza o sala.',
+        en: 'Private group sanctuary for girls trips and celebrations: massages, nails/brow touch-ups, and full villa spa setup.',
+      },
+      paymentPolicy: 'deposit_50',
+      depositPercent: 50,
+      durationMin: 150,
+      durationOptions: [
+        { min: 150, priceUsd: 420, label: { es: '3 personas · 2.5 h', en: '3 guests · 2.5 h' } },
+        { min: 180, priceUsd: 560, label: { es: '4 personas · 3 h', en: '4 guests · 3 h' } },
+        { min: 240, priceUsd: 840, label: { es: '6 personas · 4 h', en: '6 guests · 4 h' } },
+      ],
+      priceUsd: 420,
+      prepAndCleanMin: 20,
+      intakeForm: 'massage',
+      image: 'assets/house-massage.jpg',
+      featuredOrder: 2,
+    },
+    {
+      id: 'villa-bridal-suite',
+      house: 'villas',
+      kind: 'service',
+      isPackage: true,
+      active: true,
+      specialistsNeeded: 2,
+      name: { es: 'Bridal Suite & Damas', en: 'Bridal Suite & Party' },
+      tag: { es: 'Bodas de Destino', en: 'Destination Weddings' },
+      guestsLabel: { es: 'Novia + 3–5 damas', en: 'Bride + 3–5 party' },
+      description: {
+        es: 'Equipo de artistas de maquillaje y belleza en tu villa u hotel: preparación antihumedad del Caribe, montaje coordinado y kit de retoque.',
+        en: 'On-location bridal team in your villa or hotel: humidity-proof Caribbean prep, coordinated timeline, and touch-up kit.',
+      },
+      paymentPolicy: 'deposit_50',
+      depositPercent: 50,
+      durationMin: 180,
+      durationOptions: [
+        { min: 180, priceUsd: 550, label: { es: 'Novia + 3 damas · 3 h', en: 'Bride + 3 party · 3 h' } },
+        { min: 240, priceUsd: 780, label: { es: 'Novia + 5 damas · 4 h', en: 'Bride + 5 party · 4 h' } },
+      ],
+      priceUsd: 550,
+      prepAndCleanMin: 20,
+      intakeForm: 'makeup',
+      image: 'assets/house-makeup.jpg',
+      featuredOrder: 3,
+    },
+    {
+      id: 'villa-full-glam',
+      house: 'villas',
+      kind: 'service',
+      isPackage: true,
+      active: true,
+      specialistsNeeded: 1,
+      name: { es: 'Retiro Privado Full Glam', en: 'Private Full Glam Retreat' },
+      tag: { es: '1 Persona · Todo', en: '1 Guest · All-In' },
+      guestsLabel: { es: '1 persona · Masaje + Mirada + Uñas + Glam', en: '1 guest · Massage + Eyes + Nails + Glam' },
+      description: {
+        es: 'Tres horas completas sin salir de tu espacio: masaje 60 min, diseño de mirada, uñas gel y maquillaje social listo para tu noche.',
+        en: 'Three uninterrupted hours at home: 60-min massage, eye framing, gel manicure, and luminous event makeup.',
+      },
+      paymentPolicy: 'deposit_50',
+      depositPercent: 50,
+      durationMin: 180,
+      durationOptions: [
+        { min: 180, priceUsd: 260, label: { es: '1 persona · 3 h completas', en: '1 guest · full 3 h' } },
+      ],
+      priceUsd: 260,
+      prepAndCleanMin: 20,
+      intakeForm: 'makeup',
+      image: 'assets/house-nails.jpg',
+      featuredOrder: 4,
+    },
+  ];
+
+  const MEMBERSHIP_OFFERS = [
+    {
+      id: 'pack-massage-4',
+      house: 'club',
+      kind: 'pass',
+      active: true,
+      badge: { es: 'Ahorra 15%', en: 'Save 15%' },
+      name: { es: 'Bono 4 Masajes Amatista', en: '4-Session Massage Pack' },
+      description: {
+        es: 'Cuatro masajes relajantes de 60 min prepagados para canjear en 90 días con tarifa congelada y prioridad de horario.',
+        en: 'Four prepaid 60-min relaxing massages valid for 90 days with locked-in pricing and priority scheduling.',
+      },
+      meta: { es: 'Vigencia 90 días · Pago 100%', en: '90-day validity · Full pay' },
+      paymentPolicy: 'full',
+      depositPercent: 100,
+      priceUsd: 289,
+      compareAtUsd: 340,
+      image: 'assets/house-massage.jpg',
+    },
+    {
+      id: 'pack-beauty-4',
+      house: 'club',
+      kind: 'pass',
+      active: true,
+      badge: { es: 'Ahorra 15%', en: 'Save 15%' },
+      name: { es: 'Bono 4 Retoques Pestañas o Uñas', en: '4-Visit Lash or Nail Refill Pack' },
+      description: {
+        es: 'Ideal para residentes y expats: cuatro citas de mantenimiento cada 2–3 semanas en Uvero Alto, Bávaro o Vista Cana.',
+        en: 'Built for East DR residents & expats: four 2–3 week refill visits across Uvero Alto, Bávaro, or Vista Cana.',
+      },
+      meta: { es: 'Vigencia 90 días · Pago 100%', en: '90-day validity · Full pay' },
+      paymentPolicy: 'full',
+      depositPercent: 100,
+      priceUsd: 155,
+      compareAtUsd: 182,
+      image: 'assets/house-lashes.jpg',
+    },
+    {
+      id: 'club-amatista-monthly',
+      house: 'club',
+      kind: 'pass',
+      active: true,
+      badge: { es: 'Residentes & Expats', en: 'Residents & Expats' },
+      name: { es: 'Amatista Club Mensual', en: 'Amatista Club Membership' },
+      description: {
+        es: '1 servicio base mensual (masaje 60 min o set/retoque), 10% off en extras y 0% recargo nocturno en Uvero Alto y Bávaro.',
+        en: '1 monthly core service (60-min massage or set/refill), 10% off extras, and 0% night fee in Uvero Alto & Bávaro.',
+      },
+      meta: { es: 'Renovación flexible · Sin contratos', en: 'Flexible monthly · No lock-in' },
+      billingNote: { es: '/ mes', en: '/ mo' },
+      paymentPolicy: 'full',
+      depositPercent: 100,
+      priceUsd: 95,
+      image: 'assets/house-brows.jpg',
+    },
+    {
+      id: 'gift-card-digital',
+      house: 'club',
+      kind: 'pass',
+      active: true,
+      badge: { es: 'Entrega Digital', en: 'Digital Delivery' },
+      name: { es: 'Gift Card Digital Maison Amatista', en: 'Maison Amatista Digital Gift Card' },
+      description: {
+        es: 'El regalo ideal para aniversarios, viajes a Punta Cana o cumpleaños: código personal canjeable en cualquier servicio o boutique.',
+        en: 'Instant gift for anniversaries, Punta Cana trips, or birthdays — personal code valid across all services & boutique.',
+      },
+      meta: { es: 'Sin envío físico · Vigencia 6 meses', en: 'No shipping · 6-month validity' },
+      paymentPolicy: 'full',
+      depositPercent: 100,
+      priceUsd: 100,
+      variants: [
+        { id: '100', priceUsd: 100, label: { es: 'US$100', en: 'US$100' } },
+        { id: '200', priceUsd: 200, label: { es: 'US$200', en: 'US$200' } },
+        { id: '350', priceUsd: 350, label: { es: 'US$350', en: 'US$350' } },
+        { id: '500', priceUsd: 500, label: { es: 'US$500', en: 'US$500' } },
+      ],
+      image: 'assets/logo-medallion.jpg',
+    },
+  ];
+
   function getLocalized(obj, lang = 'es') {
     if (obj === null || obj === undefined) return '';
     if (typeof obj === 'string') return obj;
@@ -899,7 +1090,15 @@
   }
 
   function getAllServices() {
-    return [...LASH_SERVICES, ...BROW_SERVICES, ...NAIL_SERVICES, ...MAKEUP_SERVICES, ...MASSAGE_SERVICES, HAIR_FITTING_SERVICE];
+    return [
+      ...VILLA_PACKAGES,
+      ...LASH_SERVICES,
+      ...BROW_SERVICES,
+      ...NAIL_SERVICES,
+      ...MAKEUP_SERVICES,
+      ...MASSAGE_SERVICES,
+      HAIR_FITTING_SERVICE,
+    ];
   }
 
   function getServiceById(id) {
@@ -908,6 +1107,10 @@
 
   function getCosmeticById(id) {
     return COSMETICS_PRODUCTS.find((p) => p.id === id) || null;
+  }
+
+  function getPassById(id) {
+    return MEMBERSHIP_OFFERS.find((p) => p.id === id) || null;
   }
 
   const LEGACY_ZONE_ALIASES = {
@@ -921,9 +1124,22 @@
     return SERVICE_ZONES.find((z) => z.id === resolvedId) || SERVICE_ZONES[0];
   }
 
+  function getZoneMinOrderUsd(zoneId) {
+    const zone = getZoneById(zoneId);
+    return Number(zone?.minOrderUsd) || 0;
+  }
+
+  function getEffectiveDepositPercent(service, zone) {
+    const svcPct = Number(service?.depositPercent) || 30;
+    const zonePct = Number(zone?.depositPercent) || 30;
+    return Math.max(svcPct, zonePct);
+  }
+
   window.MaisonCatalog = {
     HOUSES,
     SERVICE_ZONES,
+    VILLA_PACKAGES,
+    MEMBERSHIP_OFFERS,
     LASH_SERVICES,
     BROW_SERVICES,
     NAIL_SERVICES,
@@ -935,6 +1151,9 @@
     getAllServices,
     getServiceById,
     getCosmeticById,
+    getPassById,
     getZoneById,
+    getZoneMinOrderUsd,
+    getEffectiveDepositPercent,
   };
 })();

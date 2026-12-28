@@ -263,6 +263,7 @@ const STORAGE_KEYS = {
   orders: 'amatista_orders_v1',
   guest: 'amatista_guest_v1',
   prefs: 'amatista_prefs_v1',
+  partnerRef: 'amatista_partner_ref_v1',
 };
 
 function getCurrentYear() {
@@ -368,6 +369,19 @@ function getLocalizedBagItemDisplay(item) {
     };
   }
 
+  if (item.kind === 'pass' || item.house === 'club') {
+    const offer = catalog?.getPassById?.(item.passId);
+    const variantObj = offer?.variants?.find((v) => v.id === item.variantId);
+    return {
+      ...item,
+      kind: 'pass',
+      house: 'club',
+      name: offer ? catalog.getLocalized(offer.name, state.lang) : item.name || '',
+      variantLabel: variantObj ? catalog.getLocalized(variantObj.label, state.lang) : item.variantLabel || '',
+      image: item.image || offer?.image || 'assets/house-massage.jpg',
+    };
+  }
+
   const baseProduct = PRODUCTS.find((p) => p.id === item.productId);
   const loc = getLocalizedProduct(baseProduct);
   if (!loc) return item;
@@ -460,8 +474,12 @@ function formatDualPriceHtml(amount, variant = 'inline', dopOverride = null) {
   return `<span class="dual-price dual-price--inline"><span class="dual-price__primary">${escapeHtml(primary)}</span><span class="dual-price__sep" aria-hidden="true">·</span><span class="dual-price__secondary">${escapeHtml(secondary)}</span></span>`;
 }
 
-function calcDeposit(total) {
-  return Math.round((Number(total) || 0) * AMATISTA_CONFIG.depositRate);
+function calcDeposit(total, depositPercent = null) {
+  const rate =
+    depositPercent !== null && depositPercent !== undefined && Number.isFinite(Number(depositPercent))
+      ? Number(depositPercent) / 100
+      : AMATISTA_CONFIG.depositRate;
+  return Math.round((Number(total) || 0) * rate);
 }
 
 function calcBalance(total, dueToday = calcDeposit(total)) {
@@ -1717,7 +1735,11 @@ const state = {
   cosmeticsFilter: 'all',
   deliverWithAppointment: true,
   selectedDurations: {},
+  selectedPackageDurations: {},
   selectedSwatches: {},
+  selectedGiftAmount: '100',
+  partnerRef: null,
+  partnerCalc: { bookingsPerMonth: 10, avgTicketUsd: 350 },
   journalCategory: 'all',
   journalHouse: 'all',
   articleReaderScope: 'all',
@@ -1759,6 +1781,7 @@ const state = {
     intakeNotes: '',
   },
   checkoutStep: 1,
+  checkoutPayMethod: 'transfer',
   checkoutBankId: 'popular',
   checkoutProof: null,
   checkoutTransferRef: '',
@@ -2462,28 +2485,53 @@ function addCurrentQuickViewToBag() {
    Mi Cofre Amatista (#bag-dialog)
    ========================================================================== */
 function getBagTotals() {
+  const catalog = window.MaisonCatalog;
   let itemCount = 0;
   let totalValue = 0;
   let dueToday = 0;
   let productCount = 0;
+  let passCount = 0;
   let appointmentCount = 0;
   let travelFeeTotal = 0;
-  const seenTravelKeys = new Set();
+  const visitGroups = new Map();
 
   for (const item of state.bag) {
     const kind = item.kind || 'product';
     if (kind === 'appointment') {
       const unitPrice = Number(item.unitPrice) || 0;
-      const lineDue = calcDeposit(unitPrice);
-      const travelKey = `${item.dateIso || ''}|${item.zoneId || ''}`;
-      if (!seenTravelKeys.has(travelKey)) {
-        seenTravelKeys.add(travelKey);
-        travelFeeTotal += Number(item.travelFeeUsd) || 0;
+      const zoneObj = catalog?.getZoneById?.(item.zoneId);
+      const svcObj = catalog?.getServiceById?.(item.serviceId);
+      const pct =
+        Number(item.depositPercent) ||
+        (catalog?.getEffectiveDepositPercent ? catalog.getEffectiveDepositPercent(svcObj, zoneObj) : 30);
+      const lineDue = calcDeposit(unitPrice, pct);
+      const visitKey = `${item.dateIso || ''}|${item.zoneId || ''}`;
+      if (!visitGroups.has(visitKey)) {
+        visitGroups.set(visitKey, {
+          dateIso: item.dateIso || '',
+          zoneId: item.zoneId || '',
+          zoneLabel: zoneObj?.label || item.zoneLabel || item.zoneId || '',
+          minOrderUsd: Number(zoneObj?.minOrderUsd) || 0,
+          travelFeeUsd: Number(item.travelFeeUsd) || 0,
+          maxDepositPercent: pct,
+          servicesSubtotalUsd: 0,
+        });
       }
+      const grp = visitGroups.get(visitKey);
+      grp.servicesSubtotalUsd += unitPrice;
+      grp.maxDepositPercent = Math.max(grp.maxDepositPercent, pct);
       appointmentCount += 1;
       itemCount += 1;
       totalValue += unitPrice;
       dueToday += lineDue;
+    } else if (kind === 'pass' || item.house === 'club') {
+      const qty = item.qty || 1;
+      const unitPrice = Number(item.unitPrice) || 0;
+      const lineTotal = unitPrice * qty;
+      passCount += qty;
+      itemCount += qty;
+      totalValue += lineTotal;
+      dueToday += lineTotal;
     } else {
       const house = item.house || 'hair';
       const qty = item.qty || 1;
@@ -2498,23 +2546,44 @@ function getBagTotals() {
     }
   }
 
-  if (travelFeeTotal > 0) {
-    totalValue += travelFeeTotal;
-    dueToday += calcDeposit(travelFeeTotal);
+  const minOrderViolations = [];
+  for (const grp of visitGroups.values()) {
+    if (grp.travelFeeUsd > 0) {
+      travelFeeTotal += grp.travelFeeUsd;
+      totalValue += grp.travelFeeUsd;
+      dueToday += calcDeposit(grp.travelFeeUsd, grp.maxDepositPercent);
+    }
+    if (grp.minOrderUsd > 0 && grp.servicesSubtotalUsd < grp.minOrderUsd) {
+      minOrderViolations.push({
+        dateIso: grp.dateIso,
+        dateDisplay: grp.dateIso ? formatDisplayDateFromIso(grp.dateIso) : '',
+        zoneId: grp.zoneId,
+        zoneLabel: grp.zoneLabel,
+        currentUsd: grp.servicesSubtotalUsd,
+        minUsd: grp.minOrderUsd,
+        diffUsd: grp.minOrderUsd - grp.servicesSubtotalUsd,
+      });
+    }
   }
 
   const balanceDue = calcBalance(totalValue, dueToday);
   const balanceDop = dueToday < totalValue ? calcDopBalance(totalValue, dueToday) : 0;
   const hasProducts = productCount > 0;
+  const hasPasses = passCount > 0;
   const hasAppointments = appointmentCount > 0;
+  const isDigitalOnly = hasPasses && !hasProducts && !hasAppointments;
 
   return {
     itemCount,
     productCount,
+    passCount,
     appointmentCount,
     hasProducts,
+    hasPasses,
     hasAppointments,
+    isDigitalOnly,
     travelFeeTotal,
+    minOrderViolations,
     totalValue,
     dueToday,
     balanceDue,
@@ -2532,11 +2601,12 @@ function renderBagItemCard(rawItem, idx) {
 
   if (kind === 'appointment') {
     const unitPrice = Number(item.unitPrice) || 0;
-    const deposit = calcDeposit(unitPrice);
+    const pct = Number(item.depositPercent) || 30;
+    const deposit = calcDeposit(unitPrice, pct);
     const metaParts = [
       item.dateDisplay,
       item.timeLabel,
-      item.durationMin ? `${item.durationMin} ${t('bag.durationUnit')}` : '',
+      item.durationLabel || (item.durationMin ? `${item.durationMin} ${t('bag.durationUnit')}` : ''),
       item.zoneLabel ? `${t('bag.zonePrefix')} ${item.zoneLabel}` : '',
     ].filter(Boolean);
     const travelText =
@@ -2547,6 +2617,9 @@ function renderBagItemCard(rawItem, idx) {
       Number(item.nightSurchargeUsd) > 0
         ? `<span class="bag-pill bag-pill--night">🌙 ${escapeHtml(t('bag.nightBadge', { fee: formatPrice(item.nightSurchargeUsd) }))}</span>`
         : '';
+    const coordPillHtml = item.requiresPartnerCoord
+      ? `<span class="bag-pill bag-pill--coord">${escapeHtml(t('bag.partnerCoordBadge'))}</span>`
+      : '';
 
     return `
       <article class="bag-item bag-item--appointment">
@@ -2555,9 +2628,10 @@ function renderBagItemCard(rawItem, idx) {
           <h3 class="bag-item__title">${escapeHtml(item.name)}</h3>
           <p class="bag-item__meta">${escapeHtml(metaParts.join(' · '))}</p>
           <div style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.55rem;">
-            <span class="bag-pill">${escapeHtml(t('bag.depositBadge'))}</span>
+            <span class="bag-pill">${escapeHtml(t('bag.depositBadgePct', { pct }))}</span>
             <span class="bag-pill">${escapeHtml(travelText)}</span>
             ${nightPillHtml}
+            ${coordPillHtml}
           </div>
           ${item.address ? `<p class="bag-item__meta" style="margin-bottom:0.5rem;">${escapeHtml(item.address)}</p>` : ''}
           <div class="bag-item__controls">
@@ -2566,6 +2640,37 @@ function renderBagItemCard(rawItem, idx) {
               <strong>${escapeHtml(t('bag.todayPrefix'))} ${escapeHtml(formatPrice(deposit))}</strong>
               <small>${escapeHtml(t('bag.totalPrefix'))} ${escapeHtml(formatPrice(unitPrice))}</small>
             </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  if (kind === 'pass' || item.house === 'club') {
+    const qty = item.qty || 1;
+    const lineTotal = (Number(item.unitPrice) || 0) * qty;
+    return `
+      <article class="bag-item">
+        <img class="bag-item__img" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" fetchpriority="low" width="74" height="98">
+        <div>
+          <h3 class="bag-item__title">${escapeHtml(item.name)}</h3>
+          ${item.variantLabel ? `<p class="bag-item__meta">${escapeHtml(item.variantLabel)}</p>` : ''}
+          <div style="margin-bottom:0.55rem;">
+            <span class="bag-pill">${escapeHtml(t('bag.fullPayPass'))}</span>
+          </div>
+          <div class="bag-item__controls">
+            <div class="qty-stepper">
+              <button type="button" data-bag-qty="-1" data-bag-idx="${idx}" aria-label="${escapeHtml(t('aria.decQty'))}">−</button>
+              <span>${qty}</span>
+              <button type="button" data-bag-qty="1" data-bag-idx="${idx}" aria-label="${escapeHtml(t('aria.incQty'))}">+</button>
+            </div>
+            <div class="bag-item__price">
+              <strong>${escapeHtml(t('bag.todayPrefix'))} ${escapeHtml(formatPrice(lineTotal))}</strong>
+              <small>${escapeHtml(t('bag.fullPayLabel'))}</small>
+            </div>
+          </div>
+          <div style="margin-top:0.45rem;">
+            <button type="button" class="remove-link" data-bag-remove="${idx}">${escapeHtml(t('bag.removeBtn'))}</button>
           </div>
         </div>
       </article>
@@ -2657,6 +2762,9 @@ function renderBag() {
   const bagFooter = document.getElementById('bag-footer');
   const synergyWrap = document.getElementById('bag-synergy-wrap');
   const bundleCheckbox = document.getElementById('bag-bundle-checkbox');
+  const partnerBadge = document.getElementById('bag-partner-badge');
+  const minWarn = document.getElementById('bag-min-warning');
+  const checkoutBtn = document.getElementById('bag-checkout-btn');
 
   const activeEl = document.activeElement;
   let focusCtx = null;
@@ -2673,6 +2781,8 @@ function renderBag() {
   if (state.bag.length === 0) {
     if (bagFooter) bagFooter.hidden = true;
     if (synergyWrap) synergyWrap.hidden = true;
+    if (partnerBadge) partnerBadge.hidden = true;
+    if (minWarn) minWarn.hidden = true;
     bagBody.innerHTML = `
       <div class="bag-empty">
         <span class="brand-medallion brand-medallion--lg" style="margin:0 auto 1rem;">
@@ -2704,33 +2814,78 @@ function renderBag() {
     bundleCheckbox.checked = Boolean(state.deliverWithAppointment);
   }
 
+  const refCode = getActivePartnerRef();
+  if (partnerBadge) {
+    if (refCode) {
+      partnerBadge.hidden = false;
+      partnerBadge.innerHTML = `<strong>◇ ${escapeHtml(t('bag.partnerBadgeTitle', { code: refCode }))}</strong><span>${escapeHtml(t('bag.partnerBadgeSub'))}</span>`;
+    } else {
+      partnerBadge.hidden = true;
+      partnerBadge.innerHTML = '';
+    }
+  }
+
+  if (minWarn && checkoutBtn) {
+    if (totals.minOrderViolations.length > 0) {
+      const lines = totals.minOrderViolations
+        .map(
+          (v) =>
+            `<li>${escapeHtml(
+              t('bag.minOrderItem', {
+                zone: v.zoneLabel,
+                date: v.dateDisplay || v.dateIso,
+                current: formatUsd(v.currentUsd),
+                min: formatUsd(v.minUsd),
+                diff: formatUsd(v.diffUsd),
+              })
+            )}</li>`
+        )
+        .join('');
+      minWarn.hidden = false;
+      minWarn.innerHTML = `
+        <strong>${escapeHtml(t('bag.minOrderTitle'))}</strong>
+        <ul>${lines}</ul>
+        <p>${escapeHtml(t('bag.minOrderHint'))}</p>
+        <button type="button" class="booking-min-chip" data-goto-villas>${escapeHtml(t('bag.minOrderCta'))}</button>
+      `;
+      checkoutBtn.disabled = true;
+      checkoutBtn.setAttribute('aria-disabled', 'true');
+    } else {
+      minWarn.hidden = true;
+      minWarn.innerHTML = '';
+      checkoutBtn.disabled = false;
+      checkoutBtn.removeAttribute('aria-disabled');
+    }
+  }
+
   const productEntries = [];
+  const passEntries = [];
   const apptEntries = [];
   state.bag.forEach((rawItem, idx) => {
-    if ((rawItem.kind || 'product') === 'appointment') {
+    const k = rawItem.kind || 'product';
+    if (k === 'appointment') {
       apptEntries.push({ rawItem, idx });
+    } else if (k === 'pass' || rawItem.house === 'club') {
+      passEntries.push({ rawItem, idx });
     } else {
       productEntries.push({ rawItem, idx });
     }
   });
 
-  const showGroupHeaders = productEntries.length > 0 && apptEntries.length > 0;
+  const groupCount = [productEntries.length, passEntries.length, apptEntries.length].filter((n) => n > 0).length;
+  const showGroupHeaders = groupCount > 1;
   let bodyHtml = '';
-  if (productEntries.length > 0) {
-    if (showGroupHeaders) {
-      bodyHtml += `<h4 class="bag-section-heading">${escapeHtml(t('bag.productsHeading'))}</h4>`;
-    }
-    bodyHtml += `<div class="bag-list">${productEntries
-      .map(({ rawItem, idx }) => renderBagItemCard(rawItem, idx))
-      .join('')}</div>`;
-  }
   if (apptEntries.length > 0) {
-    if (showGroupHeaders) {
-      bodyHtml += `<h4 class="bag-section-heading">${escapeHtml(t('bag.appointmentsHeading'))}</h4>`;
-    }
-    bodyHtml += `<div class="bag-list">${apptEntries
-      .map(({ rawItem, idx }) => renderBagItemCard(rawItem, idx))
-      .join('')}</div>`;
+    if (showGroupHeaders) bodyHtml += `<h4 class="bag-section-heading">${escapeHtml(t('bag.appointmentsHeading'))}</h4>`;
+    bodyHtml += `<div class="bag-list">${apptEntries.map(({ rawItem, idx }) => renderBagItemCard(rawItem, idx)).join('')}</div>`;
+  }
+  if (passEntries.length > 0) {
+    if (showGroupHeaders) bodyHtml += `<h4 class="bag-section-heading">${escapeHtml(t('bag.passesHeading'))}</h4>`;
+    bodyHtml += `<div class="bag-list">${passEntries.map(({ rawItem, idx }) => renderBagItemCard(rawItem, idx)).join('')}</div>`;
+  }
+  if (productEntries.length > 0) {
+    if (showGroupHeaders) bodyHtml += `<h4 class="bag-section-heading">${escapeHtml(t('bag.productsHeading'))}</h4>`;
+    bodyHtml += `<div class="bag-list">${productEntries.map(({ rawItem, idx }) => renderBagItemCard(rawItem, idx)).join('')}</div>`;
   }
   bagBody.innerHTML = bodyHtml;
 
@@ -3295,6 +3450,11 @@ function syncCheckoutPickupQuickDates() {
   syncRoyalDatePicker('chk-pickup-date');
 }
 
+function isCheckoutDigitalOnly() {
+  const totals = getBagTotals();
+  return totals.isDigitalOnly;
+}
+
 function isCheckoutApptOnlyOrBundled() {
   const totals = getBagTotals();
   return totals.hasAppointments && (!totals.hasProducts || state.deliverWithAppointment);
@@ -3350,6 +3510,36 @@ function renderCheckoutAmountBox() {
         </button>
         <span class="copy-tip" role="status"></span>
       </span>
+    </div>
+  `;
+}
+
+function renderIntlPaymentBox() {
+  const wrap = document.getElementById('chk-intl-payment-wrap');
+  if (!wrap) return;
+  const totals = getBagTotals();
+  const intlCfg = window.MaisonPayments?.getInternationalPaymentConfig?.() || {};
+  const directUrl = window.MaisonPayments?.buildInternationalPayUrl?.(totals.dueToday) || '';
+  const zelleEmail = String(intlCfg.zelleEmail || '').trim();
+  const askMsg =
+    state.lang === 'en'
+      ? `Hi Alexa! I would like the international payment link (PayPal / Card) for US$${totals.dueToday} to confirm my Maison Amatista booking.`
+      : `Hola Alexa! Me gustaría el enlace internacional de pago (PayPal / Tarjeta) por US$${totals.dueToday} para confirmar mi reserva en Maison Amatista.`;
+
+  wrap.innerHTML = `
+    <p class="chk-bank-details__title">${escapeHtml(t('checkout.intlBoxTitle'))}</p>
+    <p class="chk-intl-box__copy">${escapeHtml(directUrl ? t('checkout.intlDirectReadyNote') : t('checkout.intlConciergeNote'))}</p>
+    ${
+      zelleEmail
+        ? `<div class="chk-bank-details__row"><span class="chk-bank-details__label">${escapeHtml(t('checkout.intlZelleLabel'))}</span><span class="chk-bank-details__val">${escapeHtml(zelleEmail)}</span></div>`
+        : ''
+    }
+    <div class="chk-intl-box__actions">
+      ${
+        directUrl
+          ? `<a href="${escapeHtml(directUrl)}" target="_blank" rel="noopener noreferrer" class="royal-plaque royal-plaque--sm"><span>${escapeHtml(t('checkout.intlDirectCta', { amount: formatUsd(totals.dueToday) }))}</span></a>`
+          : `<a href="${escapeHtml(buildWhatsAppUrl(askMsg))}" target="_blank" rel="noopener noreferrer" class="royal-plaque royal-plaque--sm"><span>${escapeHtml(t('checkout.intlConciergeBtn'))}</span></a>`
+      }
     </div>
   `;
 }
@@ -3465,6 +3655,41 @@ function renderProofPreview() {
 function renderCheckoutTransferStep() {
   renderCheckoutAmountBox();
 
+  const isIntl = state.checkoutPayMethod === 'intl';
+  document.querySelectorAll('#chk-payment-method-selector input[name="payMethod"]').forEach((r) => {
+    r.checked = r.value === (isIntl ? 'intl' : 'transfer');
+  });
+
+  const rdWrap = document.getElementById('chk-rd-bank-wrap');
+  const intlWrap = document.getElementById('chk-intl-payment-wrap');
+  const proofBadge = document.getElementById('chk-proof-badge');
+  const proofHint = document.getElementById('chk-proof-hint');
+  const submitLabel = document.getElementById('chk-submit-label');
+
+  if (rdWrap) rdWrap.hidden = isIntl;
+  if (intlWrap) {
+    intlWrap.hidden = !isIntl;
+    if (isIntl) renderIntlPaymentBox();
+  }
+
+  const intlCfg = window.MaisonPayments?.getInternationalPaymentConfig?.() || {};
+  const hasDirectIntlUrl = Boolean(window.MaisonPayments?.buildInternationalPayUrl?.(getBagTotals().dueToday));
+  const proofRequired = !isIntl || (hasDirectIntlUrl && intlCfg.requireProofWhenDirectLink !== false);
+
+  if (proofBadge) {
+    proofBadge.textContent = proofRequired ? t('checkout.proofRequiredBadge') : t('checkout.intlProofOptional');
+    proofBadge.classList.toggle('is-optional', !proofRequired);
+  }
+  if (proofHint) {
+    proofHint.textContent = proofRequired ? t('checkout.proofHint') : t('checkout.intlProofHint');
+  }
+  if (submitLabel) {
+    submitLabel.textContent =
+      isIntl && !state.checkoutProof && !hasDirectIntlUrl
+        ? t('checkout.intlSubmitNoProof')
+        : t('checkout.submitBtn');
+  }
+
   const selector = document.getElementById('chk-bank-selector');
   const banks = window.MaisonPayments?.getBanks?.() || [];
   if (banks.length > 0 && !banks.some((b) => b.id === state.checkoutBankId)) {
@@ -3508,6 +3733,7 @@ function renderCheckoutPaymentOptions() {
 
 function syncDeliveryFields() {
   const totals = getBagTotals();
+  const digitalOnly = isCheckoutDigitalOnly();
   const apptBundled = isCheckoutApptOnlyOrBundled();
   const apptOnlyBox = document.getElementById('chk-appt-only-box');
   const deliveryTiles = document.getElementById('chk-delivery-tiles');
@@ -3522,20 +3748,28 @@ function syncDeliveryFields() {
   const pickupInput = document.getElementById('chk-pickup-date');
   const pickupTrigger = document.getElementById('chk-pickup-trigger');
 
-  if (apptBundled) {
-    if (step1Heading) step1Heading.textContent = t('checkout.step1ApptOnlyTitle');
-    if (step1Sub) step1Sub.textContent = t('checkout.step1ApptOnlySub');
+  if (digitalOnly || apptBundled) {
+    if (step1Heading) {
+      step1Heading.textContent = digitalOnly ? t('checkout.step1DigitalOnlyTitle') : t('checkout.step1ApptOnlyTitle');
+    }
+    if (step1Sub) {
+      step1Sub.textContent = digitalOnly ? t('checkout.step1DigitalOnlySub') : t('checkout.step1ApptOnlySub');
+    }
     if (apptOnlyBox) {
       apptOnlyBox.hidden = false;
       const badgeEl = apptOnlyBox.querySelector('.chk-appt-only-box__badge');
       const noteEl = apptOnlyBox.querySelector('p');
       if (badgeEl) {
-        badgeEl.textContent = totals.hasProducts
-          ? t('checkout.synergyIncludedLabel')
-          : t('checkout.apptOnlyBadge');
+        badgeEl.textContent = digitalOnly
+          ? t('checkout.digitalOnlyBadge')
+          : totals.hasProducts
+            ? t('checkout.synergyIncludedLabel')
+            : t('checkout.apptOnlyBadge');
       }
       if (noteEl) {
-        noteEl.textContent = getCheckoutApptSummaryText() || t('checkout.apptOnlyNote');
+        noteEl.textContent = digitalOnly
+          ? t('checkout.digitalOnlyNote')
+          : getCheckoutApptSummaryText() || t('checkout.apptOnlyNote');
       }
     }
     if (deliveryTiles) deliveryTiles.hidden = true;
@@ -3625,12 +3859,18 @@ function refreshCheckoutSummaryStrip() {
     totals.itemCount === 1
       ? t('checkout.stripCountSingular')
       : t('checkout.stripCountPlural', { count: totals.itemCount });
+  const partnerCode = getActivePartnerRef();
 
   strip.innerHTML = `
     <div class="price-summary-row">
       <span>${escapeHtml(countText)}</span>
       <strong>${escapeHtml(t('checkout.stripTotalValue'))} ${escapeHtml(formatPrice(totals.totalValue))}</strong>
     </div>
+    ${
+      partnerCode
+        ? `<div class="price-summary-row"><span>${escapeHtml(t('checkout.partnerCodeWaLine'))}</span><strong>${escapeHtml(partnerCode)}</strong></div>`
+        : ''
+    }
     ${
       totals.travelFeeTotal > 0
         ? `<div class="price-summary-row"><span>${escapeHtml(t('checkout.travelFeeLine'))}</span><span>${escapeHtml(formatPrice(totals.travelFeeTotal))}</span></div>`
@@ -3681,30 +3921,40 @@ function goToCheckoutStep(stepNum, { focus = false } = {}) {
 
   if (stepNum === 2) {
     refreshCheckoutAutofillBanner();
+    const partnerInput = document.getElementById('chk-partner-code');
+    if (partnerInput && !partnerInput.value.trim()) {
+      const refCode = getActivePartnerRef();
+      if (refCode) partnerInput.value = refCode;
+    }
   }
 
   if (stepNum === 3) {
     renderCheckoutTransferStep();
     const totals = getBagTotals();
+    const digitalOnly = isCheckoutDigitalOnly();
     const apptBundled = isCheckoutApptOnlyOrBundled();
     const deliveryType = document.querySelector('input[name="deliveryType"]:checked')?.value || 'envio';
     const pickupIso = document.getElementById('chk-pickup-date').value;
     const visitZone = (document.getElementById('chk-visit-zone')?.value || '').trim();
-    const deliveryText = apptBundled
-      ? `${getCheckoutApptSummaryText()}${totals.hasProducts ? ` · ${t('checkout.synergyIncludedLabel')}` : ''}`
-      : deliveryType === 'envio'
-        ? t('checkout.recapEnvio', { addr: document.getElementById('chk-address').value.trim() })
-        : visitZone
-          ? t('checkout.recapPickupZone', {
-              zone: visitZone,
-              date: formatDisplayDateFromIso(pickupIso),
-            })
-          : t('checkout.recapPickup', { date: formatDisplayDateFromIso(pickupIso) });
+    const deliveryText = digitalOnly
+      ? t('checkout.digitalOnlyBadge')
+      : apptBundled
+        ? `${getCheckoutApptSummaryText()}${totals.hasProducts ? ` · ${t('checkout.synergyIncludedLabel')}` : ''}`
+        : deliveryType === 'envio'
+          ? t('checkout.recapEnvio', { addr: document.getElementById('chk-address').value.trim() })
+          : visitZone
+            ? t('checkout.recapPickupZone', {
+                zone: visitZone,
+                date: formatDisplayDateFromIso(pickupIso),
+              })
+            : t('checkout.recapPickup', { date: formatDisplayDateFromIso(pickupIso) });
     const name = document.getElementById('chk-name').value.trim();
     const phone = document.getElementById('chk-phone').value.trim();
+    const partnerCode = getActivePartnerRef();
     document.getElementById('chk-recap-box').innerHTML = `
       <strong>${escapeHtml(t('checkout.recapOwner'))}</strong> ${escapeHtml(name)} (${escapeHtml(phone)})<br>
       <strong>${escapeHtml(t('checkout.recapDelivery'))}</strong> ${escapeHtml(deliveryText)}
+      ${partnerCode ? `<br><strong>${escapeHtml(t('checkout.partnerCodeWaLine'))}</strong> ${escapeHtml(partnerCode)}` : ''}
     `;
   }
 
@@ -3722,7 +3972,13 @@ function openCheckoutDialog() {
     showToast(t('toast.emptyBagCheckout'));
     return;
   }
+  const totals = getBagTotals();
+  if (totals.minOrderViolations.length > 0) {
+    showToast(t('bag.minOrderTitle'));
+    return;
+  }
   state.activeReceiptRecord = null;
+  state.checkoutPayMethod = 'transfer';
   const banks = window.MaisonPayments?.getBanks?.() || [];
   state.checkoutBankId = banks[0]?.id || 'popular';
   state.checkoutProof = null;
@@ -3731,6 +3987,8 @@ function openCheckoutDialog() {
   if (fileInput) fileInput.value = '';
   const refInput = document.getElementById('chk-transfer-ref');
   if (refInput) refInput.value = '';
+  const partnerInput = document.getElementById('chk-partner-code');
+  if (partnerInput) partnerInput.value = getActivePartnerRef();
   setProofError('');
 
   refreshCheckoutSummaryStrip();
@@ -3739,7 +3997,6 @@ function openCheckoutDialog() {
   document.getElementById('checkout-wizard').hidden = false;
   document.getElementById('checkout-receipt').hidden = true;
 
-  // Pre-rellena dirección si ya se usó anteriormente y está vacía
   const guest = getGuestProfile();
   const addrEl = document.getElementById('chk-address');
   if (guest.address && addrEl && !addrEl.value.trim()) {
@@ -3758,6 +4015,7 @@ function openCheckoutDialog() {
 }
 
 function getCheckoutPaymentLabel(payKey, fallback = '', bankName = '') {
+  if (payKey === 'intl') return t('checkout.payIntlTitle');
   if (payKey === 'transfer') {
     const base = t('checkout.payTransferTitle');
     return bankName ? `${base} · ${bankName}` : base;
@@ -3770,6 +4028,9 @@ function getCheckoutPaymentLabel(payKey, fallback = '', bankName = '') {
 }
 
 function resolveOrderDeliveryDisplay(entry) {
+  if (entry.deliveryType === 'digital') {
+    return t('checkout.digitalOnlyBadge');
+  }
   if (entry.deliveryType === 'appointment_bundle') {
     return entry.deliveryInfo || t('checkout.apptOnlyBadge');
   }
@@ -3789,12 +4050,18 @@ function resolveOrderDeliveryDisplay(entry) {
 
 function formatLineItemText(item) {
   if (item.kind === 'appointment') {
-    const dep = calcDeposit(Number(item.unitPrice) || 0);
+    const pct = Number(item.depositPercent) || 30;
+    const dep = calcDeposit(Number(item.unitPrice) || 0, pct);
     const nightNote =
       Number(item.nightSurchargeUsd) > 0
         ? ` · ${t('bag.nightBadge', { fee: formatPrice(item.nightSurchargeUsd) })}`
         : '';
-    return `• [Cita ${item.house?.toUpperCase?.() || ''}] ${item.name} (${item.dateDisplay} · ${item.timeLabel}${nightNote} · ${item.durationMin} ${t('bag.durationUnit')} · ${item.zoneLabel}) — ${t('bag.depositBadge')} (${formatPrice(dep)})`;
+    const coordNote = item.requiresPartnerCoord ? ` · [${t('bag.partnerCoordBadge')}]` : '';
+    return `• [${item.house?.toUpperCase?.() || ''}] ${item.name} (${item.dateDisplay} · ${item.timeLabel}${nightNote} · ${item.durationMin} ${t('bag.durationUnit')} · ${item.zoneLabel})${coordNote} — ${t('bag.depositBadgePct', { pct })} (${formatPrice(dep)})`;
+  }
+  if (item.kind === 'pass' || item.house === 'club') {
+    const variantPart = item.variantLabel ? ` (${item.variantLabel})` : '';
+    return `• ${item.qty}× [DIGITAL] ${item.name}${variantPart} — ${t('checkout.itemModeBuy')} (${formatPrice(item.unitPrice * item.qty)})`;
   }
   if (item.house === 'cosmetics') {
     const variantPart = item.variantLabel ? ` (${item.variantLabel})` : '';
@@ -3823,15 +4090,20 @@ function buildOrderSummaryText(record) {
     totals.travelFeeTotal > 0 ? `${t('checkout.travelFeeLine')}: ${formatPrice(totals.travelFeeTotal)}` : '';
   const synergyLine = record.bundleWithAppointment ? t('checkout.synergyIncludedLabel') : '';
   const bankLine = record.bankName ? `${t('checkout.waOrderBank')} ${record.bankName}` : '';
+  const partnerLine = record.partnerCode ? `${t('checkout.partnerCodeWaLine')} ${record.partnerCode}` : '';
   const refLine = record.transferReference ? `${t('checkout.waOrderRef')} ${record.transferReference}` : '';
   const proofLine = record.receiptProof?.name
     ? `${t('checkout.waOrderProof')} ${record.receiptProof.name}`
+    : '';
+  const coordLine = (record.items || []).some((i) => i.requiresPartnerCoord)
+    ? t('checkout.partnerCoordNote')
     : '';
 
   return [
     t('checkout.waOrderIntro'),
     `${t('checkout.waOrderCert')} ${record.id}`,
     `${t('checkout.waOrderClient')} ${record.customerName} (${record.customerPhone})`,
+    partnerLine,
     deliveryDisplay,
     synergyLine,
     `${t('checkout.waOrderMethod')} ${paymentDisplay}`,
@@ -3839,10 +4111,14 @@ function buildOrderSummaryText(record) {
     refLine,
     proofLine,
     `${t('checkout.waOrderPieces')}\n${linesText}`,
+    coordLine,
     travelLine,
-    `${t('checkout.waOrderTotal')} ${formatPrice(totals.totalValue)} | ${t('checkout.waOrderDue')} ${formatPrice(totals.dueToday)}${
+    `${t('checkout.waOrderTotal')} ${formatPrice(totals.totalValue)} | ${
+      record.paymentStatus === 'awaiting_intl_link' ? t('checkout.waOrderDueIntl') : t('checkout.waOrderDue')
+    } ${formatPrice(totals.dueToday)}${
       totals.balanceDue > 0 ? ` | ${t('checkout.waOrderBal')} ${formatPrice(totals.balanceDue, balanceDop)}` : ''
     }`,
+    t('checkout.policy24hBody'),
     `Instagram DM: ${AMATISTA_CONFIG.instagramHandle}`,
   ]
     .filter(Boolean)
@@ -3895,7 +4171,16 @@ function renderCheckoutReceipt(record = state.activeReceiptRecord) {
         <p style="margin:0;">${escapeHtml(record.bankName)} · ${escapeHtml(t('checkout.bankInstructionsSub', { code: record.id }))}</p>
       </div>
     `;
+  } else if (record.paymentMethodKey === 'intl' && !record.receiptProof) {
+    bankBoxHtml = `
+      <div class="receipt-bank-box">
+        <strong>${escapeHtml(t('checkout.intlBoxTitle'))}</strong>
+        <p style="margin:0;">${escapeHtml(t('checkout.intlConciergeNote'))}</p>
+      </div>
+    `;
   }
+
+  const hasCoord = localizedItems.some((i) => i.requiresPartnerCoord);
 
   if (codeEl) codeEl.textContent = record.id;
   if (detailsEl) {
@@ -3904,11 +4189,15 @@ function renderCheckoutReceipt(record = state.activeReceiptRecord) {
         ${localizedItems
           .map((i) => {
             if (i.kind === 'appointment') {
+              const pct = Number(i.depositPercent) || 30;
               const nightPart =
                 Number(i.nightSurchargeUsd) > 0
                   ? ` · 🌙 ${escapeHtml(t('bag.nightBadge', { fee: formatPrice(i.nightSurchargeUsd) }))}`
                   : '';
-              return `<li><strong>${escapeHtml(i.name)}</strong> (${escapeHtml(i.dateDisplay)} · ${escapeHtml(i.timeLabel)}${nightPart} · ${escapeHtml(i.zoneLabel)}) — <em>${escapeHtml(t('bag.depositBadge'))}</em></li>`;
+              return `<li><strong>${escapeHtml(i.name)}</strong> (${escapeHtml(i.dateDisplay)} · ${escapeHtml(i.timeLabel)}${nightPart} · ${escapeHtml(i.zoneLabel)}) — <em>${escapeHtml(t('bag.depositBadgePct', { pct }))}</em></li>`;
+            }
+            if (i.kind === 'pass' || i.house === 'club') {
+              return `<li><strong>${i.qty}× ${escapeHtml(i.name)}</strong>${i.variantLabel ? ` (${escapeHtml(i.variantLabel)})` : ''} — <em>${escapeHtml(t('bag.fullPayPass'))}</em></li>`;
             }
             if (i.house === 'cosmetics') {
               return `<li><strong>${i.qty}× ${escapeHtml(i.name)}</strong>${i.variantLabel ? ` (${escapeHtml(i.variantLabel)})` : ''} — <em>${escapeHtml(t('checkout.itemModeBuy'))}</em></li>`;
@@ -3919,6 +4208,8 @@ function renderCheckoutReceipt(record = state.activeReceiptRecord) {
           })
           .join('')}
       </ul>
+      ${hasCoord ? `<p style="margin:0 0 0.45rem; font-size:0.84rem; color:var(--amethyst-imperial);"><strong>◇ ${escapeHtml(t('checkout.partnerCoordNote'))}</strong></p>` : ''}
+      ${record.partnerCode ? `<p style="margin:0 0 0.35rem; font-size:0.86rem;"><strong>${escapeHtml(t('checkout.partnerCodeWaLine'))}</strong> ${escapeHtml(record.partnerCode)}</p>` : ''}
       ${
         record.bundleWithAppointment
           ? `<p style="margin:0 0 0.35rem; font-size:0.86rem; color:var(--gold-antique);"><strong>◇ ${escapeHtml(t('checkout.synergyIncludedLabel'))}</strong></p>`
@@ -3931,9 +4222,12 @@ function renderCheckoutReceipt(record = state.activeReceiptRecord) {
           ? `<p style="margin:0 0 0.35rem; font-size:0.86rem;"><strong>${escapeHtml(t('checkout.travelFeeLine'))}:</strong> ${escapeHtml(formatPrice(totals.travelFeeTotal))}</p>`
           : ''
       }
-      <p style="margin:0; font-size:0.95rem; color:var(--amethyst-imperial);"><strong>${escapeHtml(t('checkout.receiptDueToday'))} ${escapeHtml(formatPrice(totals.dueToday))}</strong>${
+      <p style="margin:0 0 0.35rem; font-size:0.95rem; color:var(--amethyst-imperial);"><strong>${escapeHtml(
+        record.paymentStatus === 'awaiting_intl_link' ? t('checkout.receiptDueTodayIntl') : t('checkout.receiptDueToday')
+      )} ${escapeHtml(formatPrice(totals.dueToday))}</strong>${
         totals.balanceDue > 0 ? ` · ${escapeHtml(t('checkout.receiptRemaining'))} ${escapeHtml(formatPrice(totals.balanceDue, balanceDop))}` : ''
       }</p>
+      <p style="margin:0; font-size:0.78rem; color:var(--ink-muted);">${escapeHtml(t('checkout.policy24hBody'))}</p>
       ${bankBoxHtml}
       ${proofCardHtml}
     `;
@@ -3984,8 +4278,12 @@ async function handleCheckoutSubmit(event) {
   }
   if (!validateStepControls(document.getElementById('chk-step-3'))) return;
 
-  // Mandatory transfer receipt screenshot check (never use native required on hidden file input)
-  if (!state.checkoutProof) {
+  const payKey = state.checkoutPayMethod === 'intl' ? 'intl' : 'transfer';
+  const intlCfg = window.MaisonPayments?.getInternationalPaymentConfig?.() || {};
+  const hasDirectIntlUrl = Boolean(window.MaisonPayments?.buildInternationalPayUrl?.(getBagTotals().dueToday));
+  const proofRequired = payKey === 'transfer' || (hasDirectIntlUrl && intlCfg.requireProofWhenDirectLink !== false);
+
+  if (proofRequired && !state.checkoutProof) {
     setProofError(t('checkout.proofRequiredError'));
     const dropzone = document.getElementById('chk-proof-dropzone');
     dropzone?.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -4000,7 +4298,12 @@ async function handleCheckoutSubmit(event) {
   if (submitBtn) submitBtn.disabled = true;
 
   try {
-    // Re-validar disponibilidad en el calendario maestro antes de sellar
+    const totals = getBagTotals();
+    if (totals.minOrderViolations.length > 0) {
+      showToast(t('bag.minOrderTitle'));
+      return;
+    }
+
     const apptsInBag = state.bag.filter((i) => i?.kind === 'appointment');
     if (window.MaisonBooking && apptsInBag.length > 0) {
       for (const appt of apptsInBag) {
@@ -4012,6 +4315,8 @@ async function handleCheckoutSubmit(event) {
           prepCleanMin: appt.prepCleanMin || window.MaisonBooking.DEFAULT_PREP_MIN,
           pendingBagItems: [],
           house: appt.house || 'massage',
+          specialistsNeeded: appt.specialistsNeeded || 1,
+          serviceId: appt.serviceId || '',
         });
         if (!ok) {
           showToast(t('booking.conflictToast'));
@@ -4022,41 +4327,56 @@ async function handleCheckoutSubmit(event) {
 
     const form = event.currentTarget;
     const formData = new FormData(form);
-    const totals = getBagTotals();
+    const digitalOnly = isCheckoutDigitalOnly();
     const apptBundled = isCheckoutApptOnlyOrBundled();
-    const deliveryType = apptBundled ? 'appointment_bundle' : String(formData.get('deliveryType') || 'envio');
-    const payKey = 'transfer';
-    const selectedBank = window.MaisonPayments?.getBankById?.(state.checkoutBankId);
-    const bankId = selectedBank?.id || state.checkoutBankId || 'popular';
+    const deliveryType = digitalOnly
+      ? 'digital'
+      : apptBundled
+        ? 'appointment_bundle'
+        : String(formData.get('deliveryType') || 'envio');
+    const selectedBank = payKey === 'transfer' ? window.MaisonPayments?.getBankById?.(state.checkoutBankId) : null;
+    const bankId = selectedBank?.id || '';
     const bankName = selectedBank?.name || '';
     const transferReference = String(state.checkoutTransferRef || formData.get('transferRef') || '').trim();
-    const receiptProofSnapshot = { ...state.checkoutProof };
+    const receiptProofSnapshot = state.checkoutProof ? { ...state.checkoutProof } : null;
     const paymentMethod = getCheckoutPaymentLabel(payKey, '', bankName);
 
     const customerName = String(formData.get('name') || '').trim();
     const customerPhone = String(formData.get('phone') || '').trim();
     const customerEmail = String(formData.get('email') || '').trim();
+    const partnerCodeRaw = String(formData.get('partnerCode') || getActivePartnerRef() || '').trim();
+    const partnerCode = normalizePartnerCode(partnerCodeRaw);
+    if (partnerCode) setActivePartnerRef(partnerCode, false);
+
     const firstAppt = apptsInBag[0];
-    const rawAddress = apptBundled
-      ? firstAppt?.address || ''
-      : String(formData.get('address') || '').trim();
-    const visitZone = apptBundled
-      ? firstAppt?.zoneLabel || ''
-      : String(formData.get('visitZone') || '').trim();
-    const pickupIso = apptBundled
-      ? firstAppt?.dateIso || ''
-      : String(formData.get('pickupDate') || '').trim();
+    const rawAddress = digitalOnly
+      ? ''
+      : apptBundled
+        ? firstAppt?.address || ''
+        : String(formData.get('address') || '').trim();
+    const visitZone = digitalOnly
+      ? ''
+      : apptBundled
+        ? firstAppt?.zoneLabel || ''
+        : String(formData.get('visitZone') || '').trim();
+    const pickupIso = digitalOnly
+      ? ''
+      : apptBundled
+        ? firstAppt?.dateIso || ''
+        : String(formData.get('pickupDate') || '').trim();
     const matchedCity =
       ['Uvero Alto', 'Punta Cana', 'Bávaro', 'Friusa', 'Verón', 'Higüey', 'La Romana', 'Santo Domingo', 'Santiago'].find((c) =>
         rawAddress.toLowerCase().includes(c.toLowerCase())
       ) || '';
-    const deliveryInfo = apptBundled
-      ? getCheckoutApptSummaryText()
-      : deliveryType === 'envio'
-        ? t('checkout.recapEnvio', { addr: rawAddress })
-        : visitZone
-          ? t('checkout.recapPickupZone', { zone: visitZone, date: formatDisplayDateFromIso(pickupIso) })
-          : t('checkout.recapPickup', { date: formatDisplayDateFromIso(pickupIso) });
+    const deliveryInfo = digitalOnly
+      ? t('checkout.digitalOnlyBadge')
+      : apptBundled
+        ? getCheckoutApptSummaryText()
+        : deliveryType === 'envio'
+          ? t('checkout.recapEnvio', { addr: rawAddress })
+          : visitZone
+            ? t('checkout.recapPickupZone', { zone: visitZone, date: formatDisplayDateFromIso(pickupIso) })
+            : t('checkout.recapPickup', { date: formatDisplayDateFromIso(pickupIso) });
 
     saveGuestProfile({
       name: customerName,
@@ -4071,6 +4391,8 @@ async function handleCheckoutSubmit(event) {
     const itemsSnapshot = state.bag.map((i) => ({ ...getLocalizedBagItemDisplay(i) }));
     const hasReserve = itemsSnapshot.some((i) => i.mode === 'reserva' || i.kind === 'appointment');
     const orderTypeLabel = hasReserve ? t('checkout.orderTypeReserve') : t('checkout.orderTypeBuy');
+    const netServicesUsd = Math.max(0, totals.totalValue - totals.travelFeeTotal);
+    const partnerCommissionEstimateUsd = partnerCode ? Math.round(netServicesUsd * 0.15) : 0;
 
     const record = {
       id: code,
@@ -4081,14 +4403,16 @@ async function handleCheckoutSubmit(event) {
       deliveryType,
       address: deliveryType === 'envio' || deliveryType === 'appointment_bundle' ? rawAddress : '',
       visitZone: deliveryType === 'showroom' || deliveryType === 'appointment_bundle' ? visitZone : '',
-      city: deliveryType === 'envio' ? matchedCity : visitZone || 'Uvero Alto / Zona Este',
+      city: digitalOnly ? 'Digital' : deliveryType === 'envio' ? matchedCity : visitZone || 'Uvero Alto / Zona Este',
       isoDate: deliveryType === 'showroom' || deliveryType === 'appointment_bundle' ? pickupIso : '',
       paymentMethodKey: payKey,
-      paymentStatus: 'proof_uploaded',
+      paymentStatus: receiptProofSnapshot ? 'proof_uploaded' : 'awaiting_intl_link',
       bankId,
       bankName,
       transferReference,
       receiptProof: receiptProofSnapshot,
+      partnerCode,
+      partnerCommissionEstimateUsd,
       createdAtIso: nowIso,
       createdAt: formatCreatedDateFromIso(nowIso),
       customerName,
@@ -4104,7 +4428,6 @@ async function handleCheckoutSubmit(event) {
       await window.MaisonPayments.createSession(payKey, record);
     }
 
-    // Bloquear cada cita y su traslado en el calendario maestro compartido
     if (window.MaisonBooking && apptsInBag.length > 0) {
       for (const appt of itemsSnapshot.filter((i) => i.kind === 'appointment')) {
         window.MaisonBooking.reserveBooking({
@@ -4121,6 +4444,11 @@ async function handleCheckoutSubmit(event) {
           durationMin: appt.durationMin || 60,
           travelMin: appt.travelMin,
           prepCleanMin: appt.prepCleanMin || window.MaisonBooking.DEFAULT_PREP_MIN,
+          specialistsNeeded: appt.specialistsNeeded || 1,
+          assignedSpecialists: appt.assignedSpecialists || ['alexa'],
+          requiresPartnerCoord: Boolean(appt.requiresPartnerCoord),
+          depositPercent: Number(appt.depositPercent) || 30,
+          partnerCode,
           isNight: Boolean(appt.isNight),
           nightSurchargeUsd: Number(appt.nightSurchargeUsd) || 0,
         });
@@ -4148,7 +4476,11 @@ async function handleCheckoutSubmit(event) {
       receiptH3.setAttribute('tabindex', '-1');
       receiptH3.focus({ preventScroll: true });
     }
-    showToast(t('toast.certificateIssued', { code }));
+    showToast(
+      t(record.paymentStatus === 'awaiting_intl_link' ? 'toast.certificateIssuedIntl' : 'toast.certificateIssued', {
+        code,
+      })
+    );
   } finally {
     if (submitBtn) submitBtn.disabled = false;
   }
@@ -4908,6 +5240,159 @@ function applyStaticTranslations() {
   });
 }
 
+function normalizePartnerCode(raw) {
+  return String(raw || '')
+    .toUpperCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^A-Z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 28);
+}
+
+function getActivePartnerRef() {
+  if (state.partnerRef?.code) return state.partnerRef.code;
+  const saved = loadJson(STORAGE_KEYS.partnerRef, null);
+  if (saved?.code && saved?.capturedAtIso) {
+    const ageMs = Date.now() - Date.parse(saved.capturedAtIso);
+    const maxAgeMs = 30 * 24 * 60 * 60 * 1000;
+    if (Number.isFinite(ageMs) && ageMs >= 0 && ageMs <= maxAgeMs) {
+      state.partnerRef = saved;
+      return saved.code;
+    }
+  }
+  return '';
+}
+
+function setActivePartnerRef(code, showNotice = false) {
+  const clean = normalizePartnerCode(code);
+  if (!clean) return '';
+  const prev = state.partnerRef?.code || '';
+  const record = { code: clean, capturedAtIso: new Date().toISOString() };
+  state.partnerRef = record;
+  saveJson(STORAGE_KEYS.partnerRef, record);
+  if (showNotice && clean !== prev) {
+    showToast(t('partners.refCapturedToast', { code: clean }));
+  }
+  return clean;
+}
+
+function initPartnerRefTracking(urlParams) {
+  const fromUrl = urlParams?.get('ref') || urlParams?.get('partner') || '';
+  if (fromUrl) {
+    setActivePartnerRef(fromUrl, true);
+  } else {
+    getActivePartnerRef();
+  }
+}
+
+function syncMaisonRangeVisual(input) {
+  if (!input) return;
+  input.style.setProperty('--attr-min', input.min || '0');
+  input.style.setProperty('--attr-max', input.max || '100');
+  input.style.setProperty('--control-value', input.value);
+}
+
+function renderPartnersCalculator() {
+  const bInput = document.getElementById('partner-calc-bookings');
+  const tInput = document.getElementById('partner-calc-ticket');
+  if (!bInput || !tInput) return;
+
+  const bookings = Math.max(2, Math.min(40, Number(bInput.value) || state.partnerCalc.bookingsPerMonth || 10));
+  const ticketUsd = Math.max(150, Math.min(800, Number(tInput.value) || state.partnerCalc.avgTicketUsd || 350));
+  state.partnerCalc = { bookingsPerMonth: bookings, avgTicketUsd: ticketUsd };
+
+  syncMaisonRangeVisual(bInput);
+  syncMaisonRangeVisual(tInput);
+
+  bInput.setAttribute('aria-valuetext', `${bookings}`);
+  tInput.setAttribute('aria-valuetext', formatUsd(ticketUsd));
+
+  const bOut = document.getElementById('partner-calc-bookings-out');
+  const tOut = document.getElementById('partner-calc-ticket-out');
+  if (bOut) bOut.textContent = String(bookings);
+  if (tOut) tOut.textContent = formatUsd(ticketUsd);
+
+  const perBookingUsd = Math.round(ticketUsd * 0.15);
+  const monthlyUsd = Math.round(bookings * ticketUsd * 0.15);
+  const annualUsd = monthlyUsd * 12;
+
+  const elPer = document.getElementById('partner-kpi-per-booking');
+  const elMo = document.getElementById('partner-kpi-monthly');
+  const elMoDop = document.getElementById('partner-kpi-monthly-dop');
+  const elYr = document.getElementById('partner-kpi-annual');
+  if (elPer) elPer.textContent = formatUsd(perBookingUsd);
+  if (elMo) elMo.textContent = formatUsd(monthlyUsd);
+  if (elMoDop) elMoDop.textContent = formatDop(monthlyUsd);
+  if (elYr) elYr.textContent = formatUsd(annualUsd);
+}
+
+function updatePartnerGenerator() {
+  const nameInput = document.getElementById('partner-gen-name');
+  if (!nameInput) return;
+  const rawName = (nameInput.value || '').trim() || 'Villa Coral Cap Cana';
+  const code = normalizePartnerCode(rawName) || 'VILLA-CORAL';
+  const originBase =
+    window.location.protocol.startsWith('http')
+      ? `${window.location.origin}${window.location.pathname}`
+      : 'https://vrauni.github.io/amatista-showroom/';
+  const link = `${originBase}?ref=${encodeURIComponent(code)}`;
+  const guestMsg =
+    state.lang === 'en'
+      ? `Enjoy private in-villa spa, couples massage, nails, brows, lashes or bridal glam by Maison Amatista · By Alexa! Reserve with VIP code ${code}: ${link}`
+      : `Disfruta masajes en pareja, spa day, uñas, cejas, pestañas o maquillaje privado en tu villa con Maison Amatista · By Alexa. Reserva con el código VIP ${code}: ${link}`;
+
+  const codeEl = document.getElementById('partner-generated-code');
+  const linkInput = document.getElementById('partner-generated-link');
+  const msgArea = document.getElementById('partner-generated-msg');
+  const cardEye = document.getElementById('partner-card-eyebrow');
+  const cardCode = document.getElementById('partner-card-code');
+  const cardUrl = document.getElementById('partner-card-url');
+
+  if (codeEl) codeEl.textContent = code;
+  if (linkInput) linkInput.value = link;
+  if (msgArea) msgArea.value = guestMsg;
+  if (cardEye) cardEye.textContent = t('partners.cardEyebrow', { name: rawName });
+  if (cardCode) cardCode.textContent = code;
+  if (cardUrl) cardUrl.textContent = link;
+}
+
+function renderPartnersView() {
+  renderPartnersCalculator();
+  updatePartnerGenerator();
+}
+
+function initPartnersView() {
+  renderPartnersView();
+  document.getElementById('partner-calc-bookings')?.addEventListener('input', renderPartnersCalculator);
+  document.getElementById('partner-calc-ticket')?.addEventListener('input', renderPartnersCalculator);
+  document.getElementById('partner-gen-name')?.addEventListener('input', updatePartnerGenerator);
+  document.getElementById('partner-print-card-btn')?.addEventListener('click', () => {
+    window.print?.();
+  });
+  document.getElementById('partner-apply-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const name = (document.getElementById('partner-apply-name')?.value || '').trim();
+    const typeSelect = document.getElementById('partner-apply-type');
+    const typeLabel = typeSelect?.options?.[typeSelect.selectedIndex]?.text || '';
+    const zone = document.getElementById('partner-apply-zone')?.value || '';
+    const props = document.getElementById('partner-apply-props')?.value || '1';
+    const wa = (document.getElementById('partner-apply-wa')?.value || '').trim();
+    if (name.length < 2 || wa.length < 7) {
+      form.reportValidity?.();
+      return;
+    }
+    const code = normalizePartnerCode(name) || 'ALIADO-VIP';
+    const msg =
+      state.lang === 'en'
+        ? `Hi Alexa! I would like to join the Maison Amatista B2B Partner Program (15% commission).\nName/Agency: ${name}\nType: ${typeLabel}\nZone: ${zone}\nProperties: ${props}\nWhatsApp: ${wa}\nSuggested Code: ${code}`
+        : `Hola Alexa! Quiero activar una alianza B2B con Maison Amatista (15% comisión).\nNombre/Agencia: ${name}\nTipo: ${typeLabel}\nZona: ${zone}\nPropiedades: ${props}\nWhatsApp: ${wa}\nCódigo sugerido: ${code}`;
+    showToast(t('partners.applySavedToast', { code }));
+    window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
+  });
+}
+
 function reRenderDynamicViews() {
   renderCatalog();
   renderMaisonHub();
@@ -4917,6 +5402,7 @@ function reRenderDynamicViews() {
   renderMakeupHouse();
   renderMassageHouse();
   renderCosmeticsHouse();
+  renderPartnersView();
   renderBag();
   renderConciergePieces();
   renderConciergeDateSlots();
@@ -5086,10 +5572,13 @@ function initScrollNavigation() {
 /* ==========================================================================
    Maison Amatista — Enrutador SPA Multi-Servicio + Diario
    ========================================================================== */
-const VALID_HOUSES = ['maison', 'massage', 'lashes', 'brows', 'nails', 'makeup', 'hair', 'cosmetics', 'alexa', 'diario'];
+const VALID_HOUSES = ['maison', 'massage', 'lashes', 'brows', 'nails', 'makeup', 'hair', 'cosmetics', 'alexa', 'diario', 'partners'];
 const SECTION_HOUSE_MAP = {
+  'hub-villas': 'maison',
   'hub-servicios': 'maison',
+  'hub-club': 'maison',
   'hub-boutique': 'maison',
+  'hub-partners-band': 'maison',
   'como-funciona': 'maison',
   cobertura: 'maison',
   top: 'hair',
@@ -5313,9 +5802,170 @@ async function navigateToHouse(houseId, { scrollToId = null, journalHouse = null
   }
 }
 
+function renderVillaPackagesSection() {
+  const grid = document.getElementById('maison-villas-grid');
+  const catalog = window.MaisonCatalog;
+  if (!grid || !catalog || !Array.isArray(catalog.VILLA_PACKAGES)) return;
+
+  grid.innerHTML = catalog.VILLA_PACKAGES.filter((p) => p.active)
+    .map((pkg) => {
+      const name = catalog.getLocalized(pkg.name, state.lang);
+      const tag = catalog.getLocalized(pkg.tag, state.lang);
+      const guests = catalog.getLocalized(pkg.guestsLabel, state.lang);
+      const desc = catalog.getLocalized(pkg.description, state.lang);
+      const opts = Array.isArray(pkg.durationOptions) ? pkg.durationOptions : [{ min: pkg.durationMin, priceUsd: pkg.priceUsd }];
+      const chosenMin = state.selectedPackageDurations[pkg.id];
+      const activeOpt = opts.find((o) => o.min === chosenMin) || opts[0];
+      const deposit = calcDeposit(activeOpt.priceUsd, pkg.depositPercent || 50);
+      const coordText = (pkg.specialistsNeeded || 1) > 1 ? t('villas.coordNote') : t('villas.soloNote');
+      const nightNote = pkg.id === 'villa-couples-simultaneous' ? `<span class="villa-pkg-card__night">🌙 ${escapeHtml(t('villas.nightNote'))}</span>` : '';
+
+      const optsHtml =
+        opts.length > 1
+          ? `<div class="service-card__durations" role="group" aria-label="${escapeHtml(t('villas.guestsLabel'))}">
+              ${opts
+                .map((o) => {
+                  const lbl = o.label ? catalog.getLocalized(o.label, state.lang) : `${o.min} min`;
+                  return `<button type="button" class="duration-pill" data-pkg-for="${escapeHtml(pkg.id)}" data-pkg-duration="${o.min}" aria-pressed="${o.min === activeOpt.min}">${escapeHtml(lbl)} · ${escapeHtml(formatUsd(o.priceUsd))}</button>`;
+                })
+                .join('')}
+            </div>`
+          : '';
+
+      return `
+        <article class="villa-pkg-card">
+          <div class="villa-pkg-card__media">
+            <img src="${escapeHtml(pkg.image)}" alt="${escapeHtml(name)}" width="896" height="1200" loading="lazy">
+            <span class="villa-pkg-card__badge">${escapeHtml(tag)}</span>
+            <span class="villa-pkg-card__dep">${escapeHtml(t('villas.depositBadge'))}</span>
+          </div>
+          <div class="villa-pkg-card__body">
+            <p class="villa-pkg-card__guests">${escapeHtml(guests)}</p>
+            <h3 class="villa-pkg-card__title">${escapeHtml(name)}</h3>
+            <p class="villa-pkg-card__desc">${escapeHtml(desc)}</p>
+            ${optsHtml}
+            <p class="villa-pkg-card__coord">${escapeHtml(coordText)}</p>
+            ${nightNote}
+            <div class="service-card__footer villa-pkg-card__footer">
+              <div class="service-card__pricing">
+                <strong>${escapeHtml(formatPrice(activeOpt.priceUsd))}</strong>
+                <small>${escapeHtml(t('bag.depositBadgePct', { pct: pkg.depositPercent || 50 }))}: ${escapeHtml(formatPrice(deposit))}</small>
+              </div>
+              <button type="button" class="house-cta-btn" data-open-booking="${escapeHtml(pkg.id)}" data-booking-duration="${activeOpt.min}">
+                ${escapeHtml(t('villas.bookBtn'))}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+  hydrateProgressiveMedia(grid);
+  stampStagger(grid, '.villa-pkg-card');
+}
+
+function renderClubOffersSection() {
+  const grid = document.getElementById('maison-club-grid');
+  const catalog = window.MaisonCatalog;
+  if (!grid || !catalog || !Array.isArray(catalog.MEMBERSHIP_OFFERS)) return;
+
+  grid.innerHTML = catalog.MEMBERSHIP_OFFERS.filter((p) => p.active)
+    .map((offer) => {
+      const name = catalog.getLocalized(offer.name, state.lang);
+      const badge = catalog.getLocalized(offer.badge, state.lang);
+      const desc = catalog.getLocalized(offer.description, state.lang);
+      const meta = catalog.getLocalized(offer.meta, state.lang);
+      const billingNote = offer.billingNote ? catalog.getLocalized(offer.billingNote, state.lang) : '';
+      const hasVariants = Array.isArray(offer.variants) && offer.variants.length > 0;
+      const activeVar = hasVariants
+        ? offer.variants.find((v) => v.id === state.selectedGiftAmount) || offer.variants[0]
+        : null;
+      const activePrice = activeVar ? activeVar.priceUsd : offer.priceUsd;
+      const compareHtml =
+        offer.compareAtUsd && offer.compareAtUsd > activePrice
+          ? `<span class="club-offer-card__compare">${escapeHtml(t('club.saveTag', { price: formatUsd(offer.compareAtUsd) }))}</span>`
+          : '';
+      const variantsHtml = hasVariants
+        ? `<div class="club-gift-pills" role="group" aria-label="${escapeHtml(t('club.giftAmountLabel'))}">
+            ${offer.variants
+              .map(
+                (v) =>
+                  `<button type="button" class="duration-pill" data-gift-amount="${escapeHtml(v.id)}" aria-pressed="${v.id === activeVar.id}">${escapeHtml(catalog.getLocalized(v.label, state.lang))}</button>`
+              )
+              .join('')}
+          </div>`
+        : '';
+
+      return `
+        <article class="club-offer-card">
+          <div class="club-offer-card__top">
+            <span class="club-offer-card__badge">${escapeHtml(badge)}</span>
+            <span class="club-offer-card__meta">${escapeHtml(meta)}</span>
+          </div>
+          <h3 class="club-offer-card__title">${escapeHtml(name)}</h3>
+          <p class="club-offer-card__desc">${escapeHtml(desc)}</p>
+          ${variantsHtml}
+          <div class="club-offer-card__footer">
+            <div class="service-card__pricing">
+              <strong>${escapeHtml(formatUsd(activePrice))}${billingNote ? ` <span class="club-offer-card__period">${escapeHtml(billingNote)}</span>` : ''}</strong>
+              ${compareHtml || `<small>${escapeHtml(t('club.buyFull'))}</small>`}
+            </div>
+            <button type="button" class="house-cta-btn" data-add-pass="${escapeHtml(offer.id)}">
+              ${escapeHtml(t('club.addBtn'))}
+            </button>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+  stampStagger(grid, '.club-offer-card');
+}
+
+function addPassToBag(passId) {
+  const catalog = window.MaisonCatalog;
+  const offer = catalog?.getPassById?.(passId);
+  if (!offer) return;
+  const hasVariants = Array.isArray(offer.variants) && offer.variants.length > 0;
+  const activeVar = hasVariants
+    ? offer.variants.find((v) => v.id === state.selectedGiftAmount) || offer.variants[0]
+    : null;
+  const variantId = activeVar?.id || 'default';
+  const variantLabel = activeVar ? catalog.getLocalized(activeVar.label, state.lang) : '';
+  const unitPrice = Number(activeVar ? activeVar.priceUsd : offer.priceUsd) || 0;
+  const name = catalog.getLocalized(offer.name, state.lang);
+  const key = `pass|${offer.id}|${variantId}`;
+
+  const existing = state.bag.find((i) => i.key === key);
+  if (existing) {
+    existing.qty = (existing.qty || 1) + 1;
+  } else {
+    state.bag.push({
+      key,
+      kind: 'pass',
+      house: 'club',
+      passId: offer.id,
+      variantId,
+      variantLabel,
+      name,
+      image: offer.image,
+      unitPrice,
+      mode: 'compra',
+      qty: 1,
+    });
+  }
+
+  persistBag();
+  renderBag();
+  showToast(t('club.addedToast', { name: variantLabel ? `${name} (${variantLabel})` : name }));
+  openTopLayer(document.getElementById('bag-dialog'));
+}
+
 function renderMaisonHub() {
   const catalog = window.MaisonCatalog;
   if (!catalog) return;
+
+  renderVillaPackagesSection();
+  renderClubOffersSection();
 
   const fromLabel = t('houses.fromPricePrefix');
   const exploreLabel = t('houses.hubCardExplore');
@@ -5472,6 +6122,7 @@ function renderServiceCardsInto(containerId, services, ctaKey) {
 }
 
 function getHouseLabel(house) {
+  if (house === 'villas') return t('booking.villasGroupLabel');
   if (house === 'lashes') return 'Lashes';
   if (house === 'brows') return state.lang === 'en' ? 'Brows' : 'Cejas';
   if (house === 'nails') return 'Nails';
@@ -5656,7 +6307,7 @@ function renderServiceBookingModal() {
 
   const selectEl = document.getElementById('booking-service-select');
   if (selectEl) {
-    const houseOrder = ['massage', 'lashes', 'brows', 'nails', 'makeup', 'hair'];
+    const houseOrder = ['villas', 'massage', 'lashes', 'brows', 'nails', 'makeup', 'hair'];
     selectEl.innerHTML = houseOrder
       .map((hid) => {
         const list = allServices.filter((s) => s.house === hid);
@@ -5680,10 +6331,10 @@ function renderServiceBookingModal() {
     if (opts.length > 1) {
       durWrap.hidden = false;
       durChips.innerHTML = opts
-        .map(
-          (o) =>
-            `<button type="button" class="booking-seg-btn" data-booking-dur="${o.min}" aria-pressed="${o.min === option.min}">${o.min} ${escapeHtml(t('bag.durationUnit'))} · ${escapeHtml(formatUsd(o.priceUsd))}</button>`
-        )
+        .map((o) => {
+          const customLabel = o.label ? catalog.getLocalized(o.label, state.lang) : `${o.min} ${t('bag.durationUnit')}`;
+          return `<button type="button" class="booking-seg-btn" data-booking-dur="${o.min}" aria-pressed="${o.min === option.min}">${escapeHtml(customLabel)} · ${escapeHtml(formatUsd(o.priceUsd))}</button>`;
+        })
         .join('');
     } else {
       durWrap.hidden = true;
@@ -5694,17 +6345,32 @@ function renderServiceBookingModal() {
   if (zoneSelect) {
     zoneSelect.innerHTML = catalog.SERVICE_ZONES.map((z) => {
       const feeText = z.travelFeeUsd > 0 ? `+${formatUsd(z.travelFeeUsd)}` : `${t('booking.zoneIncluded')} · US$0`;
-      return `<option value="${escapeHtml(z.id)}"${z.id === zone.id ? ' selected' : ''}>${escapeHtml(z.label)} (${escapeHtml(feeText)})</option>`;
+      const minText = z.minOrderUsd ? ` · ${state.lang === 'en' ? 'min' : 'mín'} ${formatUsd(z.minOrderUsd)}` : '';
+      return `<option value="${escapeHtml(z.id)}"${z.id === zone.id ? ' selected' : ''}>${escapeHtml(z.label)} (${escapeHtml(feeText + minText)})</option>`;
     }).join('');
   }
 
+  const effectiveDepositPct = catalog.getEffectiveDepositPercent
+    ? catalog.getEffectiveDepositPercent(service, zone)
+    : Number(service.depositPercent) || 30;
+  const effectiveBalancePct = Math.max(0, 100 - effectiveDepositPct);
+  const specialistsNeeded = Math.max(1, Number(service.specialistsNeeded) || 1);
+
   const bufferNote = document.getElementById('booking-buffer-note');
   if (bufferNote) {
-    bufferNote.textContent = t('booking.bufferInfo', {
+    const baseBuf = t('booking.bufferInfo', {
       travel: zone.travelMin,
       duration: option.min,
       prep: service.prepAndCleanMin || booking.DEFAULT_PREP_MIN,
     });
+    const activeEligible = booking.getEligibleSpecialists
+      ? booking.getEligibleSpecialists({ house: service.house, zoneId: zone.id })
+      : [];
+    const coordSuffix =
+      specialistsNeeded > 1 && activeEligible.length < specialistsNeeded
+        ? ` · ${t('booking.partnerCoordNote')}`
+        : '';
+    bufferNote.textContent = `${baseBuf}${coordSuffix}`;
   }
 
   const quickDates = getUpcomingOpenDates(5);
@@ -5734,13 +6400,15 @@ function renderServiceBookingModal() {
   const scheduleNote = document.getElementById('booking-schedule-note');
   if (scheduleNote) {
     const baseNote = scheduleInfo.isWeekend ? t('booking.scheduleNoteWeekend') : t('booking.scheduleNoteWeekday');
-    const nightNote = service.house === 'massage' ? t('booking.scheduleNoteNightSuffix') : '';
+    const nightAppliesService = service.house === 'massage' || service.id === 'villa-couples-simultaneous';
+    const nightNote = nightAppliesService ? t('booking.scheduleNoteNightSuffix') : '';
     scheduleNote.textContent = `${baseNote}${nightNote}`;
   }
 
   const periodTabsEl = document.getElementById('booking-period-tabs');
   const slotsGrid = document.getElementById('booking-slots-grid');
   const selectionBar = document.getElementById('booking-selection-bar');
+  let selectedSlotObj = null;
   if (slotsGrid) {
     const slots = booking.getAvailableSlots({
       dateIso: state.booking.dateIso,
@@ -5749,6 +6417,8 @@ function renderServiceBookingModal() {
       prepCleanMin: service.prepAndCleanMin || booking.DEFAULT_PREP_MIN,
       pendingBagItems: state.bag,
       house: service.house,
+      specialistsNeeded,
+      serviceId: service.id,
     });
 
     if (slots.length === 0) {
@@ -5757,9 +6427,14 @@ function renderServiceBookingModal() {
       if (periodTabsEl) periodTabsEl.innerHTML = '';
       slotsGrid.innerHTML = `<p class="hint" style="grid-column:1 / -1; margin:0;">${escapeHtml(t('booking.noSlots'))}</p>`;
     } else {
-      const stillValid = slots.some((s) => s.startMin === state.booking.startMin && s.available);
-      if (!stillValid) state.booking.startMin = null;
+      const stillValid = slots.find((s) => s.startMin === state.booking.startMin && s.available);
+      if (!stillValid) {
+        state.booking.startMin = null;
+      } else {
+        selectedSlotObj = stillValid;
+      }
 
+      const nightAppliesService = service.house === 'massage' || service.id === 'villa-couples-simultaneous';
       const periodDefs = [
         {
           id: 'morning',
@@ -5773,7 +6448,7 @@ function renderServiceBookingModal() {
         },
         {
           id: 'night',
-          label: service.house === 'massage' ? `🌙 ${t('booking.periodNightMassage')}` : `🌙 ${t('booking.periodNight')}`,
+          label: nightAppliesService ? `🌙 ${t('booking.periodNightMassage')}` : `🌙 ${t('booking.periodNight')}`,
           items: slots.filter((s) => s.startMin >= 19 * 60),
         },
       ].filter((p) => p.items.length > 0);
@@ -5890,13 +6565,39 @@ function renderServiceBookingModal() {
   const baseServicePrice = Number(option.priceUsd) || 0;
   const nightSurchargeUsd =
     typeof state.booking.startMin === 'number'
-      ? booking.computeNightSurcharge(baseServicePrice, state.booking.startMin, service.house)
+      ? booking.computeNightSurcharge(baseServicePrice, state.booking.startMin, service.house, service.id)
       : 0;
   const effectiveServiceTotal = baseServicePrice + nightSurchargeUsd;
   const travelFee = Number(zone.travelFeeUsd) || 0;
   const combinedTotal = effectiveServiceTotal + travelFee;
-  const deposit = calcDeposit(effectiveServiceTotal) + (travelFee > 0 ? calcDeposit(travelFee) : 0);
+  const deposit = calcDeposit(effectiveServiceTotal, effectiveDepositPct) + (travelFee > 0 ? calcDeposit(travelFee, effectiveDepositPct) : 0);
   const balance = calcBalance(combinedTotal, deposit);
+
+  // Validación de consumo mínimo por zona (incluyendo otros servicios ya en la Bolsa para la misma fecha/zona)
+  const minWarningEl = document.getElementById('booking-min-warning');
+  if (minWarningEl) {
+    const zoneMinUsd = Number(zone.minOrderUsd) || 0;
+    const bagSameVisitTotal = state.bag
+      .filter((i) => i?.kind === 'appointment' && i.dateIso === state.booking.dateIso && i.zoneId === zone.id)
+      .reduce((sum, i) => sum + (Number(i.unitPrice) || 0), 0);
+    const visitTotal = bagSameVisitTotal + effectiveServiceTotal;
+    if (zoneMinUsd > 0 && visitTotal < zoneMinUsd) {
+      const diff = zoneMinUsd - visitTotal;
+      const dateShort = state.booking.dateIso || '';
+      minWarningEl.hidden = false;
+      minWarningEl.innerHTML = `
+        <strong>${escapeHtml(t('booking.minOrderWarningTitle', { zone: zone.label, min: formatUsd(zoneMinUsd) }))}</strong>
+        <span>${escapeHtml(t('booking.minOrderWarningBody', { current: formatUsd(visitTotal), date: dateShort, diff: formatUsd(diff) }))}</span>
+        <div class="booking-min-warning__actions">
+          <button type="button" class="booking-min-chip" data-booking-upgrade="villa-couples-simultaneous">${escapeHtml(t('booking.minOrderUpgradeCouples'))}</button>
+          <button type="button" class="booking-min-chip" data-booking-upgrade="villa-full-glam">${escapeHtml(t('booking.minOrderUpgradeGlam'))}</button>
+        </div>
+      `;
+    } else {
+      minWarningEl.hidden = true;
+      minWarningEl.innerHTML = '';
+    }
+  }
 
   document.getElementById('booking-service-price').textContent = formatPrice(baseServicePrice);
   const nightRow = document.getElementById('booking-night-row');
@@ -5912,9 +6613,18 @@ function renderServiceBookingModal() {
   }
   document.getElementById('booking-travel-price').textContent =
     travelFee > 0 ? formatPrice(travelFee) : t('bag.travelIncluded');
+  const balanceLabelEl = document.getElementById('booking-balance-label');
+  if (balanceLabelEl) {
+    balanceLabelEl.textContent = t('booking.balanceShortLabelPct', { pct: effectiveBalancePct });
+  }
+  const depositLabelEl = document.getElementById('booking-deposit-label');
+  if (depositLabelEl) {
+    depositLabelEl.textContent = t('booking.depositLabelPct', { pct: effectiveDepositPct });
+  }
   const balanceDop = calcDopBalance(combinedTotal, deposit);
   document.getElementById('booking-balance-price').textContent = formatPrice(balance, balanceDop);
   document.getElementById('booking-deposit-price').textContent = formatPrice(deposit);
+  void selectedSlotObj;
 }
 
 function openServiceBookingModal(serviceId = 'massage-relax', durationMin = null, zoneId = null) {
@@ -5924,7 +6634,7 @@ function openServiceBookingModal(serviceId = 'massage-relax', durationMin = null
   if (!svc) return;
 
   const opts = Array.isArray(svc.durationOptions) ? svc.durationOptions : [{ min: svc.durationMin, priceUsd: svc.priceUsd }];
-  const desiredDur = Number(durationMin) || state.selectedDurations[svc.id] || opts[0].min;
+  const desiredDur = Number(durationMin) || state.selectedPackageDurations[svc.id] || state.selectedDurations[svc.id] || opts[0].min;
 
   state.booking.serviceId = svc.id;
   state.booking.durationMin = opts.some((o) => o.min === desiredDur) ? desiredDur : opts[0].min;
@@ -5968,6 +6678,11 @@ async function handleServiceBookingSubmit(event) {
   const notesInput = document.getElementById('booking-intake-notes');
   if (notesInput) state.booking.intakeNotes = notesInput.value.trim();
 
+  const specialistsNeeded = Math.max(1, Number(service.specialistsNeeded) || 1);
+  const effectiveDepositPct = catalog.getEffectiveDepositPercent
+    ? catalog.getEffectiveDepositPercent(service, zone)
+    : Number(service.depositPercent) || 30;
+
   let valid = true;
   let firstInvalidFocus = null;
   if (!dateIso || booking.isClosedDate(dateIso)) {
@@ -5981,18 +6696,19 @@ async function handleServiceBookingSubmit(event) {
     valid = false;
   }
 
-  if (
-    typeof state.booking.startMin !== 'number' ||
-    !booking.isSlotStillAvailable({
-      dateIso,
-      startMin: state.booking.startMin,
-      durationMin: option.min,
-      zoneId: zone.id,
-      prepCleanMin: service.prepAndCleanMin || booking.DEFAULT_PREP_MIN,
-      pendingBagItems: state.bag,
-      house: service.house,
-    })
-  ) {
+  const slotCandidates = booking.getAvailableSlots({
+    dateIso,
+    durationMin: option.min,
+    zoneId: zone.id,
+    prepCleanMin: service.prepAndCleanMin || booking.DEFAULT_PREP_MIN,
+    pendingBagItems: state.bag,
+    house: service.house,
+    specialistsNeeded,
+    serviceId: service.id,
+  });
+  const matchedSlot = slotCandidates.find((s) => s.startMin === state.booking.startMin && s.available);
+
+  if (typeof state.booking.startMin !== 'number' || !matchedSlot) {
     const err = document.getElementById('booking-slot-error');
     if (err) {
       err.textContent = t('booking.slotError');
@@ -6019,8 +6735,6 @@ async function handleServiceBookingSubmit(event) {
     return;
   }
 
-  if (!valid) return;
-
   const win = booking.computeBlockedWindow({
     startMin: state.booking.startMin,
     durationMin: option.min,
@@ -6030,7 +6744,7 @@ async function handleServiceBookingSubmit(event) {
 
   const basePriceUsd = Number(option.priceUsd) || 0;
   const isNight = booking.isNightSlot(win.startMin);
-  const nightSurchargeUsd = booking.computeNightSurcharge(basePriceUsd, win.startMin, service.house);
+  const nightSurchargeUsd = booking.computeNightSurcharge(basePriceUsd, win.startMin, service.house, service.id);
   const serviceName = catalog.getLocalized(service.name, state.lang);
   const key = `appt|${service.id}|${dateIso}|${state.booking.startMin}|${zone.id}`;
   state.bag.push({
@@ -6045,8 +6759,13 @@ async function handleServiceBookingSubmit(event) {
     nightSurchargeUsd,
     isNight,
     unitPrice: basePriceUsd + nightSurchargeUsd,
+    depositPercent: effectiveDepositPct,
+    specialistsNeeded,
+    assignedSpecialists: matchedSlot.assignedSpecialists || ['alexa'],
+    requiresPartnerCoord: Boolean(matchedSlot.requiresPartnerCoord),
     mode: 'reserva',
     durationMin: option.min,
+    durationLabel: option.label ? catalog.getLocalized(option.label, state.lang) : '',
     zoneId: zone.id,
     zoneLabel: zone.label,
     travelFeeUsd: Number(zone.travelFeeUsd) || 0,
@@ -6093,8 +6812,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavPopovers();
   updateCategoryCounts();
   const urlParams = new URLSearchParams(window.location.search);
+  initPartnerRefTracking(urlParams);
   const paramLang = urlParams.get('lang');
-  const hasDeepLink = ['lang', 'book', 'product', 'addCosmetic', 'article'].some((k) => urlParams.has(k));
+  const hasDeepLink = ['lang', 'book', 'product', 'addCosmetic', 'article', 'ref', 'partner'].some((k) => urlParams.has(k));
   if (paramLang === 'es' || paramLang === 'en') {
     state.lang = paramLang;
     applyLanguage(state.lang, true);
@@ -6264,6 +6984,18 @@ document.addEventListener('DOMContentLoaded', () => {
     renderServiceBookingModal();
   });
   serviceBookingDialog?.addEventListener('click', (e) => {
+    const upgradeBtn = e.target.closest('[data-booking-upgrade]');
+    if (upgradeBtn) {
+      const nextSvc = window.MaisonCatalog?.getServiceById?.(upgradeBtn.dataset.bookingUpgrade);
+      if (nextSvc) {
+        state.booking.serviceId = nextSvc.id;
+        state.booking.durationMin = nextSvc.durationMin || 60;
+        state.booking.startMin = null;
+        clearBookingErrors();
+        renderServiceBookingModal();
+      }
+      return;
+    }
     const durBtn = e.target.closest('[data-booking-dur]');
     if (durBtn) {
       state.booking.durationMin = Number(durBtn.dataset.bookingDur);
@@ -7019,13 +7751,62 @@ document.addEventListener('DOMContentLoaded', () => {
   // Accessible --copy Invoker Command delegation
   initCopyCommandDelegation();
 
-  // Multi-bank transfer selector & mandatory receipt screenshot upload
+  // Multi-bank transfer selector & RD vs International payment toggle
+  document.getElementById('chk-payment-method-selector')?.addEventListener('change', (e) => {
+    const radio = e.target.closest('input[name="payMethod"]');
+    if (!radio) return;
+    state.checkoutPayMethod = radio.value === 'intl' ? 'intl' : 'transfer';
+    setProofError('');
+    renderCheckoutTransferStep();
+  });
+
+  document.getElementById('chk-partner-code')?.addEventListener('input', (e) => {
+    const cleaned = normalizePartnerCode(e.target.value);
+    if (cleaned) {
+      setActivePartnerRef(cleaned, false);
+    } else {
+      state.partnerRef = null;
+      try { localStorage.removeItem(STORAGE_KEYS.partnerRef); } catch {}
+    }
+    refreshCheckoutSummaryStrip();
+  });
+
   document.getElementById('chk-bank-selector')?.addEventListener('change', (e) => {
     const radio = e.target.closest('input[name="bankId"]');
     if (!radio) return;
     state.checkoutBankId = radio.value;
     renderBankDetailsCard();
   });
+
+  // Villas packages duration pills & Club gift card amount selector
+  document.getElementById('maison-villas-grid')?.addEventListener('click', (e) => {
+    const pill = e.target.closest('[data-pkg-duration]');
+    if (!pill) return;
+    const pkgId = pill.dataset.pkgFor;
+    state.selectedPackageDurations[pkgId] = Number(pill.dataset.pkgDuration);
+    renderVillaPackagesSection();
+  });
+
+  document.getElementById('maison-club-grid')?.addEventListener('click', (e) => {
+    const amtBtn = e.target.closest('[data-gift-amount]');
+    if (amtBtn) {
+      state.selectedGiftAmount = amtBtn.dataset.giftAmount;
+      renderClubOffersSection();
+      return;
+    }
+    const addBtn = e.target.closest('[data-add-pass]');
+    if (addBtn) {
+      addPassToBag(addBtn.dataset.addPass);
+    }
+  });
+
+  document.getElementById('bag-min-warning')?.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-goto-villas]')) return;
+    closeTopLayer(document.getElementById('bag-dialog'));
+    navigateToHouse('maison', { scrollToId: 'hub-villas', updateHash: true, focusHeading: false });
+  });
+
+  initPartnersView();
 
   const handleReceiptFileSelection = async (file) => {
     if (!file) return;
@@ -7128,11 +7909,14 @@ function initKuromiEasterEgg() {
   const PEEK_DURATION_MS = 3300;
   const MIN_SCROLL_Y = 260;
   const MIN_SCROLL_DELTA = 320;
-  const SPOTS = ['right', 'bottom', 'left', 'top'];
+  const CORNER_SPOTS = ['bottom-right', 'bottom-left', 'top-right', 'top-left'];
+  const ALL_SPOTS = [...CORNER_SPOTS, 'right', 'left'];
+  const SPOT_ALIASES = { bottom: 'bottom-right', top: 'top-right' };
 
   let lastShownAt = -COOLDOWN_MS;
   let lastTriggerScrollY = 0;
   let lastSpot = null;
+  let activeSpotKind = null;
   let active = false;
   let caught = false;
   let hideTimer = null;
@@ -7144,6 +7928,10 @@ function initKuromiEasterEgg() {
     return Math.round(min + Math.random() * (max - min));
   }
 
+  function getClientWidth() {
+    return document.documentElement.clientWidth || window.innerWidth;
+  }
+
   function getBoxMetrics(w) {
     if (w < 640) return { boxW: 54, boxH: 41 };
     if (w < 960) return { boxW: 58, boxH: 44 };
@@ -7151,17 +7939,30 @@ function initKuromiEasterEgg() {
   }
 
   function getTopBarBottom() {
+    let bottom = 0;
+    const header = document.getElementById('maison-header') || document.querySelector('.maison-header, .site-header');
+    if (header) {
+      const r = header.getBoundingClientRect();
+      if (r.height > 0 && r.bottom > bottom) bottom = r.bottom;
+    }
+
+    const houseBar = document.getElementById('maison-house-bar') || document.querySelector('.maison-house-bar');
+    if (
+      houseBar &&
+      getComputedStyle(houseBar).display !== 'none' &&
+      !houseBar.classList.contains('is-scroll-hidden')
+    ) {
+      const r = houseBar.getBoundingClientRect();
+      if (r.height > 0 && r.bottom > bottom) bottom = r.bottom;
+    }
+
     const whisper = document.getElementById('chapter-whisper');
     if (whisper && parseFloat(getComputedStyle(whisper).opacity) > 0.1) {
       const r = whisper.getBoundingClientRect();
-      if (r.height > 0 && r.bottom > 0) return r.bottom;
+      if (r.height > 0 && r.bottom > bottom) bottom = r.bottom;
     }
-    const header = document.querySelector('.site-header');
-    if (header) {
-      const r = header.getBoundingClientRect();
-      if (r.bottom > 0) return r.bottom;
-    }
-    return 64;
+
+    return bottom > 0 ? bottom : 64;
   }
 
   function getDockRect() {
@@ -7171,49 +7972,111 @@ function initKuromiEasterEgg() {
     return rect.height > 0 ? rect : null;
   }
 
+  function getSideGutters(clientW) {
+    const container =
+      document.querySelector('.maison-view:not([hidden]) .container') ||
+      document.querySelector('.container');
+    if (!container) return { leftGutter: 0, rightGutter: 0 };
+    const r = container.getBoundingClientRect();
+    return {
+      leftGutter: Math.max(0, Math.floor(r.left)),
+      rightGutter: Math.max(0, Math.floor(clientW - r.right)),
+    };
+  }
+
+  function getAvailableSpots() {
+    const clientW = getClientWidth();
+    const { boxH } = getBoxMetrics(clientW);
+    const toast = document.getElementById('toast');
+    const toastVisible = Boolean(toast?.classList.contains('is-visible'));
+    const spots = CORNER_SPOTS.filter((s) => !(toastVisible && s === 'bottom-right'));
+
+    if (clientW >= 1280) {
+      const { leftGutter, rightGutter } = getSideGutters(clientW);
+      if (rightGutter >= boxH + 14) spots.push('right');
+      if (leftGutter >= boxH + 14) spots.push('left');
+    }
+
+    return spots.length > 0 ? spots : ['bottom-left'];
+  }
+
   function pickSpot(spotOverride) {
-    if (spotOverride && SPOTS.includes(spotOverride)) return spotOverride;
-    const candidates = SPOTS.filter((s) => s !== lastSpot);
-    return candidates[Math.floor(Math.random() * candidates.length)];
+    if (spotOverride) {
+      const resolved = SPOT_ALIASES[spotOverride] || spotOverride;
+      if (ALL_SPOTS.includes(resolved)) return resolved;
+    }
+    const available = getAvailableSpots();
+    const candidates = available.filter((s) => s !== lastSpot);
+    const pool = candidates.length > 0 ? candidates : available;
+    return pool[Math.floor(Math.random() * pool.length)];
   }
 
   function positionSpot(spot) {
-    const w = window.innerWidth;
+    const clientW = getClientWidth();
     const h = window.innerHeight;
-    const { boxW } = getBoxMetrics(w);
+    const { boxW } = getBoxMetrics(clientW);
     const topEdge = getTopBarBottom();
     const dockRect = getDockRect();
+    const edgePad = clientW < 640 ? 20 : 24;
 
     anchor.style.removeProperty('--kuromi-x');
     anchor.style.removeProperty('--kuromi-y');
     anchor.style.removeProperty('--kuromi-bottom');
     anchor.style.removeProperty('--kuromi-top');
 
-    if (spot === 'bottom') {
+    if (spot === 'bottom-left' || spot === 'bottom-right') {
+      anchor.dataset.spot = 'bottom';
       if (dockRect) {
         const dockClear = Math.max(0, Math.round(h - dockRect.top));
-        const minX = Math.max(16, Math.round(dockRect.left + 20));
-        const maxX = Math.min(w - boxW - 16, Math.round(dockRect.right - boxW - 20));
         anchor.style.setProperty('--kuromi-bottom', `${dockClear}px`);
-        anchor.style.setProperty('--kuromi-x', `${randomBetween(minX, Math.max(minX, maxX))}px`);
+        if (spot === 'bottom-left') {
+          const minX = Math.max(18, Math.round(dockRect.left + 18));
+          const maxX = Math.max(minX, Math.round(dockRect.left + 34));
+          anchor.style.setProperty('--kuromi-x', `${randomBetween(minX, maxX)}px`);
+        } else {
+          const maxX = Math.min(clientW - boxW - 18, Math.round(dockRect.right - boxW - 18));
+          const minX = Math.max(18, maxX - 16);
+          anchor.style.setProperty('--kuromi-x', `${randomBetween(minX, maxX)}px`);
+        }
       } else {
-        const minX = Math.round(w * 0.08);
-        const maxX = Math.round(w * 0.92 - boxW);
         anchor.style.setProperty('--kuromi-bottom', '0px');
-        anchor.style.setProperty('--kuromi-x', `${randomBetween(minX, Math.max(minX, maxX))}px`);
+        const maxWing = Math.round(Math.min(clientW * 0.12, 110));
+        if (spot === 'bottom-left') {
+          anchor.style.setProperty('--kuromi-x', `${randomBetween(edgePad, Math.max(edgePad, maxWing))}px`);
+        } else {
+          const maxX = Math.max(edgePad, clientW - boxW - edgePad);
+          const minX = Math.max(edgePad, clientW - boxW - maxWing);
+          anchor.style.setProperty('--kuromi-x', `${randomBetween(Math.min(minX, maxX), maxX)}px`);
+        }
       }
-    } else if (spot === 'top') {
-      const minX = Math.max(18, Math.round(w * 0.08));
-      const maxX = Math.round(w * 0.92 - boxW);
+    } else if (spot === 'top-left' || spot === 'top-right') {
+      anchor.dataset.spot = 'top';
       anchor.style.setProperty('--kuromi-top', `${Math.round(topEdge)}px`);
-      anchor.style.setProperty('--kuromi-x', `${randomBetween(minX, Math.max(minX, maxX))}px`);
+      if (clientW < 640) {
+        if (spot === 'top-left') {
+          anchor.style.setProperty('--kuromi-x', `${randomBetween(18, 34)}px`);
+        } else {
+          const maxX = Math.max(18, clientW - boxW - 18);
+          anchor.style.setProperty('--kuromi-x', `${randomBetween(Math.max(18, maxX - 16), maxX)}px`);
+        }
+      } else {
+        const maxWing = Math.round(Math.min(clientW * 0.14, 120));
+        if (spot === 'top-left') {
+          anchor.style.setProperty('--kuromi-x', `${randomBetween(edgePad, Math.max(edgePad, maxWing))}px`);
+        } else {
+          const maxX = Math.max(edgePad, clientW - boxW - edgePad);
+          const minX = Math.max(edgePad, clientW - boxW - maxWing);
+          anchor.style.setProperty('--kuromi-x', `${randomBetween(Math.min(minX, maxX), maxX)}px`);
+        }
+      }
     } else {
-      const minY = Math.round(topEdge + 40);
-      const maxY = Math.round((dockRect ? dockRect.top : h) - boxW - 40);
-      anchor.style.setProperty('--kuromi-y', `${randomBetween(minY, Math.max(minY, maxY))}px`);
+      anchor.dataset.spot = spot;
+      const minY = Math.round(Math.max(topEdge + 64, h * 0.56));
+      const maxY = Math.round((dockRect ? dockRect.top : h) - boxW - 48);
+      anchor.style.setProperty('--kuromi-y', `${randomBetween(Math.min(minY, maxY), Math.max(minY, maxY))}px`);
     }
 
-    anchor.dataset.spot = spot;
+    activeSpotKind = anchor.dataset.spot;
   }
 
   const HOLD_DURATION_MS = 520;
@@ -7244,13 +8107,14 @@ function initKuromiEasterEgg() {
     active = false;
     caught = false;
     holdCompleted = false;
+    activeSpotKind = null;
     mover.classList.remove('is-peeking', 'is-caught');
     stage.hidden = true;
   }
 
   function launchKuromi(force = false, spotOverride = null) {
     if (motionQuery.matches) return false;
-    if (document.querySelector('dialog[open]')) return false;
+    if (document.querySelector('dialog[open], [popover]:popover-open')) return false;
     if (active && !force) return false;
 
     const now = Date.now();
@@ -7347,6 +8211,9 @@ function initKuromiEasterEgg() {
   window.addEventListener(
     'scroll',
     () => {
+      if (active && activeSpotKind === 'top') {
+        anchor.style.setProperty('--kuromi-top', `${Math.round(getTopBarBottom())}px`);
+      }
       if (motionQuery.matches || active) return;
       window.clearTimeout(settleTimer);
       settleTimer = window.setTimeout(() => {
@@ -7357,6 +8224,28 @@ function initKuromiEasterEgg() {
       }, 240);
     },
     { passive: true }
+  );
+
+  window.addEventListener(
+    'resize',
+    () => {
+      if (active && !holding) stopPeek();
+    },
+    { passive: true }
+  );
+
+  window.addEventListener('hashchange', () => {
+    if (active && !holding) stopPeek();
+  });
+
+  document.addEventListener(
+    'toggle',
+    (e) => {
+      if (active && !holding && e.newState === 'open' && e.target?.hasAttribute?.('popover')) {
+        stopPeek();
+      }
+    },
+    { capture: true }
   );
 
   document.addEventListener('click', (e) => {
@@ -7375,6 +8264,7 @@ function initKuromiEasterEgg() {
   }
 
   window.__triggerKuromiEasterEgg = (spot) => launchKuromi(true, spot);
+  window.__getKuromiAvailableSpots = () => getAvailableSpots();
   window.__openKuromiGame = () => window.AmatistaKuromiGame?.open();
 }
 

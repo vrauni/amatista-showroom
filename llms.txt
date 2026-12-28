@@ -1,29 +1,44 @@
 # Maison Amatista · By Alexa
 
-> 100% virtual and private at-home beauty & wellness maison based in Uvero Alto, La Altagracia, Dominican Republic. Founded by Alexa across seven integrated disciplines: Therapeutic Massage (including evening & night hours from 7:00 PM), Silk Lashes, Brow Design & Lamination, Nails & Spa Pedicure, Tropical Bridal & Social Makeup, 100% Virgin/Remy Human Hair HD Lace Wigs, and Essential Cosmetics.
+> 100% virtual and private at-home beauty & wellness maison based in Uvero Alto, La Altagracia, Dominican Republic. Wave 1 is led personally by Alexa across an extensible multi-specialist architecture for couples, villa groups, and bridal suites: Signature Villa Packages, Therapeutic Massage (including night hours from 7:00 PM), Silk Lashes, Brow Design & Lamination, Nails & Spa Pedicure, Tropical Bridal & Social Makeup, Amatista Club & Gift Cards, Pre-Order 100% Virgin/Remy Human Hair HD Lace Wigs, and Essential Cosmetics.
 
-## Founder Entity (Alexa)
+## Founder Entity & Operating Model
 - Name: Alexa — Founder & Creative Director, Maison Amatista · By Alexa
 - Operating Base: Uvero Alto, La Altagracia, Dominican Republic (no walk-in public storefront; 100% private & on-location)
+- Team Architecture: Wave 1 led by Alexa + partner coordination; multi-specialist roster ready to expand for simultaneous couples & group bookings.
 - Story (ES): https://vrauni.github.io/amatista-showroom/es/sobre-alexa/
 - Story (EN): https://vrauni.github.io/amatista-showroom/en/about-alexa/
 - Instagram: https://instagram.com/amatista.premiumhair
 - Core Standards: Single-client sterile kits, portable spa table & clean linens, verified 100% virgin/Remy human hair (48h exchange while lace remains uncut), transparent USD & DOP rates (ref. US$1 = RD$61.50), bilingual ES/EN service.
 
-## Operating Hours & Payment Policy
+## Operating Hours, Policies & Two-Speed Payments
 - Mon–Fri: 6:00 PM – 11:30 PM
 - Sat–Sun: 9:00 AM – 11:30 PM
-- Nighttime Massage Surcharge: +20% automatically applied on massages starting at 7:00 PM or later.
-- Local Payments (DR): Bank transfer via Banco Popular, Banreservas, Banco BHD, or Qik with mandatory receipt screenshot upload (30% booking deposit for visits/held wigs, 100% direct purchases).
-- International Guests: Visitors staying in Punta Cana, Cap Cana, Uvero Alto, or Casa de Campo without a Dominican bank account coordinate their 30% hold directly with Alexa via WhatsApp or Instagram DM.
+- Nighttime Massage Surcharge: +20% automatically applied on massages (including Couples Simultaneous Villa Ritual) starting at 7:00 PM or later.
+- Zone Minimums & Deposits: Uvero Alto US$50 (30%), Bávaro/Friusa/Verón US$80 (30%), Higüey US$100 (30%), Punta Cana/Cap Cana US$150 (50%), La Romana/Casa de Campo/Bayahíbe US$250 (50%). Signature Villa Packages always require a 50% deposit.
+- Cancellation Policy: Free rescheduling or cancellation up to 24 hours prior to the visit; inside 24 hours the booking deposit is non-refundable (1 courtesy reschedule with valid notice).
+- Speed 1 — DR Bank Transfer: Banco Popular, Banreservas, Banco BHD, or Qik with mandatory receipt screenshot upload.
+- Speed 2 — International Guests (US$): PayPal, card payment link, Zelle, or concierge hold via WhatsApp/IG DM for tourists and villa guests.
 
-## Zone Travel Fees (Calculated from Uvero Alto)
-- Uvero Alto / Macao: US$0 (Included) (15 min travel buffer each way)
-- Bávaro / Friusa: +US$20 (25 min travel buffer each way)
-- Verón / Vista Cana: +US$25 (35 min travel buffer each way)
-- Higüey: +US$30 (40 min travel buffer each way)
-- Punta Cana / Cap Cana: +US$40 (45 min travel buffer each way)
-- La Romana / Bayahíbe: +US$65 (75 min travel buffer each way)
+## Zone Travel Fees, Minimums & Deposits (Calculated from Uvero Alto)
+- Uvero Alto / Macao: US$0 (Included) (15 min buffer each way) · Min. US$50 · Deposit 30%
+- Bávaro / Friusa: +US$20 (25 min buffer each way) · Min. US$80 · Deposit 30%
+- Verón / Vista Cana: +US$25 (35 min buffer each way) · Min. US$80 · Deposit 30%
+- Higüey: +US$30 (40 min buffer each way) · Min. US$100 · Deposit 30%
+- Punta Cana / Cap Cana: +US$40 (45 min buffer each way) · Min. US$150 · Deposit 50%
+- La Romana / Bayahíbe: +US$65 (75 min buffer each way) · Min. US$250 · Deposit 50%
+
+## Signature Villa & Group Packages (50% Deposit)
+- Pareja Simultánea en Villa / Simultaneous Villa Couples Ritual (2 specialist(s)): 60 min · 2 therapists US$210, 90 min · 2 therapists US$290
+- Villa Spa Day · Girls Trip / Villa Spa Day · Girls Trip (2 specialist(s)): 3 guests · 2.5 h US$420, 4 guests · 3 h US$560, 6 guests · 4 h US$840
+- Bridal Suite & Damas / Bridal Suite & Party (2 specialist(s)): Bride + 3 party · 3 h US$550, Bride + 5 party · 4 h US$780
+- Retiro Privado Full Glam / Private Full Glam Retreat (1 specialist(s)): 1 guest · full 3 h US$260
+
+## Amatista Club, 4-Session Packs & Digital Gift Cards (100% Prepay)
+- Bono 4 Masajes Amatista / 4-Session Massage Pack: US$289
+- Bono 4 Retoques Pestañas o Uñas / 4-Visit Lash or Nail Refill Pack: US$155
+- Amatista Club Mensual / Amatista Club Membership: US$95
+- Gift Card Digital Maison Amatista / Maison Amatista Digital Gift Card: US$100 / US$200 / US$350 / US$500
 
 ## Seven Houses & Published Menus (USD)
 ### I. Massage (https://vrauni.github.io/amatista-showroom/es/masajes-punta-cana/ | https://vrauni.github.io/amatista-showroom/en/punta-cana-mobile-massage/)
@@ -41,36 +56,36 @@
 - Retoque 2–3 Semanas / 2–3 Week Refill: 60 min US$42
 
 ### III. Brows (https://vrauni.github.io/amatista-showroom/es/cejas-punta-cana/ | https://vrauni.github.io/amatista-showroom/en/punta-cana-brows/)
-- Diseño de Cejas + Visagismo y Depilación / Precision Brow Mapping & Shaping: 30 min US25
-- Diseño de Cejas + Henna Natural / Brow Shaping & Natural Henna Tint: 45 min US38
-- Laminado de Cejas + Nutrición / Brow Lamination & Keratin Nourish: 50 min US52
-- Ritual Completo: Laminado + Tinte Híbrido + Diseño / Full Brow Ritual: Lamination, Hybrid Tint & Shape: 60 min US65
-- Combo Mirada: Diseño de Cejas + Lash Lift / Eye Frame Duo: Brow Design & Lash Lift: 75 min US68
+- Diseño de Cejas + Visagismo y Depilación / Precision Brow Mapping & Shaping: 30 min US$25
+- Diseño de Cejas + Henna Natural / Brow Shaping & Natural Henna Tint: 45 min US$38
+- Laminado de Cejas + Nutrición / Brow Lamination & Keratin Nourish: 50 min US$52
+- Ritual Completo: Laminado + Tinte Híbrido + Diseño / Full Brow Ritual: Lamination, Hybrid Tint & Shape: 60 min US$65
+- Combo Mirada: Diseño de Cejas + Lash Lift / Eye Frame Duo: Brow Design & Lash Lift: 75 min US$68
 
 ### IV. Nails (https://vrauni.github.io/amatista-showroom/es/unas-a-domicilio-punta-cana/ | https://vrauni.github.io/amatista-showroom/en/punta-cana-mobile-nails/)
-- Manicura Rusa + Gel Semipermanente / Russian Manicure & Gel Polish: 75 min US45
-- Extensiones Soft Gel / Gel-X / Soft Gel / Gel-X Extensions: 105 min US65
-- Acrílico Esculpido Atelier / Atelier Sculpted Acrylic: 120 min US75
-- Retoque y Nivelación (2–3 Semanas) / Builder Gel Refill (2–3 Weeks): 75 min US48
-- Pedicura Spa + Gel / Luxury Spa Pedicure & Gel: 75 min US55
+- Manicura Rusa + Gel Semipermanente / Russian Manicure & Gel Polish: 75 min US$45
+- Extensiones Soft Gel / Gel-X / Soft Gel / Gel-X Extensions: 105 min US$65
+- Acrílico Esculpido Atelier / Atelier Sculpted Acrylic: 120 min US$75
+- Retoque y Nivelación (2–3 Semanas) / Builder Gel Refill (2–3 Weeks): 75 min US$48
+- Pedicura Spa + Gel / Luxury Spa Pedicure & Gel: 75 min US$55
 
 ### V. Makeup (https://vrauni.github.io/amatista-showroom/es/maquillaje-punta-cana/ | https://vrauni.github.io/amatista-showroom/en/punta-cana-makeup-artist/)
-- Maquillaje Social / Evento / Social & Event Glam: 75 min US75
-- Maquillaje de Novia (Incluye Prueba) / Bridal Makeup (Trial Included): 120 min US185
-- Madrinas & Invitadas de Boda / Bridal Party & Wedding Guests: 75 min US85
-- Editorial, Quinceañera & Sesión de Fotos / Editorial, Quinceañera & Photoshoot: 90 min US95
-- Clase Privada de Automaquillaje / Private Self-Makeup Lesson: 120 min US110
+- Maquillaje Social / Evento / Social & Event Glam: 75 min US$75
+- Maquillaje de Novia (Incluye Prueba) / Bridal Makeup (Trial Included): 120 min US$185
+- Madrinas & Invitadas de Boda / Bridal Party & Wedding Guests: 75 min US$85
+- Editorial, Quinceañera & Sesión de Fotos / Editorial, Quinceañera & Photoshoot: 90 min US$95
+- Clase Privada de Automaquillaje / Private Self-Makeup Lesson: 120 min US$110
 
-### VI. Hair / HD Lace Wigs (https://vrauni.github.io/amatista-showroom/es/pelucas-hd-lace-rd/ | https://vrauni.github.io/amatista-showroom/en/human-hair-wigs-dominican-republic/)
-- Peluca Imperial Body Wave 13×6 HD: from US265 (100% Cabello Humano Virgen)
-- Peluca Seda Lacia Bone Straight 13×4: from US245 (100% Cabello Humano Virgen)
-- Peluca Miel Champagne Balayage HD: from US295 (100% Cabello Humano Remy)
-- Peluca Bob Parisina 5×5 Glueless: from US180 (100% Cabello Humano Virgen)
-- Peluca Rizos Amatista Deep Wave: from US275 (100% Cabello Humano Virgen)
-- Set 3 Bundles + Frontal HD 13×4: from US220 (100% Cabello Humano Virgen)
-- Extensiones Clip-In Sedosas Base Encaje: from US155 (100% Cabello Humano Remy)
+### VI. Hair / HD Lace Wigs — Pre-Order (https://vrauni.github.io/amatista-showroom/es/pelucas-hd-lace-rd/ | https://vrauni.github.io/amatista-showroom/en/human-hair-wigs-dominican-republic/)
+- Peluca Imperial Body Wave 13×6 HD: from US$265 (100% Cabello Humano Virgen)
+- Peluca Seda Lacia Bone Straight 13×4: from US$245 (100% Cabello Humano Virgen)
+- Peluca Miel Champagne Balayage HD: from US$295 (100% Cabello Humano Remy)
+- Peluca Bob Parisina 5×5 Glueless: from US$180 (100% Cabello Humano Virgen)
+- Peluca Rizos Amatista Deep Wave: from US$275 (100% Cabello Humano Virgen)
+- Set 3 Bundles + Frontal HD 13×4: from US$220 (100% Cabello Humano Virgen)
+- Extensiones Clip-In Sedosas Base Encaje: from US$155 (100% Cabello Humano Remy)
 
-### VII. Cosmetics (https://vrauni.github.io/amatista-showroom/es/cosmetica/ | https://vrauni.github.io/amatista-showroom/en/cosmetics/)
+### VII. Cosmetics — Add-On (https://vrauni.github.io/amatista-showroom/es/cosmetica/ | https://vrauni.github.io/amatista-showroom/en/cosmetics/)
 - Sérum Capilar Seda & Amatista / Silk & Amethyst Hair Serum: US$28 (US$0 delivery when bundled with an appointment)
 - Edge Control Invisible / Invisible Hold Edge Control: US$18 (US$0 delivery when bundled with an appointment)
 - Aceite Corporal Velvet Spa / Velvet Spa Body Oil: US$34 (US$0 delivery when bundled with an appointment)
@@ -78,11 +93,17 @@
 - Kit Cuidado Encaje HD / HD Lace Care Ritual Kit: US$38 (US$0 delivery when bundled with an appointment)
 - Bruma Facial Hidratante / Hydrating Botanical Mist: US$26 (US$0 delivery when bundled with an appointment)
 
+## B2B Villa, Airbnb & Concierge Partner Program (15% Net Commission)
+- Portal (Interactive Calculator, Link & Printable Villa Card): https://vrauni.github.io/amatista-showroom/#/partners
+- ES Landing: https://vrauni.github.io/amatista-showroom/es/aliados-villas-concierges/
+- EN Landing: https://vrauni.github.io/amatista-showroom/en/villa-partners-concierges/
+- Benefits: 15% net commission on completed service subtotals (excluding travel fee), 30-day automatic ?ref= tracking, VIP guest courtesy badge, weekly payouts (DR transfer / PayPal / Zelle).
+
 ## Hyperlocal Destination Landings
-- Uvero Alto & Macao (US$0 travel): https://vrauni.github.io/amatista-showroom/es/masajes-uvero-alto-macao/ | https://vrauni.github.io/amatista-showroom/en/uvero-alto-in-villa-massage/
-- Bávaro & Punta Cana (+US$20–$25): https://vrauni.github.io/amatista-showroom/es/masajes-belleza-bavaro-punta-cana/ | https://vrauni.github.io/amatista-showroom/en/bavaro-punta-cana-mobile-spa/
-- Cap Cana Private Villas (+US$40): https://vrauni.github.io/amatista-showroom/es/spa-privado-cap-cana/ | https://vrauni.github.io/amatista-showroom/en/cap-cana-private-villa-spa/
-- Casa de Campo, La Romana & Bayahíbe (+US$65): https://vrauni.github.io/amatista-showroom/es/masajes-belleza-la-romana-bayahibe/ | https://vrauni.github.io/amatista-showroom/en/casa-de-campo-la-romana-mobile-spa/
+- Uvero Alto & Macao (US$0 travel, Min. US$50): https://vrauni.github.io/amatista-showroom/es/masajes-uvero-alto-macao/ | https://vrauni.github.io/amatista-showroom/en/uvero-alto-in-villa-massage/
+- Bávaro & Punta Cana (+US$20–$25, Min. US$80–$150): https://vrauni.github.io/amatista-showroom/es/masajes-belleza-bavaro-punta-cana/ | https://vrauni.github.io/amatista-showroom/en/bavaro-punta-cana-mobile-spa/
+- Cap Cana Private Villas (+US$40, Min. US$150, 50% deposit): https://vrauni.github.io/amatista-showroom/es/spa-privado-cap-cana/ | https://vrauni.github.io/amatista-showroom/en/cap-cana-private-villa-spa/
+- Casa de Campo, La Romana & Bayahíbe (+US$65, Min. US$250, 50% deposit): https://vrauni.github.io/amatista-showroom/es/masajes-belleza-la-romana-bayahibe/ | https://vrauni.github.io/amatista-showroom/en/casa-de-campo-la-romana-mobile-spa/
 
 ## Alexa's Journal — All 24 Bilingual Official Guides
 - ES Index: https://vrauni.github.io/amatista-showroom/es/diario/

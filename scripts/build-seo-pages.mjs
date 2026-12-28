@@ -18,7 +18,7 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
 const SITE_BASE_URL = (process.env.SITE_BASE_URL || 'https://vrauni.github.io/amatista-showroom').replace(/\/+$/, '');
-const LASTMOD = '2026-12-26';
+const LASTMOD = '2026-12-28';
 const DOP_RATE = 61.5;
 
 const ORG_ID = `${SITE_BASE_URL}/#organization`;
@@ -304,6 +304,7 @@ function renderLayout({
           ['en/punta-cana-makeup-artist/', 'Bridal & Event Makeup'],
           ['en/cosmetics/', 'Essential Cosmetics'],
           ['en/about-alexa/', "Alexa's Story"],
+          ['en/villa-partners-concierges/', 'Villa & Concierge Partners (15%)'],
           ['en/journal/', "Alexa's Journal (24 Guides)"],
         ]
       : [
@@ -315,6 +316,7 @@ function renderLayout({
           ['es/maquillaje-punta-cana/', 'Maquillaje Novias y Social'],
           ['es/cosmetica/', 'Cosmética Esencial'],
           ['es/sobre-alexa/', 'Sobre Alexa'],
+          ['es/aliados-villas-concierges/', 'Aliados Villas y Concierges (15%)'],
           ['es/diario/', 'El Diario (24 Guías)'],
         ];
 
@@ -450,6 +452,7 @@ function renderLayout({
             <li><a href="${escHtml(spaHref)}">${lang === 'en' ? 'Interactive Showroom & Bag' : 'Showroom Interactivo y Bolsa'}</a></li>
             <li><a href="${escHtml(alexaHref)}">${lang === 'en' ? "About Alexa" : 'Sobre Alexa'}</a></li>
             <li><a href="${escHtml(journalHref)}">${lang === 'en' ? "Alexa's Journal" : 'El Diario de Alexa'}</a></li>
+            <li><a href="${escHtml(rootRel + (lang === 'en' ? 'en/villa-partners-concierges/' : 'es/aliados-villas-concierges/'))}">${lang === 'en' ? 'Villa & Concierge Partners (15%)' : 'Aliados Villas y Concierges (15%)'}</a></li>
             <li><a href="https://instagram.com/amatista.premiumhair" target="_blank" rel="noopener noreferrer">IG DM · @amatista.premiumhair</a></li>
           </ul>
         </div>
@@ -583,22 +586,25 @@ function renderFaqSection(faqs, heading) {
 function renderZonesTable(lang) {
   const hFee = lang === 'en' ? 'Travel Fee' : 'Traslado';
   const hBuf = lang === 'en' ? 'Buffer Blocked' : 'Tiempo de Traslado';
-  const colVars = `--col-2:${escHtml(JSON.stringify(hFee))};--col-3:${escHtml(JSON.stringify(hBuf))}`;
+  const hMin = lang === 'en' ? 'Min. / Deposit' : 'Mínimo / Reserva';
+  const colVars = `--col-2:${escHtml(JSON.stringify(hFee))};--col-3:${escHtml(JSON.stringify(hBuf))};--col-4:${escHtml(JSON.stringify(hMin))}`;
   return `
     <div class="alexa-zones-table-wrap">
-      <table class="journal-table" style="max-width:780px; margin:0 auto; ${colVars}">
+      <table class="journal-table" style="max-width:860px; margin:0 auto; ${colVars}">
         <thead>
           <tr>
             <th scope="col">${lang === 'en' ? 'Zone (from Uvero Alto)' : 'Zona (desde Uvero Alto)'}</th>
             <th scope="col">${escHtml(hFee)}</th>
             <th scope="col">${escHtml(hBuf)}</th>
+            <th scope="col">${escHtml(hMin)}</th>
           </tr>
         </thead>
         <tbody>
           ${catalog.SERVICE_ZONES.map((z) => {
             const fee = z.travelFeeUsd > 0 ? `+US$${z.travelFeeUsd}` : lang === 'en' ? 'US$0 (Included)' : 'US$0 (Incluido)';
             const buf = lang === 'en' ? `${z.travelMin} min each way` : `${z.travelMin} min ida/vuelta`;
-            return `<tr><th scope="row">${escHtml(z.label)}</th><td>${escHtml(fee)}</td><td>${escHtml(buf)}</td></tr>`;
+            const minDep = `US$${z.minOrderUsd || 0} · ${z.depositPercent || 30}%`;
+            return `<tr><th scope="row">${escHtml(z.label)}</th><td>${escHtml(fee)}</td><td>${escHtml(buf)}</td><td>${escHtml(minDep)}</td></tr>`;
           }).join('\n          ')}
         </tbody>
       </table>
@@ -1510,6 +1516,111 @@ for (const lang of ['es', 'en']) {
 }
 
 // ---------------------------------------------------------------------------
+// 8b. B2B Villa & Concierge Partner Pages (2 pages)
+// ---------------------------------------------------------------------------
+for (const lang of ['es', 'en']) {
+  const relDir = lang === 'en' ? 'en/villa-partners-concierges' : 'es/aliados-villas-concierges';
+  const rootRel = rootRelFor(relDir);
+  const pageUrl = absUrl(`${relDir}/`);
+  const portalHref = `${rootRel}?lang=${lang}#/partners`;
+  const bookHref = `${rootRel}?book=villa-couples-simultaneous&amp;lang=${lang}#/maison`;
+  const isEn = lang === 'en';
+  const crumbs = [
+    { name: isEn ? 'Home' : 'Inicio', href: isEn ? `${rootRel}en/` : `${rootRel}`, url: absUrl(isEn ? 'en/' : '') },
+    { name: isEn ? 'Villa & Concierge Partners' : 'Aliados Villas y Concierges', href: './', url: pageUrl },
+  ];
+  const title = isEn
+    ? 'Villa, Airbnb & Concierge Partners (15% Commission) | Maison Amatista'
+    : 'Programa de Aliados para Villas, Airbnb y Concierges (15%) | Maison Amatista';
+  const desc = isEn
+    ? 'Earn 15% net commission per completed in-villa spa, couples massage, nails, lashes, brows, or bridal booking in Punta Cana, Cap Cana, Uvero Alto & Casa de Campo.'
+    : 'Gana 15% de comisión neta en cada servicio de spa privado, masajes en pareja, uñas, cejas, pestañas o maquillaje en villas de Punta Cana, Cap Cana, Uvero Alto y Casa de Campo.';
+  const villaPkgs = catalog.VILLA_PACKAGES || [];
+
+  renderLayout({
+    relDir,
+    lang,
+    house: 'partners',
+    title,
+    description: desc,
+    esPath: 'es/aliados-villas-concierges/',
+    enPath: 'en/villa-partners-concierges/',
+    xDefaultPath: 'es/aliados-villas-concierges/',
+    imageRel: 'assets/house-massage.jpg',
+    imageAlt: isEn ? 'Private in-villa spa partnership — Maison Amatista' : 'Alianza de spa privado en villas — Maison Amatista',
+    breadcrumbs: crumbs,
+    sitemapPriority: '0.9',
+    jsonLdGraph: [
+      baseOrgNode(),
+      alexaPersonNode(lang),
+      {
+        '@type': 'Service',
+        '@id': `${pageUrl}#partner-program`,
+        name: title,
+        description: desc,
+        provider: { '@id': ORG_ID },
+        areaServed: [
+          { '@type': 'Place', name: 'Punta Cana' },
+          { '@type': 'Place', name: 'Cap Cana' },
+          { '@type': 'Place', name: 'Uvero Alto' },
+          { '@type': 'Place', name: 'Casa de Campo, La Romana' },
+        ],
+      },
+      breadcrumbNode(crumbs, pageUrl),
+    ],
+    bodyHtml: `
+      <section class="seo-hero">
+        <div class="container">
+          <!--CRUMBS-->
+          <div class="seo-hero__grid">
+            <div class="seo-hero__copy">
+              <span class="royal-eyebrow"><span class="royal-eyebrow__diamond" aria-hidden="true">◇</span><span>${isEn ? 'B2B Partner Program · 15% Net Commission' : 'Programa de Aliados B2B · 15% Comisión Neta'}</span></span>
+              <h1>${isEn ? 'Turn every villa into a private spa with 15% commission' : 'Convierte cada villa en un spa privado con 15% de comisión'}</h1>
+              <p class="seo-hero__lead">${escHtml(desc)}</p>
+              <div class="seo-hero__actions">
+                <a href="${portalHref}" class="royal-plaque"><span>${isEn ? 'Open Calculator &amp; QR Generator' : 'Abrir Calculadora y Generador QR'}</span></a>
+                <a href="${bookHref}" class="editorial-action"><span>${isEn ? 'Preview Villa Packages' : 'Ver Paquetes de Villa'}</span><span class="editorial-action__diamond" aria-hidden="true">◇</span></a>
+              </div>
+            </div>
+            <div class="seo-hero__media">
+              <div class="royal-frame"><div class="royal-frame__inner"><img src="${rootRel}assets/house-massage.jpg" alt="${isEn ? 'In-villa spa ritual' : 'Ritual de spa en villa'}" width="896" height="1200"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="partners-perks-grid" style="margin-top:0; margin-bottom:2.8rem;">
+            <article class="partners-perk-card"><span class="partners-perk-card__num" aria-hidden="true">01</span><h2>${isEn ? '15% Net Commission' : '15% Comisión Neta'}</h2><p>${isEn ? 'Calculated on the service subtotal (excluding travel fee). Weekly payouts via DR bank transfer, PayPal, or Zelle.' : 'Calculada sobre el subtotal de servicios (excluye traslado). Pago semanal por transferencia RD, PayPal o Zelle.'}</p></article>
+            <article class="partners-perk-card"><span class="partners-perk-card__num" aria-hidden="true">02</span><h2>${isEn ? '30-Day Auto Tracking' : 'Rastreo Automático 30 Días'}</h2><p>${isEn ? 'Every villa gets a unique ?ref= link and printable card. Guest reservations are tagged automatically inside our order receipt.' : 'Cada villa recibe un link único ?ref= y tarjeta imprimible. La reserva del huésped queda etiquetada automáticamente.'}</p></article>
+            <article class="partners-perk-card"><span class="partners-perk-card__num" aria-hidden="true">03</span><h2>${isEn ? 'Zero Operations' : 'Cero Gestión Operativa'}</h2><p>${isEn ? 'We confirm schedules, collect 30%–50% online deposits (RD or US$), and dispatch sterile equipment straight to the villa.' : 'Confirmamos horarios, cobramos el depósito (30%–50% RD o US$) y llegamos con equipo estéril directo a la villa.'}</p></article>
+          </div>
+          <div class="section-header section-header--center">
+            <h2>${isEn ? 'Signature Villa Packages That Maximize Your Payout' : 'Paquetes Firma de Alto Ticket para tus Huéspedes'}</h2>
+          </div>
+          <div class="seo-crosslinks" style="margin-bottom:2.8rem;">
+            ${villaPkgs
+              .map((pkg) => {
+                const name = loc(pkg.name, lang);
+                const opts = pkg.durationOptions || [{ min: pkg.durationMin, priceUsd: pkg.priceUsd }];
+                const prices = opts.map((o) => `US$${o.priceUsd}`).join(' · ');
+                return `<a href="${rootRel}?book=${encodeURIComponent(pkg.id)}&amp;lang=${lang}#/maison" class="seo-crosslink-card"><strong>${escHtml(name)}</strong><span>${escHtml(prices)} · ${isEn ? '50% deposit' : 'Depósito 50%'}</span></a>`;
+              })
+              .join('\n            ')}
+          </div>
+          <div style="text-align:center;">
+            <h2>${isEn ? 'Zone Travel Fees, Minimums & Deposits' : 'Traslados, Mínimos y Depósitos por Zona'}</h2>
+            ${renderZonesTable(lang)}
+            <p style="margin-top:2rem;"><a href="${portalHref}" class="royal-plaque"><span>${isEn ? 'Launch Interactive Partner Portal' : 'Entrar al Portal Interactivo de Aliados'}</span></a></p>
+          </div>
+        </div>
+      </section>
+    `,
+  });
+  generatedCount++;
+}
+
+// ---------------------------------------------------------------------------
 // 9. Editorial Journal Hubs (2 pages) & All 24 Articles × 2 Languages (48 pages)
 // ---------------------------------------------------------------------------
 for (const lang of ['es', 'en']) {
@@ -1729,25 +1840,34 @@ fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemapXml, 'utf8');
 // ---------------------------------------------------------------------------
 const llmsTxt = `# Maison Amatista · By Alexa
 
-> 100% virtual and private at-home beauty & wellness maison based in Uvero Alto, La Altagracia, Dominican Republic. Founded by Alexa across seven integrated disciplines: Therapeutic Massage (including evening & night hours from 7:00 PM), Silk Lashes, Brow Design & Lamination, Nails & Spa Pedicure, Tropical Bridal & Social Makeup, 100% Virgin/Remy Human Hair HD Lace Wigs, and Essential Cosmetics.
+> 100% virtual and private at-home beauty & wellness maison based in Uvero Alto, La Altagracia, Dominican Republic. Wave 1 is led personally by Alexa across an extensible multi-specialist architecture for couples, villa groups, and bridal suites: Signature Villa Packages, Therapeutic Massage (including night hours from 7:00 PM), Silk Lashes, Brow Design & Lamination, Nails & Spa Pedicure, Tropical Bridal & Social Makeup, Amatista Club & Gift Cards, Pre-Order 100% Virgin/Remy Human Hair HD Lace Wigs, and Essential Cosmetics.
 
-## Founder Entity (Alexa)
+## Founder Entity & Operating Model
 - Name: Alexa — Founder & Creative Director, Maison Amatista · By Alexa
 - Operating Base: Uvero Alto, La Altagracia, Dominican Republic (no walk-in public storefront; 100% private & on-location)
+- Team Architecture: Wave 1 led by Alexa + partner coordination; multi-specialist roster ready to expand for simultaneous couples & group bookings.
 - Story (ES): ${SITE_BASE_URL}/es/sobre-alexa/
 - Story (EN): ${SITE_BASE_URL}/en/about-alexa/
 - Instagram: https://instagram.com/amatista.premiumhair
-- Core Standards: Single-client sterile kits, portable spa table & clean linens, verified 100% virgin/Remy human hair (48h exchange while lace remains uncut), transparent USD & DOP rates (ref. US$1 = RD$61.50), bilingual ES/EN service.
+- Core Standards: Single-client sterile kits, portable spa table & clean linens, verified 100% virgin/Remy human hair (48h exchange while lace remains uncut), transparent USD & DOP rates (ref. US$1 = RD$${DOP_RATE.toFixed(2)}), bilingual ES/EN service.
 
-## Operating Hours & Payment Policy
+## Operating Hours, Policies & Two-Speed Payments
 - Mon–Fri: 6:00 PM – 11:30 PM
 - Sat–Sun: 9:00 AM – 11:30 PM
-- Nighttime Massage Surcharge: +20% automatically applied on massages starting at 7:00 PM or later.
-- Local Payments (DR): Bank transfer via Banco Popular, Banreservas, Banco BHD, or Qik with mandatory receipt screenshot upload (30% booking deposit for visits/held wigs, 100% direct purchases).
-- International Guests: Visitors staying in Punta Cana, Cap Cana, Uvero Alto, or Casa de Campo without a Dominican bank account coordinate their 30% hold directly with Alexa via WhatsApp or Instagram DM.
+- Nighttime Massage Surcharge: +20% automatically applied on massages (including Couples Simultaneous Villa Ritual) starting at 7:00 PM or later.
+- Zone Minimums & Deposits: Uvero Alto US$50 (30%), Bávaro/Friusa/Verón US$80 (30%), Higüey US$100 (30%), Punta Cana/Cap Cana US$150 (50%), La Romana/Casa de Campo/Bayahíbe US$250 (50%). Signature Villa Packages always require a 50% deposit.
+- Cancellation Policy: Free rescheduling or cancellation up to 24 hours prior to the visit; inside 24 hours the booking deposit is non-refundable (1 courtesy reschedule with valid notice).
+- Speed 1 — DR Bank Transfer: Banco Popular, Banreservas, Banco BHD, or Qik with mandatory receipt screenshot upload.
+- Speed 2 — International Guests (US$): PayPal, card payment link, Zelle, or concierge hold via WhatsApp/IG DM for tourists and villa guests.
 
-## Zone Travel Fees (Calculated from Uvero Alto)
-${catalog.SERVICE_ZONES.map((z) => `- ${z.label}: ${z.travelFeeUsd > 0 ? `+US$${z.travelFeeUsd}` : 'US$0 (Included)'} (${z.travelMin} min travel buffer each way)`).join('\n')}
+## Zone Travel Fees, Minimums & Deposits (Calculated from Uvero Alto)
+${catalog.SERVICE_ZONES.map((z) => `- ${z.label}: ${z.travelFeeUsd > 0 ? `+US$${z.travelFeeUsd}` : 'US$0 (Included)'} (${z.travelMin} min buffer each way) · Min. US$${z.minOrderUsd || 0} · Deposit ${z.depositPercent || 30}%`).join('\n')}
+
+## Signature Villa & Group Packages (50% Deposit)
+${(catalog.VILLA_PACKAGES || []).map((p) => `- ${p.name.es} / ${p.name.en} (${p.specialistsNeeded || 1} specialist(s)): ${(p.durationOptions || [{ min: p.durationMin, priceUsd: p.priceUsd }]).map((o) => `${o.label?.en || `${o.min} min`} US$${o.priceUsd}`).join(', ')}`).join('\n')}
+
+## Amatista Club, 4-Session Packs & Digital Gift Cards (100% Prepay)
+${(catalog.MEMBERSHIP_OFFERS || []).map((m) => `- ${m.name.es} / ${m.name.en}: ${m.variants?.length ? m.variants.map((v) => `US$${v.priceUsd}`).join(' / ') : `US$${m.priceUsd}`}`).join('\n')}
 
 ## Seven Houses & Published Menus (USD)
 ### I. Massage (${SITE_BASE_URL}/es/masajes-punta-cana/ | ${SITE_BASE_URL}/en/punta-cana-mobile-massage/)
@@ -1757,25 +1877,31 @@ ${catalog.MASSAGE_SERVICES.map((s) => `- ${s.name.es} / ${s.name.en}: ${(s.durat
 ${catalog.LASH_SERVICES.map((s) => `- ${s.name.es} / ${s.name.en}: ${s.durationMin} min US$${s.priceUsd}`).join('\n')}
 
 ### III. Brows (${SITE_BASE_URL}/es/cejas-punta-cana/ | ${SITE_BASE_URL}/en/punta-cana-brows/)
-${catalog.BROW_SERVICES.map((s) => `- ${s.name.es} / ${s.name.en}: ${s.durationMin} min US${s.priceUsd}`).join('\n')}
+${catalog.BROW_SERVICES.map((s) => `- ${s.name.es} / ${s.name.en}: ${s.durationMin} min US$${s.priceUsd}`).join('\n')}
 
 ### IV. Nails (${SITE_BASE_URL}/es/unas-a-domicilio-punta-cana/ | ${SITE_BASE_URL}/en/punta-cana-mobile-nails/)
-${catalog.NAIL_SERVICES.map((s) => `- ${s.name.es} / ${s.name.en}: ${s.durationMin} min US${s.priceUsd}`).join('\n')}
+${catalog.NAIL_SERVICES.map((s) => `- ${s.name.es} / ${s.name.en}: ${s.durationMin} min US$${s.priceUsd}`).join('\n')}
 
 ### V. Makeup (${SITE_BASE_URL}/es/maquillaje-punta-cana/ | ${SITE_BASE_URL}/en/punta-cana-makeup-artist/)
-${catalog.MAKEUP_SERVICES.map((s) => `- ${s.name.es} / ${s.name.en}: ${s.durationMin} min US${s.priceUsd}`).join('\n')}
+${catalog.MAKEUP_SERVICES.map((s) => `- ${s.name.es} / ${s.name.en}: ${s.durationMin} min US$${s.priceUsd}`).join('\n')}
 
-### VI. Hair / HD Lace Wigs (${SITE_BASE_URL}/es/pelucas-hd-lace-rd/ | ${SITE_BASE_URL}/en/human-hair-wigs-dominican-republic/)
-${hairProducts.map((p) => `- ${p.name}: from US${p.basePrice} (${p.hairGrade})`).join('\n')}
+### VI. Hair / HD Lace Wigs — Pre-Order (${SITE_BASE_URL}/es/pelucas-hd-lace-rd/ | ${SITE_BASE_URL}/en/human-hair-wigs-dominican-republic/)
+${hairProducts.map((p) => `- ${p.name}: from US$${p.basePrice} (${p.hairGrade})`).join('\n')}
 
-### VII. Cosmetics (${SITE_BASE_URL}/es/cosmetica/ | ${SITE_BASE_URL}/en/cosmetics/)
+### VII. Cosmetics — Add-On (${SITE_BASE_URL}/es/cosmetica/ | ${SITE_BASE_URL}/en/cosmetics/)
 ${catalog.COSMETICS_PRODUCTS.map((p) => `- ${p.name.es} / ${p.name.en}: US$${p.priceUsd} (US$0 delivery when bundled with an appointment)`).join('\n')}
 
+## B2B Villa, Airbnb & Concierge Partner Program (15% Net Commission)
+- Portal (Interactive Calculator, Link & Printable Villa Card): ${SITE_BASE_URL}/#/partners
+- ES Landing: ${SITE_BASE_URL}/es/aliados-villas-concierges/
+- EN Landing: ${SITE_BASE_URL}/en/villa-partners-concierges/
+- Benefits: 15% net commission on completed service subtotals (excluding travel fee), 30-day automatic ?ref= tracking, VIP guest courtesy badge, weekly payouts (DR transfer / PayPal / Zelle).
+
 ## Hyperlocal Destination Landings
-- Uvero Alto & Macao (US$0 travel): ${SITE_BASE_URL}/es/masajes-uvero-alto-macao/ | ${SITE_BASE_URL}/en/uvero-alto-in-villa-massage/
-- Bávaro & Punta Cana (+US$20–$25): ${SITE_BASE_URL}/es/masajes-belleza-bavaro-punta-cana/ | ${SITE_BASE_URL}/en/bavaro-punta-cana-mobile-spa/
-- Cap Cana Private Villas (+US$40): ${SITE_BASE_URL}/es/spa-privado-cap-cana/ | ${SITE_BASE_URL}/en/cap-cana-private-villa-spa/
-- Casa de Campo, La Romana & Bayahíbe (+US$65): ${SITE_BASE_URL}/es/masajes-belleza-la-romana-bayahibe/ | ${SITE_BASE_URL}/en/casa-de-campo-la-romana-mobile-spa/
+- Uvero Alto & Macao (US$0 travel, Min. US$50): ${SITE_BASE_URL}/es/masajes-uvero-alto-macao/ | ${SITE_BASE_URL}/en/uvero-alto-in-villa-massage/
+- Bávaro & Punta Cana (+US$20–$25, Min. US$80–$150): ${SITE_BASE_URL}/es/masajes-belleza-bavaro-punta-cana/ | ${SITE_BASE_URL}/en/bavaro-punta-cana-mobile-spa/
+- Cap Cana Private Villas (+US$40, Min. US$150, 50% deposit): ${SITE_BASE_URL}/es/spa-privado-cap-cana/ | ${SITE_BASE_URL}/en/cap-cana-private-villa-spa/
+- Casa de Campo, La Romana & Bayahíbe (+US$65, Min. US$250, 50% deposit): ${SITE_BASE_URL}/es/masajes-belleza-la-romana-bayahibe/ | ${SITE_BASE_URL}/en/casa-de-campo-la-romana-mobile-spa/
 
 ## Alexa's Journal — All 24 Bilingual Official Guides
 - ES Index: ${SITE_BASE_URL}/es/diario/

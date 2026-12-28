@@ -399,8 +399,9 @@
           <span class="house-tab__caret" aria-hidden="true">▾</span>
         </button>
         <div id="nav-pop-services" class="maison-nav-popover" popover="auto" aria-label="Servicios a domicilio" data-i18n-aria="nav.servicesPopAria">
-          <p class="maison-nav-popover__eyebrow" data-i18n="nav.servicesPopHead">Citas a domicilio · Reserva 30%</p>
+          <p class="maison-nav-popover__eyebrow" data-i18n="nav.servicesPopHead">Citas a domicilio · Depósito 30%–50%</p>
           <ul class="maison-nav-popover__list">
+            <li><a href="#hub-villas" class="maison-nav-popover__link"><strong data-i18n="nav.servicesPopVillas">Paquetes Villa &amp; Grupos</strong><span>US$210+</span></a></li>
             <li><a href="#/massage" class="maison-nav-popover__link" data-house-link="massage"><strong data-i18n="houses.massageNav">Masajes</strong><span>US$85+</span></a></li>
             <li><a href="#/lashes" class="maison-nav-popover__link" data-house-link="lashes"><strong data-i18n="houses.lashesNav">Pestañas</strong><span>US$48+</span></a></li>
             <li><a href="#/brows" class="maison-nav-popover__link" data-house-link="brows"><strong data-i18n="houses.browsNav">Cejas</strong><span>US$25+</span></a></li>
@@ -427,6 +428,8 @@
       <a href="#/alexa" class="house-tab" data-house-link="alexa"><span data-i18n="houses.alexaNav">Alexa</span></a>
       <span class="house-tab__sep" aria-hidden="true">·</span>
       <a href="#/diario" class="house-tab" data-house-link="diario"><span data-i18n="houses.journalNav">Diario</span></a>
+      <span class="house-tab__sep" aria-hidden="true">·</span>
+      <a href="#/partners" class="house-tab" data-house-link="partners"><span data-i18n="houses.partnersNav">Aliados</span></a>
     </div>
   </nav>
 
@@ -442,33 +445,47 @@
               <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
               <span data-i18n="houses.hubEyebrow">Maison Amatista · By Alexa</span>
             </span>
-            <h1 tabindex="-1" class="maison-hub__title" data-i18n-html="houses.hubTitleHtml">Belleza y bienestar privado <em>en tu hogar</em></h1>
-            <p class="maison-hub__lead" data-i18n="houses.hubLead">Citas privadas de bienestar y belleza en tu hogar o villa, junto a nuestra boutique de pelucas HD Lace y cosmética.</p>
+            <h1 tabindex="-1" class="maison-hub__title" data-i18n-html="houses.hubTitleHtml">Belleza y bienestar privado <em>en tu villa u hogar</em></h1>
+            <p class="maison-hub__lead" data-i18n="houses.hubLead">Paquetes firma para parejas, grupos y bodas en Punta Cana, Cap Cana y Casa de Campo, más servicios individuales y botica editorial.</p>
             <div class="maison-hub__hero-actions">
               <button id="hub-open-booking-btn" type="button" class="royal-plaque">
                 <span data-i18n="houses.hubCtaBook">Reservar cita a domicilio</span>
               </button>
-              <a href="#hub-boutique" class="editorial-action">
-                <span data-i18n="houses.hubCtaBoutique">Explorar Boutique</span>
+              <a href="#hub-villas" class="editorial-action">
+                <span data-i18n="houses.hubCtaVillas">Paquetes Villa &amp; Grupos</span>
                 <span class="editorial-action__diamond" aria-hidden="true">◇</span>
               </a>
             </div>
             <ul class="maison-hub__whisper">
-              <li data-i18n="houses.hubWhisper1">Base Uvero Alto · Servicio a domicilio</li>
-              <li data-i18n="houses.hubWhisper2">Transferencia RD o concierge internacional</li>
-              <li data-i18n="houses.hubWhisper3">Confirmación con captura del comprobante</li>
+              <li data-i18n="houses.hubWhisper1">Base Uvero Alto · Mínimos transparentes por zona</li>
+              <li data-i18n="houses.hubWhisper2">Bancos RD · PayPal / Tarjeta Internacional</li>
+              <li data-i18n="houses.hubWhisper3">Política 24 h · Depósito 30% local / 50% villas</li>
             </ul>
           </div>
 
-          <!-- Capítulo 01: Servicios a Domicilio -->
-          <section id="hub-servicios" class="hub-chapter" aria-labelledby="hub-servicios-title" tabindex="-1">
+          <!-- Capítulo 01: Paquetes Firma — Villas & Grupos (Alto Ticket) -->
+          <section id="hub-villas" class="hub-chapter" aria-labelledby="hub-villas-title" tabindex="-1">
             <div class="hub-chapter__head">
               <span class="royal-eyebrow">
                 <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
-                <span data-i18n="houses.servicesChapEyebrow">01 · A Domicilio · Depósito 30%</span>
+                <span data-i18n="houses.villasChapEyebrow">01 · Villas, Parejas &amp; Bodas · Depósito 50%</span>
+              </span>
+              <h2 id="hub-villas-title" class="hub-chapter__title" data-i18n="houses.villasChapTitle">Paquetes Firma de Alto Ticket</h2>
+              <p class="hub-chapter__lead" data-i18n="houses.villasChapLead">Diseñados para estancias en Cap Cana, Punta Cana, Uvero Alto y Casa de Campo. Dos especialistas coordinadas para parejas y grupos.</p>
+            </div>
+            <div id="maison-villas-grid" class="hub-villas-grid"></div>
+          </section>
+
+          <!-- Capítulo 02: Servicios a Domicilio -->
+          <section id="hub-servicios" class="hub-chapter" aria-labelledby="hub-servicios-title" tabindex="-1">
+            <div class="hub-chapter__head reveal-on-scroll">
+              <span class="royal-eyebrow">
+                <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+                <span data-i18n="houses.servicesChapEyebrow">02 · A Domicilio · Depósito 30%–50%</span>
               </span>
               <h2 id="hub-servicios-title" class="hub-chapter__title" data-i18n="houses.servicesChapTitle">Servicios en tu espacio</h2>
-              <p class="hub-chapter__lead" data-i18n="houses.servicesChapLead">Alexa llega a tu hogar o villa desde Uvero Alto con kits estériles, agenda puntual y tarifas transparentes.</p>
+              <p class="hub-chapter__lead" data-i18n="houses.servicesChapLead">Kits estériles, agenda puntual y mínimos transparentes por zona desde Uvero Alto.</p>
+              <p class="hub-min-pill" data-i18n="houses.servicesMinPill">Mínimos: Uvero Alto US$50 · Bávaro/Verón US$80 · Higüey US$100 · Punta Cana/Cap Cana US$150 · La Romana US$250</p>
             </div>
             <div id="maison-services-grid" class="hub-services-grid skeleton" aria-busy="true" inert aria-hidden="true">
               <article class="hub-service-card"><div class="hub-service-card__media"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="896" height="1200"></div><div class="hub-service-card__body"><div class="hub-service-card__head"><h3 class="hub-service-card__title">Masajes</h3><span class="hub-service-card__price">Desde US$85</span></div><p class="hub-service-card__note">Terapéuticos, pareja y horario nocturno.</p><span class="hub-service-card__link">Explorar →</span></div></article>
@@ -479,51 +496,82 @@
             </div>
           </section>
 
-          <!-- Capítulo 02: La Boutique Amatista -->
+          <!-- Capítulo 03: Amatista Club, Bonos & Gift Cards -->
+          <section id="hub-club" class="hub-chapter" aria-labelledby="hub-club-title" tabindex="-1">
+            <div class="hub-chapter__head reveal-on-scroll">
+              <span class="royal-eyebrow">
+                <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+                <span data-i18n="houses.clubChapEyebrow">03 · Recurrencia Local &amp; Regalos · Pago 100%</span>
+              </span>
+              <h2 id="hub-club-title" class="hub-chapter__title" data-i18n="houses.clubChapTitle">Amatista Club, Bonos &amp; Gift Cards</h2>
+              <p class="hub-chapter__lead" data-i18n="houses.clubChapLead">Ahorra 15% con bonos prepagados, únete al club mensual para residentes y expats o regala una Gift Card digital al instante.</p>
+            </div>
+            <div id="maison-club-grid" class="hub-club-grid"></div>
+          </section>
+
+          <!-- Capítulo 04: La Boutique Amatista -->
           <section id="hub-boutique" class="hub-chapter" aria-labelledby="hub-boutique-title" tabindex="-1">
             <div class="hub-chapter__head reveal-on-scroll">
               <span class="royal-eyebrow">
                 <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
-                <span data-i18n="houses.boutiqueChapEyebrow">02 · Showroom &amp; Botica · Envíos RD</span>
+                <span data-i18n="houses.boutiqueChapEyebrow">04 · Bajo Pedido &amp; Upsell · Envíos RD</span>
               </span>
               <h2 id="hub-boutique-title" class="hub-chapter__title" data-i18n="houses.boutiqueChapTitle">La Boutique Amatista</h2>
-              <p class="hub-chapter__lead" data-i18n="houses.boutiqueChapLead">Piezas y esenciales de autor con envío a toda República Dominicana o entrega US$0 el día de tu cita.</p>
+              <p class="hub-chapter__lead" data-i18n="houses.boutiqueChapLead">Pelucas HD Lace bajo pedido curado y cosmética esencial con entrega US$0 el día de tu cita.</p>
             </div>
             <div id="maison-boutique-grid" class="hub-boutique-grid skeleton" aria-busy="true" inert aria-hidden="true">
-              <article class="hub-boutique-card"><div class="hub-boutique-card__media"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="896" height="1200"></div><div class="hub-boutique-card__body"><span class="hub-boutique-card__meta">Compra 100% o aparta 30%</span><h3 class="hub-boutique-card__title">Pelucas &amp; Extensiones</h3><p class="hub-boutique-card__note">Cabello 100% humano virgen y encaje HD invisible con envío a toda RD.</p><span class="hub-boutique-card__link">Ver Pelucas →</span></div></article>
-              <article class="hub-boutique-card"><div class="hub-boutique-card__media"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="896" height="1200"></div><div class="hub-boutique-card__body"><span class="hub-boutique-card__meta">Compra 100% · Envío o cita</span><h3 class="hub-boutique-card__title">Cosmética Esencial</h3><p class="hub-boutique-card__note">Cuidados botánicos para sellar tu peinado y prolongar cada ritual.</p><span class="hub-boutique-card__link">Ver Cosmética →</span></div></article>
+              <article class="hub-boutique-card"><div class="hub-boutique-card__media"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="896" height="1200"></div><div class="hub-boutique-card__body"><span class="hub-boutique-card__meta">Bajo pedido · Apartado 30%</span><h3 class="hub-boutique-card__title">Pelucas &amp; Extensiones</h3><p class="hub-boutique-card__note">Cabello 100% humano virgen y encaje HD invisible bajo pedido curado.</p><span class="hub-boutique-card__link">Ver Pelucas →</span></div></article>
+              <article class="hub-boutique-card"><div class="hub-boutique-card__media"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="896" height="1200"></div><div class="hub-boutique-card__body"><span class="hub-boutique-card__meta">Compra 100% · US$0 con cita</span><h3 class="hub-boutique-card__title">Cosmética Esencial</h3><p class="hub-boutique-card__note">Cuidados botánicos para sellar tu peinado y prolongar cada ritual.</p><span class="hub-boutique-card__link">Ver Cosmética →</span></div></article>
             </div>
           </section>
 
-          <!-- Capítulo 03: Cómo Reservar (3 pasos aireados sin cajas pesadas) -->
+          <!-- Banda B2B Aliados Villas & Concierges -->
+          <aside id="hub-partners-band" class="hub-chapter hub-partners-band reveal-on-scroll" aria-labelledby="hub-partners-title">
+            <div class="hub-partners-band__copy">
+              <span class="royal-eyebrow">
+                <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+                <span data-i18n="partners.hubBandEyebrow">Alianzas B2B · Villas, Airbnbs &amp; Planners</span>
+              </span>
+              <h2 id="hub-partners-title" data-i18n="partners.hubBandTitle">¿Administras villas o coordinas bodas en el Este?</h2>
+              <p data-i18n="partners.hubBandDesc">Gana 15% de comisión neta en cada servicio reservado desde el QR o link único de tu villa. Cero gestión para ti y cortesía VIP para tus huéspedes.</p>
+            </div>
+            <div class="hub-partners-band__action">
+              <a href="#/partners" class="royal-plaque royal-plaque--gold" data-house-link="partners">
+                <span data-i18n="partners.hubBandCta">Abrir Portal de Aliados B2B</span>
+                <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
+              </a>
+            </div>
+          </aside>
+
+          <!-- Capítulo 05: Cómo Reservar (3 pasos aireados sin cajas pesadas) -->
           <section id="como-funciona" class="hub-chapter maison-howto" aria-labelledby="maison-howto-title" tabindex="-1">
             <div class="maison-howto__head reveal-on-scroll">
               <span class="royal-eyebrow" style="justify-content:center;">
                 <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
-                <span data-i18n="houses.howEyebrow">Fácil y rápido</span>
+                <span data-i18n="houses.howEyebrow">Fácil y transparente</span>
               </span>
               <h2 id="maison-howto-title" class="maison-howto__title" data-i18n="houses.howTitle">Cómo reservar o comprar en 3 pasos</h2>
             </div>
             <div class="maison-howto__grid">
               <article class="maison-howto__step reveal-on-scroll">
                 <span class="maison-howto__num" aria-hidden="true">01</span>
-                <h3 data-i18n="houses.how1Title">Elige tu servicio o pieza</h3>
-                <p data-i18n="houses.how1Desc">Explora masajes, pestañas, cejas, uñas, maquillaje, pelucas o cosmética y agrégalos a tu Bolsa.</p>
+                <h3 data-i18n="houses.how1Title">Elige tu paquete o servicio</h3>
+                <p data-i18n="houses.how1Desc">Combina servicios individuales o elige un Paquete Firma Villa, bono o cosmética en tu Bolsa.</p>
               </article>
               <article class="maison-howto__step reveal-on-scroll">
                 <span class="maison-howto__num" aria-hidden="true">02</span>
-                <h3 data-i18n="houses.how2Title">Transfiere a tu banco</h3>
-                <p data-i18n="houses.how2Desc">Paga con Popular, Banreservas, BHD o Qik (30% reserva en citas o 100% en productos).</p>
+                <h3 data-i18n="houses.how2Title">Paga en RD o en US$</h3>
+                <p data-i18n="houses.how2Desc">Transferencia bancaria RD (Popular, Banreservas, BHD, Qik) o enlace internacional PayPal / Tarjeta.</p>
               </article>
               <article class="maison-howto__step reveal-on-scroll">
                 <span class="maison-howto__num" aria-hidden="true">03</span>
-                <h3 data-i18n="houses.how3Title">Sube tu comprobante</h3>
-                <p data-i18n="houses.how3Desc">Adjunta la captura de pantalla de la transferencia para confirmar tu orden al instante.</p>
+                <h3 data-i18n="houses.how3Title">Confirma y bloquea tu fecha</h3>
+                <p data-i18n="houses.how3Desc">Depósito 30% local o 50% en Paquetes Villa / zonas remotas. Política clara de 24 h.</p>
               </article>
             </div>
           </section>
 
-          <!-- Capítulo 04: Editorial "La Historia de Alexa" -->
+          <!-- Capítulo 06: Editorial "La Historia de Alexa" -->
           <aside class="hub-chapter alexa-editorial-band reveal-on-scroll" aria-labelledby="alexa-hub-title">
             <div class="alexa-editorial-band__media">
               <div class="royal-frame">
@@ -570,58 +618,58 @@
           <div class="coverage-grid">
             <article class="coverage-card reveal-on-scroll">
               <span class="coverage-card__eyebrow" data-i18n="coverage.card1Eyebrow">Base Operativa · Uvero Alto</span>
-              <h3 data-i18n="coverage.card1Title">Tarifas claras por zona y horario</h3>
-              <p data-i18n="coverage.card1Desc">Uvero Alto / Macao incluido (US$0), Bávaro / Friusa +US$20, Verón / Vista Cana +US$25, Higüey +US$30, Punta Cana / Cap Cana +US$40 y La Romana / Bayahíbe +US$65. Lun–Vie 6 PM–11:30 PM · Sáb–Dom 9 AM–11:30 PM.</p>
+              <h3 data-i18n="coverage.card1Title">Tarifas y mínimos claros por zona</h3>
+              <p data-i18n="coverage.card1Desc">Uvero Alto / Macao US$0 (mín. US$50), Bávaro / Friusa +US$20 (mín. US$80), Verón / Vista Cana +US$25 (mín. US$80), Higüey +US$30 (mín. US$100), Punta Cana / Cap Cana +US$40 (mín. US$150 · dep. 50%) y La Romana / Bayahíbe +US$65 (mín. US$250 · dep. 50%).</p>
             </article>
 
             <article class="coverage-card reveal-on-scroll">
-              <span class="coverage-card__eyebrow" data-i18n="coverage.card2Eyebrow">Pagos Simples y Seguros</span>
-              <h3 data-i18n="coverage.card2Title">Transferencia Bancaria RD y Concierge Internacional</h3>
-              <p data-i18n="coverage.card2Desc">Clientes en RD pagan con Banco Popular, Banreservas, Banco BHD o Qik subiendo la captura del comprobante. Visitantes extranjeros en Punta Cana, Cap Cana, Uvero Alto o Casa de Campo pueden coordinar su reserva del 30% directamente con Alexa por WhatsApp o Instagram DM.</p>
+              <span class="coverage-card__eyebrow" data-i18n="coverage.card2Eyebrow">Pagos Locales e Internacionales</span>
+              <h3 data-i18n="coverage.card2Title">Transferencia RD y PayPal / Tarjeta US$</h3>
+              <p data-i18n="coverage.card2Desc">Clientes en RD pagan con Banco Popular, Banreservas, Banco BHD o Qik subiendo su captura. Turistas en Punta Cana, Cap Cana, Uvero Alto o Casa de Campo pueden pagar en US$ con PayPal / enlace internacional de tarjeta o coordinar vía WhatsApp.</p>
             </article>
 
             <article class="coverage-card reveal-on-scroll">
-              <span class="coverage-card__eyebrow" data-i18n="coverage.card3Eyebrow">Envíos a Todo el País</span>
-              <h3 data-i18n="coverage.card3Title">Entregas en Toda República Dominicana</h3>
-              <p data-i18n="coverage.card3Desc">Entrega en 24–48 h en la Zona Este y envíos en 2–4 días laborables a Santo Domingo, Santiago y cada provincia. Productos gratis en envío junto con tu cita.</p>
+              <span class="coverage-card__eyebrow" data-i18n="coverage.card3Eyebrow">Política 24 h y Envíos RD</span>
+              <h3 data-i18n="coverage.card3Title">Cancelación Clara y Envíos Nacionales</h3>
+              <p data-i18n="coverage.card3Desc">1 reprogramación gratis avisando con +24 h (depósito no reembolsable con menos de 24 h). Entrega US$0 de cosmética junto a tu cita y envíos de boutique a toda RD en 2–4 días laborables.</p>
             </article>
           </div>
 
           <div class="faq-shell" aria-labelledby="faq-heading">
-            <h3 id="faq-heading" class="faq-shell__title" data-i18n="coverage.faqHeading">Preguntas Frecuentes · Servicios, Zonas y Pagos</h3>
+            <h3 id="faq-heading" class="faq-shell__title" data-i18n="coverage.faqHeading">Preguntas Frecuentes · Servicios, Mínimos y Pagos</h3>
 
             <details class="faq-item" open>
               <summary><span data-i18n="coverage.q1">¿Tienen local físico abierto al público?</span></summary>
               <div class="faq-item__body">
-                <p data-i18n="coverage.a1">No. Maison Amatista opera de forma 100% virtual y a domicilio desde Uvero Alto. Reservamos tu horario en línea y llevamos el servicio (masajes, pestañas, cejas, uñas, maquillaje o entrega privada) directamente a tu hogar o villa.</p>
+                <p data-i18n="coverage.a1">No. Maison Amatista opera de forma 100% virtual y a domicilio desde Uvero Alto. Reservamos tu horario en línea y llevamos el servicio (masajes, pestañas, cejas, uñas, maquillaje o paquetes villa) directamente a tu hogar o villa.</p>
               </div>
             </details>
 
             <details class="faq-item">
               <summary><span data-i18n="coverage.q2">¿Cuáles son los horarios y cómo funciona el recargo nocturno?</span></summary>
               <div class="faq-item__body">
-                <p data-i18n="coverage.a2">Atendemos de lunes a viernes de 6:00 PM a 11:30 PM y sábados y domingos de 9:00 AM a 11:30 PM. Los masajes que inician a partir de las 7:00 PM tienen un recargo automático del +20% por horario nocturno.</p>
+                <p data-i18n="coverage.a2">Atendemos de lunes a viernes de 6:00 PM a 11:30 PM y sábados y domingos de 9:00 AM a 11:30 PM. Los masajes y Pareja Simultánea que inician desde las 7:00 PM tienen un recargo automático del +20%.</p>
               </div>
             </details>
 
             <details class="faq-item">
-              <summary><span data-i18n="coverage.q3">¿Cómo pago y confirmo mi cita o pedido?</span></summary>
+              <summary><span data-i18n="coverage.q3">¿Cómo pago si soy turista y no tengo banco dominicano?</span></summary>
               <div class="faq-item__body">
-                <p data-i18n="coverage.a3">Si pagas en RD, eliges tu banco (Popular, Banreservas, BHD o Qik), transfieres el monto indicado (30% en citas o piezas reservadas, 100% en compra directa) y subes obligatoriamente una captura del comprobante. Si nos visitas desde el exterior sin banco dominicano, coordina el abono del 30% directo por WhatsApp o Instagram DM.</p>
+                <p data-i18n="coverage.a3">En el Paso 3 del checkout elige “PayPal / Tarjeta (US$)”. Puedes pagar con enlace directo o solicitar tu enlace instantáneo por WhatsApp para Visa, Mastercard, Apple Pay o PayPal. En RD puedes transferir vía Popular, Banreservas, BHD o Qik con captura.</p>
               </div>
             </details>
 
             <details class="faq-item">
-              <summary><span data-i18n="coverage.q4">¿Cuánto cuesta el traslado a domicilio según mi zona?</span></summary>
+              <summary><span data-i18n="coverage.q4">¿Cuáles son los traslados, mínimos por zona y depósitos?</span></summary>
               <div class="faq-item__body">
-                <p data-i18n="coverage.a4">El traslado se calcula desde Uvero Alto: Uvero Alto / Macao US$0 (incluido), Bávaro / Friusa +US$20, Verón / Vista Cana +US$25, Higüey +US$30, Punta Cana / Cap Cana +US$40 y La Romana / Bayahíbe +US$65. Para envíos de pelucas y cosmética despachamos a toda RD en 2–4 días laborables.</p>
+                <p data-i18n="coverage.a4">Uvero Alto/Macao: US$0 (mín. US$50, dep. 30%) · Bávaro/Friusa: +US$20 (mín. US$80, dep. 30%) · Verón/Vista Cana: +US$25 (mín. US$80, dep. 30%) · Higüey: +US$30 (mín. US$100, dep. 30%) · Punta Cana/Cap Cana: +US$40 (mín. US$150, dep. 50%) · La Romana/Bayahíbe/Casa de Campo: +US$65 (mín. US$250, dep. 50%). Todos los Paquetes Firma Villa llevan 50% de depósito.</p>
               </div>
             </details>
 
             <details class="faq-item">
-              <summary><span data-i18n="coverage.q5">¿Qué monedas y garantías manejan?</span></summary>
+              <summary><span data-i18n="coverage.q5">¿Cuál es la política de cancelación y cómo funcionan los bonos?</span></summary>
               <div class="faq-item__body">
-                <p data-i18n="coverage.a5">Mostramos todos los precios en US$ y RD$ (tasa ref. US$1 = RD$61.50). Los servicios se realizan con kits estériles y materiales profesionales; las pelucas HD Lace y extensiones son 100% cabello humano auténtico con cambios dentro de 48 horas si el encaje y las etiquetas están intactos.</p>
+                <p data-i18n="coverage.a5">El depósito no es reembolsable con menos de 24 horas de aviso, pero puedes reprogramar 1 vez gratis avisando con más de 24 h. El saldo restante se paga siempre vía link/QR oficial de Maison. Los Bonos de 4 sesiones y Gift Cards son digitales con pago 100%.</p>
               </div>
             </details>
           </div>
@@ -1769,6 +1817,211 @@
         </div>
       </section>
     </div>
+
+    <!-- Vista 9: Portal de Aliados B2B (#/partners) -->
+    <div id="view-partners" class="maison-view" data-view="partners" hidden>
+      <section class="partners-hero">
+        <div class="container">
+          <div class="partners-hero__copy">
+            <span class="royal-eyebrow">
+              <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+              <span data-i18n="partners.eyebrow">Programa B2B · Maison Amatista</span>
+            </span>
+            <h1 tabindex="-1" class="partners-hero__title" data-i18n-html="partners.titleHtml">Convierte cada villa en un <em>spa privado con 15% de comisión</em></h1>
+            <p class="partners-hero__lead" data-i18n="partners.lead">Alianza directa para Airbnb Superhosts, property managers de Cap Cana y Casa de Campo, hoteles boutique, wedding planners y brokers de yates en Punta Cana y La Romana.</p>
+          </div>
+
+          <div class="partners-perks-grid">
+            <article class="partners-perk-card reveal-on-scroll">
+              <span class="partners-perk-card__num" aria-hidden="true">01</span>
+              <h2 data-i18n="partners.perk1Title">15% Comisión Neta</h2>
+              <p data-i18n="partners.perk1Desc">Sobre el subtotal de cada servicio completado (excluye traslado). Pago semanal por transferencia RD, PayPal o Zelle.</p>
+            </article>
+            <article class="partners-perk-card reveal-on-scroll">
+              <span class="partners-perk-card__num" aria-hidden="true">02</span>
+              <h2 data-i18n="partners.perk2Title">Cortesía VIP al Huésped</h2>
+              <p data-i18n="partners.perk2Desc">Tus huéspedes reciben atención prioritaria y cortesía especial al reservar con el código único de tu villa.</p>
+            </article>
+            <article class="partners-perk-card reveal-on-scroll">
+              <span class="partners-perk-card__num" aria-hidden="true">03</span>
+              <h2 data-i18n="partners.perk3Title">Cero Gestión Operativa</h2>
+              <p data-i18n="partners.perk3Desc">Nosotros confirmamos horario, cobramos el depósito en línea (RD o US$) y enviamos equipo estéril a la villa.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--orchid">
+        <div class="container">
+          <div class="partners-calc-shell reveal-on-scroll">
+            <div class="partners-calc__controls">
+              <span class="royal-eyebrow">
+                <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+                <span data-i18n="partners.calcEyebrow">Calculadora de Ingresos</span>
+              </span>
+              <h2 data-i18n="partners.calcTitle">Estima tu comisión mensual como aliado</h2>
+
+              <div class="partner-slider-field">
+                <div class="partner-slider-field__head">
+                  <label for="partner-calc-bookings" data-i18n="partners.calcBookingsLabel">Reservas de huéspedes por mes</label>
+                  <output id="partner-calc-bookings-out" for="partner-calc-bookings">10</output>
+                </div>
+                <input id="partner-calc-bookings" type="range" class="maison-range" min="2" max="40" step="1" value="10" aria-valuetext="10">
+              </div>
+
+              <div class="partner-slider-field">
+                <div class="partner-slider-field__head">
+                  <label for="partner-calc-ticket" data-i18n="partners.calcTicketLabel">Ticket promedio por visita (US$)</label>
+                  <output id="partner-calc-ticket-out" for="partner-calc-ticket">US$350</output>
+                </div>
+                <input id="partner-calc-ticket" type="range" class="maison-range" min="150" max="800" step="10" value="350" aria-valuetext="US$350">
+              </div>
+
+              <p class="hint" style="margin:0;" data-i18n="partners.calcNote">Ejemplo orientativo basado en 15% sobre servicios netos (traslado va 100% a las especialistas).</p>
+            </div>
+
+            <div class="partners-calc__results" aria-live="polite">
+              <div class="partner-kpi">
+                <span data-i18n="partners.calcPerBooking">Comisión por reserva (15%)</span>
+                <strong id="partner-kpi-per-booking">US$53</strong>
+              </div>
+              <div class="partner-kpi partner-kpi--hero">
+                <span data-i18n="partners.calcMonthly">Ingreso mensual estimado</span>
+                <strong id="partner-kpi-monthly">US$525</strong>
+                <small id="partner-kpi-monthly-dop">RD$32,288</small>
+              </div>
+              <div class="partner-kpi">
+                <span data-i18n="partners.calcAnnual">Proyección anual (12 meses)</span>
+                <strong id="partner-kpi-annual">US$6,300</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header section-header--center reveal-on-scroll">
+            <span class="royal-eyebrow">
+              <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+              <span data-i18n="partners.genEyebrow">Generador de Link &amp; Tarjeta de Villa</span>
+            </span>
+            <h2 data-i18n="partners.genTitle">Crea tu enlace rastreable y vista previa QR</h2>
+          </div>
+
+          <div class="partners-gen-grid reveal-on-scroll">
+            <div class="partners-gen-form">
+              <div class="field">
+                <label for="partner-gen-name" data-i18n="partners.genNameLabel">Nombre de tu villa, hotel o empresa</label>
+                <input id="partner-gen-name" type="text" class="atelier-input" maxlength="60" value="Villa Coral Cap Cana" placeholder="Ej. Villa Coral Cap Cana" data-i18n-placeholder="partners.genNamePlaceholder">
+              </div>
+
+              <div class="partner-gen-output">
+                <span class="partner-gen-output__label"><span data-i18n="partners.genCodeLabel">Código único de referido:</span> <strong id="partner-generated-code">VILLA-CORAL</strong></span>
+              </div>
+
+              <div class="field">
+                <label for="partner-generated-link" data-i18n="partners.genLinkLabel">Tu link rastreable automático (dura 30 días en el navegador del huésped)</label>
+                <div class="partner-copy-row">
+                  <input id="partner-generated-link" type="url" class="atelier-input" readonly value="https://vrauni.github.io/amatista-showroom/?ref=VILLA-CORAL">
+                  <span class="copy-wrap">
+                    <button type="button" class="copy-btn" command="--copy" commandfor="partner-generated-link">
+                      <span data-i18n="partners.genCopyLink">Copiar link</span>
+                    </button>
+                    <span class="copy-tip" role="status"></span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="field" style="margin-bottom:0;">
+                <label for="partner-generated-msg" data-i18n="partners.genGuestMsgLabel">Mensaje listo para enviar por WhatsApp o Airbnb a tu huésped</label>
+                <textarea id="partner-generated-msg" class="atelier-input" rows="3" readonly></textarea>
+                <div style="margin-top:0.55rem;">
+                  <span class="copy-wrap">
+                    <button type="button" class="copy-btn" command="--copy" commandfor="partner-generated-msg">
+                      <span data-i18n="partners.genCopyMsg">Copiar mensaje</span>
+                    </button>
+                    <span class="copy-tip" role="status"></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="partners-card-col">
+              <article id="partner-villa-card" class="villa-qr-card">
+                <span class="brand-medallion" style="margin:0 auto 0.65rem;">
+                  <img src="assets/logo-medallion.jpg" alt="" width="1024" height="1024">
+                </span>
+                <p id="partner-card-eyebrow" class="villa-qr-card__eyebrow">Cortesía de Villa Coral Cap Cana</p>
+                <h3 data-i18n="partners.cardTitle">Spa &amp; Belleza Privada en tu Villa</h3>
+                <p class="villa-qr-card__sub" data-i18n="partners.cardSub">Masajes en pareja, spa day, uñas, cejas, pestañas y maquillaje. Reserva con código:</p>
+                <div id="partner-card-code" class="villa-qr-card__code">VILLA-CORAL</div>
+                <p id="partner-card-url" class="villa-qr-card__url"></p>
+                <p class="villa-qr-card__footer" data-i18n="partners.cardFooter">Escanea o abre el link único · Pagos RD y US$ (PayPal / Tarjeta)</p>
+              </article>
+              <button id="partner-print-card-btn" type="button" class="editorial-action" style="margin:1rem auto 0; display:inline-flex;">
+                <span data-i18n="partners.cardPrintBtn">Imprimir Tarjeta de Villa</span>
+                <span class="editorial-action__diamond" aria-hidden="true">◇</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--orchid">
+        <div class="container">
+          <div class="partners-apply-shell reveal-on-scroll">
+            <div class="section-header section-header--center" style="margin-bottom:1.5rem;">
+              <span class="royal-eyebrow" style="justify-content:center;">
+                <span class="royal-eyebrow__diamond" aria-hidden="true">◇</span>
+                <span data-i18n="partners.applyEyebrow">Activa tu Alianza en 2 Minutos</span>
+              </span>
+              <h2 data-i18n="partners.applyTitle">Registra tus propiedades y recibe tu acrílico / PDF QR</h2>
+            </div>
+
+            <form id="partner-apply-form" class="form-grid form-grid--2" novalidate>
+              <div class="field">
+                <label for="partner-apply-name" data-i18n="partners.applyNameLabel">Nombre o agencia</label>
+                <input id="partner-apply-name" type="text" class="atelier-input" required minlength="2" placeholder="Ej. Carlos Méndez · Cap Cana Villas" data-i18n-placeholder="partners.applyNamePlaceholder">
+              </div>
+              <div class="field">
+                <label for="partner-apply-type" data-i18n="partners.applyTypeLabel">Tipo de aliado</label>
+                <select id="partner-apply-type" class="atelier-input">
+                  <option value="host" data-i18n="partners.applyTypeHost">Airbnb / Superhost</option>
+                  <option value="manager" data-i18n="partners.applyTypeManager">Property Manager / Villas</option>
+                  <option value="planner" data-i18n="partners.applyTypePlanner">Wedding / Event Planner</option>
+                  <option value="hotel" data-i18n="partners.applyTypeHotel">Hotel Boutique / Yachts</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="partner-apply-zone" data-i18n="partners.applyZoneLabel">Zona principal</label>
+                <select id="partner-apply-zone" class="atelier-input">
+                  <option value="Punta Cana / Cap Cana">Punta Cana / Cap Cana</option>
+                  <option value="Uvero Alto / Macao">Uvero Alto / Macao</option>
+                  <option value="Bávaro / Friusa">Bávaro / Friusa</option>
+                  <option value="Verón / Vista Cana">Verón / Vista Cana</option>
+                  <option value="La Romana / Bayahíbe / Casa de Campo">La Romana / Bayahíbe / Casa de Campo</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="partner-apply-props" data-i18n="partners.applyPropsLabel">Cantidad de villas / habitaciones</label>
+                <input id="partner-apply-props" type="number" class="atelier-input" min="1" max="500" value="1">
+              </div>
+              <div class="field field--full">
+                <label for="partner-apply-wa" data-i18n="partners.applyWaLabel">Tu WhatsApp</label>
+                <input id="partner-apply-wa" type="tel" inputmode="tel" class="atelier-input" required minlength="7" placeholder="+1 809 555 0199">
+              </div>
+              <div class="field field--full" style="text-align:center; margin-top:0.5rem; margin-bottom:0;">
+                <button type="submit" class="royal-plaque">
+                  <span data-i18n="partners.applySubmitBtn">Registrarme por WhatsApp</span>
+                  <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <!-- Pie Ceremonial Obsidiana (solo marfil nacarado y oro champán) -->
@@ -1807,6 +2060,7 @@
             <li><a href="#/cosmetics" data-house-link="cosmetics" data-i18n="footer.navCosmetics">Cosmética</a></li>
             <li><a href="#/alexa" data-house-link="alexa" data-i18n="footer.navAlexa">Sobre Alexa</a></li>
             <li><a href="#/diario" data-house-link="diario" data-i18n="footer.navJournal">El Diario (Blog)</a></li>
+            <li><a href="#/partners" data-house-link="partners" data-i18n="footer.navPartners">Aliados B2B (Villas)</a></li>
             <li><a href="#cobertura" data-i18n="footer.navCoverage">Cobertura y Preguntas</a></li>
           </ul>
         </div>
@@ -1854,6 +2108,7 @@
           <div class="footer-seo-directory__links">
             <a href="en/" hreflang="en">English Version</a>
             <a href="es/sobre-alexa/">Sobre Alexa</a>
+            <a href="es/aliados-villas-concierges/">Aliados B2B (Villas &amp; Concierges)</a>
             <a href="es/masajes-punta-cana/">Masajes en Punta Cana</a>
             <a href="es/pestanas-punta-cana/">Pestañas Punta Cana</a>
             <a href="es/cejas-punta-cana/">Cejas y Laminado Punta Cana</a>
@@ -1873,22 +2128,22 @@
       <div class="footer-policies">
         <div>
           <strong class="footer-policies__title" data-i18n="footer.polShipTitle">Cobertura y Envíos</strong>
-          <span data-i18n="footer.polShipDesc">Atención a domicilio desde Uvero Alto hacia Bávaro, Friusa, Verón, Higüey, Punta Cana, Cap Cana, Casa de Campo, Bayahíbe y La Romana. Envíos a toda RD en 2–4 días laborables (piezas a medida 7–14 días).</span>
+          <span data-i18n="footer.polShipDesc">Atención a domicilio desde Uvero Alto hacia Bávaro, Friusa, Verón, Higüey, Punta Cana, Cap Cana, Casa de Campo, Bayahíbe y La Romana. Envíos a toda RD en 2–4 días laborables (pelucas bajo pedido 7–14 días).</span>
         </div>
         <div>
-          <strong class="footer-policies__title" data-i18n="footer.polHoldTitle">Reserva 30% y Transferencia RD</strong>
-          <span data-i18n="footer.polHoldDesc">Separa tu cita o pieza con 30% por transferencia (Popular, Banreservas, BHD o Qik) subiendo tu comprobante. Visitantes internacionales pueden coordinar su reserva directo por WhatsApp o Instagram DM.</span>
+          <strong class="footer-policies__title" data-i18n="footer.polHoldTitle">Depósito 30% / 50% y Pagos</strong>
+          <span data-i18n="footer.polHoldDesc">Reserva con 30% en zona local o 50% en Paquetes Villa, Punta Cana, Cap Cana y La Romana. Paga por transferencia RD (Popular, Banreservas, BHD, Qik) o PayPal / Tarjeta internacional en US$.</span>
         </div>
         <div>
-          <strong class="footer-policies__title" data-i18n="footer.polWarrantyTitle">Calidad y Garantía</strong>
-          <span data-i18n="footer.polWarrantyDesc">Higiene estéril en servicios a domicilio y cabello 100% humano auténtico. Cambios en pelucas dentro de 48 h con encaje sin cortar y etiquetas intactas.</span>
+          <strong class="footer-policies__title" data-i18n="footer.polWarrantyTitle">Calidad y Cancelación 24 h</strong>
+          <span data-i18n="footer.polWarrantyDesc">Higiene estéril y cabello 100% humano auténtico. Depósito no reembolsable con menos de 24 h de aviso (1 reprogramación gratis con +24 h). Cambios en pelucas dentro de 48 h con encaje intacto.</span>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span data-i18n="footer.copyright">© 2026 Maison Amatista · By Alexa. Todos los derechos reservados.</span>
         <span id="footer-rate-note" style="color:var(--gold-shimmer);">US$ · RD$ (Ref. 61.50)</span>
-        <span data-i18n="footer.tagline">Masajes · Pestañas · Cejas · Uñas · Maquillaje · Pelucas · Cosmética</span>
+        <span data-i18n="footer.tagline">Villas · Masajes · Pestañas · Cejas · Uñas · Maquillaje · Pelucas · Cosmética</span>
       </div>
     </div>
   </footer>
@@ -1994,6 +2249,9 @@
         <span class="salon-veil__section-label" data-i18n="veil.exploreHeading">Más en Maison Amatista</span>
         <ul id="salon-veil-links" class="salon-veil__nav">
           <li><a href="#/maison" class="salon-veil__link" data-house-link="maison" aria-current="page"><span class="salon-veil__roman">◇</span> <span data-i18n="houses.maisonNav">Inicio</span></a></li>
+          <li><a href="#hub-villas" class="salon-veil__link"><span class="salon-veil__roman">◆</span> <span data-i18n="veil.navVillas">Paquetes Villa &amp; Grupos</span></a></li>
+          <li><a href="#hub-club" class="salon-veil__link"><span class="salon-veil__roman">◇</span> <span data-i18n="veil.navClub">Club, Bonos &amp; Gift Cards</span></a></li>
+          <li><a href="#/partners" class="salon-veil__link" data-house-link="partners"><span class="salon-veil__roman">◆</span> <span data-i18n="veil.navPartners">Aliados B2B (Villas &amp; Concierges)</span></a></li>
           <li><a href="#/alexa" class="salon-veil__link" data-house-link="alexa"><span class="salon-veil__roman">◇</span> <span data-i18n="veil.navAlexa">Sobre Alexa (Nuestra Historia)</span></a></li>
           <li><a href="#/diario" class="salon-veil__link" data-house-link="diario"><span class="salon-veil__roman">◇</span> <span data-i18n="veil.navJournal">El Diario de Alexa (Blog)</span></a></li>
           <li><a href="#como-funciona" class="salon-veil__link"><span class="salon-veil__roman">◇</span> <span data-i18n="veil.navHowTo">Cómo reservar y pagar</span></a></li>
@@ -2204,6 +2462,7 @@
       <div id="bag-body" class="dialog-body"></div>
 
       <div id="bag-footer" class="dialog-footer" hidden>
+        <div id="bag-partner-badge" class="bag-partner-badge" hidden></div>
         <div id="bag-synergy-wrap" class="bag-synergy" hidden>
           <label class="bag-synergy__label" for="bag-bundle-checkbox">
             <input id="bag-bundle-checkbox" type="checkbox" checked>
@@ -2227,6 +2486,7 @@
             <span id="bag-due-value" class="qv-summary-due">US$0</span>
           </div>
         </div>
+        <div id="bag-min-warning" class="bag-min-warning" role="alert" aria-live="polite" hidden></div>
         <button id="bag-checkout-btn" type="button" class="atelier-primary-btn">
           <span data-i18n="bag.checkoutBtn">Ir a Pagar</span>
         </button>
@@ -2406,6 +2666,12 @@
                     <span role="img" aria-label="Error" data-i18n-aria="aria.errorIcon">⚠</span> <span data-i18n="checkout.emailError">Ingresa un correo electrónico válido (ej. nombre@correo.com).</span>
                   </div>
                 </div>
+
+                <div class="field field--full">
+                  <label for="chk-partner-code" data-i18n="checkout.partnerCodeLabel">Código de Villa / Concierge (opcional)</label>
+                  <span id="chk-partner-code-hint" class="hint" data-i18n="checkout.partnerCodeHint">Si llegaste desde un Airbnb, hotel o planner aliado, aplica tu cortesía VIP.</span>
+                  <input id="chk-partner-code" name="partnerCode" type="text" class="atelier-input" maxlength="40" autocomplete="off" placeholder="Ej. VILLA-CORAL" data-i18n-placeholder="checkout.partnerCodePlaceholder" aria-describedby="chk-partner-code-hint">
+                </div>
               </div>
 
               <div class="wizard-nav-row">
@@ -2419,18 +2685,39 @@
               </div>
             </div>
 
-            <!-- Paso 3: Transferencia Bancaria y Subida Obligatoria de Comprobante -->
+            <!-- Paso 3: Pago RD o Internacional + Política 24h -->
             <div id="chk-step-3" class="wizard-pane" hidden>
               <h3 class="wizard-pane__title" tabindex="-1" style="font-size:1.45rem;" data-i18n="checkout.step3Title">Transfiere y sube tu comprobante</h3>
               <p class="wizard-pane__sub" style="margin-bottom:1rem;" data-i18n="checkout.step3Sub">Elige tu banco, realiza la transferencia y adjunta la captura del comprobante para confirmar tu orden.</p>
 
               <div id="chk-recap-box" class="summary-ribbon" style="margin-bottom:1rem;"></div>
 
-              <!-- Bloque 1: Monto exacto a transferir hoy -->
+              <!-- Bloque 1: Monto exacto a pagar hoy -->
               <div id="chk-transfer-amount-box" class="chk-step3-block"></div>
 
-              <!-- Bloque 2: Selector de banco RD y datos de la cuenta -->
+              <!-- Bloque 1B: Selector de método (Transferencia RD vs Internacional US$) -->
               <div class="chk-step3-block">
+                <div class="chk-step3-block__head">
+                  <span class="chk-step3-label" data-i18n="checkout.payMethodStepLabel">Elige cómo prefieres pagar hoy</span>
+                </div>
+                <div id="chk-payment-method-selector" class="chk-method-grid" role="radiogroup" aria-label="Método de pago" data-i18n-aria="checkout.payMethodStepLabel">
+                  <label class="chk-method-card">
+                    <input type="radio" name="payMethod" value="transfer" class="visually-hidden" checked>
+                    <span class="chk-method-card__eyebrow" data-i18n="checkout.payTransferEyebrow">Activo · Bancos RD</span>
+                    <strong data-i18n="checkout.payTransferTitle">Transferencia Bancaria RD</strong>
+                    <small data-i18n="checkout.payTransferDesc">Popular, Banreservas, BHD o Qik — sube tu comprobante para confirmar.</small>
+                  </label>
+                  <label class="chk-method-card">
+                    <input type="radio" name="payMethod" value="intl" class="visually-hidden">
+                    <span class="chk-method-card__eyebrow" data-i18n="checkout.payIntlEyebrow">US$ · Internacional</span>
+                    <strong data-i18n="checkout.payIntlTitle">PayPal / Tarjeta (US$)</strong>
+                    <small data-i18n="checkout.payIntlDesc">Ideal para turistas en villas: Visa, Mastercard, Apple Pay o PayPal.</small>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Bloque 2A: Selector de banco RD y datos de la cuenta -->
+              <div id="chk-rd-bank-wrap" class="chk-step3-block">
                 <div class="chk-step3-block__head">
                   <span class="chk-step3-label" data-i18n="checkout.bankStepLabel">1. Elige el banco al que transferirás</span>
                 </div>
@@ -2438,11 +2725,14 @@
                 <div id="chk-bank-details-card" class="chk-bank-details" aria-live="polite"></div>
               </div>
 
-              <!-- Bloque 3: Subida obligatoria de captura del comprobante -->
+              <!-- Bloque 2B: Pago Internacional US$ (PayPal / Tarjeta / Zelle) -->
+              <div id="chk-intl-payment-wrap" class="chk-step3-block chk-intl-box" hidden></div>
+
+              <!-- Bloque 3: Subida de captura del comprobante -->
               <div id="chk-proof-section" class="chk-step3-block">
                 <div class="chk-step3-block__head">
                   <span class="chk-step3-label" data-i18n="checkout.proofStepLabel">2. Sube la captura del comprobante</span>
-                  <span class="chk-required-pill" data-i18n="checkout.proofRequiredBadge">Obligatorio</span>
+                  <span id="chk-proof-badge" class="chk-required-pill" data-i18n="checkout.proofRequiredBadge">Obligatorio</span>
                 </div>
                 <p id="chk-proof-hint" class="hint" style="margin:0 0 0.65rem;" data-i18n="checkout.proofHint">Sin esta captura no podremos confirmar tu orden. Aceptamos fotos o capturas de pantalla claras.</p>
 
@@ -2452,7 +2742,6 @@
                   type="file"
                   accept="image/*"
                   class="visually-hidden"
-                  aria-required="true"
                   aria-describedby="chk-proof-hint chk-proof-error"
                 >
 
@@ -2489,12 +2778,17 @@
                 </div>
               </div>
 
+              <aside id="chk-policy-note" class="chk-policy-note">
+                <strong data-i18n="checkout.policy24hTitle">Política de cancelación y saldo</strong>
+                <p data-i18n="checkout.policy24hBody">Depósito no reembolsable con menos de 24 h de aviso (1 reprogramación gratuita con +24 h). El saldo restante se liquida siempre vía enlace o QR oficial de Maison Amatista.</p>
+              </aside>
+
               <div class="wizard-nav-row">
                 <button type="button" class="editorial-action" data-chk-back="2">
                   <span data-i18n="checkout.back2Btn">← Corregir mis datos</span>
                 </button>
                 <button id="chk-submit-btn" type="submit" class="royal-plaque">
-                  <span data-i18n="checkout.submitBtn">Confirmar Orden con Comprobante</span>
+                  <span id="chk-submit-label" data-i18n="checkout.submitBtn">Confirmar Orden con Comprobante</span>
                   <span class="royal-plaque__ornament" aria-hidden="true">◆</span>
                 </button>
               </div>
@@ -2751,6 +3045,7 @@
               <label for="booking-zone-select" class="booking-label" data-i18n="booking.zoneLabel">Zona de servicio (desde Uvero Alto)</label>
               <select id="booking-zone-select" name="zone" class="booking-control booking-control--select" aria-describedby="booking-buffer-note"></select>
               <p id="booking-buffer-note" class="booking-buffer-note"></p>
+              <div id="booking-min-warning" class="booking-min-warning" role="status" aria-live="polite" hidden></div>
             </div>
 
             <div class="booking-field">
@@ -2802,14 +3097,14 @@
             <strong id="booking-travel-price">US$0</strong>
           </div>
           <div class="booking-stat">
-            <span data-i18n="booking.balanceShortLabel">Saldo 70%</span>
+            <span id="booking-balance-label" data-i18n="booking.balanceShortLabel">Saldo 70%</span>
             <strong id="booking-balance-price">US$0</strong>
           </div>
         </div>
 
         <div class="booking-footer__cta">
           <div class="booking-deposit-box">
-            <span data-i18n="booking.depositLabel">Depósito hoy (30%)</span>
+            <span id="booking-deposit-label" data-i18n="booking.depositLabel">Depósito hoy (30%)</span>
             <strong id="booking-deposit-price" class="booking-footer__due">US$0</strong>
           </div>
           <button id="booking-submit-btn" type="submit" class="booking-submit-btn">
@@ -2825,7 +3120,7 @@
 
   <!-- Easter Egg Sutil: Kuromi Traviesa (Peek-a-Boo Maison Amatista) -->
   <div id="kuromi-stage" class="kuromi-stage" aria-hidden="true" hidden>
-    <div id="kuromi-anchor" class="kuromi-anchor" data-spot="right">
+    <div id="kuromi-anchor" class="kuromi-anchor" data-spot="bottom">
       <div id="kuromi-mover" class="kuromi-mover" title="Mantén presionado a Kuromi…" data-i18n-title="kuromiGame.holdHint">
         <span class="kuromi-hold-ring" aria-hidden="true">
           <svg class="kuromi-hold-ring__svg" viewBox="0 0 56 56" focusable="false">

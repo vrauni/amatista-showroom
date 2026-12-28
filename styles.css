@@ -7173,7 +7173,7 @@ dialog.reader-dialog {
   display: none;
 }
 
-body:has(dialog[open]) .kuromi-stage {
+body:has(dialog[open], [popover]:popover-open) .kuromi-stage {
   display: none !important;
 }
 
@@ -7192,14 +7192,15 @@ body:has(dialog[open]) .kuromi-stage {
 }
 
 .kuromi-anchor[data-spot="bottom"] {
-  left: var(--kuromi-x, 70vw);
-  bottom: var(--kuromi-bottom, 0px);
+  left: var(--kuromi-x, 24px);
+  bottom: calc(var(--kuromi-bottom, 0px) - 1px);
 }
 
 .kuromi-anchor[data-spot="top"] {
-  left: var(--kuromi-x, 65vw);
-  top: var(--kuromi-top, 64px);
+  left: var(--kuromi-x, 24px);
+  top: calc(var(--kuromi-top, 64px) - 1px);
   transform: rotate(180deg);
+  transition: top 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .kuromi-anchor[data-spot="left"] {
@@ -12199,4 +12200,993 @@ dialog.modal-dialog--booking {
 .toast.is-visible {
   transform: translateY(0) scale(1);
 }
+
+/* ==========================================================================
+   Ola 1 — Paquetes Firma de Villas, Club/Bonos/Gift Cards, Aliados B2B,
+   Mínimos por Zona, Pagos en Dos Velocidades y Navegación de 5 Pilares
+   ========================================================================== */
+
+/* --- Capítulo 01: Paquetes Firma de Villas (#hub-villas) --- */
+.hub-villas-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 720px) {
+  .hub-villas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.65rem;
+  }
+}
+
+.villa-pkg-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--surface-card);
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-atelier);
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.25s ease;
+}
+
+.villa-pkg-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-foil);
+  box-shadow: 0 24px 48px -28px rgba(34, 22, 39, 0.22);
+}
+
+.villa-pkg-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-blush-lilac);
+}
+
+.villa-pkg-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.villa-pkg-card:hover .villa-pkg-card__media img {
+  transform: scale(1.035);
+}
+
+.villa-pkg-card__badge,
+.villa-pkg-card__dep {
+  position: absolute;
+  top: 0.75rem;
+  padding: 0.28rem 0.62rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.villa-pkg-card__badge {
+  left: 0.75rem;
+  background: rgba(12, 9, 15, 0.84);
+  color: var(--gold-shimmer);
+  border: 1px solid rgba(230, 204, 166, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.villa-pkg-card__dep {
+  right: 0.75rem;
+  background: rgba(70, 33, 84, 0.9);
+  color: #FBF7FD;
+  border: 1px solid rgba(230, 204, 166, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.villa-pkg-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 1.25rem 1.35rem 1.35rem;
+  gap: 0.55rem;
+}
+
+.villa-pkg-card__guests {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-antique);
+}
+
+.villa-pkg-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 1.2rem + 0.55vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--amethyst-imperial);
+}
+
+.villa-pkg-card__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.villa-pkg-card__coord,
+.villa-pkg-card__night {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  padding: 0.35rem 0.6rem;
+}
+
+.villa-pkg-card__coord {
+  background: #FAF5EC;
+  border: 1px solid var(--border-gold);
+  color: var(--gold-antique);
+}
+
+.villa-pkg-card__night {
+  background: var(--bg-blush-lilac);
+  border: 1px solid var(--border-soft);
+  color: var(--amethyst-imperial);
+}
+
+.villa-pkg-card__footer {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-soft);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 560px) {
+  .villa-pkg-card__footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+  }
+
+  .villa-pkg-card__footer .house-cta-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* --- Píldora de mínimos por zona en Capítulo 02 (#hub-servicios) --- */
+.hub-min-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.9rem auto 0;
+  padding: 0.45rem 0.9rem;
+  max-width: 100%;
+  background: var(--bg-blush-lilac);
+  border: 1px solid var(--border-gold);
+  color: var(--amethyst-imperial);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+/* --- Capítulo 03: Amatista Club, Bonos & Gift Cards (#hub-club) --- */
+.hub-club-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+}
+
+@media (min-width: 640px) {
+  .hub-club-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .hub-club-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+}
+
+.club-offer-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.25rem 1.2rem;
+  background: var(--surface-card);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-atelier);
+  gap: 0.55rem;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.25s ease;
+}
+
+.club-offer-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-gold);
+  box-shadow: 0 22px 44px -28px rgba(34, 22, 39, 0.2);
+}
+
+.club-offer-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.club-offer-card__badge {
+  display: inline-block;
+  padding: 0.2rem 0.52rem;
+  background: var(--bg-amethyst-velvet);
+  color: var(--gold-shimmer);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.club-offer-card__meta {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--gold-antique);
+  letter-spacing: 0.04em;
+}
+
+.club-offer-card__title {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.16;
+  color: var(--amethyst-imperial);
+}
+
+.club-offer-card__desc {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.club-gift-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin-top: 0.2rem;
+}
+
+.club-offer-card__footer {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.club-offer-card__compare {
+  display: inline-block;
+  margin-inline-end: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  text-decoration: line-through;
+}
+
+.club-offer-card__period {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+/* --- Banda B2B Aliados en Inicio (#hub-partners-band) --- */
+.hub-partners-band {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: clamp(1.75rem, 3.2vw, 2.75rem) clamp(1.35rem, 3.4vw, 2.85rem);
+  background: linear-gradient(135deg, var(--bg-amethyst-velvet) 0%, var(--bg-obsidian) 100%);
+  border: 1px solid var(--gold-foil);
+  color: #FBF7FD;
+  box-shadow: 0 28px 60px -30px rgba(12, 9, 15, 0.52);
+}
+
+@media (min-width: 860px) {
+  .hub-partners-band {
+    grid-template-columns: minmax(0, 1.45fr) auto;
+    gap: 2.25rem;
+  }
+}
+
+.hub-partners-band .royal-eyebrow {
+  color: var(--gold-shimmer);
+}
+
+.hub-partners-band__copy h2 {
+  margin: 0.45rem 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 1.25rem + 1.2vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: #FBF7FD;
+}
+
+.hub-partners-band__copy p {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: rgba(251, 247, 253, 0.86);
+}
+
+.hub-partners-band__action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@media (min-width: 860px) {
+  .hub-partners-band__action {
+    justify-content: flex-end;
+  }
+}
+
+/* --- Vista 9: Portal de Aliados B2B (#view-partners) --- */
+.partners-hero {
+  padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(2.2rem, 4vw, 3.25rem);
+  background: linear-gradient(180deg, var(--bg-blush-lilac) 0%, var(--bg-pearl) 100%);
+  border-bottom: 1px solid var(--border-gold);
+}
+
+.partners-hero__copy {
+  max-width: 780px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.partners-hero__copy .royal-eyebrow {
+  justify-content: center;
+}
+
+.partners-hero__title {
+  margin: 0.65rem 0 0.9rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 1.5rem + 2.4vw, 3.45rem);
+  font-weight: 600;
+  line-height: 1.08;
+  color: var(--amethyst-imperial);
+}
+
+.partners-hero__title em {
+  font-style: italic;
+  color: var(--gold-antique);
+}
+
+.partners-hero__lead {
+  margin: 0 auto;
+  max-width: 66ch;
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.08rem);
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.partners-perks-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+  margin-top: clamp(2rem, 3.5vw, 2.75rem);
+}
+
+@media (min-width: 860px) {
+  .partners-perks-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+}
+
+.partners-perk-card {
+  padding: 1.45rem 1.35rem;
+  background: var(--surface-card);
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-atelier);
+}
+
+.partners-perk-card__num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--gold-foil);
+  line-height: 1;
+  margin-bottom: 0.55rem;
+}
+
+.partners-perk-card h2 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: var(--amethyst-imperial);
+}
+
+.partners-perk-card p {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+
+.partners-calc-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.8rem;
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+  background: var(--surface-card);
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-atelier);
+}
+
+@media (min-width: 860px) {
+  .partners-calc-shell {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 2.4rem;
+    align-items: center;
+  }
+}
+
+.partners-calc__controls h2 {
+  margin: 0.45rem 0 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 1.25rem + 1vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.14;
+  color: var(--amethyst-imperial);
+}
+
+.partner-slider-field {
+  margin-bottom: 1.35rem;
+}
+
+.partner-slider-field__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.partner-slider-field__head label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.partner-slider-field__head output {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--amethyst-imperial);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native Range Slider (MWG slider pattern: separate WebKit & Firefox pseudo-elements) */
+.maison-range {
+  --slider-track-size: 6px;
+  --slider-thumb-size: 22px;
+  --slider-track-bg: #E6D9EC;
+  --slider-fill-bg: var(--amethyst-imperial);
+  --slider-thumb-bg: #FFFFFF;
+  --slider-thumb-border: var(--gold-foil);
+  --slider-progress: calc(progress(var(--control-value, 0), var(--attr-min, 0), var(--attr-max, 100)) * 100%);
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+@supports not (opacity: progress(1, 0, 100)) {
+  .maison-range {
+    --slider-progress: calc(
+      (var(--control-value, 0) - var(--attr-min, 0)) /
+      max(1, var(--attr-max, 100) - var(--attr-min, 0)) * 100%
+    );
+  }
+}
+
+.maison-range:focus {
+  outline: none;
+}
+
+.maison-range:focus-visible {
+  outline: 2px solid var(--amethyst-imperial);
+  outline-offset: 4px;
+}
+
+.maison-range::-webkit-slider-runnable-track {
+  height: var(--slider-track-size);
+  background: linear-gradient(
+    to right,
+    var(--slider-fill-bg) 0%,
+    var(--slider-fill-bg) var(--slider-progress),
+    var(--slider-track-bg) var(--slider-progress),
+    var(--slider-track-bg) 100%
+  );
+  border: 1px solid rgba(70, 33, 84, 0.14);
+}
+
+.maison-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--slider-thumb-size);
+  height: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  background: var(--slider-thumb-bg);
+  border: 2.5px solid var(--slider-thumb-border);
+  box-shadow: 0 2px 8px rgba(34, 22, 39, 0.22);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.maison-range::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  border-color: var(--amethyst-imperial);
+}
+
+.maison-range::-moz-range-track {
+  height: var(--slider-track-size);
+  background: var(--slider-track-bg);
+  border: 1px solid rgba(70, 33, 84, 0.14);
+}
+
+.maison-range::-moz-range-progress {
+  height: var(--slider-track-size);
+  background: var(--slider-fill-bg);
+}
+
+.maison-range::-moz-range-thumb {
+  width: var(--slider-thumb-size);
+  height: var(--slider-thumb-size);
+  background: var(--slider-thumb-bg);
+  border: 2.5px solid var(--slider-thumb-border);
+  border-radius: 0;
+  box-shadow: 0 2px 8px rgba(34, 22, 39, 0.22);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.maison-range::-moz-range-thumb:hover {
+  transform: scale(1.08);
+  border-color: var(--amethyst-imperial);
+}
+
+.partners-calc__results {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.partner-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1.05rem 1.2rem;
+  background: var(--bg-pearl);
+  border: 1px solid var(--border-soft);
+}
+
+.partner-kpi span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.partner-kpi strong {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--amethyst-imperial);
+  font-variant-numeric: tabular-nums;
+}
+
+.partner-kpi--hero {
+  background: linear-gradient(135deg, var(--bg-amethyst-velvet) 0%, #3E1A4C 100%);
+  border-color: var(--gold-foil);
+  padding: 1.35rem 1.3rem;
+}
+
+.partner-kpi--hero span {
+  color: var(--gold-shimmer);
+}
+
+.partner-kpi--hero strong {
+  font-size: clamp(2.1rem, 1.7rem + 1.2vw, 2.7rem);
+  color: #FBF7FD;
+}
+
+.partner-kpi--hero small {
+  font-size: 0.84rem;
+  color: rgba(230, 204, 166, 0.92);
+  font-variant-numeric: tabular-nums;
+}
+
+.partners-gen-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .partners-gen-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 2.25rem;
+  }
+}
+
+.partners-gen-form {
+  padding: clamp(1.3rem, 2.6vw, 1.85rem);
+  background: var(--surface-card);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-atelier);
+}
+
+.partner-gen-output {
+  margin: 0.35rem 0 1rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--bg-blush-lilac);
+  border: 1px solid var(--border-gold);
+}
+
+.partner-gen-output__label {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.partner-gen-output__label strong {
+  margin-inline-start: 0.35rem;
+  color: var(--amethyst-imperial);
+  letter-spacing: 0.08em;
+}
+
+.partner-copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: stretch;
+}
+
+.partner-copy-row .atelier-input {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.partners-card-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.villa-qr-card {
+  width: 100%;
+  max-width: 390px;
+  padding: 2rem 1.65rem;
+  text-align: center;
+  background: linear-gradient(155deg, var(--bg-obsidian) 0%, var(--bg-amethyst-velvet) 100%);
+  border: 2px solid var(--gold-foil);
+  color: #FBF7FD;
+  box-shadow: 0 28px 54px -26px rgba(12, 9, 15, 0.55);
+}
+
+.villa-qr-card__eyebrow {
+  margin: 0 0 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-shimmer);
+}
+
+.villa-qr-card h3 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.68rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #FBF7FD;
+}
+
+.villa-qr-card__sub {
+  margin: 0 0 1.05rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: rgba(251, 247, 253, 0.82);
+}
+
+.villa-qr-card__code {
+  display: inline-block;
+  padding: 0.5rem 1.15rem;
+  margin-bottom: 0.75rem;
+  background: rgba(251, 247, 253, 0.08);
+  border: 1px dashed var(--gold-shimmer);
+  font-family: var(--font-sans);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold-shimmer);
+}
+
+.villa-qr-card__url {
+  margin: 0 0 1.05rem;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  word-break: break-all;
+  color: rgba(251, 247, 253, 0.76);
+}
+
+.villa-qr-card__footer {
+  margin: 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(230, 204, 166, 0.28);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: rgba(230, 204, 166, 0.88);
+}
+
+.partners-apply-shell {
+  max-width: 780px;
+  margin-inline: auto;
+  padding: clamp(1.45rem, 3vw, 2.3rem);
+  background: var(--surface-card);
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-atelier);
+}
+
+/* --- Print: Aislar tarjeta de villa para imprimir acrílico/bienvenida --- */
+@media print {
+  html[data-house="partners"] body * {
+    visibility: hidden;
+  }
+
+  html[data-house="partners"] #partner-villa-card,
+  html[data-house="partners"] #partner-villa-card * {
+    visibility: visible;
+  }
+
+  html[data-house="partners"] #partner-villa-card {
+    position: fixed;
+    inset: 1.5cm auto auto 50%;
+    transform: translateX(-50%);
+    width: 10.5cm;
+    max-width: 100%;
+    box-shadow: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* --- Avisos compactos de Agenda Maestra y Bolsa --- */
+.booking-min-warning {
+  margin-top: 0.45rem;
+  padding: 0.45rem 0.65rem;
+  background: #FFF8EC;
+  border: 1px solid rgba(197, 155, 94, 0.72);
+  border-radius: 8px;
+  color: #6B4A14;
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.booking-min-warning__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+
+.booking-min-chip {
+  appearance: none;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold-foil);
+  background: #FFFFFF;
+  color: var(--amethyst-imperial);
+  font-family: inherit;
+  font-size: 0.66rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.booking-min-chip:hover,
+.booking-min-chip:focus-visible {
+  background: var(--amethyst-imperial);
+  border-color: var(--amethyst-imperial);
+  color: #FBF7FD;
+}
+
+.bag-partner-badge {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-bottom: 0.7rem;
+  padding: 0.55rem 0.78rem;
+  background: linear-gradient(135deg, var(--bg-amethyst-velvet) 0%, #3E1A4C 100%);
+  border: 1px solid var(--gold-foil);
+  color: var(--gold-shimmer);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+.bag-partner-badge strong {
+  color: #FBF7FD;
+  letter-spacing: 0.02em;
+}
+
+.bag-min-warning {
+  margin-bottom: 0.75rem;
+  padding: 0.62rem 0.78rem;
+  background: var(--danger-bg);
+  border: 1px solid rgba(180, 35, 24, 0.38);
+  color: var(--danger);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.bag-pill--coord {
+  background: #FAF3E6;
+  border-color: var(--gold-foil);
+  color: var(--gold-antique);
+}
+
+/* --- Checkout Paso 3: Selector Transferencia RD vs Internacional US$ --- */
+.chk-method-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+@media (min-width: 520px) {
+  .chk-method-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.chk-method-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding: 0.8rem 0.9rem;
+  background: var(--bg-pearl);
+  border: 1px solid var(--border-soft);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.chk-method-card > input[type="radio"],
+.chk-bank-card > input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.chk-method-card:hover {
+  border-color: var(--gold-foil);
+}
+
+.chk-method-card:has(input:checked) {
+  background: #FAF5EC;
+  border-color: var(--amethyst-imperial);
+  box-shadow: inset 0 0 0 1px var(--amethyst-imperial);
+}
+
+.chk-method-card:has(input:focus-visible) {
+  outline: 2px solid var(--amethyst-imperial);
+  outline-offset: 2px;
+}
+
+.chk-method-card__eyebrow {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-antique);
+}
+
+.chk-method-card strong {
+  font-size: 0.88rem;
+  color: var(--amethyst-imperial);
+}
+
+.chk-method-card small {
+  font-size: 0.74rem;
+  line-height: 1.38;
+  color: var(--ink-secondary);
+}
+
+.chk-intl-box {
+  background: #FAF5EC;
+  border-color: var(--border-gold);
+}
+
+.chk-intl-box__copy {
+  margin: 0 0 0.7rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.chk-intl-box__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+}
+
+.chk-required-pill.is-optional {
+  border-color: var(--border-soft);
+  background: var(--bg-blush-lilac);
+  color: var(--ink-secondary);
+}
+
+.chk-policy-note {
+  margin: 0.25rem 0 0.85rem;
+  padding: 0.55rem 0.78rem;
+  background: var(--bg-pearl);
+  border-inline-start: 2px solid var(--gold-foil);
+  color: var(--ink-secondary);
+  font-size: 0.76rem;
+  line-height: 1.42;
+}
+
+/* --- Ajuste móvil de barra de 5 pilares (Servicios · Boutique · Alexa · Diario · Aliados) --- */
+@media (max-width: 440px) {
+  .maison-house-bar__inner {
+    padding-inline: 0.35rem;
+    gap: 0.12rem;
+  }
+
+  .house-tab {
+    padding-inline: 0.32rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (max-width: 359px) {
+  .maison-house-bar__inner {
+    padding-inline: 0.2rem;
+    gap: 0.06rem;
+  }
+
+  .house-tab {
+    padding-inline: 0.24rem;
+    font-size: 0.57rem;
+    letter-spacing: 0.03em;
+  }
+}
+
 

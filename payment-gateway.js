@@ -86,6 +86,16 @@
         },
       ],
     },
+    internationalLink: {
+      key: 'intl',
+      enabled: true,
+      showComingSoon: false,
+      // Completa paypalMeUrl, cardPaymentLinkUrl y/o zelleEmail cuando los tengas listos.
+      paypalMeUrl: '',
+      cardPaymentLinkUrl: '',
+      zelleEmail: '',
+      requireProofWhenDirectLink: true,
+    },
     whatsappConcierge: {
       key: 'whatsapp',
       enabled: false,
@@ -93,15 +103,15 @@
     },
     azul: {
       key: 'azul',
-      enabled: false, // Cambiar a true cuando Azul apruebe credenciales
-      showComingSoon: false,
+      enabled: false, // Fase 2: cambiar a true cuando haya RNC y credenciales Azul
+      showComingSoon: true,
       mode: 'test', // 'test' | 'production'
       currency: 'DOP',
       endpointPath: '/api/payments/azul/session',
     },
     paypal: {
       key: 'paypal',
-      enabled: false, // Cambiar a true cuando se agreguen Client ID y Secret
+      enabled: false, // Cambiar a true cuando se agreguen Client ID y Secret server-side
       showComingSoon: false,
       mode: 'sandbox', // 'sandbox' | 'live'
       currency: 'USD',
@@ -111,6 +121,23 @@
 
   function getConfig() {
     return PAYMENT_CONFIG;
+  }
+
+  function getInternationalPaymentConfig() {
+    return PAYMENT_CONFIG.internationalLink || { enabled: false, paypalMeUrl: '', cardPaymentLinkUrl: '', zelleEmail: '' };
+  }
+
+  function buildInternationalPayUrl(amountUsd) {
+    const cfg = getInternationalPaymentConfig();
+    const cleanAmt = Math.max(0, Math.round(Number(amountUsd) || 0));
+    if (cfg.cardPaymentLinkUrl && String(cfg.cardPaymentLinkUrl).trim()) {
+      return String(cfg.cardPaymentLinkUrl).trim();
+    }
+    if (cfg.paypalMeUrl && String(cfg.paypalMeUrl).trim()) {
+      const base = String(cfg.paypalMeUrl).trim().replace(/\/+$/, '');
+      return cleanAmt > 0 ? `${base}/${cleanAmt}USD` : base;
+    }
+    return '';
   }
 
   function getBanks() {
@@ -153,12 +180,32 @@
       });
     }
 
+    if (PAYMENT_CONFIG.internationalLink?.enabled) {
+      const cfg = getInternationalPaymentConfig();
+      const hasDirect = Boolean(String(cfg.cardPaymentLinkUrl || cfg.paypalMeUrl || '').trim());
+      options.push({
+        key: 'intl',
+        enabled: true,
+        comingSoon: false,
+        defaultChecked: !PAYMENT_CONFIG.bankTransfer.enabled,
+        hasDirectLink: hasDirect,
+        eyebrow: tUi('checkout.payIntlEyebrow', lang === 'en' ? 'USD · International' : 'US$ · Internacional'),
+        title: tUi('checkout.payIntlTitle', lang === 'en' ? 'PayPal / Card Link (USD)' : 'PayPal / Tarjeta Internacional (US$)'),
+        desc: tUi(
+          'checkout.payIntlDesc',
+          lang === 'en'
+            ? 'Visa, Mastercard, Apple Pay or PayPal for villa & tourist bookings.'
+            : 'Visa, Mastercard, Apple Pay o PayPal para turistas y villas.'
+        ),
+      });
+    }
+
     if (PAYMENT_CONFIG.whatsappConcierge.enabled) {
       options.push({
         key: 'whatsapp',
         enabled: true,
         comingSoon: false,
-        defaultChecked: !PAYMENT_CONFIG.bankTransfer.enabled,
+        defaultChecked: !PAYMENT_CONFIG.bankTransfer.enabled && !PAYMENT_CONFIG.internationalLink?.enabled,
         eyebrow: tUi('checkout.payWhatsappEyebrow', lang === 'en' ? 'Direct Concierge' : 'Concierge Directo'),
         title: tUi('checkout.payWhatsappTitle', 'WhatsApp'),
         desc: tUi(
@@ -218,6 +265,23 @@
         bankName: order?.bankName || '',
         hasReceiptProof: Boolean(order?.receiptProof),
         banks: getBanks(),
+      };
+    }
+
+    if (methodKey === 'intl') {
+      const dueUsd = order?.totals?.dueToday ?? 0;
+      const directUrl = buildInternationalPayUrl(dueUsd);
+      return {
+        ok: true,
+        provider: 'intl',
+        status: order?.receiptProof
+          ? 'intl_proof_uploaded_pending_verification'
+          : directUrl
+            ? 'awaiting_intl_link_payment'
+            : 'awaiting_intl_link_request',
+        reference: order?.id || '',
+        paymentUrl: directUrl,
+        hasReceiptProof: Boolean(order?.receiptProof),
       };
     }
 
@@ -283,6 +347,8 @@
   window.MaisonPayments = {
     PAYMENT_CONFIG,
     getConfig,
+    getInternationalPaymentConfig,
+    buildInternationalPayUrl,
     getBanks,
     getBankById,
     getCheckoutOptions,
